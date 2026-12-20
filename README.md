@@ -4,6 +4,14 @@
 
 **Outcome:** the conjecture is **not** proved. Start with [`final-report.md`](final-report.md).
 
+## Latest work
+
+[Campaign 4](campaign4/README.md) constructs integral fillings for a signed family over
+both elliptic function fields. It solves the 13 rational-symbol controls and reconstructs
+six earlier and four fresh graph boundaries. [The proof note](campaign4/Vanishing.md)
+distinguishes the formal identities from the geometric arguments. The reduction of
+arbitrary closed classes to these families remains open.
+
 ## Headline results
 
 - **Theorem A.** Weight-2 vanishing passes to every purely transcendental extension, and descends to
@@ -48,6 +56,7 @@ numbers; `tests/audit_claims.py` lists them for each claim.
 | `target.md`, `literature.md`, `known-results.md`, `dependency-graph.md` | Normalization, sources with quotations, known cases, dependency graph |
 | `claims.json` | 77 claims, each with status, hypotheses, dependencies, artifact, scope and limitations |
 | `obstruction-registry.json` | OB-1 … OB-12 |
+| [campaign4/](campaign4/README.md) | Integral fillings, face reconstruction, Lean proofs and Encabulator replays |
 | `campaign3/` | Campaign 3: SA controls and Encabulator records, relation synthesis, K₂ and E cycle labs, certificates, literature audit |
 | `rounds/` | Six research rounds |
 | `research-log.md` | Chronological log, including errors found and fixed |
@@ -85,7 +94,7 @@ python3 -I tests/audit_claims.py
 ```
 
 `run_all.sh` uses `$LEAN` if set, then `lean` on `PATH`, then the sibling checkout's binary. The
-adapters and tests need only Python 3.11+. The `exact_matrix` calls
+first two campaigns use Python 3.11+. See [Campaign 4 reproduction](campaign4/README.md#reproduction) for its separate checks and dependencies. The `exact_matrix` calls
 E1–E4 can be replayed with any encabulator MCP client, using the inputs stored in
 `experiments/engine-calls.json`.
 
@@ -99,5 +108,5 @@ E1–E4 can be replayed with any encabulator MCP client, using the inputs stored
 | 4. Abstract model | Lean `CurveSetting` / `LineSetting`; dévissage rules; coniveau support calculus; the square-zero λ-ring |
 | 5. Heuristic | none used as evidence |
 
-Every computation is about types 3 and 4. Each conclusion about real motivic groups passes through a
-written bridge proof in `proofs/`.
+The early finite models use types 3 and 4. Later campaigns also check individual geometric
+chains. No finite computation here identifies the entire motivic group.

@@ -1,0 +1,5 @@
+'Cone.square_zero' depends on axioms: [propext, Quot.sound]
+'Cone.cone' depends on axioms: [propext, Quot.sound]
+'Cone.fill' depends on axioms: [propext, Quot.sound]
+'Cone.integral_face' depends on axioms: [propext, Quot.sound]
+'Cone.signed_face' depends on axioms: [propext, Quot.sound]

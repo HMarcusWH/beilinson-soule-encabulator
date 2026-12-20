@@ -176,3 +176,19 @@ arithmetic input, of the kind Borel's theorem supplies for Tate motives over num
   - The K₂ laboratory is a rediscovery.
   - The E-search experiment has no located precedent, but it proves nothing about BS.
 - **Highest success level achieved: Level 1 on the target** (Level 4 on the K₂ control only). Beilinson–Soulé for H⁰(E, Q(2)) remains **open**.
+
+## 11. Campaign 4
+
+The [reproduction guide](campaign4/README.md) and [geometric argument](campaign4/Vanishing.md)
+document a family of closed chains over the function fields of E32 and E37. Five independent
+patterns in a selected span admit integral fillings. Lean checks the signed face and cone
+identities. The argument linking these identities to the geometry is written separately.
+
+The revised rational control solver clears denominators before passing expressions to
+Singular and gives certificates for all 13 symbols, including the three in OB-12. Using
+only face ideals as inputs, the graph solver reconstructs six previous holdouts and four
+additional internal controls. All ten were boundaries by construction.
+
+OB-11 now has explicit examples within a restricted family. The unresolved step is a
+reduction preserving the class of an arbitrary closed chain. No vanishing for the full
+elliptic group or for general fields is claimed.

@@ -1,0 +1,18 @@
+{
+ "solver_sha256": "68d235192866398e9fd5869cd1926973414905a3c6dfff8862c4e7a49842737c",
+ "history": {
+  "E32": [
+   "admitted",
+   "inadmissible",
+   "admitted"
+  ],
+  "E37": [
+   "inadmissible",
+   "admitted",
+   "inadmissible",
+   "inadmissible",
+   "inadmissible",
+   "admitted"
+  ]
+ }
+}

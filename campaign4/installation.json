@@ -1,0 +1,1582 @@
+{
+  "server": {
+    "name": "riemann-encabulator",
+    "title": "Riemann Encabulator 2",
+    "version": "0.4.0"
+  },
+  "python": "3.12.16",
+  "node_on_path": true,
+  "native_configured": true,
+  "stability_dependencies": true,
+  "backends": {
+    "base": true,
+    "native": true,
+    "reference": true,
+    "Node.js 22+": true,
+    "ENCABULATOR_VERIFIER": true,
+    "NumPy and SciPy": true,
+    "source": true,
+    "lean": true,
+    "research": true
+  },
+  "groups": {
+    "exact": [
+      {
+        "name": "exact_arithmetic",
+        "requires": "base",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Keep the operand order and reduced fractions. Check divisors and exponent domains."
+      },
+      {
+        "name": "exact_interval",
+        "requires": "base",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Preserve closed endpoints. Exclude zero from divisors and distinguish an empty intersection."
+      },
+      {
+        "name": "exact_matrix",
+        "requires": "base",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Check dimensions and the original equations. For inertia require symmetry and count null directions."
+      },
+      {
+        "name": "exact_polynomial",
+        "requires": "base",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Use ascending powers. Check division by A = BQ + R with R zero or of lower degree than B."
+      },
+      {
+        "name": "signed_mobius_sums",
+        "requires": "base",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Keep the open endpoints and the exact scale. Include the zero cell and every requested index."
+      },
+      {
+        "name": "threshold_determinant",
+        "requires": "base",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Retain the strict y < x test and nonincreasing order. The empty determinant is one."
+      }
+    ],
+    "discovery": [
+      {
+        "name": "check_recurrence",
+        "requires": "base",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Keep the supplied law and initial-state scope. A different valid law cannot verify this one."
+      },
+      {
+        "name": "check_strategy",
+        "requires": "base",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Replay the original evidence against the independently retained problem at the requested precision."
+      },
+      {
+        "name": "discover_recurrence",
+        "requires": "base",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Replay coefficients with check_recurrence on the same model and initial-state scope. Check minimality separately."
+      },
+      {
+        "name": "fit_recurrence",
+        "requires": "base",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Check every complete window in the original sample. A fit alone makes no claim about unseen terms."
+      },
+      {
+        "name": "forecast_recurrence",
+        "requires": "base",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Keep the oldest-first seed and coefficients. Check every new term against its preceding window."
+      },
+      {
+        "name": "solve_strategy",
+        "requires": "base",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Retain the original problem and check new evidence with check_strategy. Preserve any open obligations."
+      }
+    ],
+    "analytic": [
+      {
+        "name": "analytical_examples",
+        "requires": "base",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Select a listed goal kind. An example supplies input only."
+      },
+      {
+        "name": "eigenvalue_bracket",
+        "requires": "base",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Check both the strict lower certificate and upper Rayleigh witness on the same enclosure."
+      },
+      {
+        "name": "gaussian_weights",
+        "requires": "base",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Keep knot order and decay intervals. Require enclosures for every cell."
+      },
+      {
+        "name": "hidden_rank",
+        "requires": "base",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Check feasibility at the proposed rank and exclusion below it, including any multiplicity constraint."
+      },
+      {
+        "name": "prove_analysis",
+        "requires": "base",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Replay the envelope with verify_analysis against the original goal. Carry all assumptions and bounds."
+      },
+      {
+        "name": "psd_budget",
+        "requires": "base",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Check 0 ≤ η < ε and the shifted core floor. A failed sufficient test is inconclusive."
+      },
+      {
+        "name": "signed_comb",
+        "requires": "base",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Keep the spacing and gap fixed. A finite decision alone cannot justify a continuous lift."
+      },
+      {
+        "name": "signed_sum",
+        "requires": "base",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Carry every weight radius, bias and tail assumption. A finite sum alone omits the tail."
+      },
+      {
+        "name": "trace_rank",
+        "requires": "base",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Reconstruct signed outer products and the positive-index cap from the supplied factors."
+      },
+      {
+        "name": "trace_rank_bound",
+        "requires": "base",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Retain the moment and positive-index assumptions. Round the exact lower bound upward."
+      },
+      {
+        "name": "verify_analysis",
+        "requires": "base",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Keep the original goal, evidence and allow_bounds policy. A bound cannot certify an optimum."
+      }
+    ],
+    "proofs": [
+      {
+        "name": "admit_proof",
+        "requires": "Node.js 22+",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Keep the closed proof and independent goal together. Require a completed admission for a Node result."
+      },
+      {
+        "name": "build_goal",
+        "requires": "Node.js 22+",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Retain the typed expression and dimensions. Inspect the built goal independently before planning."
+      },
+      {
+        "name": "plan_proof",
+        "requires": "Node.js 22+",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Retain the independent goal and family. Replay only an established proof against that goal."
+      },
+      {
+        "name": "show_goal",
+        "requires": "Node.js 22+",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Compare the formula and digest to the retained goal. Display alone proves no statement."
+      },
+      {
+        "name": "verify_native",
+        "requires": "ENCABULATOR_VERIFIER",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Bind the receipt to the exact proof, goal, policy and authorized assumptions. Require Rust for a native receipt."
+      },
+      {
+        "name": "verify_proof",
+        "requires": "base",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Use the same closed proof, independent goal and policy. Require established status."
+      }
+    ],
+    "research": [
+      {
+        "name": "graph_stack",
+        "requires": "base",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Retain every mask and the cycle width. Check the failing word directly or verify the all-height quotient."
+      },
+      {
+        "name": "prefix_continuations",
+        "requires": "base",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Keep the monic law and prefix. Test the integer progression and its excluded value."
+      },
+      {
+        "name": "replay_stability",
+        "requires": "NumPy and SciPy",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Recompute the original certificate at the same scope. An archived value cannot replace replay."
+      },
+      {
+        "name": "rule90_intersection",
+        "requires": "base",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Keep all times and the first reference row. Pairwise intersections cannot determine the joint intersection."
+      },
+      {
+        "name": "rule90_spectrum",
+        "requires": "base",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Check residue minima and witness times for the same multiplier. A finite scan cannot establish completeness."
+      },
+      {
+        "name": "spectral_tail_rank",
+        "requires": "base",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Retain the tail allowance, power and every extra disturbance. Replay both attainment and exclusion."
+      },
+      {
+        "name": "stability_certificate",
+        "requires": "base",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Match rule, width, mode and scope to the archived record. Lookup alone is historical evidence."
+      },
+      {
+        "name": "stern_moments",
+        "requires": "base",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Recompute the transfer with the same order and weight from depth zero through the requested depth."
+      }
+    ],
+    "composition": [
+      {
+        "name": "analysis_graph_batch",
+        "requires": "base",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Pair graphs and proofs by index. For separate runs require a complete ordered set of verdicts."
+      },
+      {
+        "name": "check_analysis_graph",
+        "requires": "base",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Check all dependencies against the retained graph. Preserve unresolved premises and any requested slack."
+      },
+      {
+        "name": "check_quotient",
+        "requires": "base",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Check the original observation and all transition identities. A matching sample trace is insufficient."
+      },
+      {
+        "name": "compose_analysis",
+        "requires": "base",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Replay the returned graph with check_analysis_graph. Compare any refined target with the requested one."
+      },
+      {
+        "name": "discover_quotient",
+        "requires": "base",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Replay the quotient with check_quotient against the original problem, including reuse and route evidence."
+      },
+      {
+        "name": "positive_real_filter",
+        "requires": "base",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Preserve the boundary and objective. Distinguish checked lower and upper bounds from equality."
+      },
+      {
+        "name": "replay_strategy",
+        "requires": "base",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Preserve the original evidence and expanded weight order. Require complete replay before accepting."
+      },
+      {
+        "name": "search_strategy",
+        "requires": "base",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Keep the problem, policy and weight runs. Check evidence with replay_strategy under the same assumptions."
+      }
+    ],
+    "core_ops": [
+      {
+        "name": "core_atoms",
+        "requires": "native",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Sum masses at equal coordinates exactly, remove zeros and check both Jordan masses."
+      },
+      {
+        "name": "core_characteristic",
+        "requires": "native",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Check det(A − tG) at all n+1 distinct shifts with the same metric and degree at most n."
+      },
+      {
+        "name": "core_cookbook",
+        "requires": "native",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Match the recipe ID to the compiled revision and compare its full output with the documented example."
+      },
+      {
+        "name": "core_dirichlet",
+        "requires": "native",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Check each divisor sum on 1..N. For inversion require convolution with the original to give the unit."
+      },
+      {
+        "name": "core_eigenvalue",
+        "requires": "native",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Retain the positive definite metric, ordered index, closed endpoints and all tied indices."
+      },
+      {
+        "name": "core_gram",
+        "requires": "native",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Check the constructed direction on the original weighted difference of outer products, including the sign."
+      },
+      {
+        "name": "core_hermite",
+        "requires": "native",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Check every factorial-normalized jet at the distinct nodes and the degree bound from total multiplicity."
+      },
+      {
+        "name": "core_hyperbola",
+        "requires": "native",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Keep the original cutoff and weights. Check the direct sum against 2E − T."
+      },
+      {
+        "name": "core_inertia",
+        "requires": "native",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Count positive, negative and zero directions. To certify native factors require the permuted LDLᵀ identity."
+      },
+      {
+        "name": "core_integral",
+        "requires": "native",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Use a common knot refinement and transform both local coordinates and the signed weight on each cell."
+      },
+      {
+        "name": "core_jensen",
+        "requires": "native",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Preserve the sample mode, order and nonnegative weights. Check the weighted moments and budget."
+      },
+      {
+        "name": "core_kernel_energy",
+        "requires": "native",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Compare the moment sum with the direct double sum. Keep any grid tolerance and comparison kernel."
+      },
+      {
+        "name": "core_laguerre",
+        "requires": "native",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Check monicity and the defining polynomial recurrence. Preserve positive delta in the scaled norm."
+      },
+      {
+        "name": "core_laplace",
+        "requires": "native",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Keep positive nodes, multiplicities and basis convention. Check both Gram entries and determinant."
+      },
+      {
+        "name": "core_laurent",
+        "requires": "native",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Track lower exponents and the exclusive cutoff. Never fill an unknown tail with zeros."
+      },
+      {
+        "name": "core_linear",
+        "requires": "native",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Check Ax=b or yᵀA=0 and yᵀb≠0. Full rank evidence needs a nonsingular minor and spanning columns."
+      },
+      {
+        "name": "core_moment_jet",
+        "requires": "native",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Verify all lower moments vanish before interpreting the scaled derivative and Taylor coefficient."
+      },
+      {
+        "name": "core_moments",
+        "requires": "native",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Keep the centered odd window. Check the three adjusted sites and vanishing moments of orders 0, 1 and 2."
+      },
+      {
+        "name": "core_pick",
+        "requires": "native",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Keep signed residues and pole order. Check that all samples avoid poles before computing the Gram matrix."
+      },
+      {
+        "name": "core_polynomial",
+        "requires": "native",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Retain ascending coefficients and derivative order. For interpolation recheck all distinct node values."
+      },
+      {
+        "name": "core_rank_check",
+        "requires": "native",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Check the specified minor and every free-column identity with the original indices and coefficients."
+      },
+      {
+        "name": "core_residual",
+        "requires": "native",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Keep both metrics and the step rule. Check descent or the zero adjoint residual for stationarity."
+      },
+      {
+        "name": "core_schur",
+        "requires": "native",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "For symmetric A solve Ax=b. If consistent use corner − bᵀx. Otherwise require a left obstruction."
+      },
+      {
+        "name": "core_shift",
+        "requires": "native",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Check projection, leakage, core positivity and shift together. Failure of this test leaves positivity open."
+      },
+      {
+        "name": "core_sparse_frequency",
+        "requires": "native",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Keep canonical increasing prime keys and signed exponents. Check duplicates in original order."
+      },
+      {
+        "name": "core_tree",
+        "requires": "native",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Recheck the original tree, delay and limit. Require a valid stopping cover or a strict high path."
+      },
+      {
+        "name": "core_weighted_gram",
+        "requires": "native",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Retain signed weights and scale. Compare twice the determinant with the full ordered-minor sum."
+      },
+      {
+        "name": "core_witness_check",
+        "requires": "native",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Substitute the supplied vector into the requested identity or strict inequality. Never replace the vector."
+      }
+    ],
+    "profiles": [
+      {
+        "name": "arbitrary_arithmetic",
+        "requires": "native",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Keep exact operands and the declared bit budget for native metering. Check Euclidean remainders against |divisor|."
+      },
+      {
+        "name": "arbitrary_ratio",
+        "requires": "native",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Check Q(0)=1 and every observed transition. Require a nonzero denominator for a forecast."
+      },
+      {
+        "name": "complex_arithmetic",
+        "requires": "native",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Keep real and imaginary parts exact. For division require a nonzero squared norm."
+      },
+      {
+        "name": "complex_gram",
+        "requires": "native",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Use the conjugate transpose. Check A* A and the real block convention together."
+      },
+      {
+        "name": "complex_inertia",
+        "requires": "native",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Verify conjugate symmetry. Realification doubles all three eigenvalue counts, including nullity."
+      },
+      {
+        "name": "complex_laplace",
+        "requires": "native",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Preserve complex frequencies, positive real parts, multiplicities and factorial normalization."
+      },
+      {
+        "name": "complex_pick",
+        "requires": "native",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Retain signed atoms and sample conjugation. Check the Hermitian form before counting signs."
+      },
+      {
+        "name": "complex_poles",
+        "requires": "native",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Group by exact pole and order before testing the center against surviving poles."
+      },
+      {
+        "name": "complex_solve",
+        "requires": "native",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Check the complex solution or y* A=0 and y* b≠0 against the original pairs."
+      },
+      {
+        "name": "finite_mobius",
+        "requires": "native",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Sum only over k² < n < p k²/q. Keep the exact scale and every cell through height − 1."
+      },
+      {
+        "name": "finite_sphere",
+        "requires": "native",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Check the modulus bound, full bucket counts, tie rule and zero-based rank before unranking."
+      },
+      {
+        "name": "finite_threshold",
+        "requires": "native",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Use strict comparison on both nonincreasing lists. Check for duplicate or zero rows."
+      },
+      {
+        "name": "lattice_hermite",
+        "requires": "native",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Check the integral unimodular transform and row Hermite conditions. Rational rank alone is insufficient."
+      },
+      {
+        "name": "lattice_homology",
+        "requires": "native",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Check the chain identity and both integral Smith forms. Retain the torsion factors."
+      },
+      {
+        "name": "lattice_module",
+        "requires": "native",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Keep the modulus and projection. Verify each generator and any primitive vector against every row."
+      },
+      {
+        "name": "lattice_smith",
+        "requires": "native",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Verify both unimodular transforms and diagonal divisibility. Preserve the integer or modular solution domain."
+      },
+      {
+        "name": "multivariate_polynomial",
+        "requires": "native",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Keep variable and exponent order. Check every partial after the specified operation and substitution."
+      },
+      {
+        "name": "multivariate_residue",
+        "requires": "native",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Use the original modulus and coefficient order. Trim only trailing zero residues."
+      },
+      {
+        "name": "multivariate_roots",
+        "requires": "native",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Check each required factor power over the original residue ring, including repeated roots."
+      },
+      {
+        "name": "multivariate_weight",
+        "requires": "native",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Preserve the prime, exponent and modulus power. Check divisibility before any modular division."
+      },
+      {
+        "name": "validated_dynamics",
+        "requires": "native",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Keep the complete box and time horizon. Enclose each coordinate and verify any claimed invariance."
+      },
+      {
+        "name": "validated_integral",
+        "requires": "native",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Check positive decay and factorial normalization over the full ray before using the integral bound."
+      },
+      {
+        "name": "validated_interval",
+        "requires": "native",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Enclose the entire interval, including interior extrema. Check the domain of the requested function."
+      },
+      {
+        "name": "validated_positive_definite",
+        "requires": "native",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Check the uniform margin relative to the supplied factor and shift over the entire interval family."
+      },
+      {
+        "name": "validated_rectangle",
+        "requires": "native",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Enclose the entire complex box and check the operation's domain and branch conditions."
+      },
+      {
+        "name": "validated_system",
+        "requires": "native",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Retain all interval data, preconditioner, trial and weights. A midpoint solve alone is insufficient."
+      }
+    ],
+    "laws": [
+      {
+        "name": "historical_capability",
+        "requires": "research",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Preserve the archived generation, policy arm and input type. A new search cannot reproduce a frozen run."
+      },
+      {
+        "name": "native_analytic_batch",
+        "requires": "native",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Keep CLI argument order and inspect each row's status. A partial batch leaves missing rows open."
+      },
+      {
+        "name": "native_conjecture",
+        "requires": "native",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Keep the order and support restrictions. Check all observed windows and label any fit as sample-only."
+      },
+      {
+        "name": "native_filter",
+        "requires": "native",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Use ascending monic taps and complete windows only. Check a product by exact convolution."
+      },
+      {
+        "name": "native_law_bank",
+        "requires": "native",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Preserve source IDs and models. Replay every law and the complete snapshot with matching identifiers."
+      },
+      {
+        "name": "native_observable",
+        "requires": "native",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Require minimality for all starting states. A single observed orbit may hide a mode."
+      },
+      {
+        "name": "native_orbit",
+        "requires": "native",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Retain the initial state and monic taps. Check every-shift validity and minimality separately."
+      },
+      {
+        "name": "native_recurrence_study",
+        "requires": "native",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Check the generation digest and source selection. Require minimality and rejection of altered laws."
+      },
+      {
+        "name": "native_transfer",
+        "requires": "native",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Retain the target orbit and transfer method. Check any proposed law on the full target model."
+      }
+    ],
+    "formal": [
+      {
+        "name": "lean_export",
+        "requires": "Node.js 22+",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Keep the closed proof, independent goal and adapter. Generated source still requires kernel checking."
+      },
+      {
+        "name": "lean_receipts",
+        "requires": "source",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Match the stored report hashes and source revision. Report archived evidence separately from fresh checks."
+      },
+      {
+        "name": "lean_recurrence",
+        "requires": "lean",
+        "available": true,
+        "seconds": 180,
+        "recovery_check": "Keep the exact integer model and all-state proposition. Only a fresh kernel check supplies Lean evidence."
+      },
+      {
+        "name": "lean_replay",
+        "requires": "lean",
+        "available": true,
+        "seconds": 180,
+        "recovery_check": "Restore the pinned compiler and source digests. Audit the requested declarations and axioms in a fresh process."
+      }
+    ],
+    "studies": [
+      {
+        "name": "recheck_theorem",
+        "requires": "research",
+        "available": true,
+        "seconds": 45,
+        "recovery_check": "Use the original submission key and frozen inputs. Require the independent checker verdict."
+      },
+      {
+        "name": "replay_study",
+        "requires": "research",
+        "available": true,
+        "seconds": 420,
+        "recovery_check": "Restore pinned inputs and dependencies for the named suite. Require every requested control to finish."
+      },
+      {
+        "name": "screened_recurrence",
+        "requires": "research",
+        "available": true,
+        "seconds": 45,
+        "recovery_check": "Keep generation and search restrictions. Separate finite sample fits from verified model recurrences."
+      },
+      {
+        "name": "study_records",
+        "requires": "research",
+        "available": true,
+        "seconds": 45,
+        "recovery_check": "Preserve collection and query across pages. Check source identities and distinguish records from replay."
+      }
+    ],
+    "contracts": [
+      {
+        "name": "core_contracts",
+        "requires": "base",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Check the contract ID and binding relation across pages. A contextual source alone cannot prove the claim."
+      },
+      {
+        "name": "core_replay",
+        "requires": "reference",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Use the same compiled revision. Require every mapped test for the requested ID or complete harness."
+      },
+      {
+        "name": "engine_status",
+        "requires": "base",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Check the server installation and read encabulator://catalog. Confirm availability again before use."
+      }
+    ],
+    "domains": [
+      {
+        "name": "domain_call",
+        "requires": "Node.js 22+",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Look up the original operation in domain_catalog. Preserve positional order, exact inputs and any weight runs."
+      },
+      {
+        "name": "domain_catalog",
+        "requires": "base",
+        "available": true,
+        "seconds": 25,
+        "recovery_check": "Select a listed domain and read its positional signatures before constructing a call."
+      }
+    ]
+  },
+  "unavailable": {},
+  "available_tools": [
+    "admit_proof",
+    "analysis_graph_batch",
+    "analytical_examples",
+    "arbitrary_arithmetic",
+    "arbitrary_ratio",
+    "build_goal",
+    "check_analysis_graph",
+    "check_quotient",
+    "check_recurrence",
+    "check_strategy",
+    "complex_arithmetic",
+    "complex_gram",
+    "complex_inertia",
+    "complex_laplace",
+    "complex_pick",
+    "complex_poles",
+    "complex_solve",
+    "compose_analysis",
+    "core_atoms",
+    "core_characteristic",
+    "core_contracts",
+    "core_cookbook",
+    "core_dirichlet",
+    "core_eigenvalue",
+    "core_gram",
+    "core_hermite",
+    "core_hyperbola",
+    "core_inertia",
+    "core_integral",
+    "core_jensen",
+    "core_kernel_energy",
+    "core_laguerre",
+    "core_laplace",
+    "core_laurent",
+    "core_linear",
+    "core_moment_jet",
+    "core_moments",
+    "core_pick",
+    "core_polynomial",
+    "core_rank_check",
+    "core_replay",
+    "core_residual",
+    "core_schur",
+    "core_shift",
+    "core_sparse_frequency",
+    "core_tree",
+    "core_weighted_gram",
+    "core_witness_check",
+    "discover_quotient",
+    "discover_recurrence",
+    "domain_call",
+    "domain_catalog",
+    "eigenvalue_bracket",
+    "engine_status",
+    "exact_arithmetic",
+    "exact_interval",
+    "exact_matrix",
+    "exact_polynomial",
+    "finite_mobius",
+    "finite_sphere",
+    "finite_threshold",
+    "fit_recurrence",
+    "forecast_recurrence",
+    "gaussian_weights",
+    "graph_stack",
+    "hidden_rank",
+    "historical_capability",
+    "lattice_hermite",
+    "lattice_homology",
+    "lattice_module",
+    "lattice_smith",
+    "lean_export",
+    "lean_receipts",
+    "lean_recurrence",
+    "lean_replay",
+    "multivariate_polynomial",
+    "multivariate_residue",
+    "multivariate_roots",
+    "multivariate_weight",
+    "native_analytic_batch",
+    "native_conjecture",
+    "native_filter",
+    "native_law_bank",
+    "native_observable",
+    "native_orbit",
+    "native_recurrence_study",
+    "native_transfer",
+    "plan_proof",
+    "positive_real_filter",
+    "prefix_continuations",
+    "prove_analysis",
+    "psd_budget",
+    "recheck_theorem",
+    "replay_stability",
+    "replay_strategy",
+    "replay_study",
+    "rule90_intersection",
+    "rule90_spectrum",
+    "screened_recurrence",
+    "search_strategy",
+    "show_goal",
+    "signed_comb",
+    "signed_mobius_sums",
+    "signed_sum",
+    "solve_strategy",
+    "spectral_tail_rank",
+    "stability_certificate",
+    "stern_moments",
+    "study_records",
+    "threshold_determinant",
+    "trace_rank",
+    "trace_rank_bound",
+    "validated_dynamics",
+    "validated_integral",
+    "validated_interval",
+    "validated_positive_definite",
+    "validated_rectangle",
+    "validated_system",
+    "verify_analysis",
+    "verify_native",
+    "verify_proof"
+  ],
+  "ready": true,
+  "limits": {
+    "request_bytes": 262144,
+    "worker_result_bytes": 524288,
+    "worker_seconds": 25,
+    "parallel_workers": 2
+  },
+  "instructions": "Use reduced rational strings such as -3/5. Read encabulator://catalog and encabulator://examples/{name} for requirements and inputs. Retain the user's goal before planning a proof. A sample fit, stored result, conditional bound or open search is not an unconditional proof. Report domains, bounds and verification status. On tool errors, inspect recovery and use only alternatives that cover the required result. Recommendations do not establish the goal.",
+  "fallback_routes": [
+    {
+      "source": "core_inertia",
+      "on": "ARITHMETIC_CAPACITY_EXCEEDED",
+      "tool": "exact_matrix",
+      "method": "leading_principal_minors",
+      "exact": true
+    },
+    {
+      "source": "core_inertia",
+      "on": "ARITHMETIC_CAPACITY_EXCEEDED",
+      "tool": "exact_matrix",
+      "method": "symmetric_block_pivots",
+      "exact": true,
+      "after": "ZERO_LEADING_MINOR"
+    },
+    {
+      "source": "core_inertia",
+      "on": "RUNTIME_UNAVAILABLE",
+      "tool": "exact_matrix",
+      "method": "symmetric_block_pivots",
+      "exact": true
+    },
+    {
+      "source": "core_linear",
+      "on": "ARITHMETIC_CAPACITY_EXCEEDED",
+      "tool": "exact_matrix",
+      "method": "rational_elimination",
+      "exact": true
+    },
+    {
+      "source": "core_schur",
+      "on": "ARITHMETIC_CAPACITY_EXCEEDED",
+      "tool": "exact_matrix",
+      "method": "forced_observation",
+      "exact": true
+    },
+    {
+      "source": "core_witness_check",
+      "on": "ARITHMETIC_CAPACITY_EXCEEDED",
+      "tool": "exact_matrix",
+      "method": "witness_product",
+      "exact": true
+    },
+    {
+      "source": "core_rank_check",
+      "on": "ARITHMETIC_CAPACITY_EXCEEDED",
+      "tool": "exact_matrix",
+      "method": "minor_and_span",
+      "exact": true
+    },
+    {
+      "source": "core_gram",
+      "on": "ARITHMETIC_CAPACITY_EXCEEDED",
+      "tool": "exact_matrix",
+      "method": "two_column_gram",
+      "exact": true
+    },
+    {
+      "source": "core_weighted_gram",
+      "on": "ARITHMETIC_CAPACITY_EXCEEDED",
+      "tool": "exact_matrix",
+      "method": "signed_weighted_product",
+      "exact": true
+    },
+    {
+      "source": "core_pick",
+      "on": "ARITHMETIC_CAPACITY_EXCEEDED",
+      "tool": "exact_matrix",
+      "method": "cauchy_product",
+      "exact": true
+    },
+    {
+      "source": "core_laplace",
+      "on": "ARITHMETIC_CAPACITY_EXCEEDED",
+      "tool": "exact_matrix",
+      "method": "laplace_moments",
+      "exact": true
+    },
+    {
+      "source": "core_eigenvalue",
+      "on": "ARITHMETIC_CAPACITY_EXCEEDED",
+      "tool": "exact_matrix",
+      "method": "shifted_inertia",
+      "exact": true
+    },
+    {
+      "source": "core_polynomial",
+      "on": "ARITHMETIC_CAPACITY_EXCEEDED",
+      "tool": "exact_matrix",
+      "method": "vandermonde",
+      "exact": true
+    },
+    {
+      "source": "core_hermite",
+      "on": "ARITHMETIC_CAPACITY_EXCEEDED",
+      "tool": "exact_matrix",
+      "method": "confluent_vandermonde",
+      "exact": true
+    },
+    {
+      "source": "complex_gram",
+      "on": "ARITHMETIC_CAPACITY_EXCEEDED",
+      "tool": "exact_matrix",
+      "method": "realification",
+      "exact": true
+    },
+    {
+      "source": "complex_inertia",
+      "on": "ARITHMETIC_CAPACITY_EXCEEDED",
+      "tool": "exact_matrix",
+      "method": "realification",
+      "exact": true
+    },
+    {
+      "source": "complex_solve",
+      "on": "ARITHMETIC_CAPACITY_EXCEEDED",
+      "tool": "exact_matrix",
+      "method": "realification",
+      "exact": true
+    },
+    {
+      "source": "core_polynomial",
+      "on": "ARITHMETIC_CAPACITY_EXCEEDED",
+      "tool": "exact_polynomial",
+      "method": "rational_polynomial",
+      "exact": true
+    },
+    {
+      "source": "arbitrary_arithmetic",
+      "on": "ARITHMETIC_CAPACITY_EXCEEDED",
+      "tool": "exact_arithmetic",
+      "method": "binary_rationals",
+      "exact": true
+    },
+    {
+      "source": "validated_interval",
+      "on": "ARITHMETIC_CAPACITY_EXCEEDED",
+      "tool": "exact_interval",
+      "method": "interval_image",
+      "exact": true
+    },
+    {
+      "source": "native_orbit",
+      "on": "ARITHMETIC_CAPACITY_EXCEEDED",
+      "tool": "check_recurrence",
+      "method": "monic_orbit",
+      "exact": true
+    },
+    {
+      "source": "native_observable",
+      "on": "ARITHMETIC_CAPACITY_EXCEEDED",
+      "tool": "check_recurrence",
+      "method": "monic_observable",
+      "exact": true
+    },
+    {
+      "source": "native_observable",
+      "on": "ARITHMETIC_CAPACITY_EXCEEDED",
+      "tool": "discover_recurrence",
+      "method": "observable_dependence",
+      "exact": true
+    },
+    {
+      "source": "native_conjecture",
+      "on": "ARITHMETIC_CAPACITY_EXCEEDED",
+      "tool": "fit_recurrence",
+      "method": "integer_sample_fit",
+      "exact": true
+    },
+    {
+      "source": "native_filter",
+      "on": "ARITHMETIC_CAPACITY_EXCEEDED",
+      "tool": "exact_polynomial",
+      "method": "filter_convolution",
+      "exact": true
+    },
+    {
+      "source": "core_linear",
+      "on": "RUNTIME_UNAVAILABLE",
+      "tool": "exact_matrix",
+      "method": "rational_elimination",
+      "exact": true
+    },
+    {
+      "source": "core_schur",
+      "on": "RUNTIME_UNAVAILABLE",
+      "tool": "exact_matrix",
+      "method": "forced_observation",
+      "exact": true
+    },
+    {
+      "source": "core_witness_check",
+      "on": "RUNTIME_UNAVAILABLE",
+      "tool": "exact_matrix",
+      "method": "witness_product",
+      "exact": true
+    },
+    {
+      "source": "core_rank_check",
+      "on": "RUNTIME_UNAVAILABLE",
+      "tool": "exact_matrix",
+      "method": "minor_and_span",
+      "exact": true
+    },
+    {
+      "source": "core_gram",
+      "on": "RUNTIME_UNAVAILABLE",
+      "tool": "exact_matrix",
+      "method": "two_column_gram",
+      "exact": true
+    },
+    {
+      "source": "core_weighted_gram",
+      "on": "RUNTIME_UNAVAILABLE",
+      "tool": "exact_matrix",
+      "method": "signed_weighted_product",
+      "exact": true
+    },
+    {
+      "source": "core_pick",
+      "on": "RUNTIME_UNAVAILABLE",
+      "tool": "exact_matrix",
+      "method": "cauchy_product",
+      "exact": true
+    },
+    {
+      "source": "core_laplace",
+      "on": "RUNTIME_UNAVAILABLE",
+      "tool": "exact_matrix",
+      "method": "laplace_moments",
+      "exact": true
+    },
+    {
+      "source": "core_eigenvalue",
+      "on": "RUNTIME_UNAVAILABLE",
+      "tool": "exact_matrix",
+      "method": "shifted_inertia",
+      "exact": true
+    },
+    {
+      "source": "core_polynomial",
+      "on": "RUNTIME_UNAVAILABLE",
+      "tool": "exact_matrix",
+      "method": "vandermonde",
+      "exact": true
+    },
+    {
+      "source": "core_hermite",
+      "on": "RUNTIME_UNAVAILABLE",
+      "tool": "exact_matrix",
+      "method": "confluent_vandermonde",
+      "exact": true
+    },
+    {
+      "source": "complex_gram",
+      "on": "RUNTIME_UNAVAILABLE",
+      "tool": "exact_matrix",
+      "method": "realification",
+      "exact": true
+    },
+    {
+      "source": "complex_inertia",
+      "on": "RUNTIME_UNAVAILABLE",
+      "tool": "exact_matrix",
+      "method": "realification",
+      "exact": true
+    },
+    {
+      "source": "complex_solve",
+      "on": "RUNTIME_UNAVAILABLE",
+      "tool": "exact_matrix",
+      "method": "realification",
+      "exact": true
+    },
+    {
+      "source": "core_polynomial",
+      "on": "RUNTIME_UNAVAILABLE",
+      "tool": "exact_polynomial",
+      "method": "rational_polynomial",
+      "exact": true
+    },
+    {
+      "source": "arbitrary_arithmetic",
+      "on": "RUNTIME_UNAVAILABLE",
+      "tool": "exact_arithmetic",
+      "method": "binary_rationals",
+      "exact": true
+    },
+    {
+      "source": "validated_interval",
+      "on": "RUNTIME_UNAVAILABLE",
+      "tool": "exact_interval",
+      "method": "interval_image",
+      "exact": true
+    },
+    {
+      "source": "native_orbit",
+      "on": "RUNTIME_UNAVAILABLE",
+      "tool": "check_recurrence",
+      "method": "monic_orbit",
+      "exact": true
+    },
+    {
+      "source": "native_observable",
+      "on": "RUNTIME_UNAVAILABLE",
+      "tool": "check_recurrence",
+      "method": "monic_observable",
+      "exact": true
+    },
+    {
+      "source": "native_observable",
+      "on": "RUNTIME_UNAVAILABLE",
+      "tool": "discover_recurrence",
+      "method": "observable_dependence",
+      "exact": true
+    },
+    {
+      "source": "native_conjecture",
+      "on": "RUNTIME_UNAVAILABLE",
+      "tool": "fit_recurrence",
+      "method": "integer_sample_fit",
+      "exact": true
+    },
+    {
+      "source": "native_filter",
+      "on": "RUNTIME_UNAVAILABLE",
+      "tool": "exact_polynomial",
+      "method": "filter_convolution",
+      "exact": true
+    },
+    {
+      "source": "finite_threshold",
+      "on": "RUNTIME_UNAVAILABLE",
+      "tool": "threshold_determinant",
+      "method": "strict_interlacing",
+      "exact": true
+    },
+    {
+      "source": "finite_mobius",
+      "on": "RUNTIME_UNAVAILABLE",
+      "tool": "signed_mobius_sums",
+      "method": "open_cell_sieve",
+      "exact": true
+    },
+    {
+      "source": "screened_recurrence",
+      "on": "RUNTIME_UNAVAILABLE",
+      "tool": "discover_recurrence",
+      "method": "model_dependence",
+      "exact": true
+    },
+    {
+      "source": "screened_recurrence",
+      "on": "RUNTIME_UNAVAILABLE",
+      "tool": "fit_recurrence",
+      "method": "sample_fit",
+      "exact": true
+    },
+    {
+      "source": "lean_recurrence",
+      "on": "RUNTIME_UNAVAILABLE",
+      "tool": "check_recurrence",
+      "method": "rational_identity",
+      "exact": true
+    },
+    {
+      "source": "admit_proof",
+      "on": "RUNTIME_UNAVAILABLE",
+      "tool": "verify_proof",
+      "method": "closed_python_replay",
+      "exact": true
+    },
+    {
+      "source": "verify_native",
+      "on": "RUNTIME_UNAVAILABLE",
+      "tool": "verify_proof",
+      "method": "closed_python_replay",
+      "exact": true
+    },
+    {
+      "source": "lean_export",
+      "on": "RUNTIME_UNAVAILABLE",
+      "tool": "verify_proof",
+      "method": "closed_python_replay",
+      "exact": true
+    },
+    {
+      "source": "domain_call",
+      "on": "RUNTIME_UNAVAILABLE",
+      "tool": "exact_polynomial",
+      "method": "portable_algebra",
+      "exact": true
+    }
+  ],
+  "recovery_actions": {
+    "INVALID_INPUT": {
+      "action": "correct_input",
+      "instruction": "Compare the request with the schema and example. Correct the input before resubmitting."
+    },
+    "RUNTIME_UNAVAILABLE": {
+      "action": "restore_runtime",
+      "instruction": "Check encabulator://catalog and restore the required runtime before repeating the original call."
+    },
+    "BUSY": {
+      "action": "wait",
+      "instruction": "Wait for a worker slot before resubmitting the unchanged request."
+    },
+    "TIMEOUT": {
+      "action": "review_deadline",
+      "instruction": "Check the deadline. Keep the goal open until a complete run finishes."
+    },
+    "RESOURCE_LIMIT": {
+      "action": "review_limits",
+      "instruction": "Check request, result and work limits. Never infer a full result from a truncated run."
+    },
+    "ARITHMETIC_CAPACITY_EXCEEDED": {
+      "action": "review_capacity",
+      "instruction": "Keep exact inputs. If no listed route covers the goal, stop until sufficient exact capacity is available."
+    },
+    "CERTIFICATE_REJECTED": {
+      "action": "stop_rejected",
+      "instruction": "Stop and audit the failed check against the original goal. Do not bypass the checker."
+    },
+    "TOOL_ERROR": {
+      "action": "stop_unknown",
+      "instruction": "Stop and diagnose the failure. No mathematical alternative follows from the error text."
+    }
+  },
+  "tools": 121,
+  "passed": [
+    "admit_proof",
+    "analysis_graph_batch",
+    "analytical_examples",
+    "arbitrary_arithmetic",
+    "arbitrary_ratio",
+    "build_goal",
+    "check_analysis_graph",
+    "check_quotient",
+    "check_recurrence",
+    "check_strategy",
+    "complex_arithmetic",
+    "complex_gram",
+    "complex_inertia",
+    "complex_laplace",
+    "complex_pick",
+    "complex_poles",
+    "complex_solve",
+    "compose_analysis",
+    "core_atoms",
+    "core_characteristic",
+    "core_contracts",
+    "core_cookbook",
+    "core_dirichlet",
+    "core_eigenvalue",
+    "core_gram",
+    "core_hermite",
+    "core_hyperbola",
+    "core_inertia",
+    "core_integral",
+    "core_jensen",
+    "core_kernel_energy",
+    "core_laguerre",
+    "core_laplace",
+    "core_laurent",
+    "core_linear",
+    "core_moment_jet",
+    "core_moments",
+    "core_pick",
+    "core_polynomial",
+    "core_rank_check",
+    "core_replay",
+    "core_residual",
+    "core_schur",
+    "core_shift",
+    "core_sparse_frequency",
+    "core_tree",
+    "core_weighted_gram",
+    "core_witness_check",
+    "discover_quotient",
+    "discover_recurrence",
+    "domain_call",
+    "domain_catalog",
+    "eigenvalue_bracket",
+    "engine_status",
+    "exact_arithmetic",
+    "exact_interval",
+    "exact_matrix",
+    "exact_polynomial",
+    "finite_mobius",
+    "finite_sphere",
+    "finite_threshold",
+    "fit_recurrence",
+    "forecast_recurrence",
+    "gaussian_weights",
+    "graph_stack",
+    "hidden_rank",
+    "historical_capability",
+    "lattice_hermite",
+    "lattice_homology",
+    "lattice_module",
+    "lattice_smith",
+    "lean_export",
+    "lean_receipts",
+    "lean_recurrence",
+    "lean_replay",
+    "multivariate_polynomial",
+    "multivariate_residue",
+    "multivariate_roots",
+    "multivariate_weight",
+    "native_analytic_batch",
+    "native_conjecture",
+    "native_filter",
+    "native_law_bank",
+    "native_observable",
+    "native_orbit",
+    "native_recurrence_study",
+    "native_transfer",
+    "plan_proof",
+    "positive_real_filter",
+    "prefix_continuations",
+    "prove_analysis",
+    "psd_budget",
+    "recheck_theorem",
+    "replay_stability",
+    "replay_strategy",
+    "replay_study",
+    "rule90_intersection",
+    "rule90_spectrum",
+    "screened_recurrence",
+    "search_strategy",
+    "show_goal",
+    "signed_comb",
+    "signed_mobius_sums",
+    "signed_sum",
+    "solve_strategy",
+    "spectral_tail_rank",
+    "stability_certificate",
+    "stern_moments",
+    "study_records",
+    "threshold_determinant",
+    "trace_rank",
+    "trace_rank_bound",
+    "validated_dynamics",
+    "validated_integral",
+    "validated_interval",
+    "validated_positive_definite",
+    "validated_rectangle",
+    "validated_system",
+    "verify_analysis",
+    "verify_native",
+    "verify_proof"
+  ]
+}
