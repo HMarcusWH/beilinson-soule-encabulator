@@ -6,6 +6,12 @@
 
 ## Latest work
 
+[Campaign 20](campaign20/README.md) reduces a possible six-exception
+failure to a curve. Its conditional argument covers a closed exceptional
+part with at least five ordinary words. It also gives an
+[arbitrary-length bound](campaign20/Support.md) on the transcendence
+degree needed for generators. Universal correction remains open.
+
 [Campaigns 16–19](campaign19/README.md) give an [exact reduced
 presentation](campaign16/Reduction.md) and a computer-assisted argument
 for review for [up to five classes without an algebraic face](campaign17/FiveExceptions.md)

@@ -10,7 +10,7 @@ established way. The strongest defensible results are:
 - a set of proved exclusion principles (S4);
 - a reusable dévissage engine with Lean skeletons (S6).
 
-The precise blocking problem is OB-1. See [Campaigns 16–19](campaign19/README.md) for the latest partial results on finite corrections.
+The precise blocking problem is OB-1. See [Campaign 20](campaign20/README.md) for the latest partial results on finite corrections.
 
 ## 1. Previously established mathematics (cited, not re-proved)
 
@@ -364,3 +364,21 @@ label sets. [Return checks and replay](campaign19/README.md) cover the
 unreduced matrices, both triangle equations, endpoint controls and the
 conditional Lean bridge. Arbitrary finite descent, the universal correction
 problem and the full conjecture remain open.
+
+## 21. Campaign 20
+
+[The six-exception argument](campaign20/Six.md) restricts a possible
+failure to a one-variable function field. [The matching calculation](campaign20/Matchings.md)
+covers a closed exceptional part with five or six ordinary words. The
+ordinary case includes unequal coefficients and rows of higher incidence.
+When no active field contains an exception, any two active fields generate
+the whole field of the six words. Seven active fields in this situation
+force an elliptic curve with degree-two rows.
+
+[The support bound](campaign20/Support.md) gives a separate reduction at
+arbitrary length. If there are at most six words with two independent
+coordinates, classes are generated over fields of transcendence degree
+at most two after extending constants. This does not give vanishing over
+those fields. These are computer-assisted arguments for review, subject
+to the earlier classification and field inputs. The general six-exception
+case, arbitrary descent and universal correction are open.
