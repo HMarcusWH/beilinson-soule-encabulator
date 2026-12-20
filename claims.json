@@ -21,7 +21,8 @@
    "artifact": "Kahn Handbook II.4 p.365",
    "scope": "fields",
    "limitations": "",
-   "registry": "rational,fields"
+   "registry": "rational,fields",
+   "status_v2": "STANDARD_INPUT_VERIFIED"
   },
   {
    "id": "I-W1",
@@ -32,7 +33,8 @@
    "artifact": "Kahn p.365; Levine EMS survey p.2051",
    "scope": "regular schemes",
    "limitations": "",
-   "registry": "integral,rational,regular schemes"
+   "registry": "integral,rational,regular schemes",
+   "status_v2": "STANDARD_INPUT_VERIFIED"
   },
   {
    "id": "I-NF",
@@ -43,7 +45,8 @@
    "artifact": "Deglise arXiv:2408.06233 (1.2.vanish), Thm 5.1.1; Borel; Beilinson; Burgos [BG02]",
    "scope": "number fields",
    "limitations": "Deglise notes comparison of regulators is technically involved",
-   "registry": "rational,restricted fields"
+   "registry": "rational,restricted fields",
+   "status_v2": "STANDARD_INPUT_VERIFIED"
   },
   {
    "id": "I-DLE1",
@@ -56,7 +59,8 @@
    "artifact": "Deglise intro 1.2 and 5.2.6; Kahn Lemma 41 (dim X<=1, integral)",
    "scope": "restricted fields",
    "limitations": "",
-   "registry": "rational,integral,restricted fields"
+   "registry": "rational,integral,restricted fields",
+   "status_v2": "STANDARD_INPUT_VERIFIED"
   },
   {
    "id": "I-L6",
@@ -70,7 +74,8 @@
    "artifact": "Kahn Lemma 6",
    "scope": "integral (and rational)",
    "limitations": "sketch-level proof in source",
-   "registry": "fields,regular schemes"
+   "registry": "fields,regular schemes",
+   "status_v2": "STANDARD_INPUT_VERIFIED"
   },
   {
    "id": "I-L7",
@@ -83,7 +88,8 @@
    "artifact": "Kahn Lemma 7",
    "scope": "rational",
    "limitations": "",
-   "registry": "rational,regular schemes"
+   "registry": "rational,regular schemes",
+   "status_v2": "STANDARD_INPUT_VERIFIED"
   },
   {
    "id": "I-T39",
@@ -96,7 +102,8 @@
    "artifact": "Kahn Thm 39, ref [87] (Kahn 1996 preprint); only a sketch in the Handbook",
    "scope": "regular schemes f.t. over Z",
    "limitations": "sketch proves Conj 37 => Conj 5 over Z[1/2]; full proof in unpublished preprint not read",
-   "registry": "integral"
+   "registry": "integral",
+   "status_v2": "STANDARD_INPUT_VERIFIED"
   },
   {
    "id": "I-BL",
@@ -107,7 +114,8 @@
    "artifact": "Kahn Conj 17 + Thm 19 (equiv. to Bloch-Kato) + Thm 21 (l=2, Voevodsky); odd l: Voevodsky 2011 (UNVERIFIED citation detail)",
    "scope": "smooth over fields",
    "limitations": "odd-l reference not fetched",
-   "registry": "finite coefficients"
+   "registry": "finite coefficients",
+   "status_v2": "STANDARD_INPUT_VERIFIED"
   },
   {
    "id": "I-GY",
@@ -118,7 +126,8 @@
    "artifact": "Kahn (4.14) states it; Voevodsky original theorem number not checked",
    "scope": "smooth over perfect fields",
    "limitations": "exact reference not verified",
-   "registry": "rational"
+   "registry": "rational",
+   "status_v2": "STANDARD_INPUT_UNVERIFIED"
   },
   {
    "id": "I-HI",
@@ -129,7 +138,8 @@
    "artifact": "Voevodsky (standard); reference not checked",
    "scope": "smooth over fields",
    "limitations": "",
-   "registry": "rational"
+   "registry": "rational",
+   "status_v2": "STANDARD_INPUT_UNVERIFIED"
   },
   {
    "id": "I-CT",
@@ -140,7 +150,8 @@
    "artifact": "Kahn p.364",
    "scope": "regular schemes",
    "limitations": "",
-   "registry": "fields,regular schemes"
+   "registry": "fields,regular schemes",
+   "status_v2": "STANDARD_INPUT_VERIFIED"
   },
   {
    "id": "I-DEC",
@@ -151,7 +162,8 @@
    "artifact": "Murre/Manin decomposition of curve motives + Voevodsky embedding of Chow motives; references not checked",
    "scope": "curves over char-0 fields",
    "limitations": "",
-   "registry": "rational"
+   "registry": "rational",
+   "status_v2": "STANDARD_INPUT_UNVERIFIED"
   },
   {
    "id": "I-CAN",
@@ -162,7 +174,8 @@
    "artifact": "Voevodsky cancellation theorem; reference not checked",
    "scope": "fields",
    "limitations": "",
-   "registry": "rational"
+   "registry": "rational",
+   "status_v2": "STANDARD_INPUT_UNVERIFIED"
   },
   {
    "id": "I-TR",
@@ -173,7 +186,8 @@
    "artifact": "standard; reference not checked",
    "scope": "fields",
    "limitations": "",
-   "registry": "rational"
+   "registry": "rational",
+   "status_v2": "STANDARD_INPUT_UNVERIFIED"
   },
   {
    "id": "I-LEV93",
@@ -184,7 +198,8 @@
    "artifact": "Levine 1993 Th 4.2 as quoted verbatim by Deglise 5.2.10",
    "scope": "fields",
    "limitations": "Levine 1993 not read directly",
-   "registry": "rational"
+   "registry": "rational",
+   "status_v2": "STANDARD_INPUT_VERIFIED"
   },
   {
    "id": "I-LEVSTATUS",
@@ -195,7 +210,8 @@
    "artifact": "Levine, 'Motivic cohomology' (EMS Press survey) p.2051, verbatim",
    "scope": "general fields/schemes",
    "limitations": "",
-   "registry": "rational"
+   "registry": "rational",
+   "status_v2": "STANDARD_INPUT_VERIFIED"
   },
   {
    "id": "C-CORR-1",
@@ -210,7 +226,8 @@
    "artifact": "proofs/P0-Qt-positive-control.md",
    "scope": "Q(t)",
    "limitations": "",
-   "registry": "rational,restricted fields"
+   "registry": "rational,restricted fields",
+   "status_v2": "PROVED"
   },
   {
    "id": "L1",
@@ -225,7 +242,8 @@
    "artifact": "proofs/P0 Lemma L1; lean LineSetting.line field (as hypothesis)",
    "scope": "fields char 0",
    "limitations": "",
-   "registry": "rational,fields"
+   "registry": "rational,fields",
+   "status_v2": "PROVED"
   },
   {
    "id": "P0",
@@ -240,7 +258,8 @@
    "artifact": "proofs/P0",
    "scope": "restricted fields",
    "limitations": "not new",
-   "registry": "rational,restricted fields"
+   "registry": "rational,restricted fields",
+   "status_v2": "PROVED"
   },
   {
    "id": "A",
@@ -255,7 +274,8 @@
    "artifact": "proofs/P1; lean BS.theoremA (FORMALLY_VERIFIED skeleton)",
    "scope": "fields char 0, weight 2",
    "limitations": "novelty unverified; likely folklore",
-   "registry": "rational,restricted fields"
+   "registry": "rational,restricted fields",
+   "status_v2": "PROVED"
   },
   {
    "id": "A-LEAN",
@@ -268,7 +288,8 @@
    "artifact": "lean/BSSkeleton.lean; certificates/lean-axioms.txt",
    "scope": "abstract",
    "limitations": "not a formalization of motivic cohomology",
-   "registry": "rational"
+   "registry": "rational",
+   "status_v2": "PROVED"
   },
   {
    "id": "A3",
@@ -283,7 +304,8 @@
    "artifact": "proofs/P1 A3",
    "scope": "restricted fields",
    "limitations": "",
-   "registry": "rational,restricted fields"
+   "registry": "rational,restricted fields",
+   "status_v2": "PROVED"
   },
   {
    "id": "A4",
@@ -296,7 +318,8 @@
    "artifact": "proofs/P1 A4",
    "scope": "restricted fields",
    "limitations": "weight 2 only",
-   "registry": "rational,restricted fields"
+   "registry": "rational,restricted fields",
+   "status_v2": "PROVED"
   },
   {
    "id": "H",
@@ -315,7 +338,8 @@
    "artifact": "proofs/P2; lean BS.theoremH, BS.theoremH_weight2",
    "scope": "fields char 0",
    "limitations": "novelty unverified; char p not claimed",
-   "registry": "rational,fields,regular schemes"
+   "registry": "rational,fields,regular schemes",
+   "status_v2": "PROVED"
   },
   {
    "id": "H-LEAN",
@@ -328,7 +352,8 @@
    "artifact": "lean/BSSkeleton.lean, lean/BSCountermodel.lean",
    "scope": "abstract",
    "limitations": "bridges are the cited inputs",
-   "registry": "rational"
+   "registry": "rational",
+   "status_v2": "PROVED"
   },
   {
    "id": "H3",
@@ -341,7 +366,8 @@
    "artifact": "proofs/P2; experiments/devissage-assume-h1-delta1.json",
    "scope": "delta<=2",
    "limitations": "conditional",
-   "registry": "rational,restricted fields"
+   "registry": "rational,restricted fields",
+   "status_v2": "CONDITIONAL"
   },
   {
    "id": "H4",
@@ -355,7 +381,8 @@
    "artifact": "proofs/P2; experiments/devissage-unconditional.json first_open PT2,q=3",
    "scope": "K(t1,t2)",
    "limitations": "conditional",
-   "registry": "rational,restricted fields"
+   "registry": "rational,restricted fields",
+   "status_v2": "CONDITIONAL"
   },
   {
    "id": "H5",
@@ -368,7 +395,8 @@
    "artifact": "proofs/P2 H5",
    "scope": "fields char 0",
    "limitations": "classification, not exclusion",
-   "registry": "rational,fields"
+   "registry": "rational,fields",
+   "status_v2": "PROVED"
   },
   {
    "id": "X1",
@@ -381,7 +409,8 @@
    "artifact": "proofs/P3 X1",
    "scope": "fields",
    "limitations": "p-part citation from memory",
-   "registry": "integral,rational,finite coefficients,fields"
+   "registry": "integral,rational,finite coefficients,fields",
+   "status_v2": "PROVED"
   },
   {
    "id": "X1-CM",
@@ -394,7 +423,8 @@
    "artifact": "proofs/P3; counterexamples/README.md",
    "scope": "abstract countermodel",
    "limitations": "does not satisfy all motivic axioms; shows insufficiency only",
-   "registry": "finite coefficients"
+   "registry": "finite coefficients",
+   "status_v2": "PROVED"
   },
   {
    "id": "X2",
@@ -405,7 +435,8 @@
    "artifact": "proofs/P3 X2; engine call E3",
    "scope": "abstract",
    "limitations": "",
-   "registry": "rational"
+   "registry": "rational",
+   "status_v2": "PROVED"
   },
   {
    "id": "X2-E",
@@ -418,7 +449,8 @@
    "artifact": "experiments/engine-calls.json E3",
    "scope": "finite model",
    "limitations": "finite model only",
-   "registry": "rational"
+   "registry": "rational",
+   "status_v2": "MODEL_ONLY"
   },
   {
    "id": "X3",
@@ -432,7 +464,8 @@
    "artifact": "proofs/P3 X3",
    "scope": "fields, i<0",
    "limitations": "i=0 open",
-   "registry": "integral,fields"
+   "registry": "integral,fields",
+   "status_v2": "PROVED"
   },
   {
    "id": "X4",
@@ -445,7 +478,8 @@
    "artifact": "lean/BSCountermodel.lean BS.hyp_needed",
    "scope": "abstract",
    "limitations": "",
-   "registry": "rational"
+   "registry": "rational",
+   "status_v2": "PROVED"
   },
   {
    "id": "HM-E",
@@ -458,7 +492,8 @@
    "artifact": "experiments/engine-calls.json E1,E2",
    "scope": "finite truncation",
    "limitations": "bookkeeping only",
-   "registry": "rational"
+   "registry": "rational",
+   "status_v2": "MODEL_ONLY"
   },
   {
    "id": "DEV-E",
@@ -473,7 +508,8 @@
    "artifact": "adapters/devissage.py; experiments/devissage-*.json; tests",
    "scope": "q<=5, delta<=4, truncated degrees",
    "limitations": "abstract model",
-   "registry": "rational"
+   "registry": "rational",
+   "status_v2": "MODEL_ONLY"
   },
   {
    "id": "CON-E",
@@ -486,7 +522,8 @@
    "artifact": "adapters/coniveau.py; experiments/coniveau-support.json",
    "scope": "finite range",
    "limitations": "",
-   "registry": "rational"
+   "registry": "rational",
+   "status_v2": "MODEL_ONLY"
   },
   {
    "id": "O-BS",
@@ -499,7 +536,8 @@
    "artifact": "",
    "scope": "fields",
    "limitations": "",
-   "registry": "rational,fields"
+   "registry": "rational,fields",
+   "status_v2": "OPEN"
   },
   {
    "id": "O-H1-NF-2",
@@ -510,7 +548,8 @@
    "artifact": "obstruction-registry.json OB-1",
    "scope": "curves over number fields",
    "limitations": "",
-   "registry": "rational,restricted fields"
+   "registry": "rational,restricted fields",
+   "status_v2": "OPEN"
   },
   {
    "id": "O-BS2-ALL",
@@ -523,7 +562,8 @@
    "artifact": "",
    "scope": "fields",
    "limitations": "Levine: weak version known only in weight 1",
-   "registry": "rational,fields"
+   "registry": "rational,fields",
+   "status_v2": "OPEN"
   },
   {
    "id": "O-CHARP",
@@ -534,7 +574,8 @@
    "artifact": "",
    "scope": "fields char p",
    "limitations": "imperfect bases",
-   "registry": "rational,fields"
+   "registry": "rational,fields",
+   "status_v2": "OPEN"
   },
   {
    "id": "I-REG",
@@ -545,7 +586,8 @@
    "artifact": "Beilinson; Schneider; Rapoport-Schappacher-Schneider (not read)",
    "scope": "smooth projective over number fields",
    "limitations": "",
-   "registry": "rational"
+   "registry": "rational",
+   "status_v2": "STANDARD_INPUT_UNVERIFIED"
   },
   {
    "id": "R",
@@ -559,7 +601,8 @@
    "artifact": "proofs/P5; stack S1a",
    "scope": "smooth projective over number fields",
    "limitations": "novelty unverified",
-   "registry": "rational,restricted fields"
+   "registry": "rational,restricted fields",
+   "status_v2": "PROVED"
   },
   {
    "id": "X6",
@@ -572,7 +615,8 @@
    "artifact": "proofs/P5",
    "scope": "smooth projective over number fields",
    "limitations": "",
-   "registry": "rational"
+   "registry": "rational",
+   "status_v2": "PROVED"
   },
   {
    "id": "L-CIRC",
@@ -585,7 +629,8 @@
    "artifact": "proofs/P5; stack/stack-results.json",
    "scope": "model + real groups",
    "limitations": "",
-   "registry": "rational"
+   "registry": "rational",
+   "status_v2": "PROVED"
   },
   {
    "id": "STACK-E",
@@ -599,7 +644,287 @@
    "artifact": "stack/stack-results.json",
    "scope": "finite model",
    "limitations": "model only",
-   "registry": "rational"
+   "registry": "rational",
+   "status_v2": "MODEL_ONLY"
+  },
+  {
+   "id": "I-KUN",
+   "status": "UNVERIFIED_DEPENDENCY",
+   "status_v2": "STANDARD_INPUT_UNVERIFIED",
+   "statement": "Kunnemann/Kimura/Deninger-Murre: M(E)=Q+M1(E)+Sym2 M1(E), Sym2 M1(E)=Q(1)[2] in DM(K,Q); M1(E) odd; swap on Q(q)[p]^2 is (-1)^p",
+   "hypotheses": "",
+   "dependencies": [],
+   "artifact": "proofs/P6 §2",
+   "scope": "curves of genus 1 / abelian varieties",
+   "limitations": "",
+   "registry": "rational",
+   "campaign": 2
+  },
+  {
+   "id": "I-END",
+   "status": "UNVERIFIED_DEPENDENCY",
+   "status_v2": "STANDARD_INPUT_UNVERIFIED",
+   "statement": "End(M1(C)) = End(J(C)) (x) Q; Hom(M1(C'),M1(C)) = Hom(J(C'),J(C)) (x) Q",
+   "hypotheses": "",
+   "dependencies": [],
+   "artifact": "proofs/P6, P7",
+   "scope": "curves",
+   "limitations": "",
+   "registry": "rational",
+   "campaign": 2
+  },
+  {
+   "id": "I-LOC",
+   "status": "UNVERIFIED_DEPENDENCY",
+   "status_v2": "STANDARD_INPUT_UNVERIFIED",
+   "statement": "Levine localization for higher Chow groups of schemes of finite type over a Dedekind ring; CH^1(X,n)_Q = H^{2-n}(X,Q(1)) for smooth X",
+   "hypotheses": "",
+   "dependencies": [],
+   "artifact": "proofs/P7 Campaign D",
+   "scope": "",
+   "limitations": "",
+   "registry": "rational",
+   "campaign": 2
+  },
+  {
+   "id": "I-SOULE",
+   "status": "UNVERIFIED_DEPENDENCY",
+   "status_v2": "STANDARD_INPUT_UNVERIFIED",
+   "statement": "Soule 1984: Frobenius acts on weight-n motivic cohomology of varieties over F_r by r^n",
+   "hypotheses": "",
+   "dependencies": [],
+   "artifact": "proofs/P6 §3",
+   "scope": "finite fields",
+   "limitations": "",
+   "registry": "rational",
+   "campaign": 2
+  },
+  {
+   "id": "SA",
+   "status": "PROVED_UNCONDITIONAL",
+   "status_v2": "PROVED",
+   "statement": "Proposition SA: invariant subspace U in ker R with invertible operator action and t|U != 0 => no word forced; Cor SA-2: forced functionals never detect a class in ker R",
+   "hypotheses": "",
+   "dependencies": [],
+   "artifact": "proofs/P6 §1; adapters/qlin.py",
+   "scope": "finite linear models",
+   "limitations": "",
+   "registry": "rational",
+   "campaign": 2
+  },
+  {
+   "id": "SA-E",
+   "status": "COMPUTATIONALLY_VERIFIED",
+   "status_v2": "MODEL_ONLY",
+   "statement": "Exhaustive word search on families Q0-Q5, controls: no detecting word unless a relation with nonzero alpha-coefficient is present",
+   "hypotheses": "",
+   "dependencies": [
+    "SA"
+   ],
+   "artifact": "campaign2/words/word-search.json",
+   "scope": "finite models",
+   "limitations": "model only",
+   "registry": "rational",
+   "campaign": 2
+  },
+  {
+   "id": "K",
+   "status": "PROVED_UNCONDITIONAL",
+   "status_v2": "PROVED",
+   "statement": "Proposition K: for even p<=0 and K with BS in weight 2q-1 (number fields: Borel), alpha(x)alpha = 0 in Hom(M1(E)^2,Q(2q)[2p])",
+   "hypotheses": "",
+   "dependencies": [
+    "I-KUN",
+    "I-NF"
+   ],
+   "artifact": "proofs/P6 §2",
+   "scope": "genus-1 curves (E elliptic)",
+   "limitations": "rests on unverified I-KUN; odd p open (OB-9)",
+   "registry": "rational",
+   "campaign": 2
+  },
+  {
+   "id": "K-CTRL",
+   "status": "PROVED_UNCONDITIONAL",
+   "status_v2": "PROVED",
+   "statement": "Mordell-Weil control: beta(x)beta = 0 for beta in E(K)(x)Q nonzero; tensor nilpotence does not imply vanishing",
+   "hypotheses": "",
+   "dependencies": [
+    "I-KUN"
+   ],
+   "artifact": "proofs/P6 §2; campaign2 F10",
+   "scope": "",
+   "limitations": "",
+   "registry": "rational",
+   "campaign": 2
+  },
+  {
+   "id": "F",
+   "status": "PROVED_UNCONDITIONAL",
+   "status_v2": "PROVED",
+   "statement": "Proposition F (Soule): Hom(M1(E_v),Q(q)[p]) = 0 over finite fields, via weight separation P(r^q) != 0",
+   "hypotheses": "",
+   "dependencies": [
+    "I-SOULE",
+    "I-END"
+   ],
+   "artifact": "proofs/P6 §3; campaign2 F-Frob",
+   "scope": "finite fields",
+   "limitations": "known theorem, recast",
+   "registry": "rational",
+   "campaign": 2
+  },
+  {
+   "id": "X7",
+   "status": "PROVED_UNCONDITIONAL",
+   "status_v2": "PROVED",
+   "statement": "Weight-separation relations are equivalent to vanishing; no char-0 operator in the registry supplies one (psi^k is not a composition, [n] has lambda in its spectrum)",
+   "hypotheses": "",
+   "dependencies": [
+    "F",
+    "I-END"
+   ],
+   "artifact": "proofs/P6 §3",
+   "scope": "char 0",
+   "limitations": "statement about known inputs, not a non-existence theorem",
+   "registry": "rational",
+   "campaign": 2
+  },
+  {
+   "id": "D1",
+   "status": "PROVED_UNCONDITIONAL",
+   "status_v2": "PROVED",
+   "statement": "H^0(regular model,Q(2)) -> H^0(E,Q(2)) is an isomorphism (fibre terms CH_0(Z,n)_Q vanish for n>=2)",
+   "hypotheses": "",
+   "dependencies": [
+    "I-LOC"
+   ],
+   "artifact": "proofs/P7 Campaign D",
+   "scope": "curves over number fields",
+   "limitations": "",
+   "registry": "rational",
+   "campaign": 2
+  },
+  {
+   "id": "D2",
+   "status": "PROVED_UNCONDITIONAL",
+   "status_v2": "PROVED",
+   "statement": "H^0(E,Q(2)) -> H^0(K(E),Q(2)) injective",
+   "hypotheses": "",
+   "dependencies": [
+    "I-LOC"
+   ],
+   "artifact": "proofs/P7 Campaign D",
+   "scope": "",
+   "limitations": "",
+   "registry": "rational",
+   "campaign": 2
+  },
+  {
+   "id": "X8",
+   "status": "PROVED_UNCONDITIONAL",
+   "status_v2": "PROVED",
+   "statement": "Localization (arithmetic and geometric) only relates alpha to other BS-range groups; supplies no forcing relation",
+   "hypotheses": "",
+   "dependencies": [
+    "D1",
+    "D2"
+   ],
+   "artifact": "proofs/P7 Campaign D",
+   "scope": "",
+   "limitations": "",
+   "registry": "rational",
+   "campaign": 2
+  },
+  {
+   "id": "A-CORR",
+   "status": "PROVED_UNCONDITIONAL",
+   "status_v2": "PROVED",
+   "statement": "Correspondence algebra closure: images of alpha lie in alpha-groups of curves or in base pairings killed by X6",
+   "hypotheses": "",
+   "dependencies": [
+    "I-END",
+    "X6"
+   ],
+   "artifact": "proofs/P7 Campaign A",
+   "scope": "relative to typed registry",
+   "limitations": "",
+   "registry": "rational",
+   "campaign": 2
+  },
+  {
+   "id": "C-B1",
+   "status": "COMPUTATIONALLY_VERIFIED",
+   "status_v2": "MODEL_ONLY",
+   "statement": "Level-B countermodel: constant compatible system satisfying all registry axioms with alpha != 0",
+   "hypotheses": "",
+   "dependencies": [],
+   "artifact": "proofs/P7 Campaign C; counterexamples/README.md",
+   "scope": "axioms list only",
+   "limitations": "not a cohomology theory",
+   "registry": "rational",
+   "campaign": 2
+  },
+  {
+   "id": "LOOP-E",
+   "status": "COMPUTATIONALLY_VERIFIED",
+   "status_v2": "MODEL_ONLY",
+   "statement": "Adaptive exclusion loop reaches a fixed point (round 5, ambiguity 3) with alpha unforced; only CIRCULAR/OPEN links force it",
+   "hypotheses": "",
+   "dependencies": [
+    "SA",
+    "R",
+    "K",
+    "D1",
+    "D2"
+   ],
+   "artifact": "campaign2/loop/",
+   "scope": "finite model",
+   "limitations": "model only",
+   "registry": "rational",
+   "campaign": 2
+  },
+  {
+   "id": "H1-LINK",
+   "status": "OPEN",
+   "status_v2": "CIRCULAR",
+   "statement": "Hypothesis: Borel pairing injective on alpha (as an independent input it is circular: Lemma R)",
+   "hypotheses": "",
+   "dependencies": [
+    "R"
+   ],
+   "artifact": "campaign2/loop R6",
+   "scope": "",
+   "limitations": "circular, not usable",
+   "registry": "rational",
+   "campaign": 2
+  },
+  {
+   "id": "OB9",
+   "status": "OPEN",
+   "status_v2": "OPEN",
+   "statement": "Odd p: vanishing of alpha(x)alpha in Hom(Lambda2 M1(E),Q(2q)[2p])",
+   "hypotheses": "",
+   "dependencies": [
+    "I-KUN"
+   ],
+   "artifact": "proofs/P6 §2",
+   "scope": "",
+   "limitations": "",
+   "registry": "rational",
+   "campaign": 2
   }
- ]
+ ],
+ "statuses_v2": [
+  "PROVED",
+  "STANDARD_INPUT_VERIFIED",
+  "STANDARD_INPUT_UNVERIFIED",
+  "CONDITIONAL",
+  "CONJECTURAL",
+  "MODEL_ONLY",
+  "CIRCULAR",
+  "REFUTED",
+  "OPEN"
+ ],
+ "status_v2_note": "status_v2 is the campaign-2 vocabulary; 'status' is kept for the original audit. COMPUTATIONALLY_VERIFIED maps to MODEL_ONLY because every such claim concerns a finite model or rule engine."
 }

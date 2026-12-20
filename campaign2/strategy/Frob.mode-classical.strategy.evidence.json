@@ -1,0 +1,1 @@
+{"format":"encabulator/discovery-strategy/1","proof":{"certificate":{"kind":"forced","lambda":["60","-19"],"point":["0","0"],"value":"0"},"rule":"inherited_exact"},"subject":{"domain":"Q","kind":"observable","original_sha256":"d00ddca970904ecec780a18c10bbac2ee72c3607e7ca0ee3a0203ba9e8ff8def"}}

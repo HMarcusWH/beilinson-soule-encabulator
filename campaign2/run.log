@@ -1,0 +1,90 @@
+{
+ "baseline_sha_match": {
+  "S0": true,
+  "S1a": true,
+  "S1b": true,
+  "S2a": true,
+  "S2b": true
+ },
+ "baseline_kinds": {
+  "S0": "ambiguous",
+  "S1a": "forced",
+  "S1b": "ambiguous",
+  "S2a": "forced",
+  "S2b": "forced"
+ },
+ "families": {
+  "F0": {
+   "name": "Q0 baseline (psi^2, [2]^*)",
+   "qdim": 1,
+   "forced": "ambiguous",
+   "SA": true
+  },
+  "F1": {
+   "name": "Q1 + Chow-Kunneth projectors (pi^1 = id, pi^0 = 0 on the h1 summand)",
+   "qdim": 1,
+   "forced": "ambiguous",
+   "SA": false
+  },
+  "F2": {
+   "name": "Q2 CM by Q(sqrt(-1)) (theta^2 = -1)",
+   "qdim": 2,
+   "forced": "ambiguous",
+   "SA": true
+  },
+  "F3": {
+   "name": "Q2 CM by Q(sqrt(-3)) (theta^2 = -3)",
+   "qdim": 2,
+   "forced": "ambiguous",
+   "SA": true
+  },
+  "F4": {
+   "name": "Q3 Galois descent / transfer (quadratic L/K)",
+   "qdim": 2,
+   "forced": "ambiguous",
+   "SA": true
+  },
+  "F5": {
+   "name": "Q4 tensor square through Sym^2 M1(E) = Q(1)[2] (p even)",
+   "qdim": 1,
+   "forced": "ambiguous",
+   "SA": true
+  },
+  "F6": {
+   "name": "Q5a Q0 + hypothetical transport endomorphism (x_0 <- sp_v) [OPEN, operator form]",
+   "qdim": 2,
+   "forced": "ambiguous",
+   "SA": false
+  },
+  "F7": {
+   "name": "Q5b Q0 + hypothetical link relation sp_v injective on alpha [OPEN = OB-8]",
+   "qdim": 1,
+   "forced": "forced",
+   "SA": false
+  },
+  "F8": {
+   "name": "F-Frob control: E/F_5, a_v=2, weight 2",
+   "qdim": 2,
+   "forced": "forced",
+   "SA": false
+  },
+  "F9": {
+   "name": "Q(t) control: localization + homotopy invariance",
+   "qdim": 1,
+   "forced": "forced",
+   "SA": false
+  },
+  "F10": {
+   "name": "Mordell-Weil control for Prop K",
+   "qdim": 1,
+   "forced": "forced",
+   "SA": false
+  }
+ },
+ "wordsums_all_zero": true,
+ "fixed_point": {
+  "round": 5,
+  "alpha_forced": false,
+  "ambiguity_dimension": 3
+ }
+}

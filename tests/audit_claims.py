@@ -20,4 +20,12 @@ for c in C:
         assert not bad, (c["id"], bad)
         unv = sorted(d for d in cl if st[d] == "UNVERIFIED_DEPENDENCY")
         if unv: print(f"{c['id']:8} rests on unverified citations: {', '.join(unv)}")
+# campaign-2 vocabulary: a PROVED claim may rest only on PROVED / STANDARD_INPUT_* claims
+weak2 = ("CONDITIONAL", "CONJECTURAL", "MODEL_ONLY", "CIRCULAR", "REFUTED", "OPEN")
+st2 = {c["id"]: c.get("status_v2") for c in C}
+assert all(st2.values()), "every claim needs status_v2"
+for c in C:
+    if c["status_v2"] == "PROVED":
+        bad = [d for d in closure(c["id"], path=(c["id"],)) if st2[d] in weak2]
+        assert not bad, ("v2", c["id"], bad)
 print("audit ok:", len(C), "claims, acyclic, no unconditional claim depends on open/conditional claims")

@@ -44,3 +44,19 @@ checked in this session.
   that is Borel's theorem. The assumption is never made for residue fields.
 - **Theorem H** uses BS only inductively, at strictly smaller δ. The ordering is well-founded
   (natural numbers), and the Lean proof uses `Nat.strongRecOn`.
+
+## Campaign 2 additions
+
+```
+SA (linear algebra) ──> SA-E (word search, MODEL_ONLY) ──> LOOP-E (MODEL_ONLY)
+I-KUN* ─┬─> K (α⊗α = 0, p even) ──> LOOP-E
+        ├─> K-CTRL (Mordell–Weil: nilpotence ≠ vanishing)
+        └─> OB9 (odd p, OPEN)
+I-NF ───> K
+I-SOULE*, I-END* ──> F (finite fields) ──> X7 (weight separation unavailable in char 0)
+I-LOC* ──> D1, D2 ──> X8 (localization closed on BS-range groups)
+I-END*, X6 ──> A-CORR (correspondence algebra closed)
+R ──> H1-LINK (CIRCULAR)
+OB-8 ──> OB-10 (missing relation with nonzero α-coefficient; OPEN)
+```
+`*` = STANDARD_INPUT_UNVERIFIED.

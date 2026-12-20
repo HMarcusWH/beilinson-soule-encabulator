@@ -15,6 +15,14 @@
 - **Exclusion principles X1–X5.** Finite coefficients, the formal Adams/λ-structure, divisibility
   weakenings of Bass, and the structural dévissage inputs each provably cannot close the gap. See
   `proofs/P3-exclusion-principles.md`.
+- **Campaign 2** (`campaign2/`, `proofs/P6`, `proofs/P7`, `rounds/round-8-*`):
+  - baseline replay with identical hashes;
+  - typed operator library;
+  - quotient families, word search, strategy grid and word-sum identities;
+  - Campaign A–F controls and the adaptive exclusion loop.
+
+  New: Prop SA (no word can detect α), Prop K (α⊗α = 0 for even p, which is nilpotence only),
+  weight separation (X7), localization closure (X8), and OB-10. The conjecture is still not proved.
 - **Stacked engine campaign** (`stack/`, `proofs/P5`): Lemma R (regulator annihilation) and X6. The stack reaches a fixed point: α is never forced except under circular links.
 - **Correction.** Q(t) *does* satisfy BS. The earlier assessment in this session was wrong. See
   `proofs/P0-Qt-positive-control.md`.
@@ -31,9 +39,10 @@ numbers; `tests/audit_claims.py` lists them for each claim.
 | `obstruction-registry.json` | OB-1 … OB-7 |
 | `rounds/` | Six research rounds |
 | `research-log.md` | Chronological log, including errors found and fixed |
-| `proofs/` | P0–P4 |
+| `proofs/` | P0–P7 |
+| `campaign2/` | every campaign-2 problem, certificate, replay and the round table (generated) |
 | `lean/` | `BSSkeleton.lean` (Theorems A and H, abstract), `BSCountermodel.lean` (consistency model and countermodel) |
-| `adapters/` | `devissage.py` (rule fixpoint and frontier), `coniveau.py` (E₁ support calculus) |
+| `adapters/` | `devissage.py` (rule fixpoint and frontier), `coniveau.py` (E₁ support calculus), `campaign2.py` (campaign-2 orchestrator and exclusion loop), `qlin.py` (exact linear diagnostics), `typed_ops.py` (typed operator registry) |
 | `experiments/` | Adapter outputs; `engine-calls.json` (every encabulator call with inputs and outputs) |
 | `certificates/` | Lean axiom report |
 | `counterexamples/` | Countermodels to proposed deductions |

@@ -22,3 +22,19 @@
 11. **P2 draft error.** It contained a false sentence claiming Lean had caught an indexing error in
     an earlier draft. That did not happen; the sentence was replaced with the actual history (item 8).
 12. **Round 7 (stacked engine campaign).** Ran S0–S2b with discover_quotient, feeding each verdict back as the next layer; derived Lemma R and X6; recognized S2 forced verdicts as circular; stack reached a fixed point (OB-8).
+13. **Round 8 (campaign 2).**
+    - Replayed S0–S2b with identical hashes.
+    - Built the typed operator library and the quotient families Q0–Q5, and ran the exhaustive word
+      search, the strategy grid (6 modes × 5 policies), the word-sum identities, the Campaign A–F
+      controls and the adaptive exclusion loop.
+    - New results: Prop SA, Prop K (with the Mordell–Weil control), Prop F, X7, X8, D1/D2, A-CORR and
+      C-B1. The fixed point is unchanged; OB-9 and OB-10 were added.
+    - Discrepancies found and handled:
+      - knowledge written from a short-word run is rejected on reuse; only long-word quotient-auto
+        knowledge is admitted;
+      - the `research` policy refuses observables;
+      - a loop status was relabelled from REFUTED to CIRCULAR, because "weight separation" is circular
+        as a hypothesis, not refuted;
+      - two word-sum weight vectors were wrong in the first draft (the Frobenius middle words were
+        double-counted, and a comment on the res∘cor word order was wrong). They were caught before
+        any run was recorded as final.

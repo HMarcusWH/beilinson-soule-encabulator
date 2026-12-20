@@ -1,0 +1,6473 @@
+{
+ "schema": "campaign2-report-v1",
+ "encabulator": "/home/user/Riemann-Encabulator-2/companions/discovery",
+ "encabulator_commit": "61050dbfd0aca0c75274d8568cabbf21f2942c92",
+ "section1": {
+  "S0": {
+   "layer": "S0",
+   "direct": {
+    "problem": "campaign2/baseline/S0.problem.json",
+    "route": "direct",
+    "evidence": "campaign2/baseline/S0.direct.evidence.json",
+    "certificate": {
+     "direction": [
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "kind": "ambiguous",
+     "point": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ]
+    },
+    "problem_sha256": "eec1b1b0cddd782b2713fbeef26252f1f18c0412cdc2dc6b65d20a632030c337",
+    "verify": {
+     "status": "accepted",
+     "kind": "ambiguous",
+     "problem_sha256": "eec1b1b0cddd782b2713fbeef26252f1f18c0412cdc2dc6b65d20a632030c337"
+    },
+    "reuse_review": []
+   },
+   "quotient_route": {
+    "problem": "campaign2/baseline/S0.problem.json",
+    "route": "quotient",
+    "evidence": "campaign2/baseline/S0.quotient.evidence.json",
+    "certificate": {
+     "direction": [
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "kind": "ambiguous",
+     "point": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ]
+    },
+    "problem_sha256": "eec1b1b0cddd782b2713fbeef26252f1f18c0412cdc2dc6b65d20a632030c337",
+    "verify": {
+     "status": "accepted",
+     "kind": "ambiguous",
+     "problem_sha256": "eec1b1b0cddd782b2713fbeef26252f1f18c0412cdc2dc6b65d20a632030c337"
+    },
+    "reuse_review": [],
+    "route_evidence": "campaign2/baseline/S0.quotient.route_evidence.json",
+    "route_evidence_verify": {
+     "status": "accepted",
+     "kind": "quotient"
+    },
+    "quotient_dimension": 1
+   },
+   "original_sha256": "eec1b1b0cddd782b2713fbeef26252f1f18c0412cdc2dc6b65d20a632030c337",
+   "sha_match": true,
+   "strategy": {
+    "mode": "auto",
+    "policy": "quotient-auto",
+    "result": {
+     "kind": "ambiguous"
+    },
+    "status": "verified",
+    "auxiliary": false,
+    "stages": [
+     "shape:complete",
+     "schedule:complete",
+     "eliminate_observations:complete",
+     "evaluate_original_word:complete",
+     "test_residual:complete",
+     "serialize_candidate:complete",
+     "check_primary:complete"
+    ],
+    "returncode": 0,
+    "check": {
+     "status": "accepted",
+     "result": {
+      "kind": "ambiguous"
+     }
+    },
+    "evidence": "campaign2/baseline/S0.strategy.evidence.json",
+    "knowledge": "campaign2/baseline/S0.knowledge.json"
+   },
+   "diagnostics": {
+    "dimension": 9,
+    "constraint_rank": 5,
+    "nullspace_basis": [
+     [
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "0"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1"
+     ]
+    ],
+    "ambiguity_dimension": 4,
+    "word_functional": [
+     "8",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "word_functional_on_ambiguity_basis": [
+     "8",
+     "0",
+     "0",
+     "0"
+    ],
+    "word_forced": false,
+    "common_invariant_row_closure_dim": 1,
+    "common_invariant_row_closure": [
+     [
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ]
+    ],
+    "dim_closure_cap_rowspan": 0,
+    "invisible_invariant_subspace": [
+     [
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "0"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1"
+     ]
+    ],
+    "target_on_invisible_invariant": [
+     "1",
+     "0",
+     "0",
+     "0"
+    ],
+    "operators_preserving_ambiguity_space": [
+     true,
+     true
+    ],
+    "alpha_in_ambiguity_space": true,
+    "alpha_common_invariant_line": true,
+    "alpha_eigenvalues": [
+     "4",
+     "2"
+    ],
+    "scalar_action_on_alpha": true,
+    "obstruction_theorem_applies": true
+   },
+   "obstruction": {
+    "U": [
+     [
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "0"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1"
+     ]
+    ],
+    "applies": true
+   }
+  },
+  "S1a": {
+   "layer": "S1a",
+   "direct": {
+    "problem": "campaign2/baseline/S1a.problem.json",
+    "route": "direct",
+    "evidence": "campaign2/baseline/S1a.direct.evidence.json",
+    "certificate": {
+     "kind": "forced",
+     "lambda": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "64",
+      "-64"
+     ],
+     "point": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "value": "0"
+    },
+    "problem_sha256": "072d70595771a965490b2554032ba9ce8b04c561760db3df07a1c32e3f9599e9",
+    "verify": {
+     "status": "accepted",
+     "kind": "forced",
+     "problem_sha256": "072d70595771a965490b2554032ba9ce8b04c561760db3df07a1c32e3f9599e9"
+    },
+    "reuse_review": []
+   },
+   "quotient_route": {
+    "problem": "campaign2/baseline/S1a.problem.json",
+    "route": "quotient",
+    "evidence": "campaign2/baseline/S1a.quotient.evidence.json",
+    "certificate": {
+     "kind": "forced",
+     "lambda": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "64",
+      "-64"
+     ],
+     "point": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "value": "0"
+    },
+    "problem_sha256": "072d70595771a965490b2554032ba9ce8b04c561760db3df07a1c32e3f9599e9",
+    "verify": {
+     "status": "accepted",
+     "kind": "forced",
+     "problem_sha256": "072d70595771a965490b2554032ba9ce8b04c561760db3df07a1c32e3f9599e9"
+    },
+    "reuse_review": [],
+    "route_evidence": "campaign2/baseline/S1a.quotient.route_evidence.json",
+    "route_evidence_verify": {
+     "status": "accepted",
+     "kind": "quotient"
+    },
+    "quotient_dimension": 1
+   },
+   "original_sha256": "072d70595771a965490b2554032ba9ce8b04c561760db3df07a1c32e3f9599e9",
+   "sha_match": true,
+   "strategy": {
+    "mode": "auto",
+    "policy": "quotient-auto",
+    "result": {
+     "kind": "forced",
+     "value": "0"
+    },
+    "status": "verified",
+    "auxiliary": false,
+    "stages": [
+     "shape:complete",
+     "schedule:complete",
+     "eliminate_observations:complete",
+     "evaluate_original_word:complete",
+     "test_residual:complete",
+     "construct_dual:complete",
+     "serialize_candidate:complete",
+     "check_primary:complete"
+    ],
+    "returncode": 0,
+    "check": {
+     "status": "accepted",
+     "result": {
+      "kind": "forced",
+      "value": "0"
+     }
+    },
+    "evidence": "campaign2/baseline/S1a.strategy.evidence.json",
+    "knowledge": "campaign2/baseline/S1a.knowledge.json"
+   },
+   "diagnostics": {
+    "dimension": 9,
+    "constraint_rank": 7,
+    "nullspace_basis": [
+     [
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "0",
+      "0"
+     ]
+    ],
+    "ambiguity_dimension": 2,
+    "word_functional": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "64",
+     "0"
+    ],
+    "word_functional_on_ambiguity_basis": [
+     "0",
+     "0"
+    ],
+    "word_forced": true,
+    "common_invariant_row_closure_dim": 1,
+    "common_invariant_row_closure": [
+     [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "0"
+     ]
+    ],
+    "dim_closure_cap_rowspan": 1,
+    "invisible_invariant_subspace": [
+     [
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "0",
+      "0"
+     ]
+    ],
+    "target_on_invisible_invariant": [
+     "0",
+     "0"
+    ],
+    "operators_preserving_ambiguity_space": [
+     true,
+     true
+    ],
+    "alpha_in_ambiguity_space": true,
+    "alpha_common_invariant_line": true,
+    "alpha_eigenvalues": [
+     "4",
+     "2"
+    ],
+    "scalar_action_on_alpha": true,
+    "obstruction_theorem_applies": false
+   },
+   "obstruction": {
+    "U": [
+     [
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "0",
+      "0"
+     ]
+    ],
+    "applies": false
+   }
+  },
+  "S1b": {
+   "layer": "S1b",
+   "direct": {
+    "problem": "campaign2/baseline/S1b.problem.json",
+    "route": "direct",
+    "evidence": "campaign2/baseline/S1b.direct.evidence.json",
+    "certificate": {
+     "direction": [
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "kind": "ambiguous",
+     "point": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ]
+    },
+    "problem_sha256": "eba143e7e4f12e30327fd7adb3ff862e825a90348cdb25202b7836445db4401e",
+    "verify": {
+     "status": "accepted",
+     "kind": "ambiguous",
+     "problem_sha256": "eba143e7e4f12e30327fd7adb3ff862e825a90348cdb25202b7836445db4401e"
+    },
+    "reuse_review": []
+   },
+   "quotient_route": {
+    "problem": "campaign2/baseline/S1b.problem.json",
+    "route": "quotient",
+    "evidence": "campaign2/baseline/S1b.quotient.evidence.json",
+    "certificate": {
+     "direction": [
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "kind": "ambiguous",
+     "point": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ]
+    },
+    "problem_sha256": "eba143e7e4f12e30327fd7adb3ff862e825a90348cdb25202b7836445db4401e",
+    "verify": {
+     "status": "accepted",
+     "kind": "ambiguous",
+     "problem_sha256": "eba143e7e4f12e30327fd7adb3ff862e825a90348cdb25202b7836445db4401e"
+    },
+    "reuse_review": [],
+    "route_evidence": "campaign2/baseline/S1b.quotient.route_evidence.json",
+    "route_evidence_verify": {
+     "status": "accepted",
+     "kind": "quotient"
+    },
+    "quotient_dimension": 1
+   },
+   "original_sha256": "eba143e7e4f12e30327fd7adb3ff862e825a90348cdb25202b7836445db4401e",
+   "sha_match": true,
+   "strategy": {
+    "mode": "auto",
+    "policy": "quotient-auto",
+    "result": {
+     "kind": "ambiguous"
+    },
+    "status": "verified",
+    "auxiliary": false,
+    "stages": [
+     "shape:complete",
+     "schedule:complete",
+     "eliminate_observations:complete",
+     "evaluate_original_word:complete",
+     "test_residual:complete",
+     "serialize_candidate:complete",
+     "check_primary:complete"
+    ],
+    "returncode": 0,
+    "check": {
+     "status": "accepted",
+     "result": {
+      "kind": "ambiguous"
+     }
+    },
+    "evidence": "campaign2/baseline/S1b.strategy.evidence.json",
+    "knowledge": "campaign2/baseline/S1b.knowledge.json"
+   },
+   "diagnostics": {
+    "dimension": 9,
+    "constraint_rank": 7,
+    "nullspace_basis": [
+     [
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "0",
+      "0"
+     ]
+    ],
+    "ambiguity_dimension": 2,
+    "word_functional": [
+     "8",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "word_functional_on_ambiguity_basis": [
+     "8",
+     "0"
+    ],
+    "word_forced": false,
+    "common_invariant_row_closure_dim": 1,
+    "common_invariant_row_closure": [
+     [
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ]
+    ],
+    "dim_closure_cap_rowspan": 0,
+    "invisible_invariant_subspace": [
+     [
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "0",
+      "0"
+     ]
+    ],
+    "target_on_invisible_invariant": [
+     "1",
+     "0"
+    ],
+    "operators_preserving_ambiguity_space": [
+     true,
+     true
+    ],
+    "alpha_in_ambiguity_space": true,
+    "alpha_common_invariant_line": true,
+    "alpha_eigenvalues": [
+     "4",
+     "2"
+    ],
+    "scalar_action_on_alpha": true,
+    "obstruction_theorem_applies": true
+   },
+   "obstruction": {
+    "U": [
+     [
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "0",
+      "0"
+     ]
+    ],
+    "applies": true
+   }
+  },
+  "S2a": {
+   "layer": "S2a",
+   "direct": {
+    "problem": "campaign2/baseline/S2a.problem.json",
+    "route": "direct",
+    "evidence": "campaign2/baseline/S2a.direct.evidence.json",
+    "certificate": {
+     "kind": "forced",
+     "lambda": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "8",
+      "-8",
+      "-8"
+     ],
+     "point": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "value": "0"
+    },
+    "problem_sha256": "cc305016a4ded5ff7cd342829d41e918799fdf1c125aebb723a541badf8179db",
+    "verify": {
+     "status": "accepted",
+     "kind": "forced",
+     "problem_sha256": "cc305016a4ded5ff7cd342829d41e918799fdf1c125aebb723a541badf8179db"
+    },
+    "reuse_review": []
+   },
+   "quotient_route": {
+    "problem": "campaign2/baseline/S2a.problem.json",
+    "route": "quotient",
+    "evidence": "campaign2/baseline/S2a.quotient.evidence.json",
+    "certificate": {
+     "kind": "forced",
+     "lambda": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "8",
+      "-8",
+      "-8"
+     ],
+     "point": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "value": "0"
+    },
+    "problem_sha256": "cc305016a4ded5ff7cd342829d41e918799fdf1c125aebb723a541badf8179db",
+    "verify": {
+     "status": "accepted",
+     "kind": "forced",
+     "problem_sha256": "cc305016a4ded5ff7cd342829d41e918799fdf1c125aebb723a541badf8179db"
+    },
+    "reuse_review": [],
+    "route_evidence": "campaign2/baseline/S2a.quotient.route_evidence.json",
+    "route_evidence_verify": {
+     "status": "accepted",
+     "kind": "quotient"
+    },
+    "quotient_dimension": 1
+   },
+   "original_sha256": "cc305016a4ded5ff7cd342829d41e918799fdf1c125aebb723a541badf8179db",
+   "sha_match": true,
+   "strategy": {
+    "mode": "auto",
+    "policy": "quotient-auto",
+    "result": {
+     "kind": "forced",
+     "value": "0"
+    },
+    "status": "verified",
+    "auxiliary": false,
+    "stages": [
+     "shape:complete",
+     "schedule:complete",
+     "eliminate_observations:complete",
+     "evaluate_original_word:complete",
+     "test_residual:complete",
+     "construct_dual:complete",
+     "serialize_candidate:complete",
+     "check_primary:complete"
+    ],
+    "returncode": 0,
+    "check": {
+     "status": "accepted",
+     "result": {
+      "kind": "forced",
+      "value": "0"
+     }
+    },
+    "evidence": "campaign2/baseline/S2a.strategy.evidence.json",
+    "knowledge": "campaign2/baseline/S2a.knowledge.json"
+   },
+   "diagnostics": {
+    "dimension": 9,
+    "constraint_rank": 8,
+    "nullspace_basis": [
+     [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "0",
+      "0"
+     ]
+    ],
+    "ambiguity_dimension": 1,
+    "word_functional": [
+     "8",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "word_functional_on_ambiguity_basis": [
+     "0"
+    ],
+    "word_forced": true,
+    "common_invariant_row_closure_dim": 1,
+    "common_invariant_row_closure": [
+     [
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ]
+    ],
+    "dim_closure_cap_rowspan": 1,
+    "invisible_invariant_subspace": [
+     [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "0",
+      "0"
+     ]
+    ],
+    "target_on_invisible_invariant": [
+     "0"
+    ],
+    "operators_preserving_ambiguity_space": [
+     true,
+     true
+    ],
+    "alpha_in_ambiguity_space": false,
+    "alpha_common_invariant_line": true,
+    "alpha_eigenvalues": [
+     "4",
+     "2"
+    ],
+    "scalar_action_on_alpha": true,
+    "obstruction_theorem_applies": false
+   },
+   "obstruction": {
+    "U": [
+     [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "0",
+      "0"
+     ]
+    ],
+    "applies": false
+   }
+  },
+  "S2b": {
+   "layer": "S2b",
+   "direct": {
+    "problem": "campaign2/baseline/S2b.problem.json",
+    "route": "direct",
+    "evidence": "campaign2/baseline/S2b.direct.evidence.json",
+    "certificate": {
+     "kind": "forced",
+     "lambda": [
+      "0",
+      "0",
+      "8",
+      "0",
+      "0",
+      "0",
+      "0",
+      "-8"
+     ],
+     "point": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "value": "0"
+    },
+    "problem_sha256": "be6b04dd632924823adcceaaaab5cb2edc75ebbe82856c2d72a2af8f26d49e42",
+    "verify": {
+     "status": "accepted",
+     "kind": "forced",
+     "problem_sha256": "be6b04dd632924823adcceaaaab5cb2edc75ebbe82856c2d72a2af8f26d49e42"
+    },
+    "reuse_review": []
+   },
+   "quotient_route": {
+    "problem": "campaign2/baseline/S2b.problem.json",
+    "route": "quotient",
+    "evidence": "campaign2/baseline/S2b.quotient.evidence.json",
+    "certificate": {
+     "kind": "forced",
+     "lambda": [
+      "0",
+      "0",
+      "8",
+      "0",
+      "0",
+      "0",
+      "0",
+      "-8"
+     ],
+     "point": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "value": "0"
+    },
+    "problem_sha256": "be6b04dd632924823adcceaaaab5cb2edc75ebbe82856c2d72a2af8f26d49e42",
+    "verify": {
+     "status": "accepted",
+     "kind": "forced",
+     "problem_sha256": "be6b04dd632924823adcceaaaab5cb2edc75ebbe82856c2d72a2af8f26d49e42"
+    },
+    "reuse_review": [],
+    "route_evidence": "campaign2/baseline/S2b.quotient.route_evidence.json",
+    "route_evidence_verify": {
+     "status": "accepted",
+     "kind": "quotient"
+    },
+    "quotient_dimension": 1
+   },
+   "original_sha256": "be6b04dd632924823adcceaaaab5cb2edc75ebbe82856c2d72a2af8f26d49e42",
+   "sha_match": true,
+   "strategy": {
+    "mode": "auto",
+    "policy": "quotient-auto",
+    "result": {
+     "kind": "forced",
+     "value": "0"
+    },
+    "status": "verified",
+    "auxiliary": false,
+    "stages": [
+     "shape:complete",
+     "schedule:complete",
+     "eliminate_observations:complete",
+     "evaluate_original_word:complete",
+     "test_residual:complete",
+     "construct_dual:complete",
+     "serialize_candidate:complete",
+     "check_primary:complete"
+    ],
+    "returncode": 0,
+    "check": {
+     "status": "accepted",
+     "result": {
+      "kind": "forced",
+      "value": "0"
+     }
+    },
+    "evidence": "campaign2/baseline/S2b.strategy.evidence.json",
+    "knowledge": "campaign2/baseline/S2b.knowledge.json"
+   },
+   "diagnostics": {
+    "dimension": 9,
+    "constraint_rank": 8,
+    "nullspace_basis": [
+     [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "0",
+      "0"
+     ]
+    ],
+    "ambiguity_dimension": 1,
+    "word_functional": [
+     "8",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "word_functional_on_ambiguity_basis": [
+     "0"
+    ],
+    "word_forced": true,
+    "common_invariant_row_closure_dim": 1,
+    "common_invariant_row_closure": [
+     [
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ]
+    ],
+    "dim_closure_cap_rowspan": 1,
+    "invisible_invariant_subspace": [
+     [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "0",
+      "0"
+     ]
+    ],
+    "target_on_invisible_invariant": [
+     "0"
+    ],
+    "operators_preserving_ambiguity_space": [
+     true,
+     true
+    ],
+    "alpha_in_ambiguity_space": false,
+    "alpha_common_invariant_line": true,
+    "alpha_eigenvalues": [
+     "4",
+     "2"
+    ],
+    "scalar_action_on_alpha": true,
+    "obstruction_theorem_applies": false
+   },
+   "obstruction": {
+    "U": [
+     [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "0",
+      "0"
+     ]
+    ],
+    "applies": false
+   }
+  }
+ },
+ "section2": {
+  "well_typed": 141,
+  "rejected": 259,
+  "refusals": 17
+ },
+ "section3": [
+  {
+   "tag": "F0",
+   "name": "Q0 baseline (psi^2, [2]^*)",
+   "op_names": [
+    "psi2",
+    "mul2"
+   ],
+   "inputs": [
+    "typed: psi_k",
+    "typed: mul_n_pull"
+   ],
+   "quotient": {
+    "problem": "campaign2/quotients/F0.quotient.json",
+    "evidence": "campaign2/quotients/F0.quotient.evidence.json",
+    "problem_sha256": "c60de4e8a2d999a7ee8d351aca7ecfd8332c46f0b761f2bb6820c348480dec74",
+    "dimension": 1,
+    "basis": [
+     [
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ]
+    ],
+    "actions": [
+     [
+      [
+       "4"
+      ]
+     ],
+     [
+      [
+       "2"
+      ]
+     ]
+    ],
+    "output_map": [
+     [
+      "1"
+     ]
+    ],
+    "verify": {
+     "status": "accepted",
+     "kind": "quotient"
+    }
+   },
+   "observable_quotient_route": {
+    "problem": "campaign2/quotients/F0.problem.json",
+    "route": "quotient",
+    "evidence": "campaign2/quotients/F0.quotient.evidence.json",
+    "certificate": {
+     "direction": [
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "kind": "ambiguous",
+     "point": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ]
+    },
+    "problem_sha256": "20a3d4b72ba740f9d49d5e5e8ab61dfeabb6298ff0450e043f71677508947860",
+    "verify": {
+     "status": "accepted",
+     "kind": "ambiguous",
+     "problem_sha256": "20a3d4b72ba740f9d49d5e5e8ab61dfeabb6298ff0450e043f71677508947860"
+    },
+    "reuse_review": []
+   },
+   "diagnostics": {
+    "dimension": 9,
+    "constraint_rank": 7,
+    "nullspace_basis": [
+     [
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "0",
+      "0"
+     ]
+    ],
+    "ambiguity_dimension": 2,
+    "word_functional": [
+     "1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "word_functional_on_ambiguity_basis": [
+     "1",
+     "0"
+    ],
+    "word_forced": false,
+    "common_invariant_row_closure_dim": 1,
+    "common_invariant_row_closure": [
+     [
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ]
+    ],
+    "dim_closure_cap_rowspan": 0,
+    "invisible_invariant_subspace": [
+     [
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "0",
+      "0"
+     ]
+    ],
+    "target_on_invisible_invariant": [
+     "1",
+     "0"
+    ],
+    "operators_preserving_ambiguity_space": [
+     true,
+     true
+    ],
+    "alpha_in_ambiguity_space": true,
+    "alpha_common_invariant_line": true,
+    "alpha_eigenvalues": [
+     "4",
+     "2"
+    ],
+    "scalar_action_on_alpha": true,
+    "obstruction_theorem_applies": true
+   },
+   "obstruction": {
+    "U": [
+     [
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "0",
+      "0"
+     ]
+    ],
+    "applies": true
+   }
+  },
+  {
+   "tag": "F1",
+   "name": "Q1 + Chow-Kunneth projectors (pi^1 = id, pi^0 = 0 on the h1 summand)",
+   "op_names": [
+    "psi2",
+    "mul2",
+    "pi1",
+    "pi0"
+   ],
+   "inputs": [
+    "typed: psi_k",
+    "typed: mul_n_pull",
+    "typed: pi1",
+    "typed: pi0"
+   ],
+   "quotient": {
+    "problem": "campaign2/quotients/F1.quotient.json",
+    "evidence": "campaign2/quotients/F1.quotient.evidence.json",
+    "problem_sha256": "c74d052a61b730185bcac9987503353d8f829cd4de0b73381debb039e618e400",
+    "dimension": 1,
+    "basis": [
+     [
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ]
+    ],
+    "actions": [
+     [
+      [
+       "4"
+      ]
+     ],
+     [
+      [
+       "2"
+      ]
+     ],
+     [
+      [
+       "1"
+      ]
+     ],
+     [
+      [
+       "0"
+      ]
+     ]
+    ],
+    "output_map": [
+     [
+      "1"
+     ]
+    ],
+    "verify": {
+     "status": "accepted",
+     "kind": "quotient"
+    }
+   },
+   "observable_quotient_route": {
+    "problem": "campaign2/quotients/F1.problem.json",
+    "route": "quotient",
+    "evidence": "campaign2/quotients/F1.quotient.evidence.json",
+    "certificate": {
+     "direction": [
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "kind": "ambiguous",
+     "point": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ]
+    },
+    "problem_sha256": "c26b7f744c389a81b2f265a371d9aa1beac5b68b4a8d67de05073edb883543fb",
+    "verify": {
+     "status": "accepted",
+     "kind": "ambiguous",
+     "problem_sha256": "c26b7f744c389a81b2f265a371d9aa1beac5b68b4a8d67de05073edb883543fb"
+    },
+    "reuse_review": []
+   },
+   "diagnostics": {
+    "dimension": 9,
+    "constraint_rank": 7,
+    "nullspace_basis": [
+     [
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "0",
+      "0"
+     ]
+    ],
+    "ambiguity_dimension": 2,
+    "word_functional": [
+     "1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "word_functional_on_ambiguity_basis": [
+     "1",
+     "0"
+    ],
+    "word_forced": false,
+    "common_invariant_row_closure_dim": 1,
+    "common_invariant_row_closure": [
+     [
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ]
+    ],
+    "dim_closure_cap_rowspan": 0,
+    "invisible_invariant_subspace": [
+     [
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "0",
+      "0"
+     ]
+    ],
+    "target_on_invisible_invariant": [
+     "1",
+     "0"
+    ],
+    "operators_preserving_ambiguity_space": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "alpha_in_ambiguity_space": true,
+    "alpha_common_invariant_line": true,
+    "alpha_eigenvalues": [
+     "4",
+     "2",
+     "1",
+     "0"
+    ],
+    "scalar_action_on_alpha": true,
+    "obstruction_theorem_applies": false
+   },
+   "obstruction": {
+    "U": [
+     [
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "0",
+      "0"
+     ]
+    ],
+    "applies": false
+   }
+  },
+  {
+   "tag": "F2",
+   "name": "Q2 CM by Q(sqrt(-1)) (theta^2 = -1)",
+   "op_names": [
+    "psi2",
+    "mul2",
+    "theta"
+   ],
+   "inputs": [
+    "typed: cm_theta",
+    "typed: psi_k",
+    "typed: mul_n_pull"
+   ],
+   "quotient": {
+    "problem": "campaign2/quotients/F2.quotient.json",
+    "evidence": "campaign2/quotients/F2.quotient.evidence.json",
+    "problem_sha256": "dda61ac0578082e6dffa159786c214ca593cc3c3e785bbc6e5568f6e42d99a53",
+    "dimension": 2,
+    "basis": [
+     [
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ]
+    ],
+    "actions": [
+     [
+      [
+       "4",
+       "0"
+      ],
+      [
+       "0",
+       "4"
+      ]
+     ],
+     [
+      [
+       "2",
+       "0"
+      ],
+      [
+       "0",
+       "2"
+      ]
+     ],
+     [
+      [
+       "0",
+       "1"
+      ],
+      [
+       "-1",
+       "0"
+      ]
+     ]
+    ],
+    "output_map": [
+     [
+      "1",
+      "0"
+     ]
+    ],
+    "verify": {
+     "status": "accepted",
+     "kind": "quotient"
+    }
+   },
+   "observable_quotient_route": {
+    "problem": "campaign2/quotients/F2.problem.json",
+    "route": "quotient",
+    "evidence": "campaign2/quotients/F2.quotient.evidence.json",
+    "certificate": {
+     "direction": [
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "kind": "ambiguous",
+     "point": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ]
+    },
+    "problem_sha256": "093458dc6dbd72c52066360d53490c13cf83a8fba45a59274945bead2b629279",
+    "verify": {
+     "status": "accepted",
+     "kind": "ambiguous",
+     "problem_sha256": "093458dc6dbd72c52066360d53490c13cf83a8fba45a59274945bead2b629279"
+    },
+    "reuse_review": []
+   },
+   "diagnostics": {
+    "dimension": 8,
+    "constraint_rank": 6,
+    "nullspace_basis": [
+     [
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ]
+    ],
+    "ambiguity_dimension": 2,
+    "word_functional": [
+     "1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "word_functional_on_ambiguity_basis": [
+     "1",
+     "0"
+    ],
+    "word_forced": false,
+    "common_invariant_row_closure_dim": 2,
+    "common_invariant_row_closure": [
+     [
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ]
+    ],
+    "dim_closure_cap_rowspan": 0,
+    "invisible_invariant_subspace": [
+     [
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ]
+    ],
+    "target_on_invisible_invariant": [
+     "1",
+     "0"
+    ],
+    "operators_preserving_ambiguity_space": [
+     true,
+     true,
+     true
+    ],
+    "alpha_in_ambiguity_space": true,
+    "alpha_common_invariant_line": false,
+    "alpha_eigenvalues": [
+     "4",
+     "2",
+     null
+    ],
+    "scalar_action_on_alpha": false,
+    "obstruction_theorem_applies": true
+   },
+   "obstruction": {
+    "U": [
+     [
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ]
+    ],
+    "applies": true
+   }
+  },
+  {
+   "tag": "F3",
+   "name": "Q2 CM by Q(sqrt(-3)) (theta^2 = -3)",
+   "op_names": [
+    "psi2",
+    "mul2",
+    "theta"
+   ],
+   "inputs": [
+    "typed: cm_theta",
+    "typed: psi_k",
+    "typed: mul_n_pull"
+   ],
+   "quotient": {
+    "problem": "campaign2/quotients/F3.quotient.json",
+    "evidence": "campaign2/quotients/F3.quotient.evidence.json",
+    "problem_sha256": "8cd44e8cd176e3f0006b695520c838bd762767d7d202580ef1cfc710c68086e7",
+    "dimension": 2,
+    "basis": [
+     [
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ]
+    ],
+    "actions": [
+     [
+      [
+       "4",
+       "0"
+      ],
+      [
+       "0",
+       "4"
+      ]
+     ],
+     [
+      [
+       "2",
+       "0"
+      ],
+      [
+       "0",
+       "2"
+      ]
+     ],
+     [
+      [
+       "0",
+       "1"
+      ],
+      [
+       "-3",
+       "0"
+      ]
+     ]
+    ],
+    "output_map": [
+     [
+      "1",
+      "0"
+     ]
+    ],
+    "verify": {
+     "status": "accepted",
+     "kind": "quotient"
+    }
+   },
+   "observable_quotient_route": {
+    "problem": "campaign2/quotients/F3.problem.json",
+    "route": "quotient",
+    "evidence": "campaign2/quotients/F3.quotient.evidence.json",
+    "certificate": {
+     "direction": [
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "kind": "ambiguous",
+     "point": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ]
+    },
+    "problem_sha256": "58edc2ac6e285b01b0c79f5ba840d7b8e9911ce32cba17b9d0b6e7313a35eac9",
+    "verify": {
+     "status": "accepted",
+     "kind": "ambiguous",
+     "problem_sha256": "58edc2ac6e285b01b0c79f5ba840d7b8e9911ce32cba17b9d0b6e7313a35eac9"
+    },
+    "reuse_review": []
+   },
+   "diagnostics": {
+    "dimension": 8,
+    "constraint_rank": 6,
+    "nullspace_basis": [
+     [
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ]
+    ],
+    "ambiguity_dimension": 2,
+    "word_functional": [
+     "1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "word_functional_on_ambiguity_basis": [
+     "1",
+     "0"
+    ],
+    "word_forced": false,
+    "common_invariant_row_closure_dim": 2,
+    "common_invariant_row_closure": [
+     [
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ]
+    ],
+    "dim_closure_cap_rowspan": 0,
+    "invisible_invariant_subspace": [
+     [
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ]
+    ],
+    "target_on_invisible_invariant": [
+     "1",
+     "0"
+    ],
+    "operators_preserving_ambiguity_space": [
+     true,
+     true,
+     true
+    ],
+    "alpha_in_ambiguity_space": true,
+    "alpha_common_invariant_line": false,
+    "alpha_eigenvalues": [
+     "4",
+     "2",
+     null
+    ],
+    "scalar_action_on_alpha": false,
+    "obstruction_theorem_applies": true
+   },
+   "obstruction": {
+    "U": [
+     [
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ]
+    ],
+    "applies": true
+   }
+  },
+  {
+   "tag": "F4",
+   "name": "Q3 Galois descent / transfer (quadratic L/K)",
+   "op_names": [
+    "psi2",
+    "sigma"
+   ],
+   "inputs": [
+    "typed: res",
+    "typed: cor",
+    "typed: psi_k"
+   ],
+   "quotient": {
+    "problem": "campaign2/quotients/F4.quotient.json",
+    "evidence": "campaign2/quotients/F4.quotient.evidence.json",
+    "problem_sha256": "207802c28246a18b6393a5bb0337f1184a7e66b4333fc257e4661bf71de1a4dc",
+    "dimension": 2,
+    "basis": [
+     [
+      "1",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "1",
+      "0",
+      "0",
+      "0"
+     ]
+    ],
+    "actions": [
+     [
+      [
+       "4",
+       "0"
+      ],
+      [
+       "0",
+       "4"
+      ]
+     ],
+     [
+      [
+       "0",
+       "1"
+      ],
+      [
+       "1",
+       "0"
+      ]
+     ]
+    ],
+    "output_map": [
+     [
+      "1",
+      "0"
+     ]
+    ],
+    "verify": {
+     "status": "accepted",
+     "kind": "quotient"
+    }
+   },
+   "observable_quotient_route": {
+    "problem": "campaign2/quotients/F4.problem.json",
+    "route": "quotient",
+    "evidence": "campaign2/quotients/F4.quotient.evidence.json",
+    "certificate": {
+     "direction": [
+      "-1",
+      "1",
+      "0",
+      "0",
+      "0"
+     ],
+     "kind": "ambiguous",
+     "point": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ]
+    },
+    "problem_sha256": "4e1e57476fef2458cb8fee9a6e48af74d80211502ae0f64132f6f1fc7e3c0d01",
+    "verify": {
+     "status": "accepted",
+     "kind": "ambiguous",
+     "problem_sha256": "4e1e57476fef2458cb8fee9a6e48af74d80211502ae0f64132f6f1fc7e3c0d01"
+    },
+    "reuse_review": []
+   },
+   "diagnostics": {
+    "dimension": 5,
+    "constraint_rank": 3,
+    "nullspace_basis": [
+     [
+      "-1",
+      "1",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "1",
+      "0",
+      "0",
+      "0",
+      "1"
+     ]
+    ],
+    "ambiguity_dimension": 2,
+    "word_functional": [
+     "1",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "word_functional_on_ambiguity_basis": [
+     "-1",
+     "1"
+    ],
+    "word_forced": false,
+    "common_invariant_row_closure_dim": 2,
+    "common_invariant_row_closure": [
+     [
+      "1",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "1",
+      "0",
+      "0",
+      "0"
+     ]
+    ],
+    "dim_closure_cap_rowspan": 0,
+    "invisible_invariant_subspace": [
+     [
+      "1",
+      "0",
+      "0",
+      "0",
+      "1"
+     ],
+     [
+      "0",
+      "1",
+      "0",
+      "0",
+      "1"
+     ]
+    ],
+    "target_on_invisible_invariant": [
+     "1",
+     "0"
+    ],
+    "operators_preserving_ambiguity_space": [
+     true,
+     true
+    ],
+    "alpha_in_ambiguity_space": false,
+    "alpha_common_invariant_line": false,
+    "alpha_eigenvalues": [
+     "4",
+     null
+    ],
+    "scalar_action_on_alpha": false,
+    "obstruction_theorem_applies": true
+   },
+   "obstruction": {
+    "U": [
+     [
+      "1",
+      "0",
+      "0",
+      "0",
+      "1"
+     ],
+     [
+      "0",
+      "1",
+      "0",
+      "0",
+      "1"
+     ]
+    ],
+    "applies": true
+   }
+  },
+  {
+   "tag": "F5",
+   "name": "Q4 tensor square through Sym^2 M1(E) = Q(1)[2] (p even)",
+   "op_names": [
+    "psi2",
+    "mul2"
+   ],
+   "inputs": [
+    "P6 Prop K (needs I-KUN)",
+    "Borel"
+   ],
+   "quotient": {
+    "problem": "campaign2/quotients/F5.quotient.json",
+    "evidence": "campaign2/quotients/F5.quotient.evidence.json",
+    "problem_sha256": "ca2fc81e37f89fe68cef05ef50d2d8d1a70062ea6d05ae9caaa769e11b3fc2a0",
+    "dimension": 1,
+    "basis": [
+     [
+      "1",
+      "0",
+      "0",
+      "0"
+     ]
+    ],
+    "actions": [
+     [
+      [
+       "4"
+      ]
+     ],
+     [
+      [
+       "2"
+      ]
+     ]
+    ],
+    "output_map": [
+     [
+      "1"
+     ]
+    ],
+    "verify": {
+     "status": "accepted",
+     "kind": "quotient"
+    }
+   },
+   "observable_quotient_route": {
+    "problem": "campaign2/quotients/F5.problem.json",
+    "route": "quotient",
+    "evidence": "campaign2/quotients/F5.quotient.evidence.json",
+    "certificate": {
+     "direction": [
+      "1",
+      "0",
+      "0",
+      "0"
+     ],
+     "kind": "ambiguous",
+     "point": [
+      "0",
+      "0",
+      "0",
+      "0"
+     ]
+    },
+    "problem_sha256": "3b275f76a16ad6c32a09d83bfa415d907166b39320a47dd2761b6087f35cd4e5",
+    "verify": {
+     "status": "accepted",
+     "kind": "ambiguous",
+     "problem_sha256": "3b275f76a16ad6c32a09d83bfa415d907166b39320a47dd2761b6087f35cd4e5"
+    },
+    "reuse_review": []
+   },
+   "diagnostics": {
+    "dimension": 4,
+    "constraint_rank": 3,
+    "nullspace_basis": [
+     [
+      "1",
+      "0",
+      "0",
+      "0"
+     ]
+    ],
+    "ambiguity_dimension": 1,
+    "word_functional": [
+     "1",
+     "0",
+     "0",
+     "0"
+    ],
+    "word_functional_on_ambiguity_basis": [
+     "1"
+    ],
+    "word_forced": false,
+    "common_invariant_row_closure_dim": 1,
+    "common_invariant_row_closure": [
+     [
+      "1",
+      "0",
+      "0",
+      "0"
+     ]
+    ],
+    "dim_closure_cap_rowspan": 0,
+    "invisible_invariant_subspace": [
+     [
+      "1",
+      "0",
+      "0",
+      "0"
+     ]
+    ],
+    "target_on_invisible_invariant": [
+     "1"
+    ],
+    "operators_preserving_ambiguity_space": [
+     true,
+     true
+    ],
+    "alpha_in_ambiguity_space": true,
+    "alpha_common_invariant_line": true,
+    "alpha_eigenvalues": [
+     "4",
+     "2"
+    ],
+    "scalar_action_on_alpha": true,
+    "obstruction_theorem_applies": true
+   },
+   "obstruction": {
+    "U": [
+     [
+      "1",
+      "0",
+      "0",
+      "0"
+     ]
+    ],
+    "applies": true
+   }
+  },
+  {
+   "tag": "F6",
+   "name": "Q5a Q0 + hypothetical transport endomorphism (x_0 <- sp_v) [OPEN, operator form]",
+   "op_names": [
+    "psi2",
+    "mul2",
+    "transport_sp"
+   ],
+   "inputs": [
+    "typed: psi_k",
+    "typed: mul_n_pull",
+    "HYPOTHESIS transport (operator form)"
+   ],
+   "quotient": {
+    "problem": "campaign2/quotients/F6.quotient.json",
+    "evidence": "campaign2/quotients/F6.quotient.evidence.json",
+    "problem_sha256": "30558cb3f5b7535f7cc6f0b3c23014482b6a64d3ada5c1976f2dd904501599af",
+    "dimension": 2,
+    "basis": [
+     [
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ]
+    ],
+    "actions": [
+     [
+      [
+       "4",
+       "0"
+      ],
+      [
+       "0",
+       "4"
+      ]
+     ],
+     [
+      [
+       "2",
+       "0"
+      ],
+      [
+       "0",
+       "2"
+      ]
+     ],
+     [
+      [
+       "0",
+       "1"
+      ],
+      [
+       "0",
+       "1"
+      ]
+     ]
+    ],
+    "output_map": [
+     [
+      "1",
+      "0"
+     ]
+    ],
+    "verify": {
+     "status": "accepted",
+     "kind": "quotient"
+    }
+   },
+   "observable_quotient_route": {
+    "problem": "campaign2/quotients/F6.problem.json",
+    "route": "quotient",
+    "evidence": "campaign2/quotients/F6.quotient.evidence.json",
+    "certificate": {
+     "direction": [
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "kind": "ambiguous",
+     "point": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ]
+    },
+    "problem_sha256": "6b4405a5841c070118c187bf21ed1d645888fca76f367d650358a33663fb6d29",
+    "verify": {
+     "status": "accepted",
+     "kind": "ambiguous",
+     "problem_sha256": "6b4405a5841c070118c187bf21ed1d645888fca76f367d650358a33663fb6d29"
+    },
+    "reuse_review": []
+   },
+   "diagnostics": {
+    "dimension": 9,
+    "constraint_rank": 7,
+    "nullspace_basis": [
+     [
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "0",
+      "0"
+     ]
+    ],
+    "ambiguity_dimension": 2,
+    "word_functional": [
+     "1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "word_functional_on_ambiguity_basis": [
+     "1",
+     "0"
+    ],
+    "word_forced": false,
+    "common_invariant_row_closure_dim": 2,
+    "common_invariant_row_closure": [
+     [
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ]
+    ],
+    "dim_closure_cap_rowspan": 1,
+    "invisible_invariant_subspace": [
+     [
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "0",
+      "0"
+     ]
+    ],
+    "target_on_invisible_invariant": [
+     "1",
+     "0"
+    ],
+    "operators_preserving_ambiguity_space": [
+     true,
+     true,
+     true
+    ],
+    "alpha_in_ambiguity_space": true,
+    "alpha_common_invariant_line": true,
+    "alpha_eigenvalues": [
+     "4",
+     "2",
+     "0"
+    ],
+    "scalar_action_on_alpha": true,
+    "obstruction_theorem_applies": false
+   },
+   "obstruction": {
+    "U": [
+     [
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "0",
+      "0"
+     ]
+    ],
+    "applies": false
+   }
+  },
+  {
+   "tag": "F7",
+   "name": "Q5b Q0 + hypothetical link relation sp_v injective on alpha [OPEN = OB-8]",
+   "op_names": [
+    "psi2",
+    "mul2"
+   ],
+   "inputs": [
+    "typed: psi_k",
+    "typed: mul_n_pull",
+    "HYPOTHESIS link_spec (OPEN; equivalent to OB-8)"
+   ],
+   "quotient": {
+    "problem": "campaign2/quotients/F7.quotient.json",
+    "evidence": "campaign2/quotients/F7.quotient.evidence.json",
+    "problem_sha256": "c60de4e8a2d999a7ee8d351aca7ecfd8332c46f0b761f2bb6820c348480dec74",
+    "dimension": 1,
+    "basis": [
+     [
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ]
+    ],
+    "actions": [
+     [
+      [
+       "4"
+      ]
+     ],
+     [
+      [
+       "2"
+      ]
+     ]
+    ],
+    "output_map": [
+     [
+      "1"
+     ]
+    ],
+    "verify": {
+     "status": "accepted",
+     "kind": "quotient"
+    }
+   },
+   "observable_quotient_route": {
+    "problem": "campaign2/quotients/F7.problem.json",
+    "route": "quotient",
+    "evidence": "campaign2/quotients/F7.quotient.evidence.json",
+    "certificate": {
+     "kind": "forced",
+     "lambda": [
+      "0",
+      "0",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "-1"
+     ],
+     "point": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "value": "0"
+    },
+    "problem_sha256": "4f05b50f99c400cf1d03ca005c9a5bafab39ced2b0881c892fedfbb14d32653f",
+    "verify": {
+     "status": "accepted",
+     "kind": "forced",
+     "problem_sha256": "4f05b50f99c400cf1d03ca005c9a5bafab39ced2b0881c892fedfbb14d32653f"
+    },
+    "reuse_review": []
+   },
+   "diagnostics": {
+    "dimension": 9,
+    "constraint_rank": 8,
+    "nullspace_basis": [
+     [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "0",
+      "0"
+     ]
+    ],
+    "ambiguity_dimension": 1,
+    "word_functional": [
+     "1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "word_functional_on_ambiguity_basis": [
+     "0"
+    ],
+    "word_forced": true,
+    "common_invariant_row_closure_dim": 1,
+    "common_invariant_row_closure": [
+     [
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ]
+    ],
+    "dim_closure_cap_rowspan": 1,
+    "invisible_invariant_subspace": [
+     [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "0",
+      "0"
+     ]
+    ],
+    "target_on_invisible_invariant": [
+     "0"
+    ],
+    "operators_preserving_ambiguity_space": [
+     true,
+     true
+    ],
+    "alpha_in_ambiguity_space": false,
+    "alpha_common_invariant_line": true,
+    "alpha_eigenvalues": [
+     "4",
+     "2"
+    ],
+    "scalar_action_on_alpha": true,
+    "obstruction_theorem_applies": false
+   },
+   "obstruction": {
+    "U": [
+     [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "0",
+      "0"
+     ]
+    ],
+    "applies": false
+   }
+  },
+  {
+   "tag": "F8",
+   "name": "F-Frob control: E/F_5, a_v=2, weight 2",
+   "op_names": [
+    "frob"
+   ],
+   "inputs": [
+    "Soule 1984 (Frobenius = qf^w)",
+    "End(M1)=End(E) (x) Q"
+   ],
+   "quotient": {
+    "problem": "campaign2/quotients/F8.quotient.json",
+    "evidence": "campaign2/quotients/F8.quotient.evidence.json",
+    "problem_sha256": "3af8223af76782e750c9c729e60f32c19945279544d2af87358aafedaa8e1257",
+    "dimension": 2,
+    "basis": [
+     [
+      "1",
+      "0"
+     ],
+     [
+      "0",
+      "1"
+     ]
+    ],
+    "actions": [
+     [
+      [
+       "0",
+       "1"
+      ],
+      [
+       "-5",
+       "2"
+      ]
+     ]
+    ],
+    "output_map": [
+     [
+      "1",
+      "0"
+     ]
+    ],
+    "verify": {
+     "status": "accepted",
+     "kind": "quotient"
+    }
+   },
+   "observable_quotient_route": {
+    "problem": "campaign2/quotients/F8.problem.json",
+    "route": "quotient",
+    "evidence": "campaign2/quotients/F8.quotient.evidence.json",
+    "certificate": {
+     "kind": "forced",
+     "lambda": [
+      "1",
+      "0"
+     ],
+     "point": [
+      "0",
+      "0"
+     ],
+     "value": "0"
+    },
+    "problem_sha256": "03fca926fa55ac6784dc0a8540527cb16f52e8968a4eacefb0448ee039cfb9ad",
+    "verify": {
+     "status": "accepted",
+     "kind": "forced",
+     "problem_sha256": "03fca926fa55ac6784dc0a8540527cb16f52e8968a4eacefb0448ee039cfb9ad"
+    },
+    "reuse_review": []
+   },
+   "diagnostics": {
+    "dimension": 2,
+    "constraint_rank": 2,
+    "nullspace_basis": [],
+    "ambiguity_dimension": 0,
+    "word_functional": [
+     "1",
+     "0"
+    ],
+    "word_functional_on_ambiguity_basis": [],
+    "word_forced": true,
+    "common_invariant_row_closure_dim": 2,
+    "common_invariant_row_closure": [
+     [
+      "1",
+      "0"
+     ],
+     [
+      "0",
+      "1"
+     ]
+    ],
+    "dim_closure_cap_rowspan": 2,
+    "invisible_invariant_subspace": [],
+    "target_on_invisible_invariant": [],
+    "operators_preserving_ambiguity_space": [
+     true
+    ],
+    "alpha_in_ambiguity_space": false,
+    "alpha_common_invariant_line": false,
+    "alpha_eigenvalues": [
+     null
+    ],
+    "scalar_action_on_alpha": false,
+    "obstruction_theorem_applies": false
+   },
+   "obstruction": {
+    "U": [],
+    "applies": false
+   },
+   "P_at_lambda": "580"
+  },
+  {
+   "tag": "F9",
+   "name": "Q(t) control: localization + homotopy invariance",
+   "op_names": [
+    "psi2"
+   ],
+   "inputs": [
+    "P0 (localization, A1-invariance)",
+    "Borel"
+   ],
+   "quotient": {
+    "problem": "campaign2/quotients/F9.quotient.json",
+    "evidence": "campaign2/quotients/F9.quotient.evidence.json",
+    "problem_sha256": "47c591739e3633e186e8b6030a797e1c8e5cbfa2b081d167f0ec399ae528c09e",
+    "dimension": 1,
+    "basis": [
+     [
+      "1",
+      "0",
+      "0"
+     ]
+    ],
+    "actions": [
+     [
+      [
+       "4"
+      ]
+     ]
+    ],
+    "output_map": [
+     [
+      "1"
+     ]
+    ],
+    "verify": {
+     "status": "accepted",
+     "kind": "quotient"
+    }
+   },
+   "observable_quotient_route": {
+    "problem": "campaign2/quotients/F9.problem.json",
+    "route": "quotient",
+    "evidence": "campaign2/quotients/F9.quotient.evidence.json",
+    "certificate": {
+     "kind": "forced",
+     "lambda": [
+      "0",
+      "1",
+      "1"
+     ],
+     "point": [
+      "0",
+      "0",
+      "0"
+     ],
+     "value": "0"
+    },
+    "problem_sha256": "9f5cdd6b6b31f1006bd8f4a129156d1a24d9c4cd58f8491434c2af7b1f549994",
+    "verify": {
+     "status": "accepted",
+     "kind": "forced",
+     "problem_sha256": "9f5cdd6b6b31f1006bd8f4a129156d1a24d9c4cd58f8491434c2af7b1f549994"
+    },
+    "reuse_review": []
+   },
+   "diagnostics": {
+    "dimension": 3,
+    "constraint_rank": 3,
+    "nullspace_basis": [],
+    "ambiguity_dimension": 0,
+    "word_functional": [
+     "1",
+     "0",
+     "0"
+    ],
+    "word_functional_on_ambiguity_basis": [],
+    "word_forced": true,
+    "common_invariant_row_closure_dim": 1,
+    "common_invariant_row_closure": [
+     [
+      "1",
+      "0",
+      "0"
+     ]
+    ],
+    "dim_closure_cap_rowspan": 1,
+    "invisible_invariant_subspace": [],
+    "target_on_invisible_invariant": [],
+    "operators_preserving_ambiguity_space": [
+     true
+    ],
+    "alpha_in_ambiguity_space": false,
+    "alpha_common_invariant_line": true,
+    "alpha_eigenvalues": [
+     "4"
+    ],
+    "scalar_action_on_alpha": true,
+    "obstruction_theorem_applies": false
+   },
+   "obstruction": {
+    "U": [],
+    "applies": false
+   }
+  },
+  {
+   "tag": "F10",
+   "name": "Mordell-Weil control for Prop K",
+   "op_names": [
+    "psi2"
+   ],
+   "inputs": [
+    "rank E(K) >= 1",
+    "weight one H^2(K,Q(1)) = 0"
+   ],
+   "quotient": {
+    "problem": "campaign2/quotients/F10.quotient.json",
+    "evidence": "campaign2/quotients/F10.quotient.evidence.json",
+    "problem_sha256": "d6d71ed8c2a1f3c0cd211c73965592ded52754eab1b0367bb73dbc31e802d330",
+    "dimension": 1,
+    "basis": [
+     [
+      "0",
+      "1",
+      "0"
+     ]
+    ],
+    "actions": [
+     [
+      [
+       "4"
+      ]
+     ]
+    ],
+    "output_map": [
+     [
+      "1"
+     ]
+    ],
+    "verify": {
+     "status": "accepted",
+     "kind": "quotient"
+    }
+   },
+   "observable_quotient_route": {
+    "problem": "campaign2/quotients/F10.problem.json",
+    "route": "quotient",
+    "evidence": "campaign2/quotients/F10.quotient.evidence.json",
+    "certificate": {
+     "kind": "forced",
+     "lambda": [
+      "0",
+      "1",
+      "1"
+     ],
+     "point": [
+      "1",
+      "0",
+      "0"
+     ],
+     "value": "0"
+    },
+    "problem_sha256": "adf4ea74e542749e19174f867bb523676182f8188e7ff807627b7d0d2dfcf9c9",
+    "verify": {
+     "status": "accepted",
+     "kind": "forced",
+     "problem_sha256": "adf4ea74e542749e19174f867bb523676182f8188e7ff807627b7d0d2dfcf9c9"
+    },
+    "reuse_review": []
+   },
+   "diagnostics": {
+    "dimension": 3,
+    "constraint_rank": 3,
+    "nullspace_basis": [],
+    "ambiguity_dimension": 0,
+    "word_functional": [
+     "0",
+     "1",
+     "0"
+    ],
+    "word_functional_on_ambiguity_basis": [],
+    "word_forced": true,
+    "common_invariant_row_closure_dim": 1,
+    "common_invariant_row_closure": [
+     [
+      "0",
+      "1",
+      "0"
+     ]
+    ],
+    "dim_closure_cap_rowspan": 1,
+    "invisible_invariant_subspace": [],
+    "target_on_invisible_invariant": [],
+    "operators_preserving_ambiguity_space": [
+     true
+    ],
+    "alpha_in_ambiguity_space": false,
+    "alpha_common_invariant_line": true,
+    "alpha_eigenvalues": [
+     "2"
+    ],
+    "scalar_action_on_alpha": true,
+    "obstruction_theorem_applies": false
+   },
+   "obstruction": {
+    "U": [],
+    "applies": false
+   }
+  }
+ ],
+ "section4": [
+  {
+   "tag": "F0",
+   "name": "Q0 baseline (psi^2, [2]^*)",
+   "max_length": 6,
+   "exhaustive": {
+    "words": 127,
+    "controlled": 0,
+    "trivial_controlled": 0,
+    "detecting": 0,
+    "first_detecting": null,
+    "first_controlled_nontrivial": null
+   },
+   "engine_checks": [
+    {
+     "word": [],
+     "engine": "ambiguous",
+     "verify": "accepted",
+     "reuse_review": [
+      "accepted"
+     ],
+     "local_forced": false,
+     "agree": true
+    },
+    {
+     "word": [
+      0
+     ],
+     "engine": "ambiguous",
+     "verify": "accepted",
+     "reuse_review": [
+      "accepted"
+     ],
+     "local_forced": false,
+     "agree": true
+    },
+    {
+     "word": [
+      1
+     ],
+     "engine": "ambiguous",
+     "verify": "accepted",
+     "reuse_review": [
+      "accepted"
+     ],
+     "local_forced": false,
+     "agree": true
+    },
+    {
+     "word": [
+      0,
+      1
+     ],
+     "engine": "ambiguous",
+     "verify": "accepted",
+     "reuse_review": [
+      "accepted"
+     ],
+     "local_forced": false,
+     "agree": true
+    },
+    {
+     "word": [
+      1,
+      0
+     ],
+     "engine": "ambiguous",
+     "verify": "accepted",
+     "reuse_review": [
+      "accepted"
+     ],
+     "local_forced": false,
+     "agree": true
+    }
+   ],
+   "base_quotient_dim": 1
+  },
+  {
+   "tag": "F1",
+   "name": "Q1 + Chow-Kunneth projectors (pi^1 = id, pi^0 = 0 on the h1 summand)",
+   "max_length": 6,
+   "exhaustive": {
+    "words": 341,
+    "controlled": 220,
+    "trivial_controlled": 220,
+    "detecting": 0,
+    "first_detecting": null,
+    "first_controlled_nontrivial": null
+   },
+   "engine_checks": [
+    {
+     "word": [],
+     "engine": "ambiguous",
+     "verify": "accepted",
+     "reuse_review": [
+      "accepted"
+     ],
+     "local_forced": false,
+     "agree": true
+    },
+    {
+     "word": [
+      0
+     ],
+     "engine": "ambiguous",
+     "verify": "accepted",
+     "reuse_review": [
+      "accepted"
+     ],
+     "local_forced": false,
+     "agree": true
+    },
+    {
+     "word": [
+      1
+     ],
+     "engine": "ambiguous",
+     "verify": "accepted",
+     "reuse_review": [
+      "accepted"
+     ],
+     "local_forced": false,
+     "agree": true
+    },
+    {
+     "word": [
+      2
+     ],
+     "engine": "ambiguous",
+     "verify": "accepted",
+     "reuse_review": [
+      "accepted"
+     ],
+     "local_forced": false,
+     "agree": true
+    },
+    {
+     "word": [
+      3
+     ],
+     "engine": "forced",
+     "verify": "accepted",
+     "reuse_review": [
+      "accepted"
+     ],
+     "local_forced": true,
+     "agree": true
+    },
+    {
+     "word": [
+      0,
+      1
+     ],
+     "engine": "ambiguous",
+     "verify": "accepted",
+     "reuse_review": [
+      "accepted"
+     ],
+     "local_forced": false,
+     "agree": true
+    },
+    {
+     "word": [
+      1,
+      0
+     ],
+     "engine": "ambiguous",
+     "verify": "accepted",
+     "reuse_review": [
+      "accepted"
+     ],
+     "local_forced": false,
+     "agree": true
+    },
+    {
+     "word": [
+      2,
+      0,
+      2
+     ],
+     "engine": "ambiguous",
+     "verify": "accepted",
+     "reuse_review": [
+      "accepted"
+     ],
+     "local_forced": false,
+     "agree": true
+    },
+    {
+     "word": [
+      2,
+      1,
+      2
+     ],
+     "engine": "ambiguous",
+     "verify": "accepted",
+     "reuse_review": [
+      "accepted"
+     ],
+     "local_forced": false,
+     "agree": true
+    },
+    {
+     "word": [
+      3
+     ],
+     "engine": "forced",
+     "verify": "accepted",
+     "reuse_review": [
+      "accepted"
+     ],
+     "local_forced": true,
+     "agree": true
+    }
+   ],
+   "base_quotient_dim": 1
+  },
+  {
+   "tag": "F2",
+   "name": "Q2 CM by Q(sqrt(-1)) (theta^2 = -1)",
+   "max_length": 6,
+   "exhaustive": {
+    "words": 1093,
+    "controlled": 0,
+    "trivial_controlled": 0,
+    "detecting": 0,
+    "first_detecting": null,
+    "first_controlled_nontrivial": null
+   },
+   "engine_checks": [
+    {
+     "word": [],
+     "engine": "ambiguous",
+     "verify": "accepted",
+     "reuse_review": [
+      "accepted"
+     ],
+     "local_forced": false,
+     "agree": true
+    },
+    {
+     "word": [
+      0
+     ],
+     "engine": "ambiguous",
+     "verify": "accepted",
+     "reuse_review": [
+      "accepted"
+     ],
+     "local_forced": false,
+     "agree": true
+    },
+    {
+     "word": [
+      1
+     ],
+     "engine": "ambiguous",
+     "verify": "accepted",
+     "reuse_review": [
+      "accepted"
+     ],
+     "local_forced": false,
+     "agree": true
+    },
+    {
+     "word": [
+      2
+     ],
+     "engine": "ambiguous",
+     "verify": "accepted",
+     "reuse_review": [
+      "accepted"
+     ],
+     "local_forced": false,
+     "agree": true
+    },
+    {
+     "word": [
+      0,
+      1
+     ],
+     "engine": "ambiguous",
+     "verify": "accepted",
+     "reuse_review": [
+      "accepted"
+     ],
+     "local_forced": false,
+     "agree": true
+    },
+    {
+     "word": [
+      1,
+      0
+     ],
+     "engine": "ambiguous",
+     "verify": "accepted",
+     "reuse_review": [
+      "accepted"
+     ],
+     "local_forced": false,
+     "agree": true
+    }
+   ],
+   "base_quotient_dim": 2
+  },
+  {
+   "tag": "F3",
+   "name": "Q2 CM by Q(sqrt(-3)) (theta^2 = -3)",
+   "max_length": 6,
+   "exhaustive": {
+    "words": 1093,
+    "controlled": 0,
+    "trivial_controlled": 0,
+    "detecting": 0,
+    "first_detecting": null,
+    "first_controlled_nontrivial": null
+   },
+   "engine_checks": [
+    {
+     "word": [],
+     "engine": "ambiguous",
+     "verify": "accepted",
+     "reuse_review": [
+      "accepted"
+     ],
+     "local_forced": false,
+     "agree": true
+    },
+    {
+     "word": [
+      0
+     ],
+     "engine": "ambiguous",
+     "verify": "accepted",
+     "reuse_review": [
+      "accepted"
+     ],
+     "local_forced": false,
+     "agree": true
+    },
+    {
+     "word": [
+      1
+     ],
+     "engine": "ambiguous",
+     "verify": "accepted",
+     "reuse_review": [
+      "accepted"
+     ],
+     "local_forced": false,
+     "agree": true
+    },
+    {
+     "word": [
+      2
+     ],
+     "engine": "ambiguous",
+     "verify": "accepted",
+     "reuse_review": [
+      "accepted"
+     ],
+     "local_forced": false,
+     "agree": true
+    },
+    {
+     "word": [
+      0,
+      1
+     ],
+     "engine": "ambiguous",
+     "verify": "accepted",
+     "reuse_review": [
+      "accepted"
+     ],
+     "local_forced": false,
+     "agree": true
+    },
+    {
+     "word": [
+      1,
+      0
+     ],
+     "engine": "ambiguous",
+     "verify": "accepted",
+     "reuse_review": [
+      "accepted"
+     ],
+     "local_forced": false,
+     "agree": true
+    }
+   ],
+   "base_quotient_dim": 2
+  },
+  {
+   "tag": "F4",
+   "name": "Q3 Galois descent / transfer (quadratic L/K)",
+   "max_length": 6,
+   "exhaustive": {
+    "words": 127,
+    "controlled": 0,
+    "trivial_controlled": 0,
+    "detecting": 0,
+    "first_detecting": null,
+    "first_controlled_nontrivial": null
+   },
+   "engine_checks": [
+    {
+     "word": [],
+     "engine": "ambiguous",
+     "verify": "accepted",
+     "reuse_review": [
+      "accepted"
+     ],
+     "local_forced": false,
+     "agree": true
+    },
+    {
+     "word": [
+      0
+     ],
+     "engine": "ambiguous",
+     "verify": "accepted",
+     "reuse_review": [
+      "accepted"
+     ],
+     "local_forced": false,
+     "agree": true
+    },
+    {
+     "word": [
+      1
+     ],
+     "engine": "ambiguous",
+     "verify": "accepted",
+     "reuse_review": [
+      "accepted"
+     ],
+     "local_forced": false,
+     "agree": true
+    },
+    {
+     "word": [
+      0,
+      1
+     ],
+     "engine": "ambiguous",
+     "verify": "accepted",
+     "reuse_review": [
+      "accepted"
+     ],
+     "local_forced": false,
+     "agree": true
+    },
+    {
+     "word": [
+      1,
+      0
+     ],
+     "engine": "ambiguous",
+     "verify": "accepted",
+     "reuse_review": [
+      "accepted"
+     ],
+     "local_forced": false,
+     "agree": true
+    }
+   ],
+   "base_quotient_dim": 2
+  },
+  {
+   "tag": "F5",
+   "name": "Q4 tensor square through Sym^2 M1(E) = Q(1)[2] (p even)",
+   "max_length": 6,
+   "exhaustive": {
+    "words": 127,
+    "controlled": 0,
+    "trivial_controlled": 0,
+    "detecting": 0,
+    "first_detecting": null,
+    "first_controlled_nontrivial": null
+   },
+   "engine_checks": [
+    {
+     "word": [],
+     "engine": "ambiguous",
+     "verify": "accepted",
+     "reuse_review": [
+      "accepted"
+     ],
+     "local_forced": false,
+     "agree": true
+    },
+    {
+     "word": [
+      0
+     ],
+     "engine": "ambiguous",
+     "verify": "accepted",
+     "reuse_review": [
+      "accepted"
+     ],
+     "local_forced": false,
+     "agree": true
+    },
+    {
+     "word": [
+      1
+     ],
+     "engine": "ambiguous",
+     "verify": "accepted",
+     "reuse_review": [
+      "accepted"
+     ],
+     "local_forced": false,
+     "agree": true
+    },
+    {
+     "word": [
+      0,
+      1
+     ],
+     "engine": "ambiguous",
+     "verify": "accepted",
+     "reuse_review": [
+      "accepted"
+     ],
+     "local_forced": false,
+     "agree": true
+    },
+    {
+     "word": [
+      1,
+      0
+     ],
+     "engine": "ambiguous",
+     "verify": "accepted",
+     "reuse_review": [
+      "accepted"
+     ],
+     "local_forced": false,
+     "agree": true
+    }
+   ],
+   "base_quotient_dim": 1
+  },
+  {
+   "tag": "F6",
+   "name": "Q5a Q0 + hypothetical transport endomorphism (x_0 <- sp_v) [OPEN, operator form]",
+   "max_length": 6,
+   "exhaustive": {
+    "words": 1093,
+    "controlled": 966,
+    "trivial_controlled": 0,
+    "detecting": 0,
+    "first_detecting": null,
+    "first_controlled_nontrivial": [
+     2
+    ]
+   },
+   "engine_checks": [
+    {
+     "word": [],
+     "engine": "ambiguous",
+     "verify": "accepted",
+     "reuse_review": [
+      "accepted"
+     ],
+     "local_forced": false,
+     "agree": true
+    },
+    {
+     "word": [
+      0
+     ],
+     "engine": "ambiguous",
+     "verify": "accepted",
+     "reuse_review": [
+      "accepted"
+     ],
+     "local_forced": false,
+     "agree": true
+    },
+    {
+     "word": [
+      1
+     ],
+     "engine": "ambiguous",
+     "verify": "accepted",
+     "reuse_review": [
+      "accepted"
+     ],
+     "local_forced": false,
+     "agree": true
+    },
+    {
+     "word": [
+      2
+     ],
+     "engine": "forced",
+     "verify": "accepted",
+     "reuse_review": [
+      "accepted"
+     ],
+     "local_forced": true,
+     "agree": true
+    },
+    {
+     "word": [
+      0,
+      1
+     ],
+     "engine": "ambiguous",
+     "verify": "accepted",
+     "reuse_review": [
+      "accepted"
+     ],
+     "local_forced": false,
+     "agree": true
+    },
+    {
+     "word": [
+      1,
+      0
+     ],
+     "engine": "ambiguous",
+     "verify": "accepted",
+     "reuse_review": [
+      "accepted"
+     ],
+     "local_forced": false,
+     "agree": true
+    }
+   ],
+   "base_quotient_dim": 2
+  },
+  {
+   "tag": "F7",
+   "name": "Q5b Q0 + hypothetical link relation sp_v injective on alpha [OPEN = OB-8]",
+   "max_length": 6,
+   "exhaustive": {
+    "words": 127,
+    "controlled": 127,
+    "trivial_controlled": 0,
+    "detecting": 127,
+    "first_detecting": [],
+    "first_controlled_nontrivial": []
+   },
+   "engine_checks": [
+    {
+     "word": [],
+     "engine": "forced",
+     "verify": "accepted",
+     "reuse_review": [
+      "accepted"
+     ],
+     "local_forced": true,
+     "agree": true
+    },
+    {
+     "word": [
+      0
+     ],
+     "engine": "forced",
+     "verify": "accepted",
+     "reuse_review": [
+      "accepted"
+     ],
+     "local_forced": true,
+     "agree": true
+    },
+    {
+     "word": [
+      1
+     ],
+     "engine": "forced",
+     "verify": "accepted",
+     "reuse_review": [
+      "accepted"
+     ],
+     "local_forced": true,
+     "agree": true
+    },
+    {
+     "word": [
+      0,
+      1
+     ],
+     "engine": "forced",
+     "verify": "accepted",
+     "reuse_review": [
+      "accepted"
+     ],
+     "local_forced": true,
+     "agree": true
+    },
+    {
+     "word": [
+      1,
+      0
+     ],
+     "engine": "forced",
+     "verify": "accepted",
+     "reuse_review": [
+      "accepted"
+     ],
+     "local_forced": true,
+     "agree": true
+    }
+   ],
+   "base_quotient_dim": 1
+  },
+  {
+   "tag": "F8",
+   "name": "F-Frob control: E/F_5, a_v=2, weight 2",
+   "max_length": 6,
+   "exhaustive": {
+    "words": 7,
+    "controlled": 7,
+    "trivial_controlled": 0,
+    "detecting": 6,
+    "first_detecting": [],
+    "first_controlled_nontrivial": []
+   },
+   "engine_checks": [
+    {
+     "word": [],
+     "engine": "forced",
+     "verify": "accepted",
+     "reuse_review": [
+      "accepted"
+     ],
+     "local_forced": true,
+     "agree": true
+    },
+    {
+     "word": [
+      0
+     ],
+     "engine": "forced",
+     "verify": "accepted",
+     "reuse_review": [
+      "accepted"
+     ],
+     "local_forced": true,
+     "agree": true
+    }
+   ],
+   "base_quotient_dim": 2
+  },
+  {
+   "tag": "F9",
+   "name": "Q(t) control: localization + homotopy invariance",
+   "max_length": 6,
+   "exhaustive": {
+    "words": 7,
+    "controlled": 7,
+    "trivial_controlled": 0,
+    "detecting": 7,
+    "first_detecting": [],
+    "first_controlled_nontrivial": []
+   },
+   "engine_checks": [
+    {
+     "word": [],
+     "engine": "forced",
+     "verify": "accepted",
+     "reuse_review": [
+      "accepted"
+     ],
+     "local_forced": true,
+     "agree": true
+    },
+    {
+     "word": [
+      0
+     ],
+     "engine": "forced",
+     "verify": "accepted",
+     "reuse_review": [
+      "accepted"
+     ],
+     "local_forced": true,
+     "agree": true
+    }
+   ],
+   "base_quotient_dim": 1
+  },
+  {
+   "tag": "F10",
+   "name": "Mordell-Weil control for Prop K",
+   "max_length": 6,
+   "exhaustive": {
+    "words": 7,
+    "controlled": 7,
+    "trivial_controlled": 0,
+    "detecting": 0,
+    "first_detecting": null,
+    "first_controlled_nontrivial": []
+   },
+   "engine_checks": [
+    {
+     "word": [],
+     "engine": "forced",
+     "verify": "accepted",
+     "reuse_review": [
+      "accepted"
+     ],
+     "local_forced": true,
+     "agree": true
+    },
+    {
+     "word": [
+      0
+     ],
+     "engine": "forced",
+     "verify": "accepted",
+     "reuse_review": [
+      "accepted"
+     ],
+     "local_forced": true,
+     "agree": true
+    }
+   ],
+   "base_quotient_dim": 1
+  }
+ ],
+ "section5": {
+  "S0": {
+   "problem": "campaign2/strategy/S0.long.problem.json",
+   "runs": [
+    {
+     "mode": "auto",
+     "policy": "qualified",
+     "result": {
+      "kind": "ambiguous"
+     },
+     "status": "verified",
+     "auxiliary": false,
+     "stages": [
+      "shape:complete",
+      "schedule:complete",
+      "eliminate_observations:complete",
+      "evaluate_original_word:complete",
+      "test_residual:complete",
+      "serialize_candidate:complete",
+      "check_primary:complete"
+     ],
+     "returncode": 0,
+     "check": {
+      "status": "accepted",
+      "result": {
+       "kind": "ambiguous"
+      }
+     },
+     "evidence": "campaign2/strategy/S0.mode-auto.strategy.evidence.json"
+    },
+    {
+     "mode": "direct",
+     "policy": "qualified",
+     "result": {
+      "kind": "ambiguous"
+     },
+     "status": "verified",
+     "auxiliary": false,
+     "stages": [
+      "shape:complete",
+      "schedule:complete",
+      "eliminate_observations:complete",
+      "evaluate_original_word:complete",
+      "test_residual:complete",
+      "serialize_candidate:complete",
+      "check_primary:complete"
+     ],
+     "returncode": 0,
+     "check": {
+      "status": "accepted",
+      "result": {
+       "kind": "ambiguous"
+      }
+     },
+     "evidence": "campaign2/strategy/S0.mode-direct.strategy.evidence.json"
+    },
+    {
+     "mode": "classical",
+     "policy": "qualified",
+     "result": {
+      "kind": "ambiguous"
+     },
+     "status": "verified",
+     "auxiliary": false,
+     "stages": [
+      "shape:complete",
+      "schedule:complete",
+      "eliminate_observations:complete",
+      "evaluate_original_word:complete",
+      "test_residual:complete",
+      "serialize_candidate:complete",
+      "check_primary:complete"
+     ],
+     "returncode": 0,
+     "check": {
+      "status": "accepted",
+      "result": {
+       "kind": "ambiguous"
+      }
+     },
+     "evidence": "campaign2/strategy/S0.mode-classical.strategy.evidence.json"
+    },
+    {
+     "mode": "structured",
+     "policy": "qualified",
+     "result": {
+      "kind": "ambiguous"
+     },
+     "status": "verified",
+     "auxiliary": false,
+     "stages": [
+      "shape:complete",
+      "schedule:complete",
+      "eliminate_observations:complete",
+      "evaluate_original_word:complete",
+      "test_residual:complete",
+      "serialize_candidate:complete",
+      "check_primary:complete"
+     ],
+     "returncode": 0,
+     "check": {
+      "status": "accepted",
+      "result": {
+       "kind": "ambiguous"
+      }
+     },
+     "evidence": "campaign2/strategy/S0.mode-structured.strategy.evidence.json"
+    },
+    {
+     "mode": "compose",
+     "policy": "qualified",
+     "result": {
+      "kind": "ambiguous"
+     },
+     "status": "verified",
+     "auxiliary": false,
+     "stages": [
+      "shape:complete",
+      "schedule:complete",
+      "eliminate_observations:complete",
+      "evaluate_original_word:complete",
+      "test_residual:complete",
+      "serialize_candidate:complete",
+      "check_primary:complete"
+     ],
+     "returncode": 0,
+     "check": {
+      "status": "accepted",
+      "result": {
+       "kind": "ambiguous"
+      }
+     },
+     "evidence": "campaign2/strategy/S0.mode-compose.strategy.evidence.json"
+    },
+    {
+     "mode": "fixed",
+     "policy": "qualified",
+     "result": {
+      "kind": "ambiguous"
+     },
+     "status": "verified",
+     "auxiliary": false,
+     "stages": [
+      "shape:complete",
+      "schedule:complete",
+      "eliminate_observations:complete",
+      "evaluate_original_word:complete",
+      "test_residual:complete",
+      "serialize_candidate:complete",
+      "check_primary:complete"
+     ],
+     "returncode": 0,
+     "check": {
+      "status": "accepted",
+      "result": {
+       "kind": "ambiguous"
+      }
+     },
+     "evidence": "campaign2/strategy/S0.mode-fixed.strategy.evidence.json"
+    },
+    {
+     "mode": "auto",
+     "policy": "qualified",
+     "result": {
+      "kind": "ambiguous"
+     },
+     "status": "verified",
+     "auxiliary": false,
+     "stages": [
+      "shape:complete",
+      "schedule:complete",
+      "eliminate_observations:complete",
+      "evaluate_original_word:complete",
+      "test_residual:complete",
+      "serialize_candidate:complete",
+      "check_primary:complete"
+     ],
+     "returncode": 0,
+     "check": {
+      "status": "accepted",
+      "result": {
+       "kind": "ambiguous"
+      }
+     },
+     "evidence": "campaign2/strategy/S0.policy-qualified.strategy.evidence.json"
+    },
+    {
+     "mode": "auto",
+     "policy": "research",
+     "result": null,
+     "status": "unsupported",
+     "auxiliary": false,
+     "stages": [
+      "shape:rejected:research policy requires a research goal"
+     ],
+     "returncode": 2,
+     "reason": "research policy requires a research goal",
+     "stderr": ""
+    },
+    {
+     "mode": "auto",
+     "policy": "quotient-auto",
+     "result": {
+      "kind": "ambiguous"
+     },
+     "status": "verified",
+     "auxiliary": true,
+     "stages": [
+      "shape:complete",
+      "schedule:complete",
+      "eliminate_observations:complete",
+      "reserve_direct:complete",
+      "close_output_span:complete",
+      "assemble_intertwining:complete",
+      "check_quotient:complete",
+      "propagate_quotient_word:complete",
+      "lift_word_target:complete",
+      "test_residual:complete",
+      "serialize_candidate:complete",
+      "check_primary:complete"
+     ],
+     "returncode": 0,
+     "check": {
+      "status": "accepted",
+      "result": {
+       "kind": "ambiguous"
+      }
+     },
+     "evidence": "campaign2/strategy/S0.policy-quotient-auto.strategy.evidence.json",
+     "knowledge": "campaign2/strategy/S0.policy-quotient-auto.knowledge.json"
+    },
+    {
+     "mode": "auto",
+     "policy": "quotient-ordered",
+     "result": {
+      "kind": "ambiguous"
+     },
+     "status": "verified",
+     "auxiliary": true,
+     "stages": [
+      "shape:complete",
+      "schedule:complete",
+      "order_equations:complete",
+      "eliminate_observations:complete",
+      "reserve_direct:complete",
+      "close_output_span:complete",
+      "assemble_intertwining:complete",
+      "check_quotient:complete",
+      "propagate_quotient_word:complete",
+      "lift_word_target:complete",
+      "test_residual:complete",
+      "serialize_candidate:complete",
+      "check_primary:complete"
+     ],
+     "returncode": 0,
+     "check": {
+      "status": "accepted",
+      "result": {
+       "kind": "ambiguous"
+      }
+     },
+     "evidence": "campaign2/strategy/S0.policy-quotient-ordered.strategy.evidence.json"
+    },
+    {
+     "mode": "auto",
+     "policy": "quotient-growth",
+     "result": {
+      "kind": "ambiguous"
+     },
+     "status": "verified",
+     "auxiliary": true,
+     "stages": [
+      "shape:complete",
+      "schedule:complete",
+      "eliminate_observations:complete",
+      "reserve_direct:complete",
+      "close_output_span:complete",
+      "assemble_intertwining:complete",
+      "check_quotient:complete",
+      "propagate_quotient_word:complete",
+      "lift_word_target:complete",
+      "test_residual:complete",
+      "serialize_candidate:complete",
+      "check_primary:complete"
+     ],
+     "returncode": 0,
+     "check": {
+      "status": "accepted",
+      "result": {
+       "kind": "ambiguous"
+      }
+     },
+     "evidence": "campaign2/strategy/S0.policy-quotient-growth.strategy.evidence.json"
+    }
+   ],
+   "knowledge_feedback": [
+    {
+     "mode": "auto",
+     "policy": "quotient-ordered",
+     "result": {
+      "kind": "ambiguous"
+     },
+     "status": "verified",
+     "auxiliary": true,
+     "stages": [
+      "shape:complete",
+      "schedule:complete",
+      "order_equations:complete",
+      "eliminate_observations:complete",
+      "reserve_direct:complete",
+      "review_reuse:complete",
+      "check_quotient:complete",
+      "restore_quotient:complete",
+      "propagate_quotient_word:complete",
+      "lift_word_target:complete",
+      "test_residual:complete",
+      "serialize_candidate:complete",
+      "check_primary:complete"
+     ],
+     "returncode": 0,
+     "check": {
+      "status": "accepted",
+      "result": {
+       "kind": "ambiguous"
+      }
+     },
+     "evidence": "campaign2/strategy/S0.reuse-quotient-ordered.strategy.evidence.json",
+     "reuse_admitted": true
+    },
+    {
+     "mode": "auto",
+     "policy": "quotient-growth",
+     "result": {
+      "kind": "ambiguous"
+     },
+     "status": "verified",
+     "auxiliary": true,
+     "stages": [
+      "shape:complete",
+      "schedule:complete",
+      "eliminate_observations:complete",
+      "reserve_direct:complete",
+      "review_reuse:complete",
+      "check_quotient:complete",
+      "restore_quotient:complete",
+      "propagate_quotient_word:complete",
+      "lift_word_target:complete",
+      "test_residual:complete",
+      "serialize_candidate:complete",
+      "check_primary:complete"
+     ],
+     "returncode": 0,
+     "check": {
+      "status": "accepted",
+      "result": {
+       "kind": "ambiguous"
+      }
+     },
+     "evidence": "campaign2/strategy/S0.reuse-quotient-growth.strategy.evidence.json",
+     "reuse_admitted": true
+    },
+    {
+     "mode": "auto",
+     "policy": "quotient-auto",
+     "result": {
+      "kind": "ambiguous"
+     },
+     "status": "verified",
+     "auxiliary": true,
+     "stages": [
+      "shape:complete",
+      "schedule:complete",
+      "eliminate_observations:complete",
+      "reserve_direct:complete",
+      "review_reuse:complete",
+      "check_quotient:complete",
+      "restore_quotient:complete",
+      "propagate_quotient_word:complete",
+      "lift_word_target:complete",
+      "test_residual:complete",
+      "serialize_candidate:complete",
+      "check_primary:complete"
+     ],
+     "returncode": 0,
+     "check": {
+      "status": "accepted",
+      "result": {
+       "kind": "ambiguous"
+      }
+     },
+     "evidence": "campaign2/strategy/S0.reuse-quotient-auto.strategy.evidence.json",
+     "reuse_admitted": true
+    }
+   ]
+  },
+  "S2b": {
+   "problem": "campaign2/strategy/S2b.long.problem.json",
+   "runs": [
+    {
+     "mode": "auto",
+     "policy": "qualified",
+     "result": {
+      "kind": "forced",
+      "value": "0"
+     },
+     "status": "verified",
+     "auxiliary": false,
+     "stages": [
+      "shape:complete",
+      "schedule:complete",
+      "eliminate_observations:complete",
+      "evaluate_original_word:complete",
+      "test_residual:complete",
+      "construct_dual:complete",
+      "serialize_candidate:complete",
+      "check_primary:complete"
+     ],
+     "returncode": 0,
+     "check": {
+      "status": "accepted",
+      "result": {
+       "kind": "forced",
+       "value": "0"
+      }
+     },
+     "evidence": "campaign2/strategy/S2b.mode-auto.strategy.evidence.json"
+    },
+    {
+     "mode": "direct",
+     "policy": "qualified",
+     "result": {
+      "kind": "forced",
+      "value": "0"
+     },
+     "status": "verified",
+     "auxiliary": false,
+     "stages": [
+      "shape:complete",
+      "schedule:complete",
+      "eliminate_observations:complete",
+      "evaluate_original_word:complete",
+      "test_residual:complete",
+      "construct_dual:complete",
+      "serialize_candidate:complete",
+      "check_primary:complete"
+     ],
+     "returncode": 0,
+     "check": {
+      "status": "accepted",
+      "result": {
+       "kind": "forced",
+       "value": "0"
+      }
+     },
+     "evidence": "campaign2/strategy/S2b.mode-direct.strategy.evidence.json"
+    },
+    {
+     "mode": "classical",
+     "policy": "qualified",
+     "result": {
+      "kind": "forced",
+      "value": "0"
+     },
+     "status": "verified",
+     "auxiliary": false,
+     "stages": [
+      "shape:complete",
+      "schedule:complete",
+      "eliminate_observations:complete",
+      "evaluate_original_word:complete",
+      "test_residual:complete",
+      "construct_dual:complete",
+      "serialize_candidate:complete",
+      "check_primary:complete"
+     ],
+     "returncode": 0,
+     "check": {
+      "status": "accepted",
+      "result": {
+       "kind": "forced",
+       "value": "0"
+      }
+     },
+     "evidence": "campaign2/strategy/S2b.mode-classical.strategy.evidence.json"
+    },
+    {
+     "mode": "structured",
+     "policy": "qualified",
+     "result": {
+      "kind": "forced",
+      "value": "0"
+     },
+     "status": "verified",
+     "auxiliary": false,
+     "stages": [
+      "shape:complete",
+      "schedule:complete",
+      "eliminate_observations:complete",
+      "evaluate_original_word:complete",
+      "test_residual:complete",
+      "construct_dual:complete",
+      "serialize_candidate:complete",
+      "check_primary:complete"
+     ],
+     "returncode": 0,
+     "check": {
+      "status": "accepted",
+      "result": {
+       "kind": "forced",
+       "value": "0"
+      }
+     },
+     "evidence": "campaign2/strategy/S2b.mode-structured.strategy.evidence.json"
+    },
+    {
+     "mode": "compose",
+     "policy": "qualified",
+     "result": {
+      "kind": "forced",
+      "value": "0"
+     },
+     "status": "verified",
+     "auxiliary": false,
+     "stages": [
+      "shape:complete",
+      "schedule:complete",
+      "eliminate_observations:complete",
+      "evaluate_original_word:complete",
+      "test_residual:complete",
+      "construct_dual:complete",
+      "serialize_candidate:complete",
+      "check_primary:complete"
+     ],
+     "returncode": 0,
+     "check": {
+      "status": "accepted",
+      "result": {
+       "kind": "forced",
+       "value": "0"
+      }
+     },
+     "evidence": "campaign2/strategy/S2b.mode-compose.strategy.evidence.json"
+    },
+    {
+     "mode": "fixed",
+     "policy": "qualified",
+     "result": {
+      "kind": "forced",
+      "value": "0"
+     },
+     "status": "verified",
+     "auxiliary": false,
+     "stages": [
+      "shape:complete",
+      "schedule:complete",
+      "eliminate_observations:complete",
+      "evaluate_original_word:complete",
+      "test_residual:complete",
+      "construct_dual:complete",
+      "serialize_candidate:complete",
+      "check_primary:complete"
+     ],
+     "returncode": 0,
+     "check": {
+      "status": "accepted",
+      "result": {
+       "kind": "forced",
+       "value": "0"
+      }
+     },
+     "evidence": "campaign2/strategy/S2b.mode-fixed.strategy.evidence.json"
+    },
+    {
+     "mode": "auto",
+     "policy": "qualified",
+     "result": {
+      "kind": "forced",
+      "value": "0"
+     },
+     "status": "verified",
+     "auxiliary": false,
+     "stages": [
+      "shape:complete",
+      "schedule:complete",
+      "eliminate_observations:complete",
+      "evaluate_original_word:complete",
+      "test_residual:complete",
+      "construct_dual:complete",
+      "serialize_candidate:complete",
+      "check_primary:complete"
+     ],
+     "returncode": 0,
+     "check": {
+      "status": "accepted",
+      "result": {
+       "kind": "forced",
+       "value": "0"
+      }
+     },
+     "evidence": "campaign2/strategy/S2b.policy-qualified.strategy.evidence.json"
+    },
+    {
+     "mode": "auto",
+     "policy": "research",
+     "result": null,
+     "status": "unsupported",
+     "auxiliary": false,
+     "stages": [
+      "shape:rejected:research policy requires a research goal"
+     ],
+     "returncode": 2,
+     "reason": "research policy requires a research goal",
+     "stderr": ""
+    },
+    {
+     "mode": "auto",
+     "policy": "quotient-auto",
+     "result": {
+      "kind": "forced",
+      "value": "0"
+     },
+     "status": "verified",
+     "auxiliary": true,
+     "stages": [
+      "shape:complete",
+      "schedule:complete",
+      "eliminate_observations:complete",
+      "reserve_direct:complete",
+      "close_output_span:complete",
+      "assemble_intertwining:complete",
+      "check_quotient:complete",
+      "propagate_quotient_word:complete",
+      "lift_word_target:complete",
+      "test_residual:complete",
+      "construct_dual:complete",
+      "serialize_candidate:complete",
+      "check_primary:complete"
+     ],
+     "returncode": 0,
+     "check": {
+      "status": "accepted",
+      "result": {
+       "kind": "forced",
+       "value": "0"
+      }
+     },
+     "evidence": "campaign2/strategy/S2b.policy-quotient-auto.strategy.evidence.json",
+     "knowledge": "campaign2/strategy/S2b.policy-quotient-auto.knowledge.json"
+    },
+    {
+     "mode": "auto",
+     "policy": "quotient-ordered",
+     "result": {
+      "kind": "forced",
+      "value": "0"
+     },
+     "status": "verified",
+     "auxiliary": true,
+     "stages": [
+      "shape:complete",
+      "schedule:complete",
+      "order_equations:complete",
+      "eliminate_observations:complete",
+      "reserve_direct:complete",
+      "close_output_span:complete",
+      "assemble_intertwining:complete",
+      "check_quotient:complete",
+      "propagate_quotient_word:complete",
+      "lift_word_target:complete",
+      "test_residual:complete",
+      "construct_dual:complete",
+      "serialize_candidate:complete",
+      "check_primary:complete"
+     ],
+     "returncode": 0,
+     "check": {
+      "status": "accepted",
+      "result": {
+       "kind": "forced",
+       "value": "0"
+      }
+     },
+     "evidence": "campaign2/strategy/S2b.policy-quotient-ordered.strategy.evidence.json"
+    },
+    {
+     "mode": "auto",
+     "policy": "quotient-growth",
+     "result": {
+      "kind": "forced",
+      "value": "0"
+     },
+     "status": "verified",
+     "auxiliary": true,
+     "stages": [
+      "shape:complete",
+      "schedule:complete",
+      "eliminate_observations:complete",
+      "reserve_direct:complete",
+      "close_output_span:complete",
+      "assemble_intertwining:complete",
+      "check_quotient:complete",
+      "propagate_quotient_word:complete",
+      "lift_word_target:complete",
+      "test_residual:complete",
+      "construct_dual:complete",
+      "serialize_candidate:complete",
+      "check_primary:complete"
+     ],
+     "returncode": 0,
+     "check": {
+      "status": "accepted",
+      "result": {
+       "kind": "forced",
+       "value": "0"
+      }
+     },
+     "evidence": "campaign2/strategy/S2b.policy-quotient-growth.strategy.evidence.json"
+    }
+   ],
+   "knowledge_feedback": [
+    {
+     "mode": "auto",
+     "policy": "quotient-ordered",
+     "result": {
+      "kind": "forced",
+      "value": "0"
+     },
+     "status": "verified",
+     "auxiliary": true,
+     "stages": [
+      "shape:complete",
+      "schedule:complete",
+      "order_equations:complete",
+      "eliminate_observations:complete",
+      "reserve_direct:complete",
+      "review_reuse:complete",
+      "check_quotient:complete",
+      "restore_quotient:complete",
+      "propagate_quotient_word:complete",
+      "lift_word_target:complete",
+      "test_residual:complete",
+      "construct_dual:complete",
+      "serialize_candidate:complete",
+      "check_primary:complete"
+     ],
+     "returncode": 0,
+     "check": {
+      "status": "accepted",
+      "result": {
+       "kind": "forced",
+       "value": "0"
+      }
+     },
+     "evidence": "campaign2/strategy/S2b.reuse-quotient-ordered.strategy.evidence.json",
+     "reuse_admitted": true
+    },
+    {
+     "mode": "auto",
+     "policy": "quotient-growth",
+     "result": {
+      "kind": "forced",
+      "value": "0"
+     },
+     "status": "verified",
+     "auxiliary": true,
+     "stages": [
+      "shape:complete",
+      "schedule:complete",
+      "eliminate_observations:complete",
+      "reserve_direct:complete",
+      "review_reuse:complete",
+      "check_quotient:complete",
+      "restore_quotient:complete",
+      "propagate_quotient_word:complete",
+      "lift_word_target:complete",
+      "test_residual:complete",
+      "construct_dual:complete",
+      "serialize_candidate:complete",
+      "check_primary:complete"
+     ],
+     "returncode": 0,
+     "check": {
+      "status": "accepted",
+      "result": {
+       "kind": "forced",
+       "value": "0"
+      }
+     },
+     "evidence": "campaign2/strategy/S2b.reuse-quotient-growth.strategy.evidence.json",
+     "reuse_admitted": true
+    },
+    {
+     "mode": "auto",
+     "policy": "quotient-auto",
+     "result": {
+      "kind": "forced",
+      "value": "0"
+     },
+     "status": "verified",
+     "auxiliary": true,
+     "stages": [
+      "shape:complete",
+      "schedule:complete",
+      "eliminate_observations:complete",
+      "reserve_direct:complete",
+      "review_reuse:complete",
+      "check_quotient:complete",
+      "restore_quotient:complete",
+      "propagate_quotient_word:complete",
+      "lift_word_target:complete",
+      "test_residual:complete",
+      "construct_dual:complete",
+      "serialize_candidate:complete",
+      "check_primary:complete"
+     ],
+     "returncode": 0,
+     "check": {
+      "status": "accepted",
+      "result": {
+       "kind": "forced",
+       "value": "0"
+      }
+     },
+     "evidence": "campaign2/strategy/S2b.reuse-quotient-auto.strategy.evidence.json",
+     "reuse_admitted": true
+    }
+   ]
+  },
+  "Frob": {
+   "problem": "campaign2/strategy/Frob.long.problem.json",
+   "runs": [
+    {
+     "mode": "auto",
+     "policy": "qualified",
+     "result": {
+      "kind": "forced",
+      "value": "0"
+     },
+     "status": "verified",
+     "auxiliary": false,
+     "stages": [
+      "shape:complete",
+      "schedule:complete",
+      "eliminate_observations:complete",
+      "evaluate_original_word:complete",
+      "test_residual:complete",
+      "construct_dual:complete",
+      "serialize_candidate:complete",
+      "check_primary:complete"
+     ],
+     "returncode": 0,
+     "check": {
+      "status": "accepted",
+      "result": {
+       "kind": "forced",
+       "value": "0"
+      }
+     },
+     "evidence": "campaign2/strategy/Frob.mode-auto.strategy.evidence.json"
+    },
+    {
+     "mode": "direct",
+     "policy": "qualified",
+     "result": {
+      "kind": "forced",
+      "value": "0"
+     },
+     "status": "verified",
+     "auxiliary": false,
+     "stages": [
+      "shape:complete",
+      "schedule:complete",
+      "eliminate_observations:complete",
+      "evaluate_original_word:complete",
+      "test_residual:complete",
+      "construct_dual:complete",
+      "serialize_candidate:complete",
+      "check_primary:complete"
+     ],
+     "returncode": 0,
+     "check": {
+      "status": "accepted",
+      "result": {
+       "kind": "forced",
+       "value": "0"
+      }
+     },
+     "evidence": "campaign2/strategy/Frob.mode-direct.strategy.evidence.json"
+    },
+    {
+     "mode": "classical",
+     "policy": "qualified",
+     "result": {
+      "kind": "forced",
+      "value": "0"
+     },
+     "status": "verified",
+     "auxiliary": false,
+     "stages": [
+      "shape:complete",
+      "schedule:complete",
+      "eliminate_observations:complete",
+      "evaluate_original_word:complete",
+      "test_residual:complete",
+      "construct_dual:complete",
+      "serialize_candidate:complete",
+      "check_primary:complete"
+     ],
+     "returncode": 0,
+     "check": {
+      "status": "accepted",
+      "result": {
+       "kind": "forced",
+       "value": "0"
+      }
+     },
+     "evidence": "campaign2/strategy/Frob.mode-classical.strategy.evidence.json"
+    },
+    {
+     "mode": "structured",
+     "policy": "qualified",
+     "result": {
+      "kind": "forced",
+      "value": "0"
+     },
+     "status": "verified",
+     "auxiliary": false,
+     "stages": [
+      "shape:complete",
+      "schedule:complete",
+      "eliminate_observations:complete",
+      "evaluate_original_word:complete",
+      "test_residual:complete",
+      "construct_dual:complete",
+      "serialize_candidate:complete",
+      "check_primary:complete"
+     ],
+     "returncode": 0,
+     "check": {
+      "status": "accepted",
+      "result": {
+       "kind": "forced",
+       "value": "0"
+      }
+     },
+     "evidence": "campaign2/strategy/Frob.mode-structured.strategy.evidence.json"
+    },
+    {
+     "mode": "compose",
+     "policy": "qualified",
+     "result": {
+      "kind": "forced",
+      "value": "0"
+     },
+     "status": "verified",
+     "auxiliary": false,
+     "stages": [
+      "shape:complete",
+      "schedule:complete",
+      "eliminate_observations:complete",
+      "evaluate_original_word:complete",
+      "test_residual:complete",
+      "construct_dual:complete",
+      "serialize_candidate:complete",
+      "check_primary:complete"
+     ],
+     "returncode": 0,
+     "check": {
+      "status": "accepted",
+      "result": {
+       "kind": "forced",
+       "value": "0"
+      }
+     },
+     "evidence": "campaign2/strategy/Frob.mode-compose.strategy.evidence.json"
+    },
+    {
+     "mode": "fixed",
+     "policy": "qualified",
+     "result": {
+      "kind": "forced",
+      "value": "0"
+     },
+     "status": "verified",
+     "auxiliary": false,
+     "stages": [
+      "shape:complete",
+      "schedule:complete",
+      "eliminate_observations:complete",
+      "evaluate_original_word:complete",
+      "test_residual:complete",
+      "construct_dual:complete",
+      "serialize_candidate:complete",
+      "check_primary:complete"
+     ],
+     "returncode": 0,
+     "check": {
+      "status": "accepted",
+      "result": {
+       "kind": "forced",
+       "value": "0"
+      }
+     },
+     "evidence": "campaign2/strategy/Frob.mode-fixed.strategy.evidence.json"
+    },
+    {
+     "mode": "auto",
+     "policy": "qualified",
+     "result": {
+      "kind": "forced",
+      "value": "0"
+     },
+     "status": "verified",
+     "auxiliary": false,
+     "stages": [
+      "shape:complete",
+      "schedule:complete",
+      "eliminate_observations:complete",
+      "evaluate_original_word:complete",
+      "test_residual:complete",
+      "construct_dual:complete",
+      "serialize_candidate:complete",
+      "check_primary:complete"
+     ],
+     "returncode": 0,
+     "check": {
+      "status": "accepted",
+      "result": {
+       "kind": "forced",
+       "value": "0"
+      }
+     },
+     "evidence": "campaign2/strategy/Frob.policy-qualified.strategy.evidence.json"
+    },
+    {
+     "mode": "auto",
+     "policy": "research",
+     "result": null,
+     "status": "unsupported",
+     "auxiliary": false,
+     "stages": [
+      "shape:rejected:research policy requires a research goal"
+     ],
+     "returncode": 2,
+     "reason": "research policy requires a research goal",
+     "stderr": ""
+    },
+    {
+     "mode": "auto",
+     "policy": "quotient-auto",
+     "result": {
+      "kind": "forced",
+      "value": "0"
+     },
+     "status": "verified",
+     "auxiliary": false,
+     "stages": [
+      "shape:complete",
+      "schedule:complete",
+      "eliminate_observations:complete",
+      "reserve_direct:complete",
+      "close_output_span:complete",
+      "assemble_intertwining:complete",
+      "fallback_to_direct:complete:quotient retains full dimension",
+      "evaluate_original_word:complete",
+      "test_residual:complete",
+      "construct_dual:complete",
+      "serialize_candidate:complete",
+      "check_primary:complete"
+     ],
+     "returncode": 0,
+     "check": {
+      "status": "accepted",
+      "result": {
+       "kind": "forced",
+       "value": "0"
+      }
+     },
+     "evidence": "campaign2/strategy/Frob.policy-quotient-auto.strategy.evidence.json",
+     "knowledge": "campaign2/strategy/Frob.policy-quotient-auto.knowledge.json"
+    },
+    {
+     "mode": "auto",
+     "policy": "quotient-ordered",
+     "result": {
+      "kind": "forced",
+      "value": "0"
+     },
+     "status": "verified",
+     "auxiliary": false,
+     "stages": [
+      "shape:complete",
+      "schedule:complete",
+      "order_equations:complete",
+      "eliminate_observations:complete",
+      "reserve_direct:complete",
+      "close_output_span:complete",
+      "assemble_intertwining:complete",
+      "fallback_to_direct:complete:quotient retains full dimension",
+      "evaluate_original_word:complete",
+      "test_residual:complete",
+      "construct_dual:complete",
+      "serialize_candidate:complete",
+      "check_primary:complete"
+     ],
+     "returncode": 0,
+     "check": {
+      "status": "accepted",
+      "result": {
+       "kind": "forced",
+       "value": "0"
+      }
+     },
+     "evidence": "campaign2/strategy/Frob.policy-quotient-ordered.strategy.evidence.json"
+    },
+    {
+     "mode": "auto",
+     "policy": "quotient-growth",
+     "result": {
+      "kind": "forced",
+      "value": "0"
+     },
+     "status": "verified",
+     "auxiliary": false,
+     "stages": [
+      "shape:complete",
+      "schedule:complete",
+      "eliminate_observations:complete",
+      "reserve_direct:complete",
+      "close_output_span:complete",
+      "assemble_intertwining:complete",
+      "fallback_to_direct:complete:quotient retains full dimension",
+      "evaluate_original_word:complete",
+      "test_residual:complete",
+      "construct_dual:complete",
+      "serialize_candidate:complete",
+      "check_primary:complete"
+     ],
+     "returncode": 0,
+     "check": {
+      "status": "accepted",
+      "result": {
+       "kind": "forced",
+       "value": "0"
+      }
+     },
+     "evidence": "campaign2/strategy/Frob.policy-quotient-growth.strategy.evidence.json"
+    }
+   ],
+   "knowledge_feedback": [
+    {
+     "mode": "auto",
+     "policy": "quotient-ordered",
+     "result": {
+      "kind": "forced",
+      "value": "0"
+     },
+     "status": "verified",
+     "auxiliary": false,
+     "stages": [
+      "shape:complete",
+      "schedule:complete",
+      "order_equations:complete",
+      "eliminate_observations:complete",
+      "reserve_direct:complete",
+      "review_reuse:rejected:invalid fields",
+      "fallback_to_direct:complete:invalid fields",
+      "evaluate_original_word:complete",
+      "test_residual:complete",
+      "construct_dual:complete",
+      "serialize_candidate:complete",
+      "check_primary:complete"
+     ],
+     "returncode": 0,
+     "check": {
+      "status": "accepted",
+      "result": {
+       "kind": "forced",
+       "value": "0"
+      }
+     },
+     "evidence": "campaign2/strategy/Frob.reuse-quotient-ordered.strategy.evidence.json",
+     "reuse_admitted": false
+    },
+    {
+     "mode": "auto",
+     "policy": "quotient-growth",
+     "result": {
+      "kind": "forced",
+      "value": "0"
+     },
+     "status": "verified",
+     "auxiliary": false,
+     "stages": [
+      "shape:complete",
+      "schedule:complete",
+      "eliminate_observations:complete",
+      "reserve_direct:complete",
+      "review_reuse:rejected:invalid fields",
+      "fallback_to_direct:complete:invalid fields",
+      "evaluate_original_word:complete",
+      "test_residual:complete",
+      "construct_dual:complete",
+      "serialize_candidate:complete",
+      "check_primary:complete"
+     ],
+     "returncode": 0,
+     "check": {
+      "status": "accepted",
+      "result": {
+       "kind": "forced",
+       "value": "0"
+      }
+     },
+     "evidence": "campaign2/strategy/Frob.reuse-quotient-growth.strategy.evidence.json",
+     "reuse_admitted": false
+    },
+    {
+     "mode": "auto",
+     "policy": "quotient-auto",
+     "result": {
+      "kind": "forced",
+      "value": "0"
+     },
+     "status": "verified",
+     "auxiliary": false,
+     "stages": [
+      "shape:complete",
+      "schedule:complete",
+      "eliminate_observations:complete",
+      "reserve_direct:complete",
+      "review_reuse:rejected:invalid fields",
+      "fallback_to_direct:complete:invalid fields",
+      "evaluate_original_word:complete",
+      "test_residual:complete",
+      "construct_dual:complete",
+      "serialize_candidate:complete",
+      "check_primary:complete"
+     ],
+     "returncode": 0,
+     "check": {
+      "status": "accepted",
+      "result": {
+       "kind": "forced",
+       "value": "0"
+      }
+     },
+     "evidence": "campaign2/strategy/Frob.reuse-quotient-auto.strategy.evidence.json",
+     "reuse_admitted": false
+    }
+   ]
+  }
+ },
+ "section6": [
+  {
+   "id": "W0",
+   "identity": "commutator [psi2,[2]^*] = 0 (Q0)",
+   "masks_chronological": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "weights": [
+    "0",
+    "1",
+    "-1",
+    "0"
+   ],
+   "full_basis_zero": true,
+   "per_basis": [
+    {
+     "basis": 0,
+     "value": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "check": "accepted"
+    },
+    {
+     "basis": 1,
+     "value": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "check": "accepted"
+    },
+    {
+     "basis": 2,
+     "value": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "check": "accepted"
+    },
+    {
+     "basis": 3,
+     "value": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "check": "accepted"
+    },
+    {
+     "basis": 4,
+     "value": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "check": "accepted"
+    },
+    {
+     "basis": 5,
+     "value": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "check": "accepted"
+    },
+    {
+     "basis": 6,
+     "value": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "check": "accepted"
+    },
+    {
+     "basis": 7,
+     "value": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "check": "accepted"
+    },
+    {
+     "basis": 8,
+     "value": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "check": "accepted"
+    }
+   ],
+   "bridge": "psi^k commutes with pullbacks (functoriality of Adams operations)",
+   "bridge_status": "STANDARD_INPUT_VERIFIED"
+  },
+  {
+   "id": "W1",
+   "identity": "Sym projector e^2 - e = 0 (Koszul, odd M1)",
+   "masks_chronological": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "weights": [
+    "1",
+    "-1",
+    "0",
+    "0"
+   ],
+   "full_basis_zero": true,
+   "per_basis": [
+    {
+     "basis": 0,
+     "value": [
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "check": "accepted"
+    },
+    {
+     "basis": 1,
+     "value": [
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "check": "accepted"
+    },
+    {
+     "basis": 2,
+     "value": [
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "check": "accepted"
+    },
+    {
+     "basis": 3,
+     "value": [
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "check": "accepted"
+    }
+   ],
+   "bridge": "e_sym = (1+tau)/2 with the Koszul sign rule for odd M1 (Kimura)",
+   "bridge_status": "STANDARD_INPUT_UNVERIFIED"
+  },
+  {
+   "id": "W2",
+   "identity": "orthogonality e_alt e_sym = 0",
+   "masks_chronological": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "weights": [
+    "0",
+    "1",
+    "0",
+    "0"
+   ],
+   "full_basis_zero": true,
+   "per_basis": [
+    {
+     "basis": 0,
+     "value": [
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "check": "accepted"
+    },
+    {
+     "basis": 1,
+     "value": [
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "check": "accepted"
+    },
+    {
+     "basis": 2,
+     "value": [
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "check": "accepted"
+    },
+    {
+     "basis": 3,
+     "value": [
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "check": "accepted"
+    }
+   ],
+   "bridge": "same",
+   "bridge_status": "STANDARD_INPUT_UNVERIFIED"
+  },
+  {
+   "id": "W3",
+   "identity": "orthogonality e_sym e_alt = 0",
+   "masks_chronological": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "weights": [
+    "0",
+    "0",
+    "1",
+    "0"
+   ],
+   "full_basis_zero": true,
+   "per_basis": [
+    {
+     "basis": 0,
+     "value": [
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "check": "accepted"
+    },
+    {
+     "basis": 1,
+     "value": [
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "check": "accepted"
+    },
+    {
+     "basis": 2,
+     "value": [
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "check": "accepted"
+    },
+    {
+     "basis": 3,
+     "value": [
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "check": "accepted"
+    }
+   ],
+   "bridge": "same",
+   "bridge_status": "STANDARD_INPUT_UNVERIFIED"
+  },
+  {
+   "id": "W4",
+   "identity": "e_sym + e_alt = id",
+   "masks_chronological": [
+    [
+     0,
+     1,
+     2
+    ]
+   ],
+   "weights": [
+    "1",
+    "1",
+    "-1"
+   ],
+   "full_basis_zero": true,
+   "per_basis": [
+    {
+     "basis": 0,
+     "value": [
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "check": "accepted"
+    },
+    {
+     "basis": 1,
+     "value": [
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "check": "accepted"
+    },
+    {
+     "basis": 2,
+     "value": [
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "check": "accepted"
+    },
+    {
+     "basis": 3,
+     "value": [
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "check": "accepted"
+    }
+   ],
+   "bridge": "same",
+   "bridge_status": "PROVED"
+  },
+  {
+   "id": "W5",
+   "identity": "CM theta^2 + 3 = 0 (Q(sqrt-3))",
+   "masks_chronological": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "weights": [
+    "1",
+    "0",
+    "0",
+    "3"
+   ],
+   "full_basis_zero": true,
+   "per_basis": [
+    {
+     "basis": 0,
+     "value": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "check": "accepted"
+    },
+    {
+     "basis": 1,
+     "value": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "check": "accepted"
+    },
+    {
+     "basis": 2,
+     "value": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "check": "accepted"
+    },
+    {
+     "basis": 3,
+     "value": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "check": "accepted"
+    },
+    {
+     "basis": 4,
+     "value": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "check": "accepted"
+    },
+    {
+     "basis": 5,
+     "value": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "check": "accepted"
+    },
+    {
+     "basis": 6,
+     "value": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "check": "accepted"
+    },
+    {
+     "basis": 7,
+     "value": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "check": "accepted"
+    }
+   ],
+   "bridge": "theta in End(E) with minimal polynomial T^2+3",
+   "bridge_status": "STANDARD_INPUT_UNVERIFIED"
+  },
+  {
+   "id": "W6",
+   "identity": "pull-push [2]_*[2]^* = 4",
+   "masks_chronological": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "weights": [
+    "1",
+    "0",
+    "0",
+    "-4"
+   ],
+   "full_basis_zero": true,
+   "per_basis": [
+    {
+     "basis": 0,
+     "value": [
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "check": "accepted"
+    },
+    {
+     "basis": 1,
+     "value": [
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "check": "accepted"
+    },
+    {
+     "basis": 2,
+     "value": [
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "check": "accepted"
+    },
+    {
+     "basis": 3,
+     "value": [
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "check": "accepted"
+    }
+   ],
+   "bridge": "[n]_*[n]^* = deg[n] = n^2 (projection formula)",
+   "bridge_status": "STANDARD_INPUT_VERIFIED"
+  },
+  {
+   "id": "W7",
+   "identity": "transfer cor res = 2 on V_K",
+   "masks_chronological": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "weights": [
+    "1",
+    "0",
+    "0",
+    "-2"
+   ],
+   "full_basis_zero": true,
+   "per_basis": [
+    {
+     "basis": 0,
+     "value": [
+      "0",
+      "0",
+      "0"
+     ],
+     "check": "accepted"
+    },
+    {
+     "basis": 1,
+     "value": [
+      "0",
+      "0",
+      "0"
+     ],
+     "check": "accepted"
+    },
+    {
+     "basis": 2,
+     "value": [
+      "0",
+      "0",
+      "0"
+     ],
+     "check": "accepted"
+    }
+   ],
+   "bridge": "cor o res = [L:K]",
+   "bridge_status": "STANDARD_INPUT_VERIFIED"
+  },
+  {
+   "id": "W8",
+   "identity": "transfer res cor = 1 + sigma on V_L",
+   "masks_chronological": [
+    [
+     0,
+     2,
+     3
+    ],
+    [
+     1,
+     4
+    ]
+   ],
+   "weights": [
+    "1",
+    "0",
+    "0",
+    "-1",
+    "0",
+    "-1"
+   ],
+   "full_basis_zero": true,
+   "per_basis": [
+    {
+     "basis": 0,
+     "value": [
+      "0",
+      "0",
+      "0"
+     ],
+     "check": "accepted"
+    },
+    {
+     "basis": 1,
+     "value": [
+      "0",
+      "0",
+      "0"
+     ],
+     "check": "accepted"
+    },
+    {
+     "basis": 2,
+     "value": [
+      "0",
+      "0",
+      "0"
+     ],
+     "check": "accepted"
+    }
+   ],
+   "bridge": "res o cor = sum over Gal(L/K)",
+   "bridge_status": "STANDARD_INPUT_VERIFIED"
+  },
+  {
+   "id": "W9",
+   "identity": "Frobenius P(pi) = pi^2 - 2 pi + 5 = 0",
+   "masks_chronological": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "weights": [
+    "1",
+    "-1",
+    "-1",
+    "5"
+   ],
+   "full_basis_zero": true,
+   "per_basis": [
+    {
+     "basis": 0,
+     "value": [
+      "0",
+      "0"
+     ],
+     "check": "accepted"
+    },
+    {
+     "basis": 1,
+     "value": [
+      "0",
+      "0"
+     ],
+     "check": "accepted"
+    }
+   ],
+   "bridge": "pi satisfies its characteristic polynomial in End(M1(E_v)) (End(M1)=End(E)(x)Q)",
+   "bridge_status": "STANDARD_INPUT_UNVERIFIED"
+  },
+  {
+   "id": "W9-research",
+   "first": {
+    "mode": "auto",
+    "policy": "research",
+    "result": {
+     "kind": "orderedWordSumV1",
+     "value": [
+      "0",
+      "0"
+     ]
+    },
+    "status": "verified",
+    "auxiliary": false,
+    "stages": [
+     "shape:complete",
+     "schedule:complete",
+     "grouped_words:complete",
+     "serialize_candidate:complete",
+     "check_primary:complete"
+    ],
+    "returncode": 0,
+    "check": {
+     "status": "accepted",
+     "result": {
+      "kind": "orderedWordSumV1",
+      "value": [
+       "0",
+       "0"
+      ]
+     }
+    },
+    "evidence": "campaign2/wordsums/W9_research.strategy.evidence.json",
+    "knowledge": "campaign2/wordsums/W9_research.knowledge.json"
+   },
+   "reuse": {
+    "mode": "auto",
+    "policy": "research",
+    "result": {
+     "kind": "orderedWordSumV1",
+     "value": [
+      "0",
+      "0"
+     ]
+    },
+    "status": "verified",
+    "auxiliary": false,
+    "stages": [
+     "shape:complete",
+     "schedule:complete",
+     "research_replay:complete",
+     "serialize_candidate:complete",
+     "check_primary:complete"
+    ],
+    "returncode": 0,
+    "check": {
+     "status": "accepted",
+     "result": {
+      "kind": "orderedWordSumV1",
+      "value": [
+       "0",
+       "0"
+      ]
+     }
+    },
+    "evidence": "campaign2/wordsums/W9_research_reuse.strategy.evidence.json"
+   }
+  }
+ ],
+ "section9": {
+  "fixed_point": {
+   "round": 5,
+   "representation": "+I5-generic-point",
+   "operators": [
+    "psi2",
+    "mul2",
+    "sigma"
+   ],
+   "dimension": 15,
+   "constraint_rank": 12,
+   "ambiguity_dimension": 3,
+   "invariant_quotient_dimension": 2,
+   "alpha_visible": true,
+   "alpha_forced": false,
+   "new_input": "Prop D2: H^0(model,Q(2)) -> H^0(K(E),Q(2)) injective",
+   "verification": "accepted / route accepted",
+   "input_status": "STANDARD_INPUT_UNVERIFIED",
+   "hypothetical": false,
+   "obstruction_SA_applies": true,
+   "problem_sha256": "736df1ba4af3b1e9f429c25505b0c70818eb140249d05816d675fbe09411a2b6",
+   "changed_alpha_status": false
+  },
+  "table": [
+   {
+    "round": 0,
+    "representation": "L0 (S0 model)",
+    "operators": [
+     "psi2",
+     "mul2"
+    ],
+    "dimension": 9,
+    "constraint_rank": 5,
+    "ambiguity_dimension": 4,
+    "invariant_quotient_dimension": 1,
+    "alpha_visible": false,
+    "alpha_forced": false,
+    "new_input": "realization/specialization rows",
+    "verification": "accepted / route accepted",
+    "input_status": "STANDARD_INPUT_UNVERIFIED",
+    "hypothetical": false,
+    "obstruction_SA_applies": true,
+    "problem_sha256": "eec1b1b0cddd782b2713fbeef26252f1f18c0412cdc2dc6b65d20a632030c337"
+   },
+   {
+    "round": 1,
+    "representation": "+I1-borel-pairing",
+    "operators": [
+     "psi2",
+     "mul2"
+    ],
+    "dimension": 9,
+    "constraint_rank": 7,
+    "ambiguity_dimension": 2,
+    "invariant_quotient_dimension": 1,
+    "alpha_visible": false,
+    "alpha_forced": false,
+    "new_input": "Lemma R: <alpha,gamma> in H^1(K,Q(5)) and r_D injective there (S1 rows)",
+    "verification": "accepted / route accepted",
+    "input_status": "PROVED",
+    "hypothetical": false,
+    "obstruction_SA_applies": true,
+    "problem_sha256": "eba143e7e4f12e30327fd7adb3ff862e825a90348cdb25202b7836445db4401e",
+    "changed_alpha_status": false
+   },
+   {
+    "round": 2,
+    "representation": "+I2-galois-descent",
+    "operators": [
+     "psi2",
+     "mul2",
+     "sigma"
+    ],
+    "dimension": 11,
+    "constraint_rank": 8,
+    "ambiguity_dimension": 3,
+    "invariant_quotient_dimension": 2,
+    "alpha_visible": false,
+    "alpha_forced": false,
+    "new_input": "res/cor for a quadratic L/K (conjugate coordinate)",
+    "verification": "accepted / route accepted",
+    "input_status": "STANDARD_INPUT_VERIFIED",
+    "hypothetical": false,
+    "obstruction_SA_applies": true,
+    "problem_sha256": "ecd205d48a6496f4a9031b97f6703dbe418c862af4b7ab91a681fd96b4e29b0f",
+    "changed_alpha_status": false
+   },
+   {
+    "round": 3,
+    "representation": "+I3-kimura-square",
+    "operators": [
+     "psi2",
+     "mul2",
+     "sigma"
+    ],
+    "dimension": 13,
+    "constraint_rank": 10,
+    "ambiguity_dimension": 3,
+    "invariant_quotient_dimension": 2,
+    "alpha_visible": false,
+    "alpha_forced": false,
+    "new_input": "Prop K: alpha(x)alpha = iota(b), b in H^{-2}(K,Q(3)) = 0 (needs I-KUN)",
+    "verification": "accepted / route accepted",
+    "input_status": "STANDARD_INPUT_UNVERIFIED",
+    "hypothetical": false,
+    "obstruction_SA_applies": true,
+    "problem_sha256": "43495efff9ad8b408245460cc82d1b675ebcdbc2bf1f999e530a3bf22524042c",
+    "changed_alpha_status": false
+   },
+   {
+    "round": 4,
+    "representation": "+I4-integral-model",
+    "operators": [
+     "psi2",
+     "mul2",
+     "sigma"
+    ],
+    "dimension": 14,
+    "constraint_rank": 11,
+    "ambiguity_dimension": 3,
+    "invariant_quotient_dimension": 2,
+    "alpha_visible": true,
+    "alpha_forced": false,
+    "new_input": "Prop D1: alpha extends uniquely to the regular model (I-LOC)",
+    "verification": "accepted / route accepted",
+    "input_status": "STANDARD_INPUT_UNVERIFIED",
+    "hypothetical": false,
+    "obstruction_SA_applies": true,
+    "problem_sha256": "c2dcdb8db4348a631d85549ab569b53d2191443a5acff46b97c1ec26ee19c81e",
+    "changed_alpha_status": true
+   },
+   {
+    "round": 5,
+    "representation": "+I5-generic-point",
+    "operators": [
+     "psi2",
+     "mul2",
+     "sigma"
+    ],
+    "dimension": 15,
+    "constraint_rank": 12,
+    "ambiguity_dimension": 3,
+    "invariant_quotient_dimension": 2,
+    "alpha_visible": true,
+    "alpha_forced": false,
+    "new_input": "Prop D2: H^0(model,Q(2)) -> H^0(K(E),Q(2)) injective",
+    "verification": "accepted / route accepted",
+    "input_status": "STANDARD_INPUT_UNVERIFIED",
+    "hypothetical": false,
+    "obstruction_SA_applies": true,
+    "problem_sha256": "736df1ba4af3b1e9f429c25505b0c70818eb140249d05816d675fbe09411a2b6",
+    "changed_alpha_status": false
+   },
+   {
+    "round": 6,
+    "representation": "fixed point +H1-pairing-link [hypothetical]",
+    "operators": [
+     "psi2",
+     "mul2",
+     "sigma"
+    ],
+    "dimension": 15,
+    "constraint_rank": 13,
+    "ambiguity_dimension": 2,
+    "invariant_quotient_dimension": 2,
+    "alpha_visible": true,
+    "alpha_forced": true,
+    "new_input": "<alpha,gamma> = alpha (pairing injective on alpha)",
+    "verification": "accepted / route accepted",
+    "input_status": "CIRCULAR",
+    "hypothetical": true,
+    "obstruction_SA_applies": false,
+    "problem_sha256": "dd993dd64282a5976333922f01b5c6ea60c2ea8e6a933237c663d9f3233a9952"
+   },
+   {
+    "round": 7,
+    "representation": "fixed point +H2-specialization-link [hypothetical]",
+    "operators": [
+     "psi2",
+     "mul2",
+     "sigma"
+    ],
+    "dimension": 15,
+    "constraint_rank": 13,
+    "ambiguity_dimension": 2,
+    "invariant_quotient_dimension": 2,
+    "alpha_visible": true,
+    "alpha_forced": true,
+    "new_input": "sp_v injective on alpha (equivalent to OB-8)",
+    "verification": "accepted / route accepted",
+    "input_status": "OPEN",
+    "hypothetical": true,
+    "obstruction_SA_applies": false,
+    "problem_sha256": "d70dd9c981a3e4a1e0e2005e9453886acbe78bfeecb856f2ea309c4211a027f3"
+   },
+   {
+    "round": 8,
+    "representation": "CONTROL F-Frob control: E/F_5, a_v=2, weight 2",
+    "operators": [
+     "frob"
+    ],
+    "dimension": 2,
+    "constraint_rank": 2,
+    "ambiguity_dimension": 0,
+    "invariant_quotient_dimension": 2,
+    "alpha_visible": true,
+    "alpha_forced": true,
+    "new_input": "Soule 1984 (Frobenius = qf^w); End(M1)=End(E) (x) Q",
+    "verification": "accepted",
+    "input_status": "STANDARD_INPUT_UNVERIFIED",
+    "hypothetical": false,
+    "control": true,
+    "problem_sha256": "03fca926fa55ac6784dc0a8540527cb16f52e8968a4eacefb0448ee039cfb9ad"
+   },
+   {
+    "round": 9,
+    "representation": "CONTROL Q(t) control: localization + homotopy invariance",
+    "operators": [
+     "psi2"
+    ],
+    "dimension": 3,
+    "constraint_rank": 3,
+    "ambiguity_dimension": 0,
+    "invariant_quotient_dimension": 1,
+    "alpha_visible": true,
+    "alpha_forced": true,
+    "new_input": "P0 (localization, A1-invariance); Borel",
+    "verification": "accepted",
+    "input_status": "PROVED",
+    "hypothetical": false,
+    "control": true,
+    "problem_sha256": "9f5cdd6b6b31f1006bd8f4a129156d1a24d9c4cd58f8491434c2af7b1f549994"
+   }
+  ],
+  "candidates": [
+   {
+    "id": "I1-borel-pairing",
+    "status": "PROVED",
+    "description": "Lemma R: <alpha,gamma> in H^1(K,Q(5)) and r_D injective there (S1 rows)",
+    "admitted": true
+   },
+   {
+    "id": "I2-galois-descent",
+    "status": "STANDARD_INPUT_VERIFIED",
+    "description": "res/cor for a quadratic L/K (conjugate coordinate)",
+    "admitted": true
+   },
+   {
+    "id": "I3-kimura-square",
+    "status": "STANDARD_INPUT_UNVERIFIED",
+    "description": "Prop K: alpha(x)alpha = iota(b), b in H^{-2}(K,Q(3)) = 0 (needs I-KUN)",
+    "admitted": true
+   },
+   {
+    "id": "I4-integral-model",
+    "status": "STANDARD_INPUT_UNVERIFIED",
+    "description": "Prop D1: alpha extends uniquely to the regular model (I-LOC)",
+    "admitted": true
+   },
+   {
+    "id": "I5-generic-point",
+    "status": "STANDARD_INPUT_UNVERIFIED",
+    "description": "Prop D2: H^0(model,Q(2)) -> H^0(K(E),Q(2)) injective",
+    "admitted": true
+   },
+   {
+    "id": "H1-pairing-link",
+    "status": "CIRCULAR",
+    "description": "<alpha,gamma> = alpha (pairing injective on alpha)",
+    "admitted": false
+   },
+   {
+    "id": "H2-specialization-link",
+    "status": "OPEN",
+    "description": "sp_v injective on alpha (equivalent to OB-8)",
+    "admitted": false
+   },
+   {
+    "id": "H3-weight-separation",
+    "status": "CIRCULAR",
+    "description": "a correspondence acting on alpha by a scalar off its spectrum (exists only in char p)",
+    "admitted": false
+   }
+  ]
+ },
+ "campaignE_cubical_d2_zero": true
+}

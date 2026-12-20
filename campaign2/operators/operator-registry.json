@@ -1,0 +1,528 @@
+{
+ "schema": "typed-operator-registry-v1",
+ "objects": {
+  "alpha": {
+   "key": "alpha",
+   "base": "K",
+   "motive": "M1(E)",
+   "degree": "p<=0",
+   "weight": "q>=2",
+   "summand": "Hom(M1(E),Q(q)[p])",
+   "coefficients": "Q",
+   "interpretation": "BS-range h1-summand of H^p(E,Q(q)); OB-1 for q=2,p=0",
+   "provenance": "Theorem H (P2), I-DEC",
+   "model_dimension": null
+  },
+  "alpha_L": {
+   "key": "alpha_L",
+   "base": "L (finite ext of K)",
+   "motive": "M1(E_L)",
+   "degree": "p<=0",
+   "weight": "q>=2",
+   "summand": "Hom(M1(E_L),Q(q)[p])",
+   "coefficients": "Q",
+   "interpretation": "base change of alpha",
+   "provenance": "functoriality",
+   "model_dimension": null
+  },
+  "alpha_E2": {
+   "key": "alpha_E2",
+   "base": "K",
+   "motive": "M1(E')",
+   "degree": "p<=0",
+   "weight": "q>=2",
+   "summand": "Hom(M1(E'),Q(q)[p])",
+   "coefficients": "Q",
+   "interpretation": "same group for an isogenous / correspondent curve E'",
+   "provenance": "",
+   "model_dimension": null
+  },
+  "tensor2": {
+   "key": "tensor2",
+   "base": "K",
+   "motive": "M1(E)^{(x)2}",
+   "degree": "2p",
+   "weight": "2q",
+   "summand": "Hom(M1(E)^{(x)2},Q(2q)[2p])",
+   "coefficients": "Q",
+   "interpretation": "receives alpha (x) alpha",
+   "provenance": "",
+   "model_dimension": null
+  },
+  "sym2": {
+   "key": "sym2",
+   "base": "K",
+   "motive": "Sym2 M1(E) = Q(1)[2]",
+   "degree": "2p-2",
+   "weight": "2q-1",
+   "summand": "H^{2p-2}(K,Q(2q-1))",
+   "coefficients": "Q",
+   "interpretation": "Kunnemann/Kimura: Sym2 M1(E) ~ Q(1)[2]; group vanishes by BS for K (Borel if K number field)",
+   "provenance": "I-KUN (unverified), I-BOREL",
+   "model_dimension": null
+  },
+  "alt2": {
+   "key": "alt2",
+   "base": "K",
+   "motive": "Lambda2 M1(E)",
+   "degree": "2p",
+   "weight": "2q",
+   "summand": "Hom(Lambda2 M1(E),Q(2q)[2p])",
+   "coefficients": "Q",
+   "interpretation": "no vanishing known",
+   "provenance": "",
+   "model_dimension": null
+  },
+  "HK": {
+   "key": "HK",
+   "base": "K",
+   "motive": "Q",
+   "degree": "p'",
+   "weight": "q'",
+   "summand": "H^{p'}(K,Q(q'))",
+   "coefficients": "Q",
+   "interpretation": "motivic cohomology of the base; BS known for number fields (Borel)",
+   "provenance": "",
+   "model_dimension": null
+  },
+  "pair": {
+   "key": "pair",
+   "base": "K",
+   "motive": "Q",
+   "degree": "1",
+   "weight": "5",
+   "summand": "H^1(K,Q(5))",
+   "coefficients": "Q",
+   "interpretation": "target of <alpha,gamma> (Lemma R)",
+   "provenance": "",
+   "model_dimension": null
+  },
+  "realD": {
+   "key": "realD",
+   "base": "K tensor R",
+   "motive": "-",
+   "degree": "p",
+   "weight": "q",
+   "summand": "Deligne cohomology of E_R (h1-part)",
+   "coefficients": "Q",
+   "interpretation": "vanishes in BS range",
+   "provenance": "",
+   "model_dimension": null
+  },
+  "realL": {
+   "key": "realL",
+   "base": "K",
+   "motive": "-",
+   "degree": "p",
+   "weight": "q",
+   "summand": "continuous l-adic cohomology (h1-part)",
+   "coefficients": "Q",
+   "interpretation": "vanishes in BS range",
+   "provenance": "",
+   "model_dimension": null
+  },
+  "fibre": {
+   "key": "fibre",
+   "base": "k(v) finite",
+   "motive": "M1(E_v)",
+   "degree": "p",
+   "weight": "q",
+   "summand": "Hom(M1(E_v),Q(q)[p])",
+   "coefficients": "Q",
+   "interpretation": "0 by Quillen/Harder/Soule for curves over finite fields",
+   "provenance": "",
+   "model_dimension": null
+  },
+  "model": {
+   "key": "model",
+   "base": "O_K[1/N]",
+   "motive": "M1(model)",
+   "degree": "p",
+   "weight": "q",
+   "summand": "h1-part of H^p(E_model,Q(q))",
+   "coefficients": "Q",
+   "interpretation": "regular proper model; localization iso to alpha (Campaign D)",
+   "provenance": "",
+   "model_dimension": null
+  },
+  "fnfield": {
+   "key": "fnfield",
+   "base": "K(E)",
+   "motive": "Q",
+   "degree": "p",
+   "weight": "q",
+   "summand": "H^p(K(E),Q(q))",
+   "coefficients": "Q",
+   "interpretation": "function field group",
+   "provenance": "",
+   "model_dimension": null
+  }
+ },
+ "operators": {
+  "mul_n_pull": {
+   "key": "mul_n_pull",
+   "family": "A",
+   "source": "alpha",
+   "target": "alpha",
+   "action": [
+    "scalar_family",
+    "n",
+    "[n]^* acts on Hom(M1,-) by n"
+   ],
+   "status": "STANDARD_INPUT_UNVERIFIED",
+   "justification": "[n]_* = n on M1(E) (Kunnemann/Deninger-Murre); alpha o [n]_* = n alpha",
+   "citations": [
+    "I-KUN"
+   ]
+  },
+  "mul_n_push": {
+   "key": "mul_n_push",
+   "family": "A",
+   "source": "alpha",
+   "target": "alpha",
+   "action": [
+    "scalar_family",
+    "n",
+    "[n]_* acts on alpha by n"
+   ],
+   "status": "STANDARD_INPUT_UNVERIFIED",
+   "justification": "on the h1-summand [n]^*[n]_* = deg[n] = n^2 and [n]^* = n, so [n]_* = n",
+   "citations": [
+    "I-KUN"
+   ]
+  },
+  "psi_k": {
+   "key": "psi_k",
+   "family": "B",
+   "source": "alpha",
+   "target": "alpha",
+   "action": [
+    "scalar_family",
+    "k^q",
+    "psi^k = k^q on weight q"
+   ],
+   "status": "STANDARD_INPUT_VERIFIED",
+   "justification": "Soule/Beilinson: H^p(X,Q(q)) = K^{(q)} eigenspace of psi^k with eigenvalue k^q",
+   "citations": [
+    "Kahn Handbook II.4 (definition of weight-q eigenspace)"
+   ]
+  },
+  "pi1": {
+   "key": "pi1",
+   "family": "C",
+   "source": "alpha",
+   "target": "alpha",
+   "action": [
+    "scalar",
+    "1"
+   ],
+   "status": "STANDARD_INPUT_UNVERIFIED",
+   "justification": "pi^1 is the identity on the h1-summand by definition of alpha",
+   "citations": [
+    "I-DEC"
+   ]
+  },
+  "pi0": {
+   "key": "pi0",
+   "family": "C",
+   "source": "alpha",
+   "target": "alpha",
+   "action": [
+    "scalar",
+    "0"
+   ],
+   "status": "STANDARD_INPUT_UNVERIFIED",
+   "justification": "orthogonality",
+   "citations": [
+    "I-DEC"
+   ]
+  },
+  "pi2": {
+   "key": "pi2",
+   "family": "C",
+   "source": "alpha",
+   "target": "alpha",
+   "action": [
+    "scalar",
+    "0"
+   ],
+   "status": "STANDARD_INPUT_UNVERIFIED",
+   "justification": "orthogonality",
+   "citations": [
+    "I-DEC"
+   ]
+  },
+  "diag_pull": {
+   "key": "diag_pull",
+   "family": "D",
+   "source": "tensor2",
+   "target": "alpha",
+   "action": [
+    "unknown",
+    "Delta^* lands in H^{2p}(E,Q(2q)); its h1-part is not a scalar of alpha"
+   ],
+   "status": "OPEN",
+   "justification": "cup product alpha cup alpha; h1-component has no known formula",
+   "citations": []
+  },
+  "swap": {
+   "key": "swap",
+   "family": "D",
+   "source": "tensor2",
+   "target": "tensor2",
+   "action": [
+    "scalar_on_alpha_tensor_alpha",
+    "(-1)^p"
+   ],
+   "status": "PROVED",
+   "justification": "tau o (alpha x alpha) = (-1)^p (alpha x alpha) from the Koszul sign of Q(q)[p] (P6, Prop K)",
+   "citations": []
+  },
+  "sym_proj": {
+   "key": "sym_proj",
+   "family": "D",
+   "source": "tensor2",
+   "target": "sym2",
+   "action": [
+    "factor",
+    "alpha x alpha factors through Sym2 when p even"
+   ],
+   "status": "CONDITIONAL",
+   "justification": "depends on I-KUN (Sym2 M1(E) = Q(1)[2])",
+   "citations": [
+    "I-KUN"
+   ]
+  },
+  "addition": {
+   "key": "addition",
+   "family": "D",
+   "source": "alpha",
+   "target": "alpha",
+   "action": [
+    "unknown",
+    "m^* on h1 is diagonal pullback: m^*|h1 = p1^* + p2^*; it leaves the h1(E)-summand of E only via E x E"
+   ],
+   "status": "STANDARD_INPUT_UNVERIFIED",
+   "justification": "m_* on M1 is the sum map; no new constraint on alpha",
+   "citations": []
+  },
+  "isog_phi": {
+   "key": "isog_phi",
+   "family": "E",
+   "source": "alpha_E2",
+   "target": "alpha",
+   "action": [
+    "unknown",
+    "alpha' o phi_*; entries depend on the unknown group of E'"
+   ],
+   "status": "STANDARD_INPUT_UNVERIFIED",
+   "justification": "phi^t phi = deg phi; induces Hom(M1(E),.) ~ Hom(M1(E'),.) rationally",
+   "citations": []
+  },
+  "res": {
+   "key": "res",
+   "family": "F",
+   "source": "alpha",
+   "target": "alpha_L",
+   "action": [
+    "matrix_model",
+    "Galois orbit model"
+   ],
+   "status": "STANDARD_INPUT_VERIFIED",
+   "justification": "cor o res = [L:K]; res o cor = sum of conjugates",
+   "citations": [
+    "Kahn Handbook II.4 (transfers)"
+   ]
+  },
+  "cor": {
+   "key": "cor",
+   "family": "F",
+   "source": "alpha_L",
+   "target": "alpha",
+   "action": [
+    "matrix_model",
+    "Galois orbit model"
+   ],
+   "status": "STANDARD_INPUT_VERIFIED",
+   "justification": "as above",
+   "citations": []
+  },
+  "loc_restrict": {
+   "key": "loc_restrict",
+   "family": "G",
+   "source": "model",
+   "target": "alpha",
+   "action": [
+    "iso",
+    "kernel/cokernel in weight q-1 h1-groups of fibres of degree p-1 <= -1"
+   ],
+   "status": "STANDARD_INPUT_UNVERIFIED",
+   "justification": "Levine localization over Dedekind base (P7, Prop D1)",
+   "citations": [
+    "I-LOC"
+   ]
+  },
+  "sp_v": {
+   "key": "sp_v",
+   "family": "G",
+   "source": "model",
+   "target": "fibre",
+   "action": [
+    "unknown",
+    "restriction to a fibre; target group is 0, so this is the zero map"
+   ],
+   "status": "STANDARD_INPUT_UNVERIFIED",
+   "justification": "target vanishes (Quillen/Harder; Soule)",
+   "citations": []
+  },
+  "gen_point": {
+   "key": "gen_point",
+   "family": "G",
+   "source": "model",
+   "target": "fnfield",
+   "action": [
+    "injective_unverified",
+    "localization"
+   ],
+   "status": "STANDARD_INPUT_UNVERIFIED",
+   "justification": "restriction to the generic point; injective by localization (I-LOC)",
+   "citations": []
+  },
+  "cup_gamma": {
+   "key": "cup_gamma",
+   "family": "H",
+   "source": "alpha",
+   "target": "pair",
+   "action": [
+    "zero_on_BS_range",
+    "Lemma R"
+   ],
+   "status": "PROVED",
+   "justification": "Lemma R (P5): the pairing kills BS-range classes over number fields given Borel injectivity",
+   "citations": []
+  },
+  "corr_tensor": {
+   "key": "corr_tensor",
+   "family": "I",
+   "source": "tensor2",
+   "target": "tensor2",
+   "action": [
+    "unknown",
+    "End(M1^{(x)2}) = End(E x E) part; acts through Sym2/Lambda2 decomposition"
+   ],
+   "status": "STANDARD_INPUT_UNVERIFIED",
+   "justification": "End(M1(E)) = End(E) (x) Q",
+   "citations": [
+    "I-END"
+   ]
+  },
+  "dual_eval": {
+   "key": "dual_eval",
+   "family": "J",
+   "source": "alpha",
+   "target": "HK",
+   "action": [
+    "unknown",
+    "M1(E)^vee = M1(E)(-1)[-2]; evaluation sends alpha to Hom(Q, M1(E)(q-1)[p-2]) = same group re-indexed"
+   ],
+   "status": "STANDARD_INPUT_UNVERIFIED",
+   "justification": "duality is an isomorphism of Hom-groups, not a map to a known group",
+   "citations": []
+  },
+  "cm_theta": {
+   "key": "cm_theta",
+   "family": "K",
+   "source": "alpha",
+   "target": "alpha",
+   "action": [
+    "matrix_model",
+    "F-module of rank 1 if alpha != 0: theta^2 = -d"
+   ],
+   "status": "STANDARD_INPUT_UNVERIFIED",
+   "justification": "End(M1(E)) = End(E) (x) Q = imaginary quadratic F for CM",
+   "citations": [
+    "I-END"
+   ]
+  }
+ },
+ "notes": [
+  "No motivic group is assigned a finite dimension; model_dimension=None throughout.",
+  "Matrices appear only in declared finite *models*; their entries come from scalar facts listed here.",
+  "Operators with action 'unknown' are never exported to the engine."
+ ],
+ "two_letter_words": {
+  "well_typed": 141,
+  "rejected": 259,
+  "examples_rejected": [
+   [
+    "mul_n_pull",
+    "swap",
+    "ill-typed: mul_n_pull expects alpha, got tensor2"
+   ],
+   [
+    "mul_n_pull",
+    "sym_proj",
+    "ill-typed: mul_n_pull expects alpha, got sym2"
+   ],
+   [
+    "mul_n_pull",
+    "res",
+    "ill-typed: mul_n_pull expects alpha, got alpha_L"
+   ],
+   [
+    "mul_n_pull",
+    "sp_v",
+    "ill-typed: mul_n_pull expects alpha, got fibre"
+   ],
+   [
+    "mul_n_pull",
+    "gen_point",
+    "ill-typed: mul_n_pull expects alpha, got fnfield"
+   ],
+   [
+    "mul_n_pull",
+    "cup_gamma",
+    "ill-typed: mul_n_pull expects alpha, got pair"
+   ],
+   [
+    "mul_n_pull",
+    "corr_tensor",
+    "ill-typed: mul_n_pull expects alpha, got tensor2"
+   ],
+   [
+    "mul_n_pull",
+    "dual_eval",
+    "ill-typed: mul_n_pull expects alpha, got HK"
+   ],
+   [
+    "mul_n_push",
+    "swap",
+    "ill-typed: mul_n_push expects alpha, got tensor2"
+   ],
+   [
+    "mul_n_push",
+    "sym_proj",
+    "ill-typed: mul_n_push expects alpha, got sym2"
+   ]
+  ]
+ },
+ "matrix_export_refusals": [
+  "refuse to invent matrix entries for mul_n_pull: action scalar_family",
+  "refuse to invent matrix entries for mul_n_push: action scalar_family",
+  "refuse to invent matrix entries for psi_k: action scalar_family",
+  "refuse to invent matrix entries for diag_pull: action unknown",
+  "refuse to invent matrix entries for swap: action scalar_on_alpha_tensor_alpha",
+  "refuse to invent matrix entries for sym_proj: action factor",
+  "refuse to invent matrix entries for addition: action unknown",
+  "refuse to invent matrix entries for isog_phi: action unknown",
+  "refuse to invent matrix entries for res: action matrix_model",
+  "refuse to invent matrix entries for cor: action matrix_model",
+  "refuse to invent matrix entries for loc_restrict: action iso",
+  "refuse to invent matrix entries for sp_v: action unknown",
+  "refuse to invent matrix entries for gen_point: action injective_unverified",
+  "refuse to invent matrix entries for cup_gamma: action zero_on_BS_range",
+  "refuse to invent matrix entries for corr_tensor: action unknown",
+  "refuse to invent matrix entries for dual_eval: action unknown",
+  "refuse to invent matrix entries for cm_theta: action matrix_model"
+ ]
+}

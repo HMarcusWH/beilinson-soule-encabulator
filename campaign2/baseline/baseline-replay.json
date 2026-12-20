@@ -1,0 +1,1204 @@
+{
+ "S0": {
+  "layer": "S0",
+  "direct": {
+   "problem": "campaign2/baseline/S0.problem.json",
+   "route": "direct",
+   "evidence": "campaign2/baseline/S0.direct.evidence.json",
+   "certificate": {
+    "direction": [
+     "1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "kind": "ambiguous",
+    "point": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ]
+   },
+   "problem_sha256": "eec1b1b0cddd782b2713fbeef26252f1f18c0412cdc2dc6b65d20a632030c337",
+   "verify": {
+    "status": "accepted",
+    "kind": "ambiguous",
+    "problem_sha256": "eec1b1b0cddd782b2713fbeef26252f1f18c0412cdc2dc6b65d20a632030c337"
+   },
+   "reuse_review": []
+  },
+  "quotient_route": {
+   "problem": "campaign2/baseline/S0.problem.json",
+   "route": "quotient",
+   "evidence": "campaign2/baseline/S0.quotient.evidence.json",
+   "certificate": {
+    "direction": [
+     "1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "kind": "ambiguous",
+    "point": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ]
+   },
+   "problem_sha256": "eec1b1b0cddd782b2713fbeef26252f1f18c0412cdc2dc6b65d20a632030c337",
+   "verify": {
+    "status": "accepted",
+    "kind": "ambiguous",
+    "problem_sha256": "eec1b1b0cddd782b2713fbeef26252f1f18c0412cdc2dc6b65d20a632030c337"
+   },
+   "reuse_review": [],
+   "route_evidence": "campaign2/baseline/S0.quotient.route_evidence.json",
+   "route_evidence_verify": {
+    "status": "accepted",
+    "kind": "quotient"
+   },
+   "quotient_dimension": 1
+  },
+  "original_sha256": "eec1b1b0cddd782b2713fbeef26252f1f18c0412cdc2dc6b65d20a632030c337",
+  "sha_match": true,
+  "strategy": {
+   "mode": "auto",
+   "policy": "quotient-auto",
+   "result": {
+    "kind": "ambiguous"
+   },
+   "status": "verified",
+   "auxiliary": false,
+   "stages": [
+    "shape:complete",
+    "schedule:complete",
+    "eliminate_observations:complete",
+    "evaluate_original_word:complete",
+    "test_residual:complete",
+    "serialize_candidate:complete",
+    "check_primary:complete"
+   ],
+   "returncode": 0,
+   "check": {
+    "status": "accepted",
+    "result": {
+     "kind": "ambiguous"
+    }
+   },
+   "evidence": "campaign2/baseline/S0.strategy.evidence.json",
+   "knowledge": "campaign2/baseline/S0.knowledge.json"
+  },
+  "diagnostics": {
+   "dimension": 9,
+   "constraint_rank": 5,
+   "nullspace_basis": [
+    [
+     "1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0",
+     "0"
+    ],
+    [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0"
+    ],
+    [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1"
+    ]
+   ],
+   "ambiguity_dimension": 4,
+   "word_functional": [
+    "8",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "word_functional_on_ambiguity_basis": [
+    "8",
+    "0",
+    "0",
+    "0"
+   ],
+   "word_forced": false,
+   "common_invariant_row_closure_dim": 1,
+   "common_invariant_row_closure": [
+    [
+     "1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ]
+   ],
+   "dim_closure_cap_rowspan": 0,
+   "invisible_invariant_subspace": [
+    [
+     "1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0",
+     "0"
+    ],
+    [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0"
+    ],
+    [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1"
+    ]
+   ],
+   "target_on_invisible_invariant": [
+    "1",
+    "0",
+    "0",
+    "0"
+   ],
+   "operators_preserving_ambiguity_space": [
+    true,
+    true
+   ],
+   "alpha_in_ambiguity_space": true,
+   "alpha_common_invariant_line": true,
+   "alpha_eigenvalues": [
+    "4",
+    "2"
+   ],
+   "scalar_action_on_alpha": true,
+   "obstruction_theorem_applies": true
+  },
+  "obstruction": {
+   "U": [
+    [
+     "1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0",
+     "0"
+    ],
+    [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0"
+    ],
+    [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1"
+    ]
+   ],
+   "applies": true
+  }
+ },
+ "S1a": {
+  "layer": "S1a",
+  "direct": {
+   "problem": "campaign2/baseline/S1a.problem.json",
+   "route": "direct",
+   "evidence": "campaign2/baseline/S1a.direct.evidence.json",
+   "certificate": {
+    "kind": "forced",
+    "lambda": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "64",
+     "-64"
+    ],
+    "point": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "value": "0"
+   },
+   "problem_sha256": "072d70595771a965490b2554032ba9ce8b04c561760db3df07a1c32e3f9599e9",
+   "verify": {
+    "status": "accepted",
+    "kind": "forced",
+    "problem_sha256": "072d70595771a965490b2554032ba9ce8b04c561760db3df07a1c32e3f9599e9"
+   },
+   "reuse_review": []
+  },
+  "quotient_route": {
+   "problem": "campaign2/baseline/S1a.problem.json",
+   "route": "quotient",
+   "evidence": "campaign2/baseline/S1a.quotient.evidence.json",
+   "certificate": {
+    "kind": "forced",
+    "lambda": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "64",
+     "-64"
+    ],
+    "point": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "value": "0"
+   },
+   "problem_sha256": "072d70595771a965490b2554032ba9ce8b04c561760db3df07a1c32e3f9599e9",
+   "verify": {
+    "status": "accepted",
+    "kind": "forced",
+    "problem_sha256": "072d70595771a965490b2554032ba9ce8b04c561760db3df07a1c32e3f9599e9"
+   },
+   "reuse_review": [],
+   "route_evidence": "campaign2/baseline/S1a.quotient.route_evidence.json",
+   "route_evidence_verify": {
+    "status": "accepted",
+    "kind": "quotient"
+   },
+   "quotient_dimension": 1
+  },
+  "original_sha256": "072d70595771a965490b2554032ba9ce8b04c561760db3df07a1c32e3f9599e9",
+  "sha_match": true,
+  "strategy": {
+   "mode": "auto",
+   "policy": "quotient-auto",
+   "result": {
+    "kind": "forced",
+    "value": "0"
+   },
+   "status": "verified",
+   "auxiliary": false,
+   "stages": [
+    "shape:complete",
+    "schedule:complete",
+    "eliminate_observations:complete",
+    "evaluate_original_word:complete",
+    "test_residual:complete",
+    "construct_dual:complete",
+    "serialize_candidate:complete",
+    "check_primary:complete"
+   ],
+   "returncode": 0,
+   "check": {
+    "status": "accepted",
+    "result": {
+     "kind": "forced",
+     "value": "0"
+    }
+   },
+   "evidence": "campaign2/baseline/S1a.strategy.evidence.json",
+   "knowledge": "campaign2/baseline/S1a.knowledge.json"
+  },
+  "diagnostics": {
+   "dimension": 9,
+   "constraint_rank": 7,
+   "nullspace_basis": [
+    [
+     "1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0",
+     "0"
+    ]
+   ],
+   "ambiguity_dimension": 2,
+   "word_functional": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "64",
+    "0"
+   ],
+   "word_functional_on_ambiguity_basis": [
+    "0",
+    "0"
+   ],
+   "word_forced": true,
+   "common_invariant_row_closure_dim": 1,
+   "common_invariant_row_closure": [
+    [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0"
+    ]
+   ],
+   "dim_closure_cap_rowspan": 1,
+   "invisible_invariant_subspace": [
+    [
+     "1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0",
+     "0"
+    ]
+   ],
+   "target_on_invisible_invariant": [
+    "0",
+    "0"
+   ],
+   "operators_preserving_ambiguity_space": [
+    true,
+    true
+   ],
+   "alpha_in_ambiguity_space": true,
+   "alpha_common_invariant_line": true,
+   "alpha_eigenvalues": [
+    "4",
+    "2"
+   ],
+   "scalar_action_on_alpha": true,
+   "obstruction_theorem_applies": false
+  },
+  "obstruction": {
+   "U": [
+    [
+     "1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0",
+     "0"
+    ]
+   ],
+   "applies": false
+  }
+ },
+ "S1b": {
+  "layer": "S1b",
+  "direct": {
+   "problem": "campaign2/baseline/S1b.problem.json",
+   "route": "direct",
+   "evidence": "campaign2/baseline/S1b.direct.evidence.json",
+   "certificate": {
+    "direction": [
+     "1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "kind": "ambiguous",
+    "point": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ]
+   },
+   "problem_sha256": "eba143e7e4f12e30327fd7adb3ff862e825a90348cdb25202b7836445db4401e",
+   "verify": {
+    "status": "accepted",
+    "kind": "ambiguous",
+    "problem_sha256": "eba143e7e4f12e30327fd7adb3ff862e825a90348cdb25202b7836445db4401e"
+   },
+   "reuse_review": []
+  },
+  "quotient_route": {
+   "problem": "campaign2/baseline/S1b.problem.json",
+   "route": "quotient",
+   "evidence": "campaign2/baseline/S1b.quotient.evidence.json",
+   "certificate": {
+    "direction": [
+     "1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "kind": "ambiguous",
+    "point": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ]
+   },
+   "problem_sha256": "eba143e7e4f12e30327fd7adb3ff862e825a90348cdb25202b7836445db4401e",
+   "verify": {
+    "status": "accepted",
+    "kind": "ambiguous",
+    "problem_sha256": "eba143e7e4f12e30327fd7adb3ff862e825a90348cdb25202b7836445db4401e"
+   },
+   "reuse_review": [],
+   "route_evidence": "campaign2/baseline/S1b.quotient.route_evidence.json",
+   "route_evidence_verify": {
+    "status": "accepted",
+    "kind": "quotient"
+   },
+   "quotient_dimension": 1
+  },
+  "original_sha256": "eba143e7e4f12e30327fd7adb3ff862e825a90348cdb25202b7836445db4401e",
+  "sha_match": true,
+  "strategy": {
+   "mode": "auto",
+   "policy": "quotient-auto",
+   "result": {
+    "kind": "ambiguous"
+   },
+   "status": "verified",
+   "auxiliary": false,
+   "stages": [
+    "shape:complete",
+    "schedule:complete",
+    "eliminate_observations:complete",
+    "evaluate_original_word:complete",
+    "test_residual:complete",
+    "serialize_candidate:complete",
+    "check_primary:complete"
+   ],
+   "returncode": 0,
+   "check": {
+    "status": "accepted",
+    "result": {
+     "kind": "ambiguous"
+    }
+   },
+   "evidence": "campaign2/baseline/S1b.strategy.evidence.json",
+   "knowledge": "campaign2/baseline/S1b.knowledge.json"
+  },
+  "diagnostics": {
+   "dimension": 9,
+   "constraint_rank": 7,
+   "nullspace_basis": [
+    [
+     "1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0",
+     "0"
+    ]
+   ],
+   "ambiguity_dimension": 2,
+   "word_functional": [
+    "8",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "word_functional_on_ambiguity_basis": [
+    "8",
+    "0"
+   ],
+   "word_forced": false,
+   "common_invariant_row_closure_dim": 1,
+   "common_invariant_row_closure": [
+    [
+     "1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ]
+   ],
+   "dim_closure_cap_rowspan": 0,
+   "invisible_invariant_subspace": [
+    [
+     "1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0",
+     "0"
+    ]
+   ],
+   "target_on_invisible_invariant": [
+    "1",
+    "0"
+   ],
+   "operators_preserving_ambiguity_space": [
+    true,
+    true
+   ],
+   "alpha_in_ambiguity_space": true,
+   "alpha_common_invariant_line": true,
+   "alpha_eigenvalues": [
+    "4",
+    "2"
+   ],
+   "scalar_action_on_alpha": true,
+   "obstruction_theorem_applies": true
+  },
+  "obstruction": {
+   "U": [
+    [
+     "1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0",
+     "0"
+    ]
+   ],
+   "applies": true
+  }
+ },
+ "S2a": {
+  "layer": "S2a",
+  "direct": {
+   "problem": "campaign2/baseline/S2a.problem.json",
+   "route": "direct",
+   "evidence": "campaign2/baseline/S2a.direct.evidence.json",
+   "certificate": {
+    "kind": "forced",
+    "lambda": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "8",
+     "-8",
+     "-8"
+    ],
+    "point": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "value": "0"
+   },
+   "problem_sha256": "cc305016a4ded5ff7cd342829d41e918799fdf1c125aebb723a541badf8179db",
+   "verify": {
+    "status": "accepted",
+    "kind": "forced",
+    "problem_sha256": "cc305016a4ded5ff7cd342829d41e918799fdf1c125aebb723a541badf8179db"
+   },
+   "reuse_review": []
+  },
+  "quotient_route": {
+   "problem": "campaign2/baseline/S2a.problem.json",
+   "route": "quotient",
+   "evidence": "campaign2/baseline/S2a.quotient.evidence.json",
+   "certificate": {
+    "kind": "forced",
+    "lambda": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "8",
+     "-8",
+     "-8"
+    ],
+    "point": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "value": "0"
+   },
+   "problem_sha256": "cc305016a4ded5ff7cd342829d41e918799fdf1c125aebb723a541badf8179db",
+   "verify": {
+    "status": "accepted",
+    "kind": "forced",
+    "problem_sha256": "cc305016a4ded5ff7cd342829d41e918799fdf1c125aebb723a541badf8179db"
+   },
+   "reuse_review": [],
+   "route_evidence": "campaign2/baseline/S2a.quotient.route_evidence.json",
+   "route_evidence_verify": {
+    "status": "accepted",
+    "kind": "quotient"
+   },
+   "quotient_dimension": 1
+  },
+  "original_sha256": "cc305016a4ded5ff7cd342829d41e918799fdf1c125aebb723a541badf8179db",
+  "sha_match": true,
+  "strategy": {
+   "mode": "auto",
+   "policy": "quotient-auto",
+   "result": {
+    "kind": "forced",
+    "value": "0"
+   },
+   "status": "verified",
+   "auxiliary": false,
+   "stages": [
+    "shape:complete",
+    "schedule:complete",
+    "eliminate_observations:complete",
+    "evaluate_original_word:complete",
+    "test_residual:complete",
+    "construct_dual:complete",
+    "serialize_candidate:complete",
+    "check_primary:complete"
+   ],
+   "returncode": 0,
+   "check": {
+    "status": "accepted",
+    "result": {
+     "kind": "forced",
+     "value": "0"
+    }
+   },
+   "evidence": "campaign2/baseline/S2a.strategy.evidence.json",
+   "knowledge": "campaign2/baseline/S2a.knowledge.json"
+  },
+  "diagnostics": {
+   "dimension": 9,
+   "constraint_rank": 8,
+   "nullspace_basis": [
+    [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0",
+     "0"
+    ]
+   ],
+   "ambiguity_dimension": 1,
+   "word_functional": [
+    "8",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "word_functional_on_ambiguity_basis": [
+    "0"
+   ],
+   "word_forced": true,
+   "common_invariant_row_closure_dim": 1,
+   "common_invariant_row_closure": [
+    [
+     "1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ]
+   ],
+   "dim_closure_cap_rowspan": 1,
+   "invisible_invariant_subspace": [
+    [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0",
+     "0"
+    ]
+   ],
+   "target_on_invisible_invariant": [
+    "0"
+   ],
+   "operators_preserving_ambiguity_space": [
+    true,
+    true
+   ],
+   "alpha_in_ambiguity_space": false,
+   "alpha_common_invariant_line": true,
+   "alpha_eigenvalues": [
+    "4",
+    "2"
+   ],
+   "scalar_action_on_alpha": true,
+   "obstruction_theorem_applies": false
+  },
+  "obstruction": {
+   "U": [
+    [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0",
+     "0"
+    ]
+   ],
+   "applies": false
+  }
+ },
+ "S2b": {
+  "layer": "S2b",
+  "direct": {
+   "problem": "campaign2/baseline/S2b.problem.json",
+   "route": "direct",
+   "evidence": "campaign2/baseline/S2b.direct.evidence.json",
+   "certificate": {
+    "kind": "forced",
+    "lambda": [
+     "0",
+     "0",
+     "8",
+     "0",
+     "0",
+     "0",
+     "0",
+     "-8"
+    ],
+    "point": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "value": "0"
+   },
+   "problem_sha256": "be6b04dd632924823adcceaaaab5cb2edc75ebbe82856c2d72a2af8f26d49e42",
+   "verify": {
+    "status": "accepted",
+    "kind": "forced",
+    "problem_sha256": "be6b04dd632924823adcceaaaab5cb2edc75ebbe82856c2d72a2af8f26d49e42"
+   },
+   "reuse_review": []
+  },
+  "quotient_route": {
+   "problem": "campaign2/baseline/S2b.problem.json",
+   "route": "quotient",
+   "evidence": "campaign2/baseline/S2b.quotient.evidence.json",
+   "certificate": {
+    "kind": "forced",
+    "lambda": [
+     "0",
+     "0",
+     "8",
+     "0",
+     "0",
+     "0",
+     "0",
+     "-8"
+    ],
+    "point": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "value": "0"
+   },
+   "problem_sha256": "be6b04dd632924823adcceaaaab5cb2edc75ebbe82856c2d72a2af8f26d49e42",
+   "verify": {
+    "status": "accepted",
+    "kind": "forced",
+    "problem_sha256": "be6b04dd632924823adcceaaaab5cb2edc75ebbe82856c2d72a2af8f26d49e42"
+   },
+   "reuse_review": [],
+   "route_evidence": "campaign2/baseline/S2b.quotient.route_evidence.json",
+   "route_evidence_verify": {
+    "status": "accepted",
+    "kind": "quotient"
+   },
+   "quotient_dimension": 1
+  },
+  "original_sha256": "be6b04dd632924823adcceaaaab5cb2edc75ebbe82856c2d72a2af8f26d49e42",
+  "sha_match": true,
+  "strategy": {
+   "mode": "auto",
+   "policy": "quotient-auto",
+   "result": {
+    "kind": "forced",
+    "value": "0"
+   },
+   "status": "verified",
+   "auxiliary": false,
+   "stages": [
+    "shape:complete",
+    "schedule:complete",
+    "eliminate_observations:complete",
+    "evaluate_original_word:complete",
+    "test_residual:complete",
+    "construct_dual:complete",
+    "serialize_candidate:complete",
+    "check_primary:complete"
+   ],
+   "returncode": 0,
+   "check": {
+    "status": "accepted",
+    "result": {
+     "kind": "forced",
+     "value": "0"
+    }
+   },
+   "evidence": "campaign2/baseline/S2b.strategy.evidence.json",
+   "knowledge": "campaign2/baseline/S2b.knowledge.json"
+  },
+  "diagnostics": {
+   "dimension": 9,
+   "constraint_rank": 8,
+   "nullspace_basis": [
+    [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0",
+     "0"
+    ]
+   ],
+   "ambiguity_dimension": 1,
+   "word_functional": [
+    "8",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "word_functional_on_ambiguity_basis": [
+    "0"
+   ],
+   "word_forced": true,
+   "common_invariant_row_closure_dim": 1,
+   "common_invariant_row_closure": [
+    [
+     "1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ]
+   ],
+   "dim_closure_cap_rowspan": 1,
+   "invisible_invariant_subspace": [
+    [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0",
+     "0"
+    ]
+   ],
+   "target_on_invisible_invariant": [
+    "0"
+   ],
+   "operators_preserving_ambiguity_space": [
+    true,
+    true
+   ],
+   "alpha_in_ambiguity_space": false,
+   "alpha_common_invariant_line": true,
+   "alpha_eigenvalues": [
+    "4",
+    "2"
+   ],
+   "scalar_action_on_alpha": true,
+   "obstruction_theorem_applies": false
+  },
+  "obstruction": {
+   "U": [
+    [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "0",
+     "0"
+    ]
+   ],
+   "applies": false
+  }
+ }
+}

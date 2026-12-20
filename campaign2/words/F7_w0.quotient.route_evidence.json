@@ -1,0 +1,42 @@
+{
+ "certificate": {
+  "actions": [
+   [
+    [
+     "4"
+    ]
+   ],
+   [
+    [
+     "2"
+    ]
+   ]
+  ],
+  "basis": [
+   [
+    "1",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ]
+  ],
+  "kind": "quotient",
+  "origins": [
+   [
+    "output",
+    0
+   ]
+  ],
+  "output_map": [
+   [
+    "1"
+   ]
+  ]
+ },
+ "problem_sha256": "c60de4e8a2d999a7ee8d351aca7ecfd8332c46f0b761f2bb6820c348480dec74"
+}

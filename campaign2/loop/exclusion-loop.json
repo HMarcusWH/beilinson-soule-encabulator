@@ -1,0 +1,285 @@
+{
+ "fixed_point": {
+  "round": 5,
+  "representation": "+I5-generic-point",
+  "operators": [
+   "psi2",
+   "mul2",
+   "sigma"
+  ],
+  "dimension": 15,
+  "constraint_rank": 12,
+  "ambiguity_dimension": 3,
+  "invariant_quotient_dimension": 2,
+  "alpha_visible": true,
+  "alpha_forced": false,
+  "new_input": "Prop D2: H^0(model,Q(2)) -> H^0(K(E),Q(2)) injective",
+  "verification": "accepted / route accepted",
+  "input_status": "STANDARD_INPUT_UNVERIFIED",
+  "hypothetical": false,
+  "obstruction_SA_applies": true,
+  "problem_sha256": "736df1ba4af3b1e9f429c25505b0c70818eb140249d05816d675fbe09411a2b6",
+  "changed_alpha_status": false
+ },
+ "table": [
+  {
+   "round": 0,
+   "representation": "L0 (S0 model)",
+   "operators": [
+    "psi2",
+    "mul2"
+   ],
+   "dimension": 9,
+   "constraint_rank": 5,
+   "ambiguity_dimension": 4,
+   "invariant_quotient_dimension": 1,
+   "alpha_visible": false,
+   "alpha_forced": false,
+   "new_input": "realization/specialization rows",
+   "verification": "accepted / route accepted",
+   "input_status": "STANDARD_INPUT_UNVERIFIED",
+   "hypothetical": false,
+   "obstruction_SA_applies": true,
+   "problem_sha256": "eec1b1b0cddd782b2713fbeef26252f1f18c0412cdc2dc6b65d20a632030c337"
+  },
+  {
+   "round": 1,
+   "representation": "+I1-borel-pairing",
+   "operators": [
+    "psi2",
+    "mul2"
+   ],
+   "dimension": 9,
+   "constraint_rank": 7,
+   "ambiguity_dimension": 2,
+   "invariant_quotient_dimension": 1,
+   "alpha_visible": false,
+   "alpha_forced": false,
+   "new_input": "Lemma R: <alpha,gamma> in H^1(K,Q(5)) and r_D injective there (S1 rows)",
+   "verification": "accepted / route accepted",
+   "input_status": "PROVED",
+   "hypothetical": false,
+   "obstruction_SA_applies": true,
+   "problem_sha256": "eba143e7e4f12e30327fd7adb3ff862e825a90348cdb25202b7836445db4401e",
+   "changed_alpha_status": false
+  },
+  {
+   "round": 2,
+   "representation": "+I2-galois-descent",
+   "operators": [
+    "psi2",
+    "mul2",
+    "sigma"
+   ],
+   "dimension": 11,
+   "constraint_rank": 8,
+   "ambiguity_dimension": 3,
+   "invariant_quotient_dimension": 2,
+   "alpha_visible": false,
+   "alpha_forced": false,
+   "new_input": "res/cor for a quadratic L/K (conjugate coordinate)",
+   "verification": "accepted / route accepted",
+   "input_status": "STANDARD_INPUT_VERIFIED",
+   "hypothetical": false,
+   "obstruction_SA_applies": true,
+   "problem_sha256": "ecd205d48a6496f4a9031b97f6703dbe418c862af4b7ab91a681fd96b4e29b0f",
+   "changed_alpha_status": false
+  },
+  {
+   "round": 3,
+   "representation": "+I3-kimura-square",
+   "operators": [
+    "psi2",
+    "mul2",
+    "sigma"
+   ],
+   "dimension": 13,
+   "constraint_rank": 10,
+   "ambiguity_dimension": 3,
+   "invariant_quotient_dimension": 2,
+   "alpha_visible": false,
+   "alpha_forced": false,
+   "new_input": "Prop K: alpha(x)alpha = iota(b), b in H^{-2}(K,Q(3)) = 0 (needs I-KUN)",
+   "verification": "accepted / route accepted",
+   "input_status": "STANDARD_INPUT_UNVERIFIED",
+   "hypothetical": false,
+   "obstruction_SA_applies": true,
+   "problem_sha256": "43495efff9ad8b408245460cc82d1b675ebcdbc2bf1f999e530a3bf22524042c",
+   "changed_alpha_status": false
+  },
+  {
+   "round": 4,
+   "representation": "+I4-integral-model",
+   "operators": [
+    "psi2",
+    "mul2",
+    "sigma"
+   ],
+   "dimension": 14,
+   "constraint_rank": 11,
+   "ambiguity_dimension": 3,
+   "invariant_quotient_dimension": 2,
+   "alpha_visible": true,
+   "alpha_forced": false,
+   "new_input": "Prop D1: alpha extends uniquely to the regular model (I-LOC)",
+   "verification": "accepted / route accepted",
+   "input_status": "STANDARD_INPUT_UNVERIFIED",
+   "hypothetical": false,
+   "obstruction_SA_applies": true,
+   "problem_sha256": "c2dcdb8db4348a631d85549ab569b53d2191443a5acff46b97c1ec26ee19c81e",
+   "changed_alpha_status": true
+  },
+  {
+   "round": 5,
+   "representation": "+I5-generic-point",
+   "operators": [
+    "psi2",
+    "mul2",
+    "sigma"
+   ],
+   "dimension": 15,
+   "constraint_rank": 12,
+   "ambiguity_dimension": 3,
+   "invariant_quotient_dimension": 2,
+   "alpha_visible": true,
+   "alpha_forced": false,
+   "new_input": "Prop D2: H^0(model,Q(2)) -> H^0(K(E),Q(2)) injective",
+   "verification": "accepted / route accepted",
+   "input_status": "STANDARD_INPUT_UNVERIFIED",
+   "hypothetical": false,
+   "obstruction_SA_applies": true,
+   "problem_sha256": "736df1ba4af3b1e9f429c25505b0c70818eb140249d05816d675fbe09411a2b6",
+   "changed_alpha_status": false
+  },
+  {
+   "round": 6,
+   "representation": "fixed point +H1-pairing-link [hypothetical]",
+   "operators": [
+    "psi2",
+    "mul2",
+    "sigma"
+   ],
+   "dimension": 15,
+   "constraint_rank": 13,
+   "ambiguity_dimension": 2,
+   "invariant_quotient_dimension": 2,
+   "alpha_visible": true,
+   "alpha_forced": true,
+   "new_input": "<alpha,gamma> = alpha (pairing injective on alpha)",
+   "verification": "accepted / route accepted",
+   "input_status": "CIRCULAR",
+   "hypothetical": true,
+   "obstruction_SA_applies": false,
+   "problem_sha256": "dd993dd64282a5976333922f01b5c6ea60c2ea8e6a933237c663d9f3233a9952"
+  },
+  {
+   "round": 7,
+   "representation": "fixed point +H2-specialization-link [hypothetical]",
+   "operators": [
+    "psi2",
+    "mul2",
+    "sigma"
+   ],
+   "dimension": 15,
+   "constraint_rank": 13,
+   "ambiguity_dimension": 2,
+   "invariant_quotient_dimension": 2,
+   "alpha_visible": true,
+   "alpha_forced": true,
+   "new_input": "sp_v injective on alpha (equivalent to OB-8)",
+   "verification": "accepted / route accepted",
+   "input_status": "OPEN",
+   "hypothetical": true,
+   "obstruction_SA_applies": false,
+   "problem_sha256": "d70dd9c981a3e4a1e0e2005e9453886acbe78bfeecb856f2ea309c4211a027f3"
+  },
+  {
+   "round": 8,
+   "representation": "CONTROL F-Frob control: E/F_5, a_v=2, weight 2",
+   "operators": [
+    "frob"
+   ],
+   "dimension": 2,
+   "constraint_rank": 2,
+   "ambiguity_dimension": 0,
+   "invariant_quotient_dimension": 2,
+   "alpha_visible": true,
+   "alpha_forced": true,
+   "new_input": "Soule 1984 (Frobenius = qf^w); End(M1)=End(E) (x) Q",
+   "verification": "accepted",
+   "input_status": "STANDARD_INPUT_UNVERIFIED",
+   "hypothetical": false,
+   "control": true,
+   "problem_sha256": "03fca926fa55ac6784dc0a8540527cb16f52e8968a4eacefb0448ee039cfb9ad"
+  },
+  {
+   "round": 9,
+   "representation": "CONTROL Q(t) control: localization + homotopy invariance",
+   "operators": [
+    "psi2"
+   ],
+   "dimension": 3,
+   "constraint_rank": 3,
+   "ambiguity_dimension": 0,
+   "invariant_quotient_dimension": 1,
+   "alpha_visible": true,
+   "alpha_forced": true,
+   "new_input": "P0 (localization, A1-invariance); Borel",
+   "verification": "accepted",
+   "input_status": "PROVED",
+   "hypothetical": false,
+   "control": true,
+   "problem_sha256": "9f5cdd6b6b31f1006bd8f4a129156d1a24d9c4cd58f8491434c2af7b1f549994"
+  }
+ ],
+ "candidates": [
+  {
+   "id": "I1-borel-pairing",
+   "status": "PROVED",
+   "description": "Lemma R: <alpha,gamma> in H^1(K,Q(5)) and r_D injective there (S1 rows)",
+   "admitted": true
+  },
+  {
+   "id": "I2-galois-descent",
+   "status": "STANDARD_INPUT_VERIFIED",
+   "description": "res/cor for a quadratic L/K (conjugate coordinate)",
+   "admitted": true
+  },
+  {
+   "id": "I3-kimura-square",
+   "status": "STANDARD_INPUT_UNVERIFIED",
+   "description": "Prop K: alpha(x)alpha = iota(b), b in H^{-2}(K,Q(3)) = 0 (needs I-KUN)",
+   "admitted": true
+  },
+  {
+   "id": "I4-integral-model",
+   "status": "STANDARD_INPUT_UNVERIFIED",
+   "description": "Prop D1: alpha extends uniquely to the regular model (I-LOC)",
+   "admitted": true
+  },
+  {
+   "id": "I5-generic-point",
+   "status": "STANDARD_INPUT_UNVERIFIED",
+   "description": "Prop D2: H^0(model,Q(2)) -> H^0(K(E),Q(2)) injective",
+   "admitted": true
+  },
+  {
+   "id": "H1-pairing-link",
+   "status": "CIRCULAR",
+   "description": "<alpha,gamma> = alpha (pairing injective on alpha)",
+   "admitted": false
+  },
+  {
+   "id": "H2-specialization-link",
+   "status": "OPEN",
+   "description": "sp_v injective on alpha (equivalent to OB-8)",
+   "admitted": false
+  },
+  {
+   "id": "H3-weight-separation",
+   "status": "CIRCULAR",
+   "description": "a correspondence acting on alpha by a scalar off its spectrum (exists only in char p)",
+   "admitted": false
+  }
+ ]
+}

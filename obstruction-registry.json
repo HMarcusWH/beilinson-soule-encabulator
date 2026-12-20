@@ -70,6 +70,25 @@
     "proofs/P5"
    ],
    "status": "OPEN: requires a genuinely new injectivity or vanishing theorem"
+  },
+  {
+   "id": "OB-9",
+   "kind": "tensor square, odd degree",
+   "statement": "alpha(x)alpha in Hom(Lambda2 M1(E),Q(2q)[2p]) for odd p<=0",
+   "note": "even p is settled by Proposition K (alpha(x)alpha=0), which does NOT imply alpha=0 (Mordell-Weil control)",
+   "status": "OPEN"
+  },
+  {
+   "id": "OB-10",
+   "kind": "missing relation (campaign 2 summary)",
+   "statement": "A theorem giving a relation with nonzero alpha-coefficient into a group of known value (weight separation in char p; A1-invariance for Q(t)); no char-0 candidate known",
+   "evidence": [
+    "proofs/P6 Cor SA-2",
+    "X7",
+    "X8",
+    "campaign2/loop/round-table.md"
+   ],
+   "status": "OPEN"
   }
  ]
 }

@@ -1,0 +1,1253 @@
+{
+ "S0": {
+  "problem": "campaign2/strategy/S0.long.problem.json",
+  "runs": [
+   {
+    "mode": "auto",
+    "policy": "qualified",
+    "result": {
+     "kind": "ambiguous"
+    },
+    "status": "verified",
+    "auxiliary": false,
+    "stages": [
+     "shape:complete",
+     "schedule:complete",
+     "eliminate_observations:complete",
+     "evaluate_original_word:complete",
+     "test_residual:complete",
+     "serialize_candidate:complete",
+     "check_primary:complete"
+    ],
+    "returncode": 0,
+    "check": {
+     "status": "accepted",
+     "result": {
+      "kind": "ambiguous"
+     }
+    },
+    "evidence": "campaign2/strategy/S0.mode-auto.strategy.evidence.json"
+   },
+   {
+    "mode": "direct",
+    "policy": "qualified",
+    "result": {
+     "kind": "ambiguous"
+    },
+    "status": "verified",
+    "auxiliary": false,
+    "stages": [
+     "shape:complete",
+     "schedule:complete",
+     "eliminate_observations:complete",
+     "evaluate_original_word:complete",
+     "test_residual:complete",
+     "serialize_candidate:complete",
+     "check_primary:complete"
+    ],
+    "returncode": 0,
+    "check": {
+     "status": "accepted",
+     "result": {
+      "kind": "ambiguous"
+     }
+    },
+    "evidence": "campaign2/strategy/S0.mode-direct.strategy.evidence.json"
+   },
+   {
+    "mode": "classical",
+    "policy": "qualified",
+    "result": {
+     "kind": "ambiguous"
+    },
+    "status": "verified",
+    "auxiliary": false,
+    "stages": [
+     "shape:complete",
+     "schedule:complete",
+     "eliminate_observations:complete",
+     "evaluate_original_word:complete",
+     "test_residual:complete",
+     "serialize_candidate:complete",
+     "check_primary:complete"
+    ],
+    "returncode": 0,
+    "check": {
+     "status": "accepted",
+     "result": {
+      "kind": "ambiguous"
+     }
+    },
+    "evidence": "campaign2/strategy/S0.mode-classical.strategy.evidence.json"
+   },
+   {
+    "mode": "structured",
+    "policy": "qualified",
+    "result": {
+     "kind": "ambiguous"
+    },
+    "status": "verified",
+    "auxiliary": false,
+    "stages": [
+     "shape:complete",
+     "schedule:complete",
+     "eliminate_observations:complete",
+     "evaluate_original_word:complete",
+     "test_residual:complete",
+     "serialize_candidate:complete",
+     "check_primary:complete"
+    ],
+    "returncode": 0,
+    "check": {
+     "status": "accepted",
+     "result": {
+      "kind": "ambiguous"
+     }
+    },
+    "evidence": "campaign2/strategy/S0.mode-structured.strategy.evidence.json"
+   },
+   {
+    "mode": "compose",
+    "policy": "qualified",
+    "result": {
+     "kind": "ambiguous"
+    },
+    "status": "verified",
+    "auxiliary": false,
+    "stages": [
+     "shape:complete",
+     "schedule:complete",
+     "eliminate_observations:complete",
+     "evaluate_original_word:complete",
+     "test_residual:complete",
+     "serialize_candidate:complete",
+     "check_primary:complete"
+    ],
+    "returncode": 0,
+    "check": {
+     "status": "accepted",
+     "result": {
+      "kind": "ambiguous"
+     }
+    },
+    "evidence": "campaign2/strategy/S0.mode-compose.strategy.evidence.json"
+   },
+   {
+    "mode": "fixed",
+    "policy": "qualified",
+    "result": {
+     "kind": "ambiguous"
+    },
+    "status": "verified",
+    "auxiliary": false,
+    "stages": [
+     "shape:complete",
+     "schedule:complete",
+     "eliminate_observations:complete",
+     "evaluate_original_word:complete",
+     "test_residual:complete",
+     "serialize_candidate:complete",
+     "check_primary:complete"
+    ],
+    "returncode": 0,
+    "check": {
+     "status": "accepted",
+     "result": {
+      "kind": "ambiguous"
+     }
+    },
+    "evidence": "campaign2/strategy/S0.mode-fixed.strategy.evidence.json"
+   },
+   {
+    "mode": "auto",
+    "policy": "qualified",
+    "result": {
+     "kind": "ambiguous"
+    },
+    "status": "verified",
+    "auxiliary": false,
+    "stages": [
+     "shape:complete",
+     "schedule:complete",
+     "eliminate_observations:complete",
+     "evaluate_original_word:complete",
+     "test_residual:complete",
+     "serialize_candidate:complete",
+     "check_primary:complete"
+    ],
+    "returncode": 0,
+    "check": {
+     "status": "accepted",
+     "result": {
+      "kind": "ambiguous"
+     }
+    },
+    "evidence": "campaign2/strategy/S0.policy-qualified.strategy.evidence.json"
+   },
+   {
+    "mode": "auto",
+    "policy": "research",
+    "result": null,
+    "status": "unsupported",
+    "auxiliary": false,
+    "stages": [
+     "shape:rejected:research policy requires a research goal"
+    ],
+    "returncode": 2,
+    "reason": "research policy requires a research goal",
+    "stderr": ""
+   },
+   {
+    "mode": "auto",
+    "policy": "quotient-auto",
+    "result": {
+     "kind": "ambiguous"
+    },
+    "status": "verified",
+    "auxiliary": true,
+    "stages": [
+     "shape:complete",
+     "schedule:complete",
+     "eliminate_observations:complete",
+     "reserve_direct:complete",
+     "close_output_span:complete",
+     "assemble_intertwining:complete",
+     "check_quotient:complete",
+     "propagate_quotient_word:complete",
+     "lift_word_target:complete",
+     "test_residual:complete",
+     "serialize_candidate:complete",
+     "check_primary:complete"
+    ],
+    "returncode": 0,
+    "check": {
+     "status": "accepted",
+     "result": {
+      "kind": "ambiguous"
+     }
+    },
+    "evidence": "campaign2/strategy/S0.policy-quotient-auto.strategy.evidence.json",
+    "knowledge": "campaign2/strategy/S0.policy-quotient-auto.knowledge.json"
+   },
+   {
+    "mode": "auto",
+    "policy": "quotient-ordered",
+    "result": {
+     "kind": "ambiguous"
+    },
+    "status": "verified",
+    "auxiliary": true,
+    "stages": [
+     "shape:complete",
+     "schedule:complete",
+     "order_equations:complete",
+     "eliminate_observations:complete",
+     "reserve_direct:complete",
+     "close_output_span:complete",
+     "assemble_intertwining:complete",
+     "check_quotient:complete",
+     "propagate_quotient_word:complete",
+     "lift_word_target:complete",
+     "test_residual:complete",
+     "serialize_candidate:complete",
+     "check_primary:complete"
+    ],
+    "returncode": 0,
+    "check": {
+     "status": "accepted",
+     "result": {
+      "kind": "ambiguous"
+     }
+    },
+    "evidence": "campaign2/strategy/S0.policy-quotient-ordered.strategy.evidence.json"
+   },
+   {
+    "mode": "auto",
+    "policy": "quotient-growth",
+    "result": {
+     "kind": "ambiguous"
+    },
+    "status": "verified",
+    "auxiliary": true,
+    "stages": [
+     "shape:complete",
+     "schedule:complete",
+     "eliminate_observations:complete",
+     "reserve_direct:complete",
+     "close_output_span:complete",
+     "assemble_intertwining:complete",
+     "check_quotient:complete",
+     "propagate_quotient_word:complete",
+     "lift_word_target:complete",
+     "test_residual:complete",
+     "serialize_candidate:complete",
+     "check_primary:complete"
+    ],
+    "returncode": 0,
+    "check": {
+     "status": "accepted",
+     "result": {
+      "kind": "ambiguous"
+     }
+    },
+    "evidence": "campaign2/strategy/S0.policy-quotient-growth.strategy.evidence.json"
+   }
+  ],
+  "knowledge_feedback": [
+   {
+    "mode": "auto",
+    "policy": "quotient-ordered",
+    "result": {
+     "kind": "ambiguous"
+    },
+    "status": "verified",
+    "auxiliary": true,
+    "stages": [
+     "shape:complete",
+     "schedule:complete",
+     "order_equations:complete",
+     "eliminate_observations:complete",
+     "reserve_direct:complete",
+     "review_reuse:complete",
+     "check_quotient:complete",
+     "restore_quotient:complete",
+     "propagate_quotient_word:complete",
+     "lift_word_target:complete",
+     "test_residual:complete",
+     "serialize_candidate:complete",
+     "check_primary:complete"
+    ],
+    "returncode": 0,
+    "check": {
+     "status": "accepted",
+     "result": {
+      "kind": "ambiguous"
+     }
+    },
+    "evidence": "campaign2/strategy/S0.reuse-quotient-ordered.strategy.evidence.json",
+    "reuse_admitted": true
+   },
+   {
+    "mode": "auto",
+    "policy": "quotient-growth",
+    "result": {
+     "kind": "ambiguous"
+    },
+    "status": "verified",
+    "auxiliary": true,
+    "stages": [
+     "shape:complete",
+     "schedule:complete",
+     "eliminate_observations:complete",
+     "reserve_direct:complete",
+     "review_reuse:complete",
+     "check_quotient:complete",
+     "restore_quotient:complete",
+     "propagate_quotient_word:complete",
+     "lift_word_target:complete",
+     "test_residual:complete",
+     "serialize_candidate:complete",
+     "check_primary:complete"
+    ],
+    "returncode": 0,
+    "check": {
+     "status": "accepted",
+     "result": {
+      "kind": "ambiguous"
+     }
+    },
+    "evidence": "campaign2/strategy/S0.reuse-quotient-growth.strategy.evidence.json",
+    "reuse_admitted": true
+   },
+   {
+    "mode": "auto",
+    "policy": "quotient-auto",
+    "result": {
+     "kind": "ambiguous"
+    },
+    "status": "verified",
+    "auxiliary": true,
+    "stages": [
+     "shape:complete",
+     "schedule:complete",
+     "eliminate_observations:complete",
+     "reserve_direct:complete",
+     "review_reuse:complete",
+     "check_quotient:complete",
+     "restore_quotient:complete",
+     "propagate_quotient_word:complete",
+     "lift_word_target:complete",
+     "test_residual:complete",
+     "serialize_candidate:complete",
+     "check_primary:complete"
+    ],
+    "returncode": 0,
+    "check": {
+     "status": "accepted",
+     "result": {
+      "kind": "ambiguous"
+     }
+    },
+    "evidence": "campaign2/strategy/S0.reuse-quotient-auto.strategy.evidence.json",
+    "reuse_admitted": true
+   }
+  ]
+ },
+ "S2b": {
+  "problem": "campaign2/strategy/S2b.long.problem.json",
+  "runs": [
+   {
+    "mode": "auto",
+    "policy": "qualified",
+    "result": {
+     "kind": "forced",
+     "value": "0"
+    },
+    "status": "verified",
+    "auxiliary": false,
+    "stages": [
+     "shape:complete",
+     "schedule:complete",
+     "eliminate_observations:complete",
+     "evaluate_original_word:complete",
+     "test_residual:complete",
+     "construct_dual:complete",
+     "serialize_candidate:complete",
+     "check_primary:complete"
+    ],
+    "returncode": 0,
+    "check": {
+     "status": "accepted",
+     "result": {
+      "kind": "forced",
+      "value": "0"
+     }
+    },
+    "evidence": "campaign2/strategy/S2b.mode-auto.strategy.evidence.json"
+   },
+   {
+    "mode": "direct",
+    "policy": "qualified",
+    "result": {
+     "kind": "forced",
+     "value": "0"
+    },
+    "status": "verified",
+    "auxiliary": false,
+    "stages": [
+     "shape:complete",
+     "schedule:complete",
+     "eliminate_observations:complete",
+     "evaluate_original_word:complete",
+     "test_residual:complete",
+     "construct_dual:complete",
+     "serialize_candidate:complete",
+     "check_primary:complete"
+    ],
+    "returncode": 0,
+    "check": {
+     "status": "accepted",
+     "result": {
+      "kind": "forced",
+      "value": "0"
+     }
+    },
+    "evidence": "campaign2/strategy/S2b.mode-direct.strategy.evidence.json"
+   },
+   {
+    "mode": "classical",
+    "policy": "qualified",
+    "result": {
+     "kind": "forced",
+     "value": "0"
+    },
+    "status": "verified",
+    "auxiliary": false,
+    "stages": [
+     "shape:complete",
+     "schedule:complete",
+     "eliminate_observations:complete",
+     "evaluate_original_word:complete",
+     "test_residual:complete",
+     "construct_dual:complete",
+     "serialize_candidate:complete",
+     "check_primary:complete"
+    ],
+    "returncode": 0,
+    "check": {
+     "status": "accepted",
+     "result": {
+      "kind": "forced",
+      "value": "0"
+     }
+    },
+    "evidence": "campaign2/strategy/S2b.mode-classical.strategy.evidence.json"
+   },
+   {
+    "mode": "structured",
+    "policy": "qualified",
+    "result": {
+     "kind": "forced",
+     "value": "0"
+    },
+    "status": "verified",
+    "auxiliary": false,
+    "stages": [
+     "shape:complete",
+     "schedule:complete",
+     "eliminate_observations:complete",
+     "evaluate_original_word:complete",
+     "test_residual:complete",
+     "construct_dual:complete",
+     "serialize_candidate:complete",
+     "check_primary:complete"
+    ],
+    "returncode": 0,
+    "check": {
+     "status": "accepted",
+     "result": {
+      "kind": "forced",
+      "value": "0"
+     }
+    },
+    "evidence": "campaign2/strategy/S2b.mode-structured.strategy.evidence.json"
+   },
+   {
+    "mode": "compose",
+    "policy": "qualified",
+    "result": {
+     "kind": "forced",
+     "value": "0"
+    },
+    "status": "verified",
+    "auxiliary": false,
+    "stages": [
+     "shape:complete",
+     "schedule:complete",
+     "eliminate_observations:complete",
+     "evaluate_original_word:complete",
+     "test_residual:complete",
+     "construct_dual:complete",
+     "serialize_candidate:complete",
+     "check_primary:complete"
+    ],
+    "returncode": 0,
+    "check": {
+     "status": "accepted",
+     "result": {
+      "kind": "forced",
+      "value": "0"
+     }
+    },
+    "evidence": "campaign2/strategy/S2b.mode-compose.strategy.evidence.json"
+   },
+   {
+    "mode": "fixed",
+    "policy": "qualified",
+    "result": {
+     "kind": "forced",
+     "value": "0"
+    },
+    "status": "verified",
+    "auxiliary": false,
+    "stages": [
+     "shape:complete",
+     "schedule:complete",
+     "eliminate_observations:complete",
+     "evaluate_original_word:complete",
+     "test_residual:complete",
+     "construct_dual:complete",
+     "serialize_candidate:complete",
+     "check_primary:complete"
+    ],
+    "returncode": 0,
+    "check": {
+     "status": "accepted",
+     "result": {
+      "kind": "forced",
+      "value": "0"
+     }
+    },
+    "evidence": "campaign2/strategy/S2b.mode-fixed.strategy.evidence.json"
+   },
+   {
+    "mode": "auto",
+    "policy": "qualified",
+    "result": {
+     "kind": "forced",
+     "value": "0"
+    },
+    "status": "verified",
+    "auxiliary": false,
+    "stages": [
+     "shape:complete",
+     "schedule:complete",
+     "eliminate_observations:complete",
+     "evaluate_original_word:complete",
+     "test_residual:complete",
+     "construct_dual:complete",
+     "serialize_candidate:complete",
+     "check_primary:complete"
+    ],
+    "returncode": 0,
+    "check": {
+     "status": "accepted",
+     "result": {
+      "kind": "forced",
+      "value": "0"
+     }
+    },
+    "evidence": "campaign2/strategy/S2b.policy-qualified.strategy.evidence.json"
+   },
+   {
+    "mode": "auto",
+    "policy": "research",
+    "result": null,
+    "status": "unsupported",
+    "auxiliary": false,
+    "stages": [
+     "shape:rejected:research policy requires a research goal"
+    ],
+    "returncode": 2,
+    "reason": "research policy requires a research goal",
+    "stderr": ""
+   },
+   {
+    "mode": "auto",
+    "policy": "quotient-auto",
+    "result": {
+     "kind": "forced",
+     "value": "0"
+    },
+    "status": "verified",
+    "auxiliary": true,
+    "stages": [
+     "shape:complete",
+     "schedule:complete",
+     "eliminate_observations:complete",
+     "reserve_direct:complete",
+     "close_output_span:complete",
+     "assemble_intertwining:complete",
+     "check_quotient:complete",
+     "propagate_quotient_word:complete",
+     "lift_word_target:complete",
+     "test_residual:complete",
+     "construct_dual:complete",
+     "serialize_candidate:complete",
+     "check_primary:complete"
+    ],
+    "returncode": 0,
+    "check": {
+     "status": "accepted",
+     "result": {
+      "kind": "forced",
+      "value": "0"
+     }
+    },
+    "evidence": "campaign2/strategy/S2b.policy-quotient-auto.strategy.evidence.json",
+    "knowledge": "campaign2/strategy/S2b.policy-quotient-auto.knowledge.json"
+   },
+   {
+    "mode": "auto",
+    "policy": "quotient-ordered",
+    "result": {
+     "kind": "forced",
+     "value": "0"
+    },
+    "status": "verified",
+    "auxiliary": true,
+    "stages": [
+     "shape:complete",
+     "schedule:complete",
+     "order_equations:complete",
+     "eliminate_observations:complete",
+     "reserve_direct:complete",
+     "close_output_span:complete",
+     "assemble_intertwining:complete",
+     "check_quotient:complete",
+     "propagate_quotient_word:complete",
+     "lift_word_target:complete",
+     "test_residual:complete",
+     "construct_dual:complete",
+     "serialize_candidate:complete",
+     "check_primary:complete"
+    ],
+    "returncode": 0,
+    "check": {
+     "status": "accepted",
+     "result": {
+      "kind": "forced",
+      "value": "0"
+     }
+    },
+    "evidence": "campaign2/strategy/S2b.policy-quotient-ordered.strategy.evidence.json"
+   },
+   {
+    "mode": "auto",
+    "policy": "quotient-growth",
+    "result": {
+     "kind": "forced",
+     "value": "0"
+    },
+    "status": "verified",
+    "auxiliary": true,
+    "stages": [
+     "shape:complete",
+     "schedule:complete",
+     "eliminate_observations:complete",
+     "reserve_direct:complete",
+     "close_output_span:complete",
+     "assemble_intertwining:complete",
+     "check_quotient:complete",
+     "propagate_quotient_word:complete",
+     "lift_word_target:complete",
+     "test_residual:complete",
+     "construct_dual:complete",
+     "serialize_candidate:complete",
+     "check_primary:complete"
+    ],
+    "returncode": 0,
+    "check": {
+     "status": "accepted",
+     "result": {
+      "kind": "forced",
+      "value": "0"
+     }
+    },
+    "evidence": "campaign2/strategy/S2b.policy-quotient-growth.strategy.evidence.json"
+   }
+  ],
+  "knowledge_feedback": [
+   {
+    "mode": "auto",
+    "policy": "quotient-ordered",
+    "result": {
+     "kind": "forced",
+     "value": "0"
+    },
+    "status": "verified",
+    "auxiliary": true,
+    "stages": [
+     "shape:complete",
+     "schedule:complete",
+     "order_equations:complete",
+     "eliminate_observations:complete",
+     "reserve_direct:complete",
+     "review_reuse:complete",
+     "check_quotient:complete",
+     "restore_quotient:complete",
+     "propagate_quotient_word:complete",
+     "lift_word_target:complete",
+     "test_residual:complete",
+     "construct_dual:complete",
+     "serialize_candidate:complete",
+     "check_primary:complete"
+    ],
+    "returncode": 0,
+    "check": {
+     "status": "accepted",
+     "result": {
+      "kind": "forced",
+      "value": "0"
+     }
+    },
+    "evidence": "campaign2/strategy/S2b.reuse-quotient-ordered.strategy.evidence.json",
+    "reuse_admitted": true
+   },
+   {
+    "mode": "auto",
+    "policy": "quotient-growth",
+    "result": {
+     "kind": "forced",
+     "value": "0"
+    },
+    "status": "verified",
+    "auxiliary": true,
+    "stages": [
+     "shape:complete",
+     "schedule:complete",
+     "eliminate_observations:complete",
+     "reserve_direct:complete",
+     "review_reuse:complete",
+     "check_quotient:complete",
+     "restore_quotient:complete",
+     "propagate_quotient_word:complete",
+     "lift_word_target:complete",
+     "test_residual:complete",
+     "construct_dual:complete",
+     "serialize_candidate:complete",
+     "check_primary:complete"
+    ],
+    "returncode": 0,
+    "check": {
+     "status": "accepted",
+     "result": {
+      "kind": "forced",
+      "value": "0"
+     }
+    },
+    "evidence": "campaign2/strategy/S2b.reuse-quotient-growth.strategy.evidence.json",
+    "reuse_admitted": true
+   },
+   {
+    "mode": "auto",
+    "policy": "quotient-auto",
+    "result": {
+     "kind": "forced",
+     "value": "0"
+    },
+    "status": "verified",
+    "auxiliary": true,
+    "stages": [
+     "shape:complete",
+     "schedule:complete",
+     "eliminate_observations:complete",
+     "reserve_direct:complete",
+     "review_reuse:complete",
+     "check_quotient:complete",
+     "restore_quotient:complete",
+     "propagate_quotient_word:complete",
+     "lift_word_target:complete",
+     "test_residual:complete",
+     "construct_dual:complete",
+     "serialize_candidate:complete",
+     "check_primary:complete"
+    ],
+    "returncode": 0,
+    "check": {
+     "status": "accepted",
+     "result": {
+      "kind": "forced",
+      "value": "0"
+     }
+    },
+    "evidence": "campaign2/strategy/S2b.reuse-quotient-auto.strategy.evidence.json",
+    "reuse_admitted": true
+   }
+  ]
+ },
+ "Frob": {
+  "problem": "campaign2/strategy/Frob.long.problem.json",
+  "runs": [
+   {
+    "mode": "auto",
+    "policy": "qualified",
+    "result": {
+     "kind": "forced",
+     "value": "0"
+    },
+    "status": "verified",
+    "auxiliary": false,
+    "stages": [
+     "shape:complete",
+     "schedule:complete",
+     "eliminate_observations:complete",
+     "evaluate_original_word:complete",
+     "test_residual:complete",
+     "construct_dual:complete",
+     "serialize_candidate:complete",
+     "check_primary:complete"
+    ],
+    "returncode": 0,
+    "check": {
+     "status": "accepted",
+     "result": {
+      "kind": "forced",
+      "value": "0"
+     }
+    },
+    "evidence": "campaign2/strategy/Frob.mode-auto.strategy.evidence.json"
+   },
+   {
+    "mode": "direct",
+    "policy": "qualified",
+    "result": {
+     "kind": "forced",
+     "value": "0"
+    },
+    "status": "verified",
+    "auxiliary": false,
+    "stages": [
+     "shape:complete",
+     "schedule:complete",
+     "eliminate_observations:complete",
+     "evaluate_original_word:complete",
+     "test_residual:complete",
+     "construct_dual:complete",
+     "serialize_candidate:complete",
+     "check_primary:complete"
+    ],
+    "returncode": 0,
+    "check": {
+     "status": "accepted",
+     "result": {
+      "kind": "forced",
+      "value": "0"
+     }
+    },
+    "evidence": "campaign2/strategy/Frob.mode-direct.strategy.evidence.json"
+   },
+   {
+    "mode": "classical",
+    "policy": "qualified",
+    "result": {
+     "kind": "forced",
+     "value": "0"
+    },
+    "status": "verified",
+    "auxiliary": false,
+    "stages": [
+     "shape:complete",
+     "schedule:complete",
+     "eliminate_observations:complete",
+     "evaluate_original_word:complete",
+     "test_residual:complete",
+     "construct_dual:complete",
+     "serialize_candidate:complete",
+     "check_primary:complete"
+    ],
+    "returncode": 0,
+    "check": {
+     "status": "accepted",
+     "result": {
+      "kind": "forced",
+      "value": "0"
+     }
+    },
+    "evidence": "campaign2/strategy/Frob.mode-classical.strategy.evidence.json"
+   },
+   {
+    "mode": "structured",
+    "policy": "qualified",
+    "result": {
+     "kind": "forced",
+     "value": "0"
+    },
+    "status": "verified",
+    "auxiliary": false,
+    "stages": [
+     "shape:complete",
+     "schedule:complete",
+     "eliminate_observations:complete",
+     "evaluate_original_word:complete",
+     "test_residual:complete",
+     "construct_dual:complete",
+     "serialize_candidate:complete",
+     "check_primary:complete"
+    ],
+    "returncode": 0,
+    "check": {
+     "status": "accepted",
+     "result": {
+      "kind": "forced",
+      "value": "0"
+     }
+    },
+    "evidence": "campaign2/strategy/Frob.mode-structured.strategy.evidence.json"
+   },
+   {
+    "mode": "compose",
+    "policy": "qualified",
+    "result": {
+     "kind": "forced",
+     "value": "0"
+    },
+    "status": "verified",
+    "auxiliary": false,
+    "stages": [
+     "shape:complete",
+     "schedule:complete",
+     "eliminate_observations:complete",
+     "evaluate_original_word:complete",
+     "test_residual:complete",
+     "construct_dual:complete",
+     "serialize_candidate:complete",
+     "check_primary:complete"
+    ],
+    "returncode": 0,
+    "check": {
+     "status": "accepted",
+     "result": {
+      "kind": "forced",
+      "value": "0"
+     }
+    },
+    "evidence": "campaign2/strategy/Frob.mode-compose.strategy.evidence.json"
+   },
+   {
+    "mode": "fixed",
+    "policy": "qualified",
+    "result": {
+     "kind": "forced",
+     "value": "0"
+    },
+    "status": "verified",
+    "auxiliary": false,
+    "stages": [
+     "shape:complete",
+     "schedule:complete",
+     "eliminate_observations:complete",
+     "evaluate_original_word:complete",
+     "test_residual:complete",
+     "construct_dual:complete",
+     "serialize_candidate:complete",
+     "check_primary:complete"
+    ],
+    "returncode": 0,
+    "check": {
+     "status": "accepted",
+     "result": {
+      "kind": "forced",
+      "value": "0"
+     }
+    },
+    "evidence": "campaign2/strategy/Frob.mode-fixed.strategy.evidence.json"
+   },
+   {
+    "mode": "auto",
+    "policy": "qualified",
+    "result": {
+     "kind": "forced",
+     "value": "0"
+    },
+    "status": "verified",
+    "auxiliary": false,
+    "stages": [
+     "shape:complete",
+     "schedule:complete",
+     "eliminate_observations:complete",
+     "evaluate_original_word:complete",
+     "test_residual:complete",
+     "construct_dual:complete",
+     "serialize_candidate:complete",
+     "check_primary:complete"
+    ],
+    "returncode": 0,
+    "check": {
+     "status": "accepted",
+     "result": {
+      "kind": "forced",
+      "value": "0"
+     }
+    },
+    "evidence": "campaign2/strategy/Frob.policy-qualified.strategy.evidence.json"
+   },
+   {
+    "mode": "auto",
+    "policy": "research",
+    "result": null,
+    "status": "unsupported",
+    "auxiliary": false,
+    "stages": [
+     "shape:rejected:research policy requires a research goal"
+    ],
+    "returncode": 2,
+    "reason": "research policy requires a research goal",
+    "stderr": ""
+   },
+   {
+    "mode": "auto",
+    "policy": "quotient-auto",
+    "result": {
+     "kind": "forced",
+     "value": "0"
+    },
+    "status": "verified",
+    "auxiliary": false,
+    "stages": [
+     "shape:complete",
+     "schedule:complete",
+     "eliminate_observations:complete",
+     "reserve_direct:complete",
+     "close_output_span:complete",
+     "assemble_intertwining:complete",
+     "fallback_to_direct:complete:quotient retains full dimension",
+     "evaluate_original_word:complete",
+     "test_residual:complete",
+     "construct_dual:complete",
+     "serialize_candidate:complete",
+     "check_primary:complete"
+    ],
+    "returncode": 0,
+    "check": {
+     "status": "accepted",
+     "result": {
+      "kind": "forced",
+      "value": "0"
+     }
+    },
+    "evidence": "campaign2/strategy/Frob.policy-quotient-auto.strategy.evidence.json",
+    "knowledge": "campaign2/strategy/Frob.policy-quotient-auto.knowledge.json"
+   },
+   {
+    "mode": "auto",
+    "policy": "quotient-ordered",
+    "result": {
+     "kind": "forced",
+     "value": "0"
+    },
+    "status": "verified",
+    "auxiliary": false,
+    "stages": [
+     "shape:complete",
+     "schedule:complete",
+     "order_equations:complete",
+     "eliminate_observations:complete",
+     "reserve_direct:complete",
+     "close_output_span:complete",
+     "assemble_intertwining:complete",
+     "fallback_to_direct:complete:quotient retains full dimension",
+     "evaluate_original_word:complete",
+     "test_residual:complete",
+     "construct_dual:complete",
+     "serialize_candidate:complete",
+     "check_primary:complete"
+    ],
+    "returncode": 0,
+    "check": {
+     "status": "accepted",
+     "result": {
+      "kind": "forced",
+      "value": "0"
+     }
+    },
+    "evidence": "campaign2/strategy/Frob.policy-quotient-ordered.strategy.evidence.json"
+   },
+   {
+    "mode": "auto",
+    "policy": "quotient-growth",
+    "result": {
+     "kind": "forced",
+     "value": "0"
+    },
+    "status": "verified",
+    "auxiliary": false,
+    "stages": [
+     "shape:complete",
+     "schedule:complete",
+     "eliminate_observations:complete",
+     "reserve_direct:complete",
+     "close_output_span:complete",
+     "assemble_intertwining:complete",
+     "fallback_to_direct:complete:quotient retains full dimension",
+     "evaluate_original_word:complete",
+     "test_residual:complete",
+     "construct_dual:complete",
+     "serialize_candidate:complete",
+     "check_primary:complete"
+    ],
+    "returncode": 0,
+    "check": {
+     "status": "accepted",
+     "result": {
+      "kind": "forced",
+      "value": "0"
+     }
+    },
+    "evidence": "campaign2/strategy/Frob.policy-quotient-growth.strategy.evidence.json"
+   }
+  ],
+  "knowledge_feedback": [
+   {
+    "mode": "auto",
+    "policy": "quotient-ordered",
+    "result": {
+     "kind": "forced",
+     "value": "0"
+    },
+    "status": "verified",
+    "auxiliary": false,
+    "stages": [
+     "shape:complete",
+     "schedule:complete",
+     "order_equations:complete",
+     "eliminate_observations:complete",
+     "reserve_direct:complete",
+     "review_reuse:rejected:invalid fields",
+     "fallback_to_direct:complete:invalid fields",
+     "evaluate_original_word:complete",
+     "test_residual:complete",
+     "construct_dual:complete",
+     "serialize_candidate:complete",
+     "check_primary:complete"
+    ],
+    "returncode": 0,
+    "check": {
+     "status": "accepted",
+     "result": {
+      "kind": "forced",
+      "value": "0"
+     }
+    },
+    "evidence": "campaign2/strategy/Frob.reuse-quotient-ordered.strategy.evidence.json",
+    "reuse_admitted": false
+   },
+   {
+    "mode": "auto",
+    "policy": "quotient-growth",
+    "result": {
+     "kind": "forced",
+     "value": "0"
+    },
+    "status": "verified",
+    "auxiliary": false,
+    "stages": [
+     "shape:complete",
+     "schedule:complete",
+     "eliminate_observations:complete",
+     "reserve_direct:complete",
+     "review_reuse:rejected:invalid fields",
+     "fallback_to_direct:complete:invalid fields",
+     "evaluate_original_word:complete",
+     "test_residual:complete",
+     "construct_dual:complete",
+     "serialize_candidate:complete",
+     "check_primary:complete"
+    ],
+    "returncode": 0,
+    "check": {
+     "status": "accepted",
+     "result": {
+      "kind": "forced",
+      "value": "0"
+     }
+    },
+    "evidence": "campaign2/strategy/Frob.reuse-quotient-growth.strategy.evidence.json",
+    "reuse_admitted": false
+   },
+   {
+    "mode": "auto",
+    "policy": "quotient-auto",
+    "result": {
+     "kind": "forced",
+     "value": "0"
+    },
+    "status": "verified",
+    "auxiliary": false,
+    "stages": [
+     "shape:complete",
+     "schedule:complete",
+     "eliminate_observations:complete",
+     "reserve_direct:complete",
+     "review_reuse:rejected:invalid fields",
+     "fallback_to_direct:complete:invalid fields",
+     "evaluate_original_word:complete",
+     "test_residual:complete",
+     "construct_dual:complete",
+     "serialize_candidate:complete",
+     "check_primary:complete"
+    ],
+    "returncode": 0,
+    "check": {
+     "status": "accepted",
+     "result": {
+      "kind": "forced",
+      "value": "0"
+     }
+    },
+    "evidence": "campaign2/strategy/Frob.reuse-quotient-auto.strategy.evidence.json",
+    "reuse_admitted": false
+   }
+  ]
+ }
+}

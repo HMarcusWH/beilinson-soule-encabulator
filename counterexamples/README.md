@@ -9,3 +9,12 @@
 | CM-5 Q-vector-space Bass weakenings | "a weaker finiteness than Bass suffices for fields" (it is equivalent to BS) | proofs/P3 X3 |
 
 No counterexample to Beilinson–Soulé itself was constructed or suspected.
+
+## Campaign 2: countermodel levels (never promoted silently)
+
+| Level | Meaning | Instances | Status |
+|---|---|---|---|
+| A | finite linear model consistent with all encoded rows, α ≠ 0 | S0/S1b escape e_α; exclusion-loop fixed point (ambiguity dim 3) | MODEL_ONLY |
+| B | compatible system satisfying a stated list of functorial axioms (transfers, Adams, [n], CK projectors, Lemma R, α⊗α = 0) | C-B1: constant system V_L = Q·α_L (proofs/P7, Campaign C) | MODEL_ONLY |
+| C | genuine (fake) cohomology theory violating BS | none | — |
+| D | actual counterexample | none | — |

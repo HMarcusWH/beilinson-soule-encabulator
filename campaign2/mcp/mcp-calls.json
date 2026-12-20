@@ -1,0 +1,22 @@
+{
+ "server": "encabulator MCP (base build attached to the session)",
+ "calls": [
+  {"tool": "discover_quotient", "input": "campaign2/baseline/S2b.problem.json", "route": "quotient",
+   "result": {"status": "accepted", "kind": "forced", "problem_sha256": "be6b04dd632924823adcceaaaab5cb2edc75ebbe82856c2d72a2af8f26d49e42",
+              "lambda": ["0","0","8","0","0","0","0","-8"], "value": "0",
+              "route_evidence_problem_sha256": "c60de4e8a2d999a7ee8d351aca7ecfd8332c46f0b761f2bb6820c348480dec74",
+              "quotient_basis": [["1","0","0","0","0","0","0","0","0"]], "quotient_actions": [[["4"]],[["2"]]]},
+   "matches_original_hash": true},
+  {"tool": "check_quotient", "input": "S2b problem + evidence + route_evidence above",
+   "result": {"status": "accepted", "kind": "forced", "route": {"status": "accepted", "kind": "quotient"}}},
+  {"tool": "search_strategy", "policy": "research", "input": "Frobenius identity W9 (P(pi) = pi^2 - 2 pi + 5) on initial e0",
+   "result": {"status": "verified", "route": "grouped_words", "value": ["0","0"],
+              "original_sha256": "f7efa7a1e2554788cf2a43b93160a5e59fe5f23b474bc83935f2f6d75def98ea",
+              "knowledge_evidenceSha256": "fec17231280a918fcd95df4252127f40bd1adb92fd03e0ad02da2889afc2b21d"}},
+  {"tool": "replay_strategy", "input": "same problem + evidence", "result": {"status": "accepted", "value": ["0","0"]}}
+ ],
+ "notes": [
+  "The shared route_evidence hash c60de4e8... is identical for S0, S1b, S2a, S2b: they have the same operators and target, so the quotient (span of alpha, actions 4 and 2) is the same object; only the rows differ.",
+  "The research policy is accepted only for research goals (word sums, filters); on observables the local CLI reports 'research policy requires a research goal' (recorded in campaign2/strategy)."
+ ]
+}
