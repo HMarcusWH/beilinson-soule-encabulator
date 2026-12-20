@@ -6,6 +6,16 @@
 
 ## Latest work
 
+[Campaigns 10–13](campaign13/README.md) give 636 verified descent rules on
+512 complete finite support kernels. The [new support bound](campaign12/Ten.md)
+narrows a smallest height-three failure to **4–9 pairs** under the earlier
+results. The [two-endpoint argument](campaign13/Endpoints.md)
+handles a family of arbitrary support size under the field comparison.
+[New four- and five-pair calculations](campaign12/README.md) include a
+genus-three model with no active binomial from the tested atlas. The
+unresolved case is finite descent for combinations of split quadratics
+with distinct simple endpoint values. The universal statement remains open.
+
 [Campaign 9](campaign9/README.md) studies **three independent algebraic constraints**.
 The [support bound](campaign9/Bounds.md) narrows a smallest counterexample
 at this height to **4–10 reciprocal pairs**. For four pairs of transcendence

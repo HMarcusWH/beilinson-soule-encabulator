@@ -10,7 +10,7 @@ established way. The strongest defensible results are:
 - a set of proved exclusion principles (S4);
 - a reusable dévissage engine with Lean skeletons (S6).
 
-The precise blocking problem is OB-1. See [Campaign 9](#16-campaign-9) for the latest partial result on finite corrections.
+The precise blocking problem is OB-1. See [Campaigns 10–13](#17-closure-campaigns) for the latest partial results on finite corrections.
 
 ## 1. Previously established mathematics (cited, not re-proved)
 
@@ -296,3 +296,20 @@ support results. The remaining four-pair cases include rank zero or one
 among the active binomial rows and rank two without a qualifying pair.
 The larger sizes through ten still need a classification. The general
 finite-correction problem and Beilinson–Soulé vanishing remain open here.
+
+## 17. Closure campaigns
+
+[Campaigns 10–13](campaign13/README.md) converted all 512 nonzero pilot
+tails to 9,786 pure principal-unit moves. Extending the verified directions
+to bases gives finite descent on each of those lists, with 636 rules in
+total. Independent tests cover 79 more directions. The [ten-pair argument](campaign12/Ten.md)
+reduces a smallest height-three failure to 4–9 pairs under the prior results. The new
+[triangle calculations](campaign12/README.md) include a full four-pair
+example on a genus-three model outside the previous binomial criterion.
+
+[The two-specialization argument](campaign13/Endpoints.md) gives a bounded
+parameter degree result with no bound on support size, subject to the
+field comparison and its naturality as detailed there. Every projective
+cycle can be encoded using quadratics with distinct simple endpoint
+values. The required correction for arbitrary combinations of these
+quadratics remains unproved. No universal vanishing claim is made.
