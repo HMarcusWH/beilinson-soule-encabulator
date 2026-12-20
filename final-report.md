@@ -10,7 +10,7 @@ established way. The strongest defensible results are:
 - a set of proved exclusion principles (S4);
 - a reusable dévissage engine with Lean skeletons (S6).
 
-The precise blocking problem is OB-1.
+The precise blocking problem is OB-1. See [Campaign 8](#15-campaign-8) for the latest partial result on finite corrections.
 
 ## 1. Previously established mathematics (cited, not re-proved)
 
@@ -248,3 +248,24 @@ pairs for two independent constraints. No such absolute upper bound is
 established for arbitrary numbers of constraints. The result is offered for
 mathematical review. Neither the general correction theorem nor the full
 conjecture has been proved.
+
+## 15. Campaign 8
+
+The [two-constraint argument](campaign8/TwoConstraints.md) covers the entire
+range of four through eight reciprocal pairs left by Campaign 7. It gives
+a finite correction for every admissible triangle input in characteristic
+zero whose reduced pair count exceeds the transcendence degree by at most
+two. It uses the earlier field comparison and exact computations. The
+argument is offered for mathematical review.
+
+The [replay](campaign8/README.md) checks 667 nonempty charts, 414 distinct
+RE2 systems and [22 explicit fillings](campaign8/witnesses.json). All the
+remaining projected targets requiring explicit boundaries occurred at four
+pairs. In four examples, the [separate rank test](campaign8/anchors.py)
+rules out making the two types of faces vanish separately on the given
+labels, although their sum cancels.
+
+A smallest counterexample would require positive transcendence degree and
+at least three independent constraints. Four pairs of transcendence degree
+one are the first remaining case. The general correction property and the
+Beilinson–Soulé conjecture remain open in this project.

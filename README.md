@@ -6,12 +6,20 @@
 
 ## Latest work
 
+[Campaign 8](campaign8/README.md) gives a [computer-assisted argument](campaign8/TwoConstraints.md)
+for finite corrections with **at most two independent algebraic constraints**
+in characteristic zero, for any number of reciprocal pairs. It covers the
+four-to-eight-pair range left by Campaign 7. The [22 explicit fillings](campaign8/witnesses.json)
+can be [checked directly](campaign8/verify.py). The smallest remaining case
+has four pairs and transcendence degree one. The argument relies on the
+earlier field comparison and remains open to mathematical review.
+
 [Campaign 7](campaign7/README.md) gives a [computer-assisted argument](campaign7/ThreePairs.md)
 for finite corrections on **every support of up to three reciprocal pairs** in
 characteristic zero. The [examples](campaign7/Examples.md) include four
 larger supports, with a separate check of two
-explicit corrections. The [bounds](campaign7/Bounds.md) leave four to eight
-pairs for a smallest counterexample with two independent constraints.
+explicit corrections. The [bounds](campaign7/Bounds.md) reduce the two-constraint
+problem to the range addressed by Campaign 8.
 The universal assertion remains open.
 
 [Campaign 6](campaign6/README.md) studies the missing finite-correction theorem.
