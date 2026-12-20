@@ -10,7 +10,7 @@ established way. The strongest defensible results are:
 - a set of proved exclusion principles (S4);
 - a reusable dévissage engine with Lean skeletons (S6).
 
-The precise blocking problem is OB-1. See [Campaign 14](#18-campaign-14) for the latest partial results on finite corrections.
+The precise blocking problem is OB-1. See [Campaign 15](#19-campaign-15) for the latest partial results on finite corrections.
 
 ## 1. Previously established mathematics (cited, not re-proved)
 
@@ -330,3 +330,22 @@ filling into individually degenerating five-words with at most three
 linear fractional movers. The exact replay checks 35,068 terms for the
 62 basis directions on three rational supports. This controls the form
 of a correction. Universal finite descent for larger cycles remains open.
+
+## 19. Campaign 15
+
+[Campaign 15](campaign15/README.md) gives an exhaustive argument for
+review for [up to five nonalgebraic five-classes](campaign15/Five.md)
+under the Campaign 14 inputs. A [second argument](campaign15/Grids.md)
+covers arbitrary lengths with at most four classes lacking an algebraic
+face. It uses integral fibre equations on a smooth curve of bidegree
+$(2,2)$, rational families and specialization. It additionally requires
+the natural field comparison and finite transfer from Campaign 13.
+
+[Short exterior relations](campaign15/Cuts.md) give a strict splitting
+step whenever both parts have at least two nonalgebraic classes and at
+most three transcendental rows remain on their common boundary.
+[Face identifications](campaign15/Transport.md) give independent
+criteria for arbitrary lengths. Under the combined inputs a minimum
+failure requires at least six nonalgebraic classes, at least five
+without an algebraic face, and no such short cut. The existence of
+finite corrections in general remains open.

@@ -6,6 +6,15 @@
 
 ## Latest work
 
+[Campaign 15](campaign15/README.md) gives computer-assisted arguments
+for review for [up to five nonalgebraic projective five-classes](campaign15/Five.md)
+and, with additional field inputs, [arbitrary lengths with at most four
+classes lacking an algebraic face](campaign15/Grids.md). A [cut with at
+most three residual rows](campaign15/Cuts.md) gives a strict reduction
+when each side has at least two nonalgebraic classes.
+[Matching projectivities](campaign15/Transport.md) give further sufficient
+conditions without a size bound. Universal finite correction remains open.
+
 [Campaign 14](campaign14/README.md) addresses split quadratics with distinct
 simple endpoint values. The [four-word argument](campaign14/Four.md)
 covers cycles with at most **four nonalgebraic projected five-classes**
