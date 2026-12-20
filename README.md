@@ -6,6 +6,14 @@
 
 ## Latest work
 
+[Campaign 7](campaign7/README.md) gives a [computer-assisted argument](campaign7/ThreePairs.md)
+for finite corrections on **every support of up to three reciprocal pairs** in
+characteristic zero. The [examples](campaign7/Examples.md) include four
+larger supports, with a separate check of two
+explicit corrections. The [bounds](campaign7/Bounds.md) leave four to eight
+pairs for a smallest counterexample with two independent constraints.
+The universal assertion remains open.
+
 [Campaign 6](campaign6/README.md) studies the missing finite-correction theorem.
 The [support argument](campaign6/Support.md) covers every triangle input with
 at most two reciprocal pairs, and larger supports with at most one independent

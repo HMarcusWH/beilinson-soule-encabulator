@@ -231,3 +231,20 @@ The [reproduction guide](campaign6/README.md) includes two authentic failures on
 fixed rational supports and their repairs. On a genus-one support with three pairs
 and two relations all three independent projected targets have verified corrections.
 The unrestricted finite-correction theorem and the full conjecture remain open.
+
+## 14. Campaign 7
+
+The [three-pair argument](campaign7/ThreePairs.md) extends the computer-assisted
+support result to the first case with two independent constraints. It retains
+the field inputs of Campaign 6. The two enumerations agree on 8,440 comparison
+factors and the analysis of 191 charts. The [replay](campaign7/README.md)
+checks 778 explicit basis fillings and 675 distinct RE2 linear systems,
+including the separate four-pair experiments.
+
+In the [larger tests](campaign7/Examples.md), smaller supports sometimes fail
+to span the triangle kernel but still span its projected image. The
+[bound on a minimum](campaign7/Bounds.md) is four through eight reciprocal
+pairs for two independent constraints. No such absolute upper bound is
+established for arbitrary numbers of constraints. The result is offered for
+mathematical review. Neither the general correction theorem nor the full
+conjecture has been proved.
