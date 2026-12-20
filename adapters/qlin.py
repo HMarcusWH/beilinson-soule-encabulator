@@ -254,3 +254,140 @@ def obstruction_certificate(problem):
     ok = bool(U) and all(_invertible_on(A, U, n) for A in ops) and \
         any(sum(x * y for x, y in zip(t, u)) != 0 for u in U)
     return {"U": [svec(u) for u in U], "applies": ok}
+
+
+# ------------------------------------------------------------------ campaign 3: corrected SA
+OUTCOMES = ("ORIGINAL_TARGET_FORCED", "DETECTING_CONTROL", "TRANSFERRED_CONTROL",
+            "TRIVIALLY_FORCED", "UNFORCED")
+
+
+def classify_word(t, ops, word, R, e_alpha):
+    """Corrected classification (campaign 3, P6 §1').  Returns one label per word.
+    ORIGINAL_TARGET_FORCED is reported for the empty word when t in rowspan(R)."""
+    f = word_functional(t, ops, list(word))
+    if all(x == 0 for x in f):
+        return "TRIVIALLY_FORCED"
+    if not in_span(f, R):
+        return "UNFORCED"
+    if len(word) == 0:
+        return "ORIGINAL_TARGET_FORCED"
+    if sum(x * y for x, y in zip(f, e_alpha)) != 0:
+        return "DETECTING_CONTROL"
+    return "TRANSFERRED_CONTROL"
+
+
+def row_closure_rows(R, ops):
+    """Closure of a space of universal relations under r -> r A (all words)."""
+    basis = span_basis([list(r) for r in R])
+    frontier = list(basis)
+    while frontier:
+        new = []
+        for r in frontier:
+            for a in ops:
+                w = vecmat(r, a)
+                if not in_span(w, basis):
+                    basis = span_basis(basis + [w])
+                    new.append(w)
+        frontier = new
+    return basis
+
+
+def sa_star(t, ops, R, n):
+    """SA*: if U <= ker R is invariant (A U <= U, no invertibility) and t|U != 0 then
+    t is not in rowspan of the word-closure of R.  Returns the certificate data."""
+    U = max_invariant_subspace(nullspace(R, n) if R else identity(n), ops, n)
+    t_on_U = [sum(x * y for x, y in zip(t, u)) for u in U]
+    closure = row_closure_rows(R, ops)
+    return {"U": [svec(u) for u in U], "t_on_U_nonzero": any(x != 0 for x in t_on_U),
+            "closure_rank": len(closure), "t_in_closure": in_span(t, closure) if closure else all(x == 0 for x in t),
+            "closure_annihilates_U": all(sum(x * y for x, y in zip(r, u)) == 0 for r in closure for u in U)}
+
+
+def identifiability(t, R, rhs=None):
+    """Homogeneous criterion t in rowspan(R) <=> ker R <= ker t; affine: forced value lambda.b
+    after a consistency check."""
+    n = len(t)
+    if not R:
+        return {"identified": all(x == 0 for x in t), "value": "0" if all(x == 0 for x in t) else None}
+    ok = in_span(t, R)
+    out = {"identified": ok, "kerR_in_kert": all(sum(a * b for a, b in zip(t, k)) == 0 for k in nullspace(R, n))}
+    if rhs is not None:
+        aug = [list(r) + [F(b)] for r, b in zip(R, rhs)]
+        out["consistent"] = rank(aug) == rank(R)
+        if ok and out["consistent"]:
+            lam = solve_left(t, R)
+            out["value"] = s(sum(l * F(b) for l, b in zip(lam, rhs)))
+            out["lambda"] = svec(lam)
+    return out
+
+
+def solve_left(t, R):
+    """Find lambda with lambda R = t (exact), or None."""
+    m = len(R)
+    # columns: unknown lambda_j; equations: sum_j lambda_j R[j][k] = t[k]
+    A = [[R[j][k] for j in range(m)] + [t[k]] for k in range(len(t))]
+    red, piv = rref(A)
+    if m in piv:
+        return None
+    lam = [F(0)] * m
+    for i, c in enumerate(piv):
+        lam[c] = red[i][m]
+    return lam
+
+
+def dual_witness(A_cols, z):
+    """For A y = z: return ('solution', y) or ('witness', lam) with lam A = 0, lam z = 1."""
+    nrow = len(z)
+    ncol = len(A_cols)
+    M = [[A_cols[j][i] for j in range(ncol)] + [z[i]] for i in range(nrow)]
+    red, piv = rref(M)
+    if ncol not in piv:
+        y = [F(0)] * ncol
+        for i, c in enumerate(piv):
+            y[c] = red[i][ncol]
+        return "solution", y
+    # witness: left kernel of A not orthogonal to z
+    At = [[A_cols[j][i] for i in range(nrow)] for j in range(ncol)]   # rows = columns of A
+    K = nullspace(At, nrow) if At else [[F(int(i == j)) for i in range(nrow)] for j in range(nrow)]
+    for k in K:
+        v = sum(a * b for a, b in zip(k, z))
+        if v != 0:
+            return "witness", [a / v for a in k]
+    raise AssertionError("inconsistent rref")
+
+
+def dual_witness_fast(A_cols, z):
+    """Same contract as dual_witness, using python-flint exact rational matrices (fmpq_mat).
+    Solution: A y = z.  Witness: [A^T ; z^T] lam = e_last, i.e. lam A = 0 and lam z = 1."""
+    try:
+        import flint
+    except ImportError:
+        return dual_witness(A_cols, z)
+    nrow, ncol = len(z), len(A_cols)
+    fq = lambda x: flint.fmpq(F(x).numerator, F(x).denominator)
+    A = flint.fmpq_mat(nrow, ncol, [fq(A_cols[j][i]) for i in range(nrow) for j in range(ncol)])
+    aug = flint.fmpq_mat(nrow, ncol + 1, [fq(A_cols[j][i]) if j < ncol else fq(z[i])
+                                           for i in range(nrow) for j in range(ncol + 1)])
+    if A.rank() == aug.rank():
+        R, rk = aug.rref()
+        y = [F(0)] * ncol
+        for i in range(rk):
+            row = [R[i, j] for j in range(ncol + 1)]
+            c = next(j for j in range(ncol) if row[j] != 0)
+            y[c] = F(int(row[ncol].p), int(row[ncol].q))
+        return "solution", y
+    T = flint.fmpq_mat(ncol + 1, nrow + 1,
+                       [(fq(A_cols[j][i]) if j < ncol else fq(z[i])) if i < nrow
+                        else (flint.fmpq(1) if j == ncol else flint.fmpq(0))
+                        for j in range(ncol + 1) for i in range(nrow + 1)])
+    R, rk = T.rref()
+    lam = [F(0)] * nrow
+    for i in range(rk):
+        row = [R[i, j] for j in range(nrow + 1)]
+        c = next(j for j in range(nrow + 1) if row[j] != 0)
+        assert c < nrow, "inconsistent witness system"
+        lam[c] = F(int(row[nrow].p), int(row[nrow].q))
+    # exact re-check
+    assert all(sum(lam[i] * F(A_cols[j][i]) for i in range(nrow)) == 0 for j in range(ncol))
+    assert sum(l * F(x) for l, x in zip(lam, z)) == 1
+    return "witness", lam

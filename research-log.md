@@ -38,3 +38,12 @@
       - two word-sum weight vectors were wrong in the first draft (the Frobenius middle words were
         double-counted, and a comment on the res∘cor word order was wrong). They were caught before
         any run was recorded as final.
+
+## Campaign 3 (2026-12-20)
+
+- SA-2 correction (user's swap counterexample), classify_word, SA*, Lean BSLinear.lean (axiom-free); Encabulator discover/check records.
+- Relation generator: controls close with justified minimal sets; OB-1 fixed point, closing sets need CIRCULAR injectivity.
+- Cycle engine (Singular): conventions fixed (tau = t/(t-1)); bugs fixed on the way: empty faces (dim -1) flagged inadmissible, integer division in point generators, double library loading.
+- K2 lab: blind 0/13; lambda-guided 7/8 B and 3/5 C with verified certificates; stage-2 escalation did not resolve (3,3), (6,7), (2/3,5); symbolic Totaro formulas.
+- E lab: bare-parameter families inadmissible (face s=u=infinity); fractional-linear parametrisation admissible; single-coordinate parameters degenerate; E32 30+15 cycles, dd=0, ker D4 = 0.
+- Prop K and novelty audit (campaign3/literature-audit.md).

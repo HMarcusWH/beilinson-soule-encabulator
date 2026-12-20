@@ -1,0 +1,4422 @@
+{
+ "blind_library_size": 45,
+ "height_window": 10,
+ "datasets": {
+  "A_known_boundaries": [
+   {
+    "target": {
+     "base": "pt",
+     "n": 2,
+     "q": 2,
+     "terms": [
+      [
+       [
+        "2*u1-1",
+        "4*u2-3"
+       ],
+       "-2"
+      ],
+      [
+       [
+        "2*u1-3",
+        "4*u2+1"
+       ],
+       "2"
+      ],
+      [
+       [
+        "2*u2-1",
+        "4*u1-3"
+       ],
+       "-2"
+      ],
+      [
+       [
+        "2*u2-1",
+        "u1+3"
+       ],
+       "1"
+      ],
+      [
+       [
+        "2*u2-1",
+        "u1-3"
+       ],
+       "-1"
+      ],
+      [
+       [
+        "3*u2-2",
+        "4*u1-5"
+       ],
+       "-2"
+      ],
+      [
+       [
+        "3*u2-2",
+        "u1-3"
+       ],
+       "1"
+      ],
+      [
+       [
+        "4*u1-1",
+        "u2-2"
+       ],
+       "2"
+      ],
+      [
+       [
+        "5*u2-3",
+        "u1+1"
+       ],
+       "-1"
+      ],
+      [
+       [
+        "7*u1-5",
+        "u2-3"
+       ],
+       "1"
+      ],
+      [
+       [
+        "u1-3",
+        "u2-2"
+       ],
+       "-1"
+      ],
+      [
+       [
+        "u1-5",
+        "u2+2"
+       ],
+       "-1"
+      ]
+     ]
+    },
+    "status": "solved",
+    "certificate_ok": true,
+    "m": 1
+   },
+   {
+    "target": {
+     "base": "pt",
+     "n": 2,
+     "q": 2,
+     "terms": [
+      [
+       [
+        "2*u1+1",
+        "2*u2-1"
+       ],
+       "-2"
+      ],
+      [
+       [
+        "2*u1+5",
+        "4*u2-3"
+       ],
+       "2"
+      ],
+      [
+       [
+        "2*u1-1",
+        "2*u2+1"
+       ],
+       "2"
+      ],
+      [
+       [
+        "2*u1-1",
+        "2*u2-3"
+       ],
+       "-2"
+      ],
+      [
+       [
+        "2*u1-1",
+        "3*u2-4"
+       ],
+       "2"
+      ],
+      [
+       [
+        "2*u1-1",
+        "u2-3"
+       ],
+       "1"
+      ],
+      [
+       [
+        "2*u1-3",
+        "u2-3"
+       ],
+       "-1"
+      ],
+      [
+       [
+        "2*u2-1",
+        "u1-4"
+       ],
+       "2"
+      ],
+      [
+       [
+        "3*u2-1",
+        "4*u1+1"
+       ],
+       "2"
+      ],
+      [
+       [
+        "4*u1+3",
+        "u2+1"
+       ],
+       "-2"
+      ],
+      [
+       [
+        "4*u2-1",
+        "u1-3"
+       ],
+       "1"
+      ]
+     ]
+    },
+    "status": "solved",
+    "certificate_ok": true,
+    "m": 1
+   },
+   {
+    "target": {
+     "base": "pt",
+     "n": 2,
+     "q": 2,
+     "terms": [
+      [
+       [
+        "2*u2-1",
+        "3*u1-2"
+       ],
+       "-1"
+      ],
+      [
+       [
+        "2*u2-1",
+        "5*u1-8"
+       ],
+       "-1"
+      ],
+      [
+       [
+        "2*u2-3",
+        "5*u1+3"
+       ],
+       "-1"
+      ],
+      [
+       [
+        "3*u1-1",
+        "u2+1"
+       ],
+       "1"
+      ],
+      [
+       [
+        "3*u1-2",
+        "3*u2-2"
+       ],
+       "1"
+      ],
+      [
+       [
+        "3*u2-2",
+        "u1-2"
+       ],
+       "1"
+      ],
+      [
+       [
+        "4*u1-3",
+        "u2+1"
+       ],
+       "-1"
+      ],
+      [
+       [
+        "5*u1+1",
+        "u2+1"
+       ],
+       "-1"
+      ],
+      [
+       [
+        "5*u1-2",
+        "u2+1"
+       ],
+       "1"
+      ],
+      [
+       [
+        "5*u1-3",
+        "u2-3"
+       ],
+       "1"
+      ],
+      [
+       [
+        "5*u1-6",
+        "5*u2-3"
+       ],
+       "-1"
+      ]
+     ]
+    },
+    "status": "solved",
+    "certificate_ok": true,
+    "m": 1
+   },
+   {
+    "target": {
+     "base": "pt",
+     "n": 2,
+     "q": 2,
+     "terms": [
+      [
+       [
+        "2*u1-3",
+        "u2+1"
+       ],
+       "1"
+      ],
+      [
+       [
+        "2*u2-1",
+        "3*u1-2"
+       ],
+       "-1"
+      ],
+      [
+       [
+        "3*u1+2",
+        "u2+1"
+       ],
+       "-2"
+      ],
+      [
+       [
+        "3*u1-2",
+        "3*u2-2"
+       ],
+       "1"
+      ],
+      [
+       [
+        "3*u1-4",
+        "7*u2-8"
+       ],
+       "1"
+      ],
+      [
+       [
+        "3*u2-2",
+        "u1-2"
+       ],
+       "1"
+      ],
+      [
+       [
+        "3*u2-4",
+        "5*u1-4"
+       ],
+       "-1"
+      ],
+      [
+       [
+        "7*u2-4",
+        "u1-2"
+       ],
+       "-1"
+      ],
+      [
+       [
+        "u1+1",
+        "u2+1"
+       ],
+       "2"
+      ],
+      [
+       [
+        "u1-3",
+        "u2+1"
+       ],
+       "-2"
+      ],
+      [
+       [
+        "u1-6",
+        "u2+1"
+       ],
+       "2"
+      ]
+     ]
+    },
+    "status": "solved",
+    "certificate_ok": true,
+    "m": 1
+   },
+   {
+    "target": {
+     "base": "pt",
+     "n": 2,
+     "q": 2,
+     "terms": [
+      [
+       [
+        "2*u1-1",
+        "u2-4"
+       ],
+       "2"
+      ],
+      [
+       [
+        "2*u1-3",
+        "3*u2-2"
+       ],
+       "-2"
+      ],
+      [
+       [
+        "2*u1-3",
+        "5*u2+3"
+       ],
+       "2"
+      ],
+      [
+       [
+        "2*u2-3",
+        "u1-3"
+       ],
+       "-2"
+      ],
+      [
+       [
+        "3*u1-1",
+        "u2-3"
+       ],
+       "1"
+      ],
+      [
+       [
+        "3*u1-2",
+        "5*u2-8"
+       ],
+       "1"
+      ],
+      [
+       [
+        "3*u1-4",
+        "4*u2-3"
+       ],
+       "2"
+      ],
+      [
+       [
+        "3*u2-4",
+        "u1-2"
+       ],
+       "-1"
+      ],
+      [
+       [
+        "5*u1-3",
+        "u2-3"
+       ],
+       "2"
+      ],
+      [
+       [
+        "5*u1-4",
+        "u2-2"
+       ],
+       "1"
+      ],
+      [
+       [
+        "5*u2+1",
+        "u1-2"
+       ],
+       "-2"
+      ]
+     ]
+    },
+    "status": "solved",
+    "certificate_ok": true,
+    "m": 1
+   }
+  ]
+ },
+ "blind_status": {
+  "B": {
+   "(2, 3)": "witness",
+   "(3, 2)": "witness",
+   "(2, 2)": "witness",
+   "(5, -1)": "witness",
+   "(-1, 3)": "witness",
+   "(2, 5)": "witness",
+   "(3, 3)": "witness",
+   "(-2, -2)": "witness"
+  },
+  "C": {
+   "(6, 7)": "witness",
+   "(Fraction(2, 3), 5)": "witness",
+   "(4, 9)": "witness",
+   "(-3, Fraction(1, 2))": "witness",
+   "(10, 3)": "witness"
+  }
+ },
+ "adaptive_trace": [
+  {
+   "round": 0,
+   "target": "(2, 3)",
+   "escalated": false,
+   "witness_support": [
+    [
+     "-1",
+     "4/3"
+    ],
+    [
+     "2",
+     "3"
+    ],
+    [
+     "2",
+     "1/6"
+    ]
+   ],
+   "witness_size": 3,
+   "candidates": 47,
+   "admitted": 27,
+   "nonzero_on_witness": 21,
+   "added": [
+    {
+     "name": "g0_45",
+     "family": "steinberg",
+     "params": [
+      "2"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g0_46",
+     "family": "steinberg",
+     "params": [
+      "4/3"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g0_47",
+     "family": "steinberg",
+     "params": [
+      "-1"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g0_48",
+     "family": "bilinear2",
+     "params": [
+      "-1",
+      "-3",
+      "-4/9"
+     ],
+     "lambda_of_boundary": "1"
+    },
+    {
+     "name": "g0_49",
+     "family": "bilinear2",
+     "params": [
+      "-1",
+      "-2",
+      "-2/3"
+     ],
+     "lambda_of_boundary": "1"
+    },
+    {
+     "name": "g0_50",
+     "family": "bilinear2",
+     "params": [
+      "-1",
+      "-1",
+      "-4/3"
+     ],
+     "lambda_of_boundary": "1"
+    },
+    {
+     "name": "g0_51",
+     "family": "bilinear2",
+     "params": [
+      "-1",
+      "-1/2",
+      "-8/3"
+     ],
+     "lambda_of_boundary": "1"
+    },
+    {
+     "name": "g0_52",
+     "family": "bilinear2",
+     "params": [
+      "-1",
+      "-1/3",
+      "-4"
+     ],
+     "lambda_of_boundary": "1"
+    },
+    {
+     "name": "g0_53",
+     "family": "bilinear2",
+     "params": [
+      "-1",
+      "1/3",
+      "4"
+     ],
+     "lambda_of_boundary": "1"
+    },
+    {
+     "name": "g0_54",
+     "family": "bilinear2",
+     "params": [
+      "-1",
+      "1/2",
+      "8/3"
+     ],
+     "lambda_of_boundary": "1"
+    },
+    {
+     "name": "g0_55",
+     "family": "bilinear2",
+     "params": [
+      "-1",
+      "2",
+      "2/3"
+     ],
+     "lambda_of_boundary": "1"
+    },
+    {
+     "name": "g0_56",
+     "family": "bilinear2",
+     "params": [
+      "-1",
+      "3",
+      "4/9"
+     ],
+     "lambda_of_boundary": "1"
+    },
+    {
+     "name": "g0_57",
+     "family": "steinberg",
+     "params": [
+      "3"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g0_58",
+     "family": "steinberg",
+     "params": [
+      "-2"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g0_59",
+     "family": "bilinear1",
+     "params": [
+      "-2",
+      "-1",
+      "3"
+     ],
+     "lambda_of_boundary": "-1"
+    },
+    {
+     "name": "g0_60",
+     "family": "bilinear1",
+     "params": [
+      "-1/2",
+      "-4",
+      "3"
+     ],
+     "lambda_of_boundary": "-1"
+    },
+    {
+     "name": "g0_61",
+     "family": "bilinear1",
+     "params": [
+      "1/2",
+      "4",
+      "3"
+     ],
+     "lambda_of_boundary": "-1"
+    },
+    {
+     "name": "g0_62",
+     "family": "bilinear2",
+     "params": [
+      "2",
+      "-3",
+      "-1"
+     ],
+     "lambda_of_boundary": "-1"
+    },
+    {
+     "name": "g0_63",
+     "family": "bilinear2",
+     "params": [
+      "2",
+      "-1/3",
+      "-9"
+     ],
+     "lambda_of_boundary": "-1"
+    },
+    {
+     "name": "g0_64",
+     "family": "bilinear2",
+     "params": [
+      "2",
+      "1/3",
+      "9"
+     ],
+     "lambda_of_boundary": "-1"
+    },
+    {
+     "name": "g0_65",
+     "family": "steinberg",
+     "params": [
+      "6"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g0_66",
+     "family": "bilinear1",
+     "params": [
+      "-2",
+      "-1",
+      "1/6"
+     ],
+     "lambda_of_boundary": "1"
+    },
+    {
+     "name": "g0_67",
+     "family": "bilinear1",
+     "params": [
+      "-1/2",
+      "-4",
+      "1/6"
+     ],
+     "lambda_of_boundary": "1"
+    },
+    {
+     "name": "g0_68",
+     "family": "bilinear1",
+     "params": [
+      "1/2",
+      "4",
+      "1/6"
+     ],
+     "lambda_of_boundary": "1"
+    },
+    {
+     "name": "g0_69",
+     "family": "bilinear2",
+     "params": [
+      "2",
+      "-1",
+      "-1/6"
+     ],
+     "lambda_of_boundary": "1"
+    },
+    {
+     "name": "g0_70",
+     "family": "bilinear2",
+     "params": [
+      "2",
+      "-1/2",
+      "-1/3"
+     ],
+     "lambda_of_boundary": "1"
+    },
+    {
+     "name": "g0_71",
+     "family": "bilinear2",
+     "params": [
+      "2",
+      "1/3",
+      "1/2"
+     ],
+     "lambda_of_boundary": "1"
+    }
+   ],
+   "status_after": {
+    "(2, 3)": "witness",
+    "(3, 2)": "witness",
+    "(2, 2)": "witness",
+    "(5, -1)": "witness",
+    "(-1, 3)": "witness",
+    "(2, 5)": "witness",
+    "(3, 3)": "witness",
+    "(-2, -2)": "witness"
+   }
+  },
+  {
+   "round": 1,
+   "target": "(3, 2)",
+   "escalated": false,
+   "witness_support": [
+    [
+     "7/5",
+     "-9/2"
+    ],
+    [
+     "3",
+     "-1"
+    ],
+    [
+     "3",
+     "2"
+    ]
+   ],
+   "witness_size": 3,
+   "candidates": 47,
+   "admitted": 21,
+   "nonzero_on_witness": 19,
+   "added": [
+    {
+     "name": "g1_72",
+     "family": "steinberg",
+     "params": [
+      "11/2"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g1_73",
+     "family": "steinberg",
+     "params": [
+      "-9/2"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g1_74",
+     "family": "bilinear1",
+     "params": [
+      "-7",
+      "-1/5",
+      "-9/2"
+     ],
+     "lambda_of_boundary": "1"
+    },
+    {
+     "name": "g1_75",
+     "family": "bilinear1",
+     "params": [
+      "-1",
+      "-7/5",
+      "-9/2"
+     ],
+     "lambda_of_boundary": "1"
+    },
+    {
+     "name": "g1_76",
+     "family": "bilinear1",
+     "params": [
+      "1/5",
+      "7",
+      "-9/2"
+     ],
+     "lambda_of_boundary": "1"
+    },
+    {
+     "name": "g1_77",
+     "family": "bilinear2",
+     "params": [
+      "7/5",
+      "-3",
+      "3/2"
+     ],
+     "lambda_of_boundary": "1"
+    },
+    {
+     "name": "g1_78",
+     "family": "bilinear2",
+     "params": [
+      "7/5",
+      "-2",
+      "9/4"
+     ],
+     "lambda_of_boundary": "1"
+    },
+    {
+     "name": "g1_79",
+     "family": "bilinear2",
+     "params": [
+      "7/5",
+      "-1",
+      "9/2"
+     ],
+     "lambda_of_boundary": "1"
+    },
+    {
+     "name": "g1_80",
+     "family": "bilinear2",
+     "params": [
+      "7/5",
+      "-1/2",
+      "9"
+     ],
+     "lambda_of_boundary": "1"
+    },
+    {
+     "name": "g1_81",
+     "family": "bilinear2",
+     "params": [
+      "7/5",
+      "1/2",
+      "-9"
+     ],
+     "lambda_of_boundary": "1"
+    },
+    {
+     "name": "g1_82",
+     "family": "bilinear2",
+     "params": [
+      "7/5",
+      "2",
+      "-9/4"
+     ],
+     "lambda_of_boundary": "1"
+    },
+    {
+     "name": "g1_83",
+     "family": "bilinear2",
+     "params": [
+      "7/5",
+      "3",
+      "-3/2"
+     ],
+     "lambda_of_boundary": "1"
+    },
+    {
+     "name": "g1_84",
+     "family": "bilinear1",
+     "params": [
+      "-3",
+      "-1",
+      "-1"
+     ],
+     "lambda_of_boundary": "1"
+    },
+    {
+     "name": "g1_85",
+     "family": "bilinear1",
+     "params": [
+      "-1/3",
+      "-9",
+      "-1"
+     ],
+     "lambda_of_boundary": "1"
+    },
+    {
+     "name": "g1_86",
+     "family": "bilinear1",
+     "params": [
+      "1/3",
+      "9",
+      "-1"
+     ],
+     "lambda_of_boundary": "1"
+    },
+    {
+     "name": "g1_87",
+     "family": "bilinear1",
+     "params": [
+      "-3",
+      "-1",
+      "2"
+     ],
+     "lambda_of_boundary": "-1"
+    },
+    {
+     "name": "g1_88",
+     "family": "bilinear1",
+     "params": [
+      "-1/3",
+      "-9",
+      "2"
+     ],
+     "lambda_of_boundary": "-1"
+    },
+    {
+     "name": "g1_89",
+     "family": "bilinear1",
+     "params": [
+      "1/3",
+      "9",
+      "2"
+     ],
+     "lambda_of_boundary": "-1"
+    },
+    {
+     "name": "g1_90",
+     "family": "bilinear2",
+     "params": [
+      "3",
+      "-2",
+      "-1"
+     ],
+     "lambda_of_boundary": "-2"
+    },
+    {
+     "name": "g1_91",
+     "family": "bilinear2",
+     "params": [
+      "3",
+      "-1/2",
+      "-4"
+     ],
+     "lambda_of_boundary": "-1"
+    },
+    {
+     "name": "g1_92",
+     "family": "bilinear2",
+     "params": [
+      "3",
+      "1/2",
+      "4"
+     ],
+     "lambda_of_boundary": "-1"
+    }
+   ],
+   "status_after": {
+    "(2, 3)": "witness",
+    "(3, 2)": "solved",
+    "(2, 2)": "witness",
+    "(5, -1)": "witness",
+    "(-1, 3)": "witness",
+    "(2, 5)": "witness",
+    "(3, 3)": "witness",
+    "(-2, -2)": "witness"
+   }
+  },
+  {
+   "round": 2,
+   "target": "(5, -1)",
+   "escalated": false,
+   "witness_support": [
+    [
+     "5",
+     "-1"
+    ]
+   ],
+   "witness_size": 1,
+   "candidates": 9,
+   "admitted": 1,
+   "nonzero_on_witness": 1,
+   "added": [
+    {
+     "name": "g2_93",
+     "family": "bilinear1",
+     "params": [
+      "-5",
+      "-1",
+      "-1"
+     ],
+     "lambda_of_boundary": "-1"
+    }
+   ],
+   "status_after": {
+    "(2, 3)": "witness",
+    "(3, 2)": "solved",
+    "(2, 2)": "witness",
+    "(5, -1)": "witness",
+    "(-1, 3)": "witness",
+    "(2, 5)": "witness",
+    "(3, 3)": "witness",
+    "(-2, -2)": "witness"
+   }
+  },
+  {
+   "round": 3,
+   "target": "(-1, 3)",
+   "escalated": false,
+   "witness_support": [
+    [
+     "2",
+     "9"
+    ],
+    [
+     "2",
+     "-9"
+    ],
+    [
+     "5/7",
+     "-3"
+    ],
+    [
+     "-1",
+     "1/3"
+    ],
+    [
+     "-1",
+     "3"
+    ],
+    [
+     "-1",
+     "4"
+    ]
+   ],
+   "witness_size": 21,
+   "candidates": 77,
+   "admitted": 34,
+   "nonzero_on_witness": 26,
+   "added": [
+    {
+     "name": "g3_94",
+     "family": "steinberg",
+     "params": [
+      "9"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g3_95",
+     "family": "steinberg",
+     "params": [
+      "-8"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g3_96",
+     "family": "bilinear1",
+     "params": [
+      "-2",
+      "-1",
+      "9"
+     ],
+     "lambda_of_boundary": "-2"
+    },
+    {
+     "name": "g3_97",
+     "family": "bilinear1",
+     "params": [
+      "-1/2",
+      "-4",
+      "9"
+     ],
+     "lambda_of_boundary": "-2"
+    },
+    {
+     "name": "g3_98",
+     "family": "bilinear1",
+     "params": [
+      "1/2",
+      "4",
+      "9"
+     ],
+     "lambda_of_boundary": "-2"
+    },
+    {
+     "name": "g3_99",
+     "family": "bilinear2",
+     "params": [
+      "2",
+      "-3",
+      "-3"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g3_100",
+     "family": "bilinear2",
+     "params": [
+      "2",
+      "-1",
+      "-9"
+     ],
+     "lambda_of_boundary": "-1"
+    },
+    {
+     "name": "g3_101",
+     "family": "bilinear2",
+     "params": [
+      "2",
+      "3",
+      "3"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g3_102",
+     "family": "steinberg",
+     "params": [
+      "10"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g3_103",
+     "family": "steinberg",
+     "params": [
+      "-9"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g3_104",
+     "family": "bilinear1",
+     "params": [
+      "-2",
+      "-1",
+      "-9"
+     ],
+     "lambda_of_boundary": "-1"
+    },
+    {
+     "name": "g3_105",
+     "family": "bilinear1",
+     "params": [
+      "-1/2",
+      "-4",
+      "-9"
+     ],
+     "lambda_of_boundary": "-1"
+    },
+    {
+     "name": "g3_106",
+     "family": "bilinear1",
+     "params": [
+      "1/2",
+      "4",
+      "-9"
+     ],
+     "lambda_of_boundary": "-1"
+    },
+    {
+     "name": "g3_107",
+     "family": "bilinear2",
+     "params": [
+      "2",
+      "-3",
+      "3"
+     ],
+     "lambda_of_boundary": "1"
+    },
+    {
+     "name": "g3_108",
+     "family": "bilinear2",
+     "params": [
+      "2",
+      "-1",
+      "9"
+     ],
+     "lambda_of_boundary": "1"
+    },
+    {
+     "name": "g3_109",
+     "family": "steinberg",
+     "params": [
+      "4"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g3_110",
+     "family": "steinberg",
+     "params": [
+      "-3"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g3_111",
+     "family": "bilinear1",
+     "params": [
+      "-5",
+      "-1/7",
+      "-3"
+     ],
+     "lambda_of_boundary": "-1"
+    },
+    {
+     "name": "g3_112",
+     "family": "bilinear1",
+     "params": [
+      "-1",
+      "-5/7",
+      "-3"
+     ],
+     "lambda_of_boundary": "-1"
+    },
+    {
+     "name": "g3_113",
+     "family": "bilinear1",
+     "params": [
+      "1/7",
+      "5",
+      "-3"
+     ],
+     "lambda_of_boundary": "-1"
+    },
+    {
+     "name": "g3_114",
+     "family": "bilinear2",
+     "params": [
+      "5/7",
+      "-1",
+      "3"
+     ],
+     "lambda_of_boundary": "-1"
+    },
+    {
+     "name": "g3_115",
+     "family": "bilinear2",
+     "params": [
+      "5/7",
+      "-1/3",
+      "9"
+     ],
+     "lambda_of_boundary": "-1"
+    },
+    {
+     "name": "g3_116",
+     "family": "bilinear2",
+     "params": [
+      "5/7",
+      "1/3",
+      "-9"
+     ],
+     "lambda_of_boundary": "-1"
+    },
+    {
+     "name": "g3_117",
+     "family": "bilinear2",
+     "params": [
+      "-1",
+      "-3",
+      "-1/9"
+     ],
+     "lambda_of_boundary": "1"
+    },
+    {
+     "name": "g3_118",
+     "family": "bilinear2",
+     "params": [
+      "-1",
+      "-1",
+      "-1/3"
+     ],
+     "lambda_of_boundary": "1"
+    },
+    {
+     "name": "g3_119",
+     "family": "bilinear2",
+     "params": [
+      "-1",
+      "3",
+      "1/9"
+     ],
+     "lambda_of_boundary": "2"
+    },
+    {
+     "name": "g3_120",
+     "family": "bilinear2",
+     "params": [
+      "-1",
+      "-3",
+      "-1"
+     ],
+     "lambda_of_boundary": "-1"
+    },
+    {
+     "name": "g3_121",
+     "family": "bilinear2",
+     "params": [
+      "-1",
+      "-1/3",
+      "-9"
+     ],
+     "lambda_of_boundary": "-1"
+    },
+    {
+     "name": "g3_122",
+     "family": "bilinear2",
+     "params": [
+      "-1",
+      "1/3",
+      "9"
+     ],
+     "lambda_of_boundary": "-2"
+    },
+    {
+     "name": "g3_123",
+     "family": "bilinear2",
+     "params": [
+      "-1",
+      "-2",
+      "-2"
+     ],
+     "lambda_of_boundary": "-1"
+    },
+    {
+     "name": "g3_124",
+     "family": "bilinear2",
+     "params": [
+      "-1",
+      "-1",
+      "-4"
+     ],
+     "lambda_of_boundary": "-1"
+    },
+    {
+     "name": "g3_125",
+     "family": "bilinear2",
+     "params": [
+      "-1",
+      "-1/2",
+      "-8"
+     ],
+     "lambda_of_boundary": "-1"
+    },
+    {
+     "name": "g3_126",
+     "family": "bilinear2",
+     "params": [
+      "-1",
+      "1/2",
+      "8"
+     ],
+     "lambda_of_boundary": "-1"
+    },
+    {
+     "name": "g3_127",
+     "family": "bilinear2",
+     "params": [
+      "-1",
+      "2",
+      "2"
+     ],
+     "lambda_of_boundary": "-1"
+    }
+   ],
+   "status_after": {
+    "(2, 3)": "witness",
+    "(3, 2)": "solved",
+    "(2, 2)": "witness",
+    "(5, -1)": "witness",
+    "(-1, 3)": "witness",
+    "(2, 5)": "witness",
+    "(3, 3)": "witness",
+    "(-2, -2)": "witness"
+   }
+  },
+  {
+   "round": 4,
+   "target": "(2, 5)",
+   "escalated": false,
+   "witness_support": [
+    [
+     "2",
+     "5"
+    ]
+   ],
+   "witness_size": 1,
+   "candidates": 14,
+   "admitted": 4,
+   "nonzero_on_witness": 4,
+   "added": [
+    {
+     "name": "g4_128",
+     "family": "bilinear1",
+     "params": [
+      "-2",
+      "-1",
+      "5"
+     ],
+     "lambda_of_boundary": "-1"
+    },
+    {
+     "name": "g4_129",
+     "family": "bilinear1",
+     "params": [
+      "-1/2",
+      "-4",
+      "5"
+     ],
+     "lambda_of_boundary": "-1"
+    },
+    {
+     "name": "g4_130",
+     "family": "bilinear1",
+     "params": [
+      "1/2",
+      "4",
+      "5"
+     ],
+     "lambda_of_boundary": "-1"
+    },
+    {
+     "name": "g4_131",
+     "family": "bilinear2",
+     "params": [
+      "2",
+      "-5",
+      "-1"
+     ],
+     "lambda_of_boundary": "-1"
+    }
+   ],
+   "status_after": {
+    "(2, 3)": "witness",
+    "(3, 2)": "solved",
+    "(2, 2)": "witness",
+    "(5, -1)": "witness",
+    "(-1, 3)": "witness",
+    "(2, 5)": "witness",
+    "(3, 3)": "witness",
+    "(-2, -2)": "witness"
+   }
+  },
+  {
+   "round": 5,
+   "target": "(3, 3)",
+   "escalated": false,
+   "witness_support": [
+    [
+     "3",
+     "3"
+    ]
+   ],
+   "witness_size": 1,
+   "candidates": 11,
+   "admitted": 6,
+   "nonzero_on_witness": 6,
+   "added": [
+    {
+     "name": "g5_132",
+     "family": "bilinear1",
+     "params": [
+      "-3",
+      "-1",
+      "3"
+     ],
+     "lambda_of_boundary": "-1"
+    },
+    {
+     "name": "g5_133",
+     "family": "bilinear1",
+     "params": [
+      "-1/3",
+      "-9",
+      "3"
+     ],
+     "lambda_of_boundary": "-1"
+    },
+    {
+     "name": "g5_134",
+     "family": "bilinear1",
+     "params": [
+      "1/3",
+      "9",
+      "3"
+     ],
+     "lambda_of_boundary": "-1"
+    },
+    {
+     "name": "g5_135",
+     "family": "bilinear2",
+     "params": [
+      "3",
+      "-3",
+      "-1"
+     ],
+     "lambda_of_boundary": "-1"
+    },
+    {
+     "name": "g5_136",
+     "family": "bilinear2",
+     "params": [
+      "3",
+      "-1/3",
+      "-9"
+     ],
+     "lambda_of_boundary": "-1"
+    },
+    {
+     "name": "g5_137",
+     "family": "bilinear2",
+     "params": [
+      "3",
+      "1/3",
+      "9"
+     ],
+     "lambda_of_boundary": "-1"
+    }
+   ],
+   "status_after": {
+    "(2, 3)": "witness",
+    "(3, 2)": "solved",
+    "(2, 2)": "witness",
+    "(5, -1)": "witness",
+    "(-1, 3)": "witness",
+    "(2, 5)": "witness",
+    "(3, 3)": "witness",
+    "(-2, -2)": "witness"
+   }
+  },
+  {
+   "round": 6,
+   "target": "(-2, -2)",
+   "escalated": false,
+   "witness_support": [
+    [
+     "-2",
+     "-2"
+    ],
+    [
+     "-3",
+     "-2"
+    ],
+    [
+     "2",
+     "-2"
+    ],
+    [
+     "2",
+     "-4"
+    ]
+   ],
+   "witness_size": 4,
+   "candidates": 54,
+   "admitted": 25,
+   "nonzero_on_witness": 25,
+   "added": [
+    {
+     "name": "g6_138",
+     "family": "bilinear1",
+     "params": [
+      "-1",
+      "2",
+      "-2"
+     ],
+     "lambda_of_boundary": "-2"
+    },
+    {
+     "name": "g6_139",
+     "family": "bilinear1",
+     "params": [
+      "-1/2",
+      "4",
+      "-2"
+     ],
+     "lambda_of_boundary": "-1"
+    },
+    {
+     "name": "g6_140",
+     "family": "bilinear1",
+     "params": [
+      "1/2",
+      "-4",
+      "-2"
+     ],
+     "lambda_of_boundary": "-1"
+    },
+    {
+     "name": "g6_141",
+     "family": "bilinear2",
+     "params": [
+      "-2",
+      "-1",
+      "2"
+     ],
+     "lambda_of_boundary": "-1"
+    },
+    {
+     "name": "g6_142",
+     "family": "bilinear2",
+     "params": [
+      "-2",
+      "-1/2",
+      "4"
+     ],
+     "lambda_of_boundary": "-1"
+    },
+    {
+     "name": "g6_143",
+     "family": "bilinear2",
+     "params": [
+      "-2",
+      "1/2",
+      "-4"
+     ],
+     "lambda_of_boundary": "-1"
+    },
+    {
+     "name": "g6_144",
+     "family": "bilinear1",
+     "params": [
+      "-1",
+      "3",
+      "-2"
+     ],
+     "lambda_of_boundary": "-1"
+    },
+    {
+     "name": "g6_145",
+     "family": "bilinear1",
+     "params": [
+      "-1/3",
+      "9",
+      "-2"
+     ],
+     "lambda_of_boundary": "-1"
+    },
+    {
+     "name": "g6_146",
+     "family": "bilinear1",
+     "params": [
+      "1/3",
+      "-9",
+      "-2"
+     ],
+     "lambda_of_boundary": "-1"
+    },
+    {
+     "name": "g6_147",
+     "family": "bilinear2",
+     "params": [
+      "-3",
+      "-1",
+      "2"
+     ],
+     "lambda_of_boundary": "-1"
+    },
+    {
+     "name": "g6_148",
+     "family": "bilinear2",
+     "params": [
+      "-3",
+      "-1/2",
+      "4"
+     ],
+     "lambda_of_boundary": "-1"
+    },
+    {
+     "name": "g6_149",
+     "family": "bilinear2",
+     "params": [
+      "-3",
+      "1/2",
+      "-4"
+     ],
+     "lambda_of_boundary": "-1"
+    },
+    {
+     "name": "g6_150",
+     "family": "bilinear1",
+     "params": [
+      "-2",
+      "-1",
+      "-2"
+     ],
+     "lambda_of_boundary": "2"
+    },
+    {
+     "name": "g6_151",
+     "family": "bilinear1",
+     "params": [
+      "-1/2",
+      "-4",
+      "-2"
+     ],
+     "lambda_of_boundary": "1"
+    },
+    {
+     "name": "g6_152",
+     "family": "bilinear1",
+     "params": [
+      "1/2",
+      "4",
+      "-2"
+     ],
+     "lambda_of_boundary": "1"
+    },
+    {
+     "name": "g6_153",
+     "family": "bilinear2",
+     "params": [
+      "2",
+      "-1",
+      "2"
+     ],
+     "lambda_of_boundary": "1"
+    },
+    {
+     "name": "g6_154",
+     "family": "bilinear2",
+     "params": [
+      "2",
+      "-1/2",
+      "4"
+     ],
+     "lambda_of_boundary": "1"
+    },
+    {
+     "name": "g6_155",
+     "family": "bilinear2",
+     "params": [
+      "2",
+      "1/2",
+      "-4"
+     ],
+     "lambda_of_boundary": "2"
+    },
+    {
+     "name": "g6_156",
+     "family": "bilinear1",
+     "params": [
+      "-2",
+      "-1",
+      "-4"
+     ],
+     "lambda_of_boundary": "-1"
+    },
+    {
+     "name": "g6_157",
+     "family": "bilinear1",
+     "params": [
+      "-1/2",
+      "-4",
+      "-4"
+     ],
+     "lambda_of_boundary": "-1"
+    },
+    {
+     "name": "g6_158",
+     "family": "bilinear1",
+     "params": [
+      "1/2",
+      "4",
+      "-4"
+     ],
+     "lambda_of_boundary": "-1"
+    },
+    {
+     "name": "g6_159",
+     "family": "bilinear2",
+     "params": [
+      "2",
+      "-2",
+      "2"
+     ],
+     "lambda_of_boundary": "-2"
+    },
+    {
+     "name": "g6_160",
+     "family": "bilinear2",
+     "params": [
+      "2",
+      "-1",
+      "4"
+     ],
+     "lambda_of_boundary": "-1"
+    },
+    {
+     "name": "g6_161",
+     "family": "bilinear2",
+     "params": [
+      "2",
+      "-1/2",
+      "8"
+     ],
+     "lambda_of_boundary": "-1"
+    },
+    {
+     "name": "g6_162",
+     "family": "bilinear2",
+     "params": [
+      "2",
+      "1/2",
+      "-8"
+     ],
+     "lambda_of_boundary": "-1"
+    }
+   ],
+   "status_after": {
+    "(2, 3)": "witness",
+    "(3, 2)": "solved",
+    "(2, 2)": "solved",
+    "(5, -1)": "witness",
+    "(-1, 3)": "witness",
+    "(2, 5)": "witness",
+    "(3, 3)": "witness",
+    "(-2, -2)": "solved"
+   }
+  },
+  {
+   "round": 7,
+   "target": "(-1, 3)",
+   "escalated": false,
+   "witness_support": [
+    [
+     "-1",
+     "-1/9"
+    ],
+    [
+     "-1",
+     "-9"
+    ],
+    [
+     "-1/2",
+     "-9"
+    ],
+    [
+     "4",
+     "-9"
+    ],
+    [
+     "2",
+     "-9"
+    ],
+    [
+     "-1",
+     "-4/9"
+    ]
+   ],
+   "witness_size": 47,
+   "candidates": 80,
+   "admitted": 23,
+   "nonzero_on_witness": 10,
+   "added": [
+    {
+     "name": "g7_163",
+     "family": "bilinear2",
+     "params": [
+      "-1",
+      "-1",
+      "1/9"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g7_164",
+     "family": "bilinear2",
+     "params": [
+      "-1",
+      "-1/3",
+      "1/3"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g7_165",
+     "family": "bilinear2",
+     "params": [
+      "-1",
+      "-3",
+      "3"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g7_166",
+     "family": "bilinear2",
+     "params": [
+      "-1",
+      "-1",
+      "9"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g7_167",
+     "family": "bilinear1",
+     "params": [
+      "-2",
+      "1/4",
+      "-9"
+     ],
+     "lambda_of_boundary": "-2"
+    },
+    {
+     "name": "g7_168",
+     "family": "bilinear1",
+     "params": [
+      "-1",
+      "1/2",
+      "-9"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g7_169",
+     "family": "bilinear1",
+     "params": [
+      "2",
+      "-1/4",
+      "-9"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g7_170",
+     "family": "bilinear2",
+     "params": [
+      "-1/2",
+      "-3",
+      "3"
+     ],
+     "lambda_of_boundary": "-1"
+    },
+    {
+     "name": "g7_171",
+     "family": "bilinear2",
+     "params": [
+      "-1/2",
+      "-1",
+      "9"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g7_172",
+     "family": "bilinear1",
+     "params": [
+      "-2",
+      "-2",
+      "-9"
+     ],
+     "lambda_of_boundary": "-2"
+    },
+    {
+     "name": "g7_173",
+     "family": "bilinear1",
+     "params": [
+      "-1",
+      "-4",
+      "-9"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g7_174",
+     "family": "bilinear1",
+     "params": [
+      "-1/2",
+      "-8",
+      "-9"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g7_175",
+     "family": "bilinear1",
+     "params": [
+      "1/2",
+      "8",
+      "-9"
+     ],
+     "lambda_of_boundary": "-2"
+    },
+    {
+     "name": "g7_176",
+     "family": "bilinear1",
+     "params": [
+      "2",
+      "2",
+      "-9"
+     ],
+     "lambda_of_boundary": "2"
+    },
+    {
+     "name": "g7_177",
+     "family": "bilinear2",
+     "params": [
+      "4",
+      "-3",
+      "3"
+     ],
+     "lambda_of_boundary": "-1"
+    },
+    {
+     "name": "g7_178",
+     "family": "bilinear2",
+     "params": [
+      "4",
+      "-1",
+      "9"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g7_179",
+     "family": "bilinear2",
+     "params": [
+      "-1",
+      "-2",
+      "2/9"
+     ],
+     "lambda_of_boundary": "2"
+    },
+    {
+     "name": "g7_180",
+     "family": "bilinear2",
+     "params": [
+      "-1",
+      "-1",
+      "4/9"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g7_181",
+     "family": "bilinear2",
+     "params": [
+      "-1",
+      "-1/2",
+      "8/9"
+     ],
+     "lambda_of_boundary": "2"
+    },
+    {
+     "name": "g7_182",
+     "family": "bilinear2",
+     "params": [
+      "-1",
+      "-1/3",
+      "4/3"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g7_183",
+     "family": "bilinear2",
+     "params": [
+      "-1",
+      "1/3",
+      "-4/3"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g7_184",
+     "family": "bilinear2",
+     "params": [
+      "-1",
+      "1/2",
+      "-8/9"
+     ],
+     "lambda_of_boundary": "2"
+    },
+    {
+     "name": "g7_185",
+     "family": "bilinear2",
+     "params": [
+      "-1",
+      "2",
+      "-2/9"
+     ],
+     "lambda_of_boundary": "2"
+    }
+   ],
+   "status_after": {
+    "(2, 3)": "solved",
+    "(3, 2)": "solved",
+    "(2, 2)": "solved",
+    "(5, -1)": "witness",
+    "(-1, 3)": "solved",
+    "(2, 5)": "witness",
+    "(3, 3)": "witness",
+    "(-2, -2)": "solved"
+   }
+  },
+  {
+   "round": 8,
+   "target": "(3, 3)",
+   "escalated": false,
+   "witness_support": [
+    [
+     "-9",
+     "3"
+    ],
+    [
+     "3",
+     "-9"
+    ],
+    [
+     "1/3",
+     "3"
+    ],
+    [
+     "3",
+     "1/3"
+    ],
+    [
+     "3",
+     "3"
+    ],
+    [
+     "3",
+     "-3"
+    ]
+   ],
+   "witness_size": 7,
+   "candidates": 79,
+   "admitted": 28,
+   "nonzero_on_witness": 23,
+   "added": [
+    {
+     "name": "g8_186",
+     "family": "bilinear1",
+     "params": [
+      "-3",
+      "3",
+      "3"
+     ],
+     "lambda_of_boundary": "1"
+    },
+    {
+     "name": "g8_187",
+     "family": "bilinear1",
+     "params": [
+      "-1",
+      "9",
+      "3"
+     ],
+     "lambda_of_boundary": "-1"
+    },
+    {
+     "name": "g8_188",
+     "family": "bilinear2",
+     "params": [
+      "-9",
+      "-3",
+      "-1"
+     ],
+     "lambda_of_boundary": "-1"
+    },
+    {
+     "name": "g8_189",
+     "family": "bilinear2",
+     "params": [
+      "-9",
+      "-1/3",
+      "-9"
+     ],
+     "lambda_of_boundary": "-1"
+    },
+    {
+     "name": "g8_190",
+     "family": "bilinear2",
+     "params": [
+      "-9",
+      "1/3",
+      "9"
+     ],
+     "lambda_of_boundary": "-1"
+    },
+    {
+     "name": "g8_191",
+     "family": "bilinear1",
+     "params": [
+      "-3",
+      "-1",
+      "-9"
+     ],
+     "lambda_of_boundary": "-1"
+    },
+    {
+     "name": "g8_192",
+     "family": "bilinear1",
+     "params": [
+      "-1/3",
+      "-9",
+      "-9"
+     ],
+     "lambda_of_boundary": "-1"
+    },
+    {
+     "name": "g8_193",
+     "family": "bilinear1",
+     "params": [
+      "1/3",
+      "9",
+      "-9"
+     ],
+     "lambda_of_boundary": "-1"
+    },
+    {
+     "name": "g8_194",
+     "family": "bilinear2",
+     "params": [
+      "3",
+      "-3",
+      "3"
+     ],
+     "lambda_of_boundary": "1"
+    },
+    {
+     "name": "g8_195",
+     "family": "bilinear2",
+     "params": [
+      "3",
+      "-1",
+      "9"
+     ],
+     "lambda_of_boundary": "-1"
+    },
+    {
+     "name": "g8_196",
+     "family": "bilinear1",
+     "params": [
+      "-3",
+      "-1/9",
+      "3"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g8_197",
+     "family": "bilinear1",
+     "params": [
+      "-1",
+      "-1/3",
+      "3"
+     ],
+     "lambda_of_boundary": "-1"
+    },
+    {
+     "name": "g8_198",
+     "family": "bilinear1",
+     "params": [
+      "3",
+      "1/9",
+      "3"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g8_199",
+     "family": "bilinear2",
+     "params": [
+      "1/3",
+      "-3",
+      "-1"
+     ],
+     "lambda_of_boundary": "-1"
+    },
+    {
+     "name": "g8_200",
+     "family": "bilinear2",
+     "params": [
+      "1/3",
+      "-1/3",
+      "-9"
+     ],
+     "lambda_of_boundary": "-1"
+    },
+    {
+     "name": "g8_201",
+     "family": "bilinear2",
+     "params": [
+      "1/3",
+      "1/3",
+      "9"
+     ],
+     "lambda_of_boundary": "-1"
+    },
+    {
+     "name": "g8_202",
+     "family": "bilinear1",
+     "params": [
+      "-3",
+      "-1",
+      "1/3"
+     ],
+     "lambda_of_boundary": "-1"
+    },
+    {
+     "name": "g8_203",
+     "family": "bilinear1",
+     "params": [
+      "-1/3",
+      "-9",
+      "1/3"
+     ],
+     "lambda_of_boundary": "-1"
+    },
+    {
+     "name": "g8_204",
+     "family": "bilinear1",
+     "params": [
+      "1/3",
+      "9",
+      "1/3"
+     ],
+     "lambda_of_boundary": "-1"
+    },
+    {
+     "name": "g8_205",
+     "family": "bilinear2",
+     "params": [
+      "3",
+      "-3",
+      "-1/9"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g8_206",
+     "family": "bilinear2",
+     "params": [
+      "3",
+      "-1",
+      "-1/3"
+     ],
+     "lambda_of_boundary": "-1"
+    },
+    {
+     "name": "g8_207",
+     "family": "bilinear2",
+     "params": [
+      "3",
+      "3",
+      "1/9"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g8_208",
+     "family": "bilinear1",
+     "params": [
+      "-3",
+      "-1",
+      "-3"
+     ],
+     "lambda_of_boundary": "-1"
+    },
+    {
+     "name": "g8_209",
+     "family": "bilinear1",
+     "params": [
+      "-1/3",
+      "-9",
+      "-3"
+     ],
+     "lambda_of_boundary": "-1"
+    },
+    {
+     "name": "g8_210",
+     "family": "bilinear1",
+     "params": [
+      "1/3",
+      "9",
+      "-3"
+     ],
+     "lambda_of_boundary": "-1"
+    },
+    {
+     "name": "g8_211",
+     "family": "bilinear2",
+     "params": [
+      "3",
+      "-1",
+      "3"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g8_212",
+     "family": "bilinear2",
+     "params": [
+      "3",
+      "-1/3",
+      "9"
+     ],
+     "lambda_of_boundary": "-1"
+    },
+    {
+     "name": "g8_213",
+     "family": "bilinear2",
+     "params": [
+      "3",
+      "1/3",
+      "-9"
+     ],
+     "lambda_of_boundary": "1"
+    }
+   ],
+   "status_after": {
+    "(2, 3)": "solved",
+    "(3, 2)": "solved",
+    "(2, 2)": "solved",
+    "(5, -1)": "witness",
+    "(-1, 3)": "solved",
+    "(2, 5)": "witness",
+    "(3, 3)": "witness",
+    "(-2, -2)": "solved"
+   }
+  },
+  {
+   "round": 9,
+   "target": "(5, -1)",
+   "escalated": false,
+   "witness_support": [
+    [
+     "5",
+     "-1"
+    ],
+    [
+     "-5",
+     "-1"
+    ]
+   ],
+   "witness_size": 2,
+   "candidates": 18,
+   "admitted": 2,
+   "nonzero_on_witness": 0,
+   "added": [
+    {
+     "name": "g9_214",
+     "family": "steinberg",
+     "params": [
+      "-5"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g9_215",
+     "family": "bilinear1",
+     "params": [
+      "-1",
+      "5",
+      "-1"
+     ],
+     "lambda_of_boundary": "0"
+    }
+   ],
+   "status_after": {
+    "(2, 3)": "solved",
+    "(3, 2)": "solved",
+    "(2, 2)": "solved",
+    "(5, -1)": "witness",
+    "(-1, 3)": "solved",
+    "(2, 5)": "witness",
+    "(3, 3)": "witness",
+    "(-2, -2)": "solved"
+   }
+  },
+  {
+   "round": 10,
+   "target": "(2, 5)",
+   "escalated": false,
+   "witness_support": [
+    [
+     "-1",
+     "5"
+    ],
+    [
+     "-1/2",
+     "5"
+    ],
+    [
+     "4",
+     "5"
+    ],
+    [
+     "2",
+     "5"
+    ],
+    [
+     "2",
+     "-5"
+    ]
+   ],
+   "witness_size": 5,
+   "candidates": 66,
+   "admitted": 15,
+   "nonzero_on_witness": 10,
+   "added": [
+    {
+     "name": "g10_216",
+     "family": "bilinear2",
+     "params": [
+      "-1",
+      "-5",
+      "-1"
+     ],
+     "lambda_of_boundary": "-1"
+    },
+    {
+     "name": "g10_217",
+     "family": "bilinear1",
+     "params": [
+      "-2",
+      "1/4",
+      "5"
+     ],
+     "lambda_of_boundary": "-1"
+    },
+    {
+     "name": "g10_218",
+     "family": "bilinear1",
+     "params": [
+      "-1",
+      "1/2",
+      "5"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g10_219",
+     "family": "bilinear1",
+     "params": [
+      "2",
+      "-1/4",
+      "5"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g10_220",
+     "family": "bilinear2",
+     "params": [
+      "-1/2",
+      "-5",
+      "-1"
+     ],
+     "lambda_of_boundary": "-1"
+    },
+    {
+     "name": "g10_221",
+     "family": "bilinear1",
+     "params": [
+      "-2",
+      "-2",
+      "5"
+     ],
+     "lambda_of_boundary": "-1"
+    },
+    {
+     "name": "g10_222",
+     "family": "bilinear1",
+     "params": [
+      "-1",
+      "-4",
+      "5"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g10_223",
+     "family": "bilinear1",
+     "params": [
+      "-1/2",
+      "-8",
+      "5"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g10_224",
+     "family": "bilinear1",
+     "params": [
+      "1/2",
+      "8",
+      "5"
+     ],
+     "lambda_of_boundary": "-1"
+    },
+    {
+     "name": "g10_225",
+     "family": "bilinear1",
+     "params": [
+      "2",
+      "2",
+      "5"
+     ],
+     "lambda_of_boundary": "1"
+    },
+    {
+     "name": "g10_226",
+     "family": "bilinear2",
+     "params": [
+      "4",
+      "-5",
+      "-1"
+     ],
+     "lambda_of_boundary": "-1"
+    },
+    {
+     "name": "g10_227",
+     "family": "bilinear1",
+     "params": [
+      "-2",
+      "-1",
+      "-5"
+     ],
+     "lambda_of_boundary": "-1"
+    },
+    {
+     "name": "g10_228",
+     "family": "bilinear1",
+     "params": [
+      "-1/2",
+      "-4",
+      "-5"
+     ],
+     "lambda_of_boundary": "-1"
+    },
+    {
+     "name": "g10_229",
+     "family": "bilinear1",
+     "params": [
+      "1/2",
+      "4",
+      "-5"
+     ],
+     "lambda_of_boundary": "-1"
+    },
+    {
+     "name": "g10_230",
+     "family": "bilinear2",
+     "params": [
+      "2",
+      "-1",
+      "5"
+     ],
+     "lambda_of_boundary": "0"
+    }
+   ],
+   "status_after": {
+    "(2, 3)": "solved",
+    "(3, 2)": "solved",
+    "(2, 2)": "solved",
+    "(5, -1)": "witness",
+    "(-1, 3)": "solved",
+    "(2, 5)": "solved",
+    "(3, 3)": "witness",
+    "(-2, -2)": "solved"
+   }
+  },
+  {
+   "round": 11,
+   "target": "(3, 3)",
+   "escalated": false,
+   "witness_support": [
+    [
+     "-9",
+     "9"
+    ],
+    [
+     "9",
+     "-9"
+    ],
+    [
+     "-1/9",
+     "3"
+    ],
+    [
+     "-9",
+     "-9"
+    ],
+    [
+     "-9",
+     "3"
+    ],
+    [
+     "3",
+     "-1/9"
+    ]
+   ],
+   "witness_size": 33,
+   "candidates": 90,
+   "admitted": 24,
+   "nonzero_on_witness": 19,
+   "added": [
+    {
+     "name": "g11_231",
+     "family": "bilinear1",
+     "params": [
+      "-3",
+      "3",
+      "9"
+     ],
+     "lambda_of_boundary": "-1"
+    },
+    {
+     "name": "g11_232",
+     "family": "bilinear1",
+     "params": [
+      "-1",
+      "9",
+      "9"
+     ],
+     "lambda_of_boundary": "-3"
+    },
+    {
+     "name": "g11_233",
+     "family": "bilinear2",
+     "params": [
+      "-9",
+      "-3",
+      "-3"
+     ],
+     "lambda_of_boundary": "-1"
+    },
+    {
+     "name": "g11_234",
+     "family": "bilinear2",
+     "params": [
+      "-9",
+      "-1",
+      "-9"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g11_235",
+     "family": "bilinear2",
+     "params": [
+      "-9",
+      "3",
+      "3"
+     ],
+     "lambda_of_boundary": "1"
+    },
+    {
+     "name": "g11_236",
+     "family": "bilinear1",
+     "params": [
+      "-3",
+      "-3",
+      "-9"
+     ],
+     "lambda_of_boundary": "1"
+    },
+    {
+     "name": "g11_237",
+     "family": "bilinear1",
+     "params": [
+      "-1",
+      "-9",
+      "-9"
+     ],
+     "lambda_of_boundary": "-1"
+    },
+    {
+     "name": "g11_238",
+     "family": "bilinear1",
+     "params": [
+      "3",
+      "3",
+      "-9"
+     ],
+     "lambda_of_boundary": "1"
+    },
+    {
+     "name": "g11_239",
+     "family": "bilinear2",
+     "params": [
+      "9",
+      "-3",
+      "3"
+     ],
+     "lambda_of_boundary": "-1"
+    },
+    {
+     "name": "g11_240",
+     "family": "bilinear2",
+     "params": [
+      "9",
+      "-1",
+      "9"
+     ],
+     "lambda_of_boundary": "-1"
+    },
+    {
+     "name": "g11_241",
+     "family": "bilinear1",
+     "params": [
+      "-1",
+      "1/9",
+      "3"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g11_242",
+     "family": "bilinear1",
+     "params": [
+      "-1/3",
+      "1/3",
+      "3"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g11_243",
+     "family": "bilinear2",
+     "params": [
+      "-1/9",
+      "-3",
+      "-1"
+     ],
+     "lambda_of_boundary": "2"
+    },
+    {
+     "name": "g11_244",
+     "family": "bilinear2",
+     "params": [
+      "-1/9",
+      "-1/3",
+      "-9"
+     ],
+     "lambda_of_boundary": "2"
+    },
+    {
+     "name": "g11_245",
+     "family": "bilinear2",
+     "params": [
+      "-1/9",
+      "1/3",
+      "9"
+     ],
+     "lambda_of_boundary": "2"
+    },
+    {
+     "name": "g11_246",
+     "family": "bilinear1",
+     "params": [
+      "-3",
+      "3",
+      "-9"
+     ],
+     "lambda_of_boundary": "2"
+    },
+    {
+     "name": "g11_247",
+     "family": "bilinear1",
+     "params": [
+      "-1",
+      "9",
+      "-9"
+     ],
+     "lambda_of_boundary": "1"
+    },
+    {
+     "name": "g11_248",
+     "family": "bilinear2",
+     "params": [
+      "-9",
+      "-3",
+      "3"
+     ],
+     "lambda_of_boundary": "1"
+    },
+    {
+     "name": "g11_249",
+     "family": "bilinear2",
+     "params": [
+      "-9",
+      "-1",
+      "9"
+     ],
+     "lambda_of_boundary": "2"
+    },
+    {
+     "name": "g11_250",
+     "family": "bilinear1",
+     "params": [
+      "-3",
+      "-1",
+      "-1/9"
+     ],
+     "lambda_of_boundary": "2"
+    },
+    {
+     "name": "g11_251",
+     "family": "bilinear1",
+     "params": [
+      "-1/3",
+      "-9",
+      "-1/9"
+     ],
+     "lambda_of_boundary": "2"
+    },
+    {
+     "name": "g11_252",
+     "family": "bilinear1",
+     "params": [
+      "1/3",
+      "9",
+      "-1/9"
+     ],
+     "lambda_of_boundary": "2"
+    },
+    {
+     "name": "g11_253",
+     "family": "bilinear2",
+     "params": [
+      "3",
+      "-1",
+      "1/9"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g11_254",
+     "family": "bilinear2",
+     "params": [
+      "3",
+      "-1/3",
+      "1/3"
+     ],
+     "lambda_of_boundary": "0"
+    }
+   ],
+   "status_after": {
+    "(2, 3)": "solved",
+    "(3, 2)": "solved",
+    "(2, 2)": "solved",
+    "(5, -1)": "witness",
+    "(-1, 3)": "solved",
+    "(2, 5)": "solved",
+    "(3, 3)": "witness",
+    "(-2, -2)": "solved"
+   }
+  },
+  {
+   "round": 12,
+   "target": "(5, -1)",
+   "escalated": true,
+   "witness_support": [
+    [
+     "5",
+     "-1"
+    ],
+    [
+     "-5",
+     "-1"
+    ]
+   ],
+   "witness_size": 2,
+   "candidates": 34,
+   "admitted": 14,
+   "nonzero_on_witness": 4,
+   "added": [
+    {
+     "name": "g12_255",
+     "family": "bilinear1",
+     "params": [
+      "5",
+      "1/5",
+      "-1"
+     ],
+     "lambda_of_boundary": "1"
+    },
+    {
+     "name": "g12_256",
+     "family": "bilinear2",
+     "params": [
+      "5",
+      "5",
+      "1/5"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g12_257",
+     "family": "bilinear1",
+     "params": [
+      "5",
+      "1/5",
+      "5"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g12_258",
+     "family": "bilinear2",
+     "params": [
+      "-1",
+      "5",
+      "1/5"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g12_259",
+     "family": "bilinear1",
+     "params": [
+      "-1",
+      "-1",
+      "-1"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g12_260",
+     "family": "bilinear2",
+     "params": [
+      "5",
+      "-1",
+      "-1"
+     ],
+     "lambda_of_boundary": "2"
+    },
+    {
+     "name": "g12_261",
+     "family": "bilinear1",
+     "params": [
+      "-1",
+      "-1",
+      "5"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g12_262",
+     "family": "bilinear2",
+     "params": [
+      "-1",
+      "-1",
+      "-1"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g12_263",
+     "family": "bilinear1",
+     "params": [
+      "-5",
+      "-1/5",
+      "-1"
+     ],
+     "lambda_of_boundary": "1"
+    },
+    {
+     "name": "g12_264",
+     "family": "bilinear2",
+     "params": [
+      "-5",
+      "-5",
+      "-1/5"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g12_265",
+     "family": "bilinear1",
+     "params": [
+      "-5",
+      "-1/5",
+      "-5"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g12_266",
+     "family": "bilinear2",
+     "params": [
+      "-1",
+      "-5",
+      "-1/5"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g12_267",
+     "family": "bilinear2",
+     "params": [
+      "-5",
+      "-1",
+      "-1"
+     ],
+     "lambda_of_boundary": "2"
+    },
+    {
+     "name": "g12_268",
+     "family": "bilinear1",
+     "params": [
+      "-1",
+      "-1",
+      "-5"
+     ],
+     "lambda_of_boundary": "0"
+    }
+   ],
+   "status_after": {
+    "(2, 3)": "solved",
+    "(3, 2)": "solved",
+    "(2, 2)": "solved",
+    "(5, -1)": "solved",
+    "(-1, 3)": "solved",
+    "(2, 5)": "solved",
+    "(3, 3)": "witness",
+    "(-2, -2)": "solved"
+   }
+  },
+  {
+   "round": 13,
+   "target": "(3, 3)",
+   "escalated": false,
+   "witness_support": [
+    [
+     "-9",
+     "-9"
+    ],
+    [
+     "-9",
+     "9"
+    ],
+    [
+     "9",
+     "-9"
+    ],
+    [
+     "9",
+     "9"
+    ],
+    [
+     "-1/9",
+     "-9"
+    ],
+    [
+     "-1/9",
+     "1/3"
+    ]
+   ],
+   "witness_size": 40,
+   "candidates": 87,
+   "admitted": 15,
+   "nonzero_on_witness": 5,
+   "added": [
+    {
+     "name": "g13_269",
+     "family": "bilinear1",
+     "params": [
+      "-3",
+      "-3",
+      "9"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g13_270",
+     "family": "bilinear1",
+     "params": [
+      "-1",
+      "-9",
+      "9"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g13_271",
+     "family": "bilinear1",
+     "params": [
+      "3",
+      "3",
+      "9"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g13_272",
+     "family": "bilinear2",
+     "params": [
+      "9",
+      "-3",
+      "-3"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g13_273",
+     "family": "bilinear2",
+     "params": [
+      "9",
+      "-1",
+      "-9"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g13_274",
+     "family": "bilinear2",
+     "params": [
+      "9",
+      "3",
+      "3"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g13_275",
+     "family": "bilinear1",
+     "params": [
+      "-1",
+      "1/9",
+      "-9"
+     ],
+     "lambda_of_boundary": "2"
+    },
+    {
+     "name": "g13_276",
+     "family": "bilinear1",
+     "params": [
+      "-1/3",
+      "1/3",
+      "-9"
+     ],
+     "lambda_of_boundary": "-2"
+    },
+    {
+     "name": "g13_277",
+     "family": "bilinear2",
+     "params": [
+      "-1/9",
+      "-3",
+      "3"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g13_278",
+     "family": "bilinear2",
+     "params": [
+      "-1/9",
+      "-1",
+      "9"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g13_279",
+     "family": "bilinear1",
+     "params": [
+      "-1",
+      "1/9",
+      "1/3"
+     ],
+     "lambda_of_boundary": "2"
+    },
+    {
+     "name": "g13_280",
+     "family": "bilinear1",
+     "params": [
+      "-1/3",
+      "1/3",
+      "1/3"
+     ],
+     "lambda_of_boundary": "2"
+    },
+    {
+     "name": "g13_281",
+     "family": "bilinear2",
+     "params": [
+      "-1/9",
+      "-3",
+      "-1/9"
+     ],
+     "lambda_of_boundary": "2"
+    },
+    {
+     "name": "g13_282",
+     "family": "bilinear2",
+     "params": [
+      "-1/9",
+      "-1",
+      "-1/3"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g13_283",
+     "family": "bilinear2",
+     "params": [
+      "-1/9",
+      "3",
+      "1/9"
+     ],
+     "lambda_of_boundary": "0"
+    }
+   ],
+   "status_after": {
+    "(2, 3)": "solved",
+    "(3, 2)": "solved",
+    "(2, 2)": "solved",
+    "(5, -1)": "solved",
+    "(-1, 3)": "solved",
+    "(2, 5)": "solved",
+    "(3, 3)": "witness",
+    "(-2, -2)": "solved"
+   }
+  },
+  {
+   "round": 14,
+   "target": "(3, 3)",
+   "escalated": false,
+   "witness_support": [
+    [
+     "-1/9",
+     "-1/9"
+    ],
+    [
+     "-1/9",
+     "-9"
+    ],
+    [
+     "-1/9",
+     "1/9"
+    ],
+    [
+     "-1/9",
+     "9"
+    ],
+    [
+     "-9",
+     "-9"
+    ],
+    [
+     "-9",
+     "9"
+    ]
+   ],
+   "witness_size": 48,
+   "candidates": 88,
+   "admitted": 14,
+   "nonzero_on_witness": 6,
+   "added": [
+    {
+     "name": "g14_284",
+     "family": "bilinear1",
+     "params": [
+      "-1",
+      "1/9",
+      "-1/9"
+     ],
+     "lambda_of_boundary": "-4"
+    },
+    {
+     "name": "g14_285",
+     "family": "bilinear1",
+     "params": [
+      "-1/3",
+      "1/3",
+      "-1/9"
+     ],
+     "lambda_of_boundary": "-6"
+    },
+    {
+     "name": "g14_286",
+     "family": "bilinear2",
+     "params": [
+      "-1/9",
+      "-1",
+      "1/9"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g14_287",
+     "family": "bilinear2",
+     "params": [
+      "-1/9",
+      "-1/3",
+      "1/3"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g14_288",
+     "family": "bilinear1",
+     "params": [
+      "-1",
+      "1/9",
+      "1/9"
+     ],
+     "lambda_of_boundary": "-4"
+    },
+    {
+     "name": "g14_289",
+     "family": "bilinear1",
+     "params": [
+      "-1/3",
+      "1/3",
+      "1/9"
+     ],
+     "lambda_of_boundary": "-4"
+    },
+    {
+     "name": "g14_290",
+     "family": "bilinear2",
+     "params": [
+      "-1/9",
+      "-1",
+      "-1/9"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g14_291",
+     "family": "bilinear2",
+     "params": [
+      "-1/9",
+      "-1/3",
+      "-1/3"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g14_292",
+     "family": "bilinear2",
+     "params": [
+      "-1/9",
+      "1/3",
+      "1/3"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g14_293",
+     "family": "bilinear1",
+     "params": [
+      "-1",
+      "1/9",
+      "9"
+     ],
+     "lambda_of_boundary": "4"
+    },
+    {
+     "name": "g14_294",
+     "family": "bilinear1",
+     "params": [
+      "-1/3",
+      "1/3",
+      "9"
+     ],
+     "lambda_of_boundary": "2"
+    },
+    {
+     "name": "g14_295",
+     "family": "bilinear2",
+     "params": [
+      "-1/9",
+      "-3",
+      "-3"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g14_296",
+     "family": "bilinear2",
+     "params": [
+      "-1/9",
+      "-1",
+      "-9"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g14_297",
+     "family": "bilinear2",
+     "params": [
+      "-1/9",
+      "3",
+      "3"
+     ],
+     "lambda_of_boundary": "0"
+    }
+   ],
+   "status_after": {
+    "(2, 3)": "solved",
+    "(3, 2)": "solved",
+    "(2, 2)": "solved",
+    "(5, -1)": "solved",
+    "(-1, 3)": "solved",
+    "(2, 5)": "solved",
+    "(3, 3)": "witness",
+    "(-2, -2)": "solved"
+   }
+  },
+  {
+   "round": 15,
+   "target": "(3, 3)",
+   "escalated": false,
+   "witness_support": [
+    [
+     "-9",
+     "-1/9"
+    ],
+    [
+     "-1/3",
+     "-1/9"
+    ],
+    [
+     "-1/9",
+     "-1/9"
+    ],
+    [
+     "-1/9",
+     "-9"
+    ],
+    [
+     "-1/9",
+     "1/9"
+    ],
+    [
+     "-1/9",
+     "9"
+    ]
+   ],
+   "witness_size": 54,
+   "candidates": 88,
+   "admitted": 9,
+   "nonzero_on_witness": 9,
+   "added": [
+    {
+     "name": "g15_298",
+     "family": "bilinear1",
+     "params": [
+      "-3",
+      "3",
+      "-1/9"
+     ],
+     "lambda_of_boundary": "4"
+    },
+    {
+     "name": "g15_299",
+     "family": "bilinear1",
+     "params": [
+      "-1",
+      "9",
+      "-1/9"
+     ],
+     "lambda_of_boundary": "8"
+    },
+    {
+     "name": "g15_300",
+     "family": "bilinear2",
+     "params": [
+      "-9",
+      "-1",
+      "1/9"
+     ],
+     "lambda_of_boundary": "8"
+    },
+    {
+     "name": "g15_301",
+     "family": "bilinear2",
+     "params": [
+      "-9",
+      "-1/3",
+      "1/3"
+     ],
+     "lambda_of_boundary": "4"
+    },
+    {
+     "name": "g15_302",
+     "family": "bilinear1",
+     "params": [
+      "-3",
+      "1/9",
+      "-1/9"
+     ],
+     "lambda_of_boundary": "-4"
+    },
+    {
+     "name": "g15_303",
+     "family": "bilinear1",
+     "params": [
+      "-1",
+      "1/3",
+      "-1/9"
+     ],
+     "lambda_of_boundary": "-8"
+    },
+    {
+     "name": "g15_304",
+     "family": "bilinear1",
+     "params": [
+      "3",
+      "-1/9",
+      "-1/9"
+     ],
+     "lambda_of_boundary": "-4"
+    },
+    {
+     "name": "g15_305",
+     "family": "bilinear2",
+     "params": [
+      "-1/3",
+      "-1",
+      "1/9"
+     ],
+     "lambda_of_boundary": "-6"
+    },
+    {
+     "name": "g15_306",
+     "family": "bilinear2",
+     "params": [
+      "-1/3",
+      "-1/3",
+      "1/3"
+     ],
+     "lambda_of_boundary": "-5"
+    }
+   ],
+   "status_after": {
+    "(2, 3)": "solved",
+    "(3, 2)": "solved",
+    "(2, 2)": "solved",
+    "(5, -1)": "solved",
+    "(-1, 3)": "solved",
+    "(2, 5)": "solved",
+    "(3, 3)": "witness",
+    "(-2, -2)": "solved"
+   }
+  },
+  {
+   "round": 16,
+   "target": "(3, 3)",
+   "escalated": false,
+   "witness_support": [
+    [
+     "-1/9",
+     "-1/9"
+    ],
+    [
+     "-1/9",
+     "-9"
+    ],
+    [
+     "-1/9",
+     "1/9"
+    ],
+    [
+     "-1/9",
+     "9"
+    ],
+    [
+     "-9",
+     "-1/9"
+    ],
+    [
+     "-9",
+     "-9"
+    ]
+   ],
+   "witness_size": 58,
+   "candidates": 86,
+   "admitted": 0,
+   "nonzero_on_witness": 0,
+   "added": [],
+   "status_after": {
+    "(2, 3)": "solved",
+    "(3, 2)": "solved",
+    "(2, 2)": "solved",
+    "(5, -1)": "solved",
+    "(-1, 3)": "solved",
+    "(2, 5)": "solved",
+    "(3, 3)": "witness",
+    "(-2, -2)": "solved"
+   }
+  },
+  {
+   "round": 17,
+   "target": "(3, 3)",
+   "escalated": true,
+   "witness_support": [
+    [
+     "-1/9",
+     "-1/9"
+    ],
+    [
+     "-1/9",
+     "-9"
+    ],
+    [
+     "-1/9",
+     "1/9"
+    ],
+    [
+     "-1/9",
+     "9"
+    ],
+    [
+     "-9",
+     "-1/9"
+    ],
+    [
+     "-9",
+     "-9"
+    ]
+   ],
+   "witness_size": 58,
+   "candidates": 150,
+   "admitted": 22,
+   "nonzero_on_witness": 2,
+   "added": [
+    {
+     "name": "g17_307",
+     "family": "bilinear1",
+     "params": [
+      "-1",
+      "-1",
+      "-1/9"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g17_308",
+     "family": "bilinear2",
+     "params": [
+      "-1/9",
+      "-1",
+      "-1"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g17_309",
+     "family": "bilinear1",
+     "params": [
+      "-1/9",
+      "-9",
+      "-1/9"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g17_310",
+     "family": "bilinear2",
+     "params": [
+      "-1/9",
+      "-1/9",
+      "-9"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g17_311",
+     "family": "bilinear1",
+     "params": [
+      "-9",
+      "-1/9",
+      "-9"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g17_312",
+     "family": "bilinear2",
+     "params": [
+      "-9",
+      "-9",
+      "-1/9"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g17_313",
+     "family": "bilinear1",
+     "params": [
+      "-1",
+      "-1",
+      "-9"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g17_314",
+     "family": "bilinear2",
+     "params": [
+      "-9",
+      "-1",
+      "-1"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g17_315",
+     "family": "bilinear1",
+     "params": [
+      "1/9",
+      "9",
+      "1/9"
+     ],
+     "lambda_of_boundary": "4"
+    },
+    {
+     "name": "g17_316",
+     "family": "bilinear2",
+     "params": [
+      "-1/9",
+      "1/9",
+      "9"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g17_317",
+     "family": "bilinear1",
+     "params": [
+      "1/9",
+      "9",
+      "-1/9"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g17_318",
+     "family": "bilinear2",
+     "params": [
+      "1/9",
+      "1/9",
+      "9"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g17_319",
+     "family": "bilinear1",
+     "params": [
+      "-1",
+      "-1",
+      "1/9"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g17_320",
+     "family": "bilinear2",
+     "params": [
+      "1/9",
+      "-1",
+      "-1"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g17_321",
+     "family": "bilinear1",
+     "params": [
+      "-1/9",
+      "-9",
+      "1/9"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g17_322",
+     "family": "bilinear2",
+     "params": [
+      "1/9",
+      "-1/9",
+      "-9"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g17_323",
+     "family": "bilinear1",
+     "params": [
+      "9",
+      "1/9",
+      "9"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g17_324",
+     "family": "bilinear2",
+     "params": [
+      "9",
+      "9",
+      "1/9"
+     ],
+     "lambda_of_boundary": "4"
+    },
+    {
+     "name": "g17_325",
+     "family": "bilinear1",
+     "params": [
+      "-1",
+      "-1",
+      "9"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g17_326",
+     "family": "bilinear2",
+     "params": [
+      "9",
+      "-1",
+      "-1"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g17_327",
+     "family": "bilinear1",
+     "params": [
+      "-1/9",
+      "-9",
+      "9"
+     ],
+     "lambda_of_boundary": "0"
+    },
+    {
+     "name": "g17_328",
+     "family": "bilinear2",
+     "params": [
+      "9",
+      "-1/9",
+      "-9"
+     ],
+     "lambda_of_boundary": "0"
+    }
+   ],
+   "status_after": {
+    "(2, 3)": "solved",
+    "(3, 2)": "solved",
+    "(2, 2)": "solved",
+    "(5, -1)": "solved",
+    "(-1, 3)": "solved",
+    "(2, 5)": "solved",
+    "(3, 3)": "witness",
+    "(-2, -2)": "solved"
+   }
+  },
+  {
+   "round": 18,
+   "target": "(3, 3)",
+   "escalated": true,
+   "witness_support": [
+    [
+     "-1/9",
+     "-1/9"
+    ],
+    [
+     "-1/9",
+     "-9"
+    ],
+    [
+     "-1/9",
+     "1/9"
+    ],
+    [
+     "-1/9",
+     "9"
+    ],
+    [
+     "-9",
+     "-1/9"
+    ],
+    [
+     "-9",
+     "-9"
+    ]
+   ],
+   "witness_size": 59,
+   "candidates": 150,
+   "admitted": 0,
+   "nonzero_on_witness": 0,
+   "added": [],
+   "status_after": {
+    "(2, 3)": "solved",
+    "(3, 2)": "solved",
+    "(2, 2)": "solved",
+    "(5, -1)": "solved",
+    "(-1, 3)": "solved",
+    "(2, 5)": "solved",
+    "(3, 3)": "witness",
+    "(-2, -2)": "solved"
+   }
+  },
+  {
+   "round": 19,
+   "target": "(3, 3)",
+   "escalated": true,
+   "witness_support": [
+    [
+     "-1/9",
+     "-1/9"
+    ],
+    [
+     "-1/9",
+     "-9"
+    ],
+    [
+     "-1/9",
+     "1/9"
+    ],
+    [
+     "-1/9",
+     "9"
+    ],
+    [
+     "-9",
+     "-1/9"
+    ],
+    [
+     "-9",
+     "-9"
+    ]
+   ],
+   "witness_size": 59,
+   "candidates": 150,
+   "admitted": 0,
+   "nonzero_on_witness": 0,
+   "added": [],
+   "status_after": {
+    "(2, 3)": "solved",
+    "(3, 2)": "solved",
+    "(2, 2)": "solved",
+    "(5, -1)": "solved",
+    "(-1, 3)": "solved",
+    "(2, 5)": "solved",
+    "(3, 3)": "witness",
+    "(-2, -2)": "solved"
+   }
+  },
+  {
+   "round": 20,
+   "target": "(3, 3)",
+   "escalated": true,
+   "witness_support": [
+    [
+     "-1/9",
+     "-1/9"
+    ],
+    [
+     "-1/9",
+     "-9"
+    ],
+    [
+     "-1/9",
+     "1/9"
+    ],
+    [
+     "-1/9",
+     "9"
+    ],
+    [
+     "-9",
+     "-1/9"
+    ],
+    [
+     "-9",
+     "-9"
+    ]
+   ],
+   "witness_size": 59,
+   "candidates": 150,
+   "admitted": 0,
+   "nonzero_on_witness": 0,
+   "added": [],
+   "status_after": {
+    "(2, 3)": "solved",
+    "(3, 2)": "solved",
+    "(2, 2)": "solved",
+    "(5, -1)": "solved",
+    "(-1, 3)": "solved",
+    "(2, 5)": "solved",
+    "(3, 3)": "witness",
+    "(-2, -2)": "solved"
+   }
+  },
+  {
+   "round": 21,
+   "target": "(3, 3)",
+   "escalated": true,
+   "witness_support": [
+    [
+     "-1/9",
+     "-1/9"
+    ],
+    [
+     "-1/9",
+     "-9"
+    ],
+    [
+     "-1/9",
+     "1/9"
+    ],
+    [
+     "-1/9",
+     "9"
+    ],
+    [
+     "-9",
+     "-1/9"
+    ],
+    [
+     "-9",
+     "-9"
+    ]
+   ],
+   "witness_size": 59,
+   "candidates": 150,
+   "admitted": 0,
+   "nonzero_on_witness": 0,
+   "added": [],
+   "status_after": {
+    "(2, 3)": "solved",
+    "(3, 2)": "solved",
+    "(2, 2)": "solved",
+    "(5, -1)": "solved",
+    "(-1, 3)": "solved",
+    "(2, 5)": "solved",
+    "(3, 3)": "witness",
+    "(-2, -2)": "solved"
+   }
+  },
+  {
+   "round": 22,
+   "target": "(3, 3)",
+   "escalated": true,
+   "witness_support": [
+    [
+     "-1/9",
+     "-1/9"
+    ],
+    [
+     "-1/9",
+     "-9"
+    ],
+    [
+     "-1/9",
+     "1/9"
+    ],
+    [
+     "-1/9",
+     "9"
+    ],
+    [
+     "-9",
+     "-1/9"
+    ],
+    [
+     "-9",
+     "-9"
+    ]
+   ],
+   "witness_size": 59,
+   "candidates": 150,
+   "admitted": 0,
+   "nonzero_on_witness": 0,
+   "added": [],
+   "status_after": {
+    "(2, 3)": "solved",
+    "(3, 2)": "solved",
+    "(2, 2)": "solved",
+    "(5, -1)": "solved",
+    "(-1, 3)": "solved",
+    "(2, 5)": "solved",
+    "(3, 3)": "witness",
+    "(-2, -2)": "solved"
+   }
+  },
+  {
+   "round": 23,
+   "target": "(3, 3)",
+   "escalated": true,
+   "witness_support": [
+    [
+     "-1/9",
+     "-1/9"
+    ],
+    [
+     "-1/9",
+     "-9"
+    ],
+    [
+     "-1/9",
+     "1/9"
+    ],
+    [
+     "-1/9",
+     "9"
+    ],
+    [
+     "-9",
+     "-1/9"
+    ],
+    [
+     "-9",
+     "-9"
+    ]
+   ],
+   "witness_size": 59,
+   "candidates": 150,
+   "admitted": 0,
+   "nonzero_on_witness": 0,
+   "added": [],
+   "status_after": {
+    "(2, 3)": "solved",
+    "(3, 2)": "solved",
+    "(2, 2)": "solved",
+    "(5, -1)": "solved",
+    "(-1, 3)": "solved",
+    "(2, 5)": "solved",
+    "(3, 3)": "witness",
+    "(-2, -2)": "solved"
+   }
+  }
+ ],
+ "after_B": {
+  "B": {
+   "(2, 3)": "solved",
+   "(3, 2)": "solved",
+   "(2, 2)": "solved",
+   "(5, -1)": "solved",
+   "(-1, 3)": "solved",
+   "(2, 5)": "solved",
+   "(3, 3)": "witness",
+   "(-2, -2)": "solved"
+  },
+  "C_holdout_transfer": {
+   "(6, 7)": "witness",
+   "(Fraction(2, 3), 5)": "witness",
+   "(4, 9)": "witness",
+   "(-3, Fraction(1, 2))": "witness",
+   "(10, 3)": "witness"
+  }
+ },
+ "holdout_adaptive_trace": [
+  {
+   "round": 24,
+   "target": "(10, 3)",
+   "useful": 6,
+   "escalated": false
+  },
+  {
+   "round": 25,
+   "target": "(6, 7)",
+   "useful": 4,
+   "escalated": false
+  },
+  {
+   "round": 26,
+   "target": "(Fraction(2, 3), 5)",
+   "useful": 8,
+   "escalated": false
+  },
+  {
+   "round": 27,
+   "target": "(4, 9)",
+   "useful": 37,
+   "escalated": false
+  },
+  {
+   "round": 28,
+   "target": "(6, 7)",
+   "useful": 10,
+   "escalated": false
+  },
+  {
+   "round": 29,
+   "target": "(Fraction(2, 3), 5)",
+   "useful": 24,
+   "escalated": false
+  },
+  {
+   "round": 30,
+   "target": "(-3, Fraction(1, 2))",
+   "useful": 37,
+   "escalated": false
+  },
+  {
+   "round": 31,
+   "target": "(Fraction(2, 3), 5)",
+   "useful": 13,
+   "escalated": false
+  },
+  {
+   "round": 32,
+   "target": "(10, 3)",
+   "useful": 28,
+   "escalated": false
+  },
+  {
+   "round": 33,
+   "target": "(6, 7)",
+   "useful": 5,
+   "escalated": false
+  },
+  {
+   "round": 34,
+   "target": "(Fraction(2, 3), 5)",
+   "useful": 2,
+   "escalated": false
+  },
+  {
+   "round": 35,
+   "target": "(10, 3)",
+   "useful": 11,
+   "escalated": false
+  },
+  {
+   "round": 36,
+   "target": "(6, 7)",
+   "useful": 2,
+   "escalated": false
+  },
+  {
+   "round": 37,
+   "target": "(Fraction(2, 3), 5)",
+   "useful": 0,
+   "escalated": false
+  },
+  {
+   "round": 38,
+   "target": "(10, 3)",
+   "useful": 21,
+   "escalated": false
+  },
+  {
+   "round": 39,
+   "target": "(Fraction(2, 3), 5)",
+   "useful": 8,
+   "escalated": true
+  }
+ ],
+ "final_status": {
+  "B": {
+   "(2, 3)": "solved",
+   "(3, 2)": "solved",
+   "(2, 2)": "solved",
+   "(5, -1)": "solved",
+   "(-1, 3)": "solved",
+   "(2, 5)": "solved",
+   "(3, 3)": "witness",
+   "(-2, -2)": "solved"
+  },
+  "C_holdout": {
+   "(6, 7)": "witness",
+   "(Fraction(2, 3), 5)": "witness",
+   "(4, 9)": "solved",
+   "(-3, Fraction(1, 2))": "solved",
+   "(10, 3)": "solved"
+  }
+ },
+ "library_size_final": 638,
+ "seconds": 548.0
+}

@@ -1,0 +1,28 @@
+{
+ "purpose": "Regression for the corrected SA-2 (P6 section 1): the user's swap counterexample R=(0,1), t=(1,0), A=[[0,1],[1,0]].",
+ "server": "encabulator MCP (base build attached to the session)",
+ "problem": {"kind": "observable", "dimension": 2, "operators": [[["0","1"],["1","0"]]], "rows": [["0","1"]], "rhs": ["0"], "target": ["1","0"]},
+ "calls": [
+  {"tool": "discover_quotient", "word": [], "route": "quotient",
+   "result": {"status": "accepted", "kind": "ambiguous", "problem_sha256": "5c8ce662a5c9c8bd8f2d8853166fdc25c6386e46911aceeeaa119764809e570b",
+              "certificate": {"kind": "ambiguous", "point": ["0","0"], "direction": ["1","0"]}},
+   "classification": "UNFORCED (the escape direction is e_alpha = e1)"},
+  {"tool": "discover_quotient", "word": [0], "route": "quotient",
+   "result": {"status": "accepted", "kind": "forced", "problem_sha256": "15329b81e3d40cf857b669e17cbca2e2039b7b0934a28407d4d167a179e10741",
+              "certificate": {"kind": "forced", "point": ["0","0"], "lambda": ["1"], "value": "0"},
+              "route_evidence": {"problem_sha256": "2a444db0f90350ac27f6d2b8f0a3cc7f38b4e8148f0eb2cb2e9f6cb1e6fbaf1c",
+                                 "certificate": {"kind": "quotient", "basis": [["1","0"],["0","1"]], "origins": [["output",0],["step",0,0]],
+                                                 "actions": [[["0","1"],["1","0"]]], "output_map": [["1","0"]]}}},
+   "classification": "TRANSFERRED_CONTROL: tA = (0,1) = 1*R is a NONZERO forced functional with value 0 and (tA)(e_alpha) = 0; it is not trivial control, contradicting the Campaign 2 wording of SA-2"},
+  {"tool": "check_quotient", "word": [0],
+   "result": {"status": "accepted", "kind": "forced", "problem_sha256": "15329b81e3d40cf857b669e17cbca2e2039b7b0934a28407d4d167a179e10741",
+              "route": {"status": "accepted", "kind": "quotient", "problem_sha256": "2a444db0f90350ac27f6d2b8f0a3cc7f38b4e8148f0eb2cb2e9f6cb1e6fbaf1c"}}},
+  {"tool": "discover_quotient", "word": [0, 0], "route": "quotient",
+   "result": {"status": "accepted", "kind": "ambiguous", "problem_sha256": "dff1f216e33a1dde682efadc9234ded3bd3811b55ef49cb28bab597b67449a1a",
+              "certificate": {"kind": "ambiguous", "point": ["0","0"], "direction": ["1","0"]}},
+   "classification": "UNFORCED (tA^2 = t)"},
+  {"tool": "search_strategy / replay_strategy", "policy": "research, quotient-auto",
+   "result": "verified / accepted earlier in this session on the same observable (word [0]); the first search_strategy attempt returned BUSY and the unchanged retry succeeded. Full transcripts were not persisted; the discover/check records above are the authoritative evidence."}
+ ],
+ "local_crosscheck": "adapters/qlin.py classify_word, tests/test_campaign3.py, lean/BSLinear.lean swap_transferred"
+}

@@ -1,0 +1,308 @@
+{
+ "setting": "finite-field control: alpha in Hom(M1(E_v),Q(2)[p]), E_v/F_5, a_v = 2",
+ "trace": [
+  {
+   "round": 0,
+   "counterexample_support": {
+    "alpha": "1"
+   },
+   "generated": 3,
+   "admitted": [
+    "frob(alpha) = 25 alpha",
+    "P_frob(frob) applied to alpha = 0",
+    "r_l(alpha) = 0  [target group vanishes]"
+   ],
+   "not_admitted": [],
+   "ambiguity_dim_after": 1,
+   "alpha_identified_after": false
+  },
+  {
+   "round": 1,
+   "counterexample_support": {
+    "alpha": "1",
+    "frob(alpha)": "25",
+    "frob(frob(alpha))": "45"
+   },
+   "generated": 6,
+   "admitted": [
+    "frob(frob(alpha)) = 25 frob(alpha)",
+    "P_frob(frob) applied to frob(alpha) = 0",
+    "r_l(frob(alpha)) = 0  [target group vanishes]",
+    "frob(frob(frob(alpha))) = 25 frob(frob(alpha))",
+    "P_frob(frob) applied to frob(frob(alpha)) = 0",
+    "r_l(frob(frob(alpha))) = 0  [target group vanishes]"
+   ],
+   "not_admitted": [],
+   "ambiguity_dim_after": 0,
+   "alpha_identified_after": true
+  },
+  {
+   "round": 2,
+   "event": "alpha identified",
+   "nodes": [
+    "alpha",
+    "frob(alpha)",
+    "frob(frob(alpha))",
+    "r_l(alpha)",
+    "frob(frob(frob(alpha)))",
+    "r_l(frob(alpha))",
+    "frob(frob(frob(frob(alpha))))",
+    "r_l(frob(frob(alpha)))"
+   ]
+  }
+ ],
+ "pool": [
+  {
+   "kind": "scalar",
+   "rel": {
+    "('frob(alpha)', 'H1(E_v)')": 1,
+    "('alpha', 'H1(E_v)')": "-25"
+   },
+   "status": "STANDARD_INPUT_UNVERIFIED",
+   "text": "frob(alpha) = 25 alpha",
+   "primitive": "frob",
+   "from_node": "alpha",
+   "score": {
+    "Cv": "-25",
+    "rank_gain": 1,
+    "target_sensitive_before": 1,
+    "target_sensitive_after": 1,
+    "new_coordinates": 1
+   },
+   "generated_from_counterexample": {
+    "alpha": "1"
+   },
+   "round": 0
+  },
+  {
+   "kind": "minpoly",
+   "rel": {
+    "('alpha', 'H1(E_v)')": "5",
+    "('frob(alpha)', 'H1(E_v)')": "-2",
+    "('frob(frob(alpha))', 'H1(E_v)')": "1"
+   },
+   "status": "STANDARD_INPUT_UNVERIFIED",
+   "text": "P_frob(frob) applied to alpha = 0",
+   "primitive": "frob",
+   "from_node": "alpha",
+   "score": {
+    "Cv": "5",
+    "rank_gain": 1,
+    "target_sensitive_before": 1,
+    "target_sensitive_after": 1,
+    "new_coordinates": 2
+   },
+   "generated_from_counterexample": {
+    "alpha": "1"
+   },
+   "round": 0
+  },
+  {
+   "kind": "target_zero",
+   "rel": {
+    "('r_l(alpha)', 'l-adic')": 1
+   },
+   "status": "STANDARD_INPUT_UNVERIFIED",
+   "text": "r_l(alpha) = 0  [target group vanishes]",
+   "primitive": "r_l",
+   "from_node": "alpha",
+   "score": {
+    "Cv": "0",
+    "rank_gain": 1,
+    "target_sensitive_before": 1,
+    "target_sensitive_after": 1,
+    "new_coordinates": 1
+   },
+   "generated_from_counterexample": {
+    "alpha": "1"
+   },
+   "round": 0
+  },
+  {
+   "kind": "scalar",
+   "rel": {
+    "('frob(frob(alpha))', 'H1(E_v)')": 1,
+    "('frob(alpha)', 'H1(E_v)')": "-25"
+   },
+   "status": "STANDARD_INPUT_UNVERIFIED",
+   "text": "frob(frob(alpha)) = 25 frob(alpha)",
+   "primitive": "frob",
+   "from_node": "frob(alpha)",
+   "score": {
+    "Cv": "-580",
+    "rank_gain": 1,
+    "target_sensitive_before": 1,
+    "target_sensitive_after": 0,
+    "new_coordinates": 0
+   },
+   "generated_from_counterexample": {
+    "alpha": "1",
+    "frob(alpha)": "25",
+    "frob(frob(alpha))": "45"
+   },
+   "round": 1
+  },
+  {
+   "kind": "minpoly",
+   "rel": {
+    "('frob(alpha)', 'H1(E_v)')": "5",
+    "('frob(frob(alpha))', 'H1(E_v)')": "-2",
+    "('frob(frob(frob(alpha)))', 'H1(E_v)')": "1"
+   },
+   "status": "STANDARD_INPUT_UNVERIFIED",
+   "text": "P_frob(frob) applied to frob(alpha) = 0",
+   "primitive": "frob",
+   "from_node": "frob(alpha)",
+   "score": {
+    "Cv": "35",
+    "rank_gain": 1,
+    "target_sensitive_before": 1,
+    "target_sensitive_after": 1,
+    "new_coordinates": 1
+   },
+   "generated_from_counterexample": {
+    "alpha": "1",
+    "frob(alpha)": "25",
+    "frob(frob(alpha))": "45"
+   },
+   "round": 1
+  },
+  {
+   "kind": "target_zero",
+   "rel": {
+    "('r_l(frob(alpha))', 'l-adic')": 1
+   },
+   "status": "STANDARD_INPUT_UNVERIFIED",
+   "text": "r_l(frob(alpha)) = 0  [target group vanishes]",
+   "primitive": "r_l",
+   "from_node": "frob(alpha)",
+   "score": {
+    "Cv": "0",
+    "rank_gain": 1,
+    "target_sensitive_before": 1,
+    "target_sensitive_after": 1,
+    "new_coordinates": 1
+   },
+   "generated_from_counterexample": {
+    "alpha": "1",
+    "frob(alpha)": "25",
+    "frob(frob(alpha))": "45"
+   },
+   "round": 1
+  },
+  {
+   "kind": "scalar",
+   "rel": {
+    "('frob(frob(frob(alpha)))', 'H1(E_v)')": 1,
+    "('frob(frob(alpha))', 'H1(E_v)')": "-25"
+   },
+   "status": "STANDARD_INPUT_UNVERIFIED",
+   "text": "frob(frob(frob(alpha))) = 25 frob(frob(alpha))",
+   "primitive": "frob",
+   "from_node": "frob(frob(alpha))",
+   "score": {
+    "Cv": "-1125",
+    "rank_gain": 1,
+    "target_sensitive_before": 1,
+    "target_sensitive_after": 1,
+    "new_coordinates": 1
+   },
+   "generated_from_counterexample": {
+    "alpha": "1",
+    "frob(alpha)": "25",
+    "frob(frob(alpha))": "45"
+   },
+   "round": 1
+  },
+  {
+   "kind": "minpoly",
+   "rel": {
+    "('frob(frob(alpha))', 'H1(E_v)')": "5",
+    "('frob(frob(frob(alpha)))', 'H1(E_v)')": "-2",
+    "('frob(frob(frob(frob(alpha))))', 'H1(E_v)')": "1"
+   },
+   "status": "STANDARD_INPUT_UNVERIFIED",
+   "text": "P_frob(frob) applied to frob(frob(alpha)) = 0",
+   "primitive": "frob",
+   "from_node": "frob(frob(alpha))",
+   "score": {
+    "Cv": "225",
+    "rank_gain": 1,
+    "target_sensitive_before": 1,
+    "target_sensitive_after": 1,
+    "new_coordinates": 2
+   },
+   "generated_from_counterexample": {
+    "alpha": "1",
+    "frob(alpha)": "25",
+    "frob(frob(alpha))": "45"
+   },
+   "round": 1
+  },
+  {
+   "kind": "target_zero",
+   "rel": {
+    "('r_l(frob(frob(alpha)))', 'l-adic')": 1
+   },
+   "status": "STANDARD_INPUT_UNVERIFIED",
+   "text": "r_l(frob(frob(alpha))) = 0  [target group vanishes]",
+   "primitive": "r_l",
+   "from_node": "frob(frob(alpha))",
+   "score": {
+    "Cv": "0",
+    "rank_gain": 1,
+    "target_sensitive_before": 1,
+    "target_sensitive_after": 1,
+    "new_coordinates": 1
+   },
+   "generated_from_counterexample": {
+    "alpha": "1",
+    "frob(alpha)": "25",
+    "frob(frob(alpha))": "45"
+   },
+   "round": 1
+  }
+ ],
+ "minimal_sufficient": {
+  "coordinates": [
+   "alpha",
+   "frob(alpha)",
+   "frob(frob(alpha))",
+   "r_l(alpha)",
+   "frob(frob(frob(alpha)))",
+   "r_l(frob(alpha))",
+   "frob(frob(frob(frob(alpha))))",
+   "r_l(frob(frob(alpha)))"
+  ],
+  "minimal_sets": [
+   {
+    "relations": [
+     "frob(alpha) = 25 alpha",
+     "P_frob(frob) applied to alpha = 0",
+     "frob(frob(alpha)) = 25 frob(alpha)"
+    ],
+    "statuses": [
+     "STANDARD_INPUT_UNVERIFIED",
+     "STANDARD_INPUT_UNVERIFIED",
+     "STANDARD_INPUT_UNVERIFIED"
+    ],
+    "certificate_mu": [
+     "-23/580",
+     "1/580",
+     "-1/580"
+    ],
+    "certificate_verified": true,
+    "all_justified": true
+   }
+  ],
+  "necessary_in_all": [
+   "P_frob(frob) applied to alpha = 0",
+   "frob(alpha) = 25 alpha",
+   "frob(frob(alpha)) = 25 frob(alpha)"
+  ],
+  "min_cardinality": 3,
+  "caveat": "minimal inside this generated library only; not a global statement about mathematics"
+ },
+ "alpha_identified_by_justified_relations": true,
+ "seconds": 0.0
+}

@@ -117,3 +117,58 @@ Rational Beilinson–Soulé remains open. The work here gives three things:
 The decisive missing mathematics is a vanishing theorem for
 Hom_{DM(K,Q)}(h¹(C), Q(2)[p]), p ≤ 0, for curves over number fields. It would need genuinely
 arithmetic input, of the kind Borel's theorem supplies for Tate motives over number fields.
+
+## 9. Campaigns 1–3 compared
+
+| | Campaign 1 (rounds 1–7) | Campaign 2 | Campaign 3 |
+|---|---|---|---|
+| Question | Can known structure (dévissage, Adams, finite coefficients, stacked engine) force α = 0? | Can operators, words, quotients or strategies make α visible? | Can countermodels generate the missing relation, and can explicit higher Chow boundaries be constructed? |
+| Main method | Proof reduction plus exact engine runs | Typed operators, quotient families, word search, MCP replays | Countermodel-guided relation synthesis; exact cubical cycle engine (Singular); dual-witness boundary search |
+| Proved | Theorems A and H, X1–X6, Lemma R | Prop SA, Prop K (modulo I-KUN), X7, X8 | Corrected SA-2, SA\* (Lean, axiom-free), outcome classes, dual witness and contraction lemmas (Lean); K₂ control certificates; generic Steinberg and bilinearity formulas (rediscovery) |
+| Corrected | Q(t) assessment (P0) | — | **Campaign 2's SA-2 wording was false** ("only trivial control"). Transferred control exists (user's swap example) |
+| Highest level on the target | reduction to OB-1 | OB-10 (missing relation) | Level 1: actual admissible cycles in z²(E,4) and z²(E,5) with exact ∂ and ∂∂ = 0 |
+| Verdict | BS open | BS open | BS open |
+
+## 10. Campaign 3 (details: `proofs/P8-campaign3-cycles.md`, `campaign3/`)
+
+- **§2 SA correction.**
+  - P6 §1 was rewritten. SA2-OLD is REFUTED; SA2-C and SA-STAR are FORMALLY_VERIFIED
+    (`lean/BSLinear.lean`, `#print axioms`: no axioms).
+  - Outcome classes, and the separation of involvement, observability, identifiability and
+    forced vanishing.
+  - Encabulator: discover_quotient on the swap observable returns forced (λ = [1], value 0) for word
+    [0], accepted by check_quotient. Words [] and [0,0] return ambiguous
+    (`campaign3/certificates/sa-encabulator.json`).
+- **§3–5 relation synthesis (`campaign3/relations/`).**
+  - The Frobenius and Q(t) controls identify α with all-justified minimal sets.
+  - In OB-1 the loop reaches a fixed point (185 relations) with α unidentified.
+  - Every minimal closing set in the round-0 library (3 sets, size 2) needs an injectivity relation
+    for r_D, r_ℓ or sp_v that is CIRCULAR.
+  - This is minimal *within the generated library*. It is not a statement about the minimal
+    assumption needed in mathematics.
+- **§7–13 positive control K₂(Q).**
+  - The blind library solves 0/13 targets.
+  - The λ-guided loop solves 7/8 frozen targets and 3/5 holdouts, each with a verified integral
+    certificate ∂B = m·z.
+  - (3,3), (6,7) and (2/3,5) remain unresolved (OB-12; they *are* rational boundaries).
+  - Weight-one negative control: certified non-boundary.
+  - Symbolic formulas over Q(c) and Q(a₁,a₂,b) rediscover Totaro / Nesterenko–Suslin.
+  - Level 4, **on the control only**.
+- **§7–13 target E/Q.**
+  - E32: 30 admissible 3-dimensional cycles in E×□⁴ and 15 admissible 4-dimensional chains in
+    E×□⁵, all faces checked.
+  - ∂∂ = 0 on every actual chain; Dataset A recovered 5/5 (m = 1, verified).
+  - **ker D₄ = 0** on the random library, so no closed target arises and Dataset B is empty.
+  - E37: see `campaign3/experiments/e-cycles-E37.json`.
+  - A generator of closed cycles is the missing piece (OB-11).
+  - §14–15 (uniform formulas, chain contraction) were not reached on the target. The Lean lemmas
+    only record the formal implication.
+- **§16 Prop K audit** (`campaign3/literature-audit.md`).
+  - References were located and sign conventions cross-checked.
+  - The inputs stay STANDARD_INPUT_UNVERIFIED.
+  - The Mordell–Weil control again shows that α⊗α = 0 does not give α = 0; no such inference is made.
+  - The odd-p case is still OB-9.
+- **§18 novelty.**
+  - The K₂ laboratory is a rediscovery.
+  - The E-search experiment has no located precedent, but it proves nothing about BS.
+- **Highest success level achieved: Level 1 on the target** (Level 4 on the K₂ control only). Beilinson–Soulé for H⁰(E, Q(2)) remains **open**.

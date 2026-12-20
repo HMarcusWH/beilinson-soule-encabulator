@@ -28,17 +28,63 @@ ker R ⊇ U. Hence t W ∉ rowspan(R). ∎
 **Corollary SA-1 (scalar action).** If every operator has e_α as an eigenvector with nonzero
 eigenvalue, R e_α = 0, and t(e_α) ≠ 0, then nothing is ever forced. Take U = Q e_α.
 
-**Corollary SA-2 (detection needs a relation through α).** Call a word *detecting* if t W is forced
-and (t W)(e_α) ≠ 0. If e_α ∈ ker R, no word is detecting, whatever the operators are, because forced
-functionals vanish on ker R. The only change of verdict that operators alone can produce is
-*trivial control*: a word with t W = 0. Family Q1 shows this with π⁰. It has 8 trivially controlled
-words of length ≤ 6 and no detecting word.
+**Corollary SA-2 (corrected in Campaign 3; the Campaign 2 wording was FALSE).** Call a word
+*detecting* if t W is forced and (t W)(e_α) ≠ 0. If e_α ∈ ker R, no word is detecting, whatever the
+operators are: a forced functional lies in rowspan(R) and therefore vanishes on ker R ∋ e_α. This
+part is PROVED (Lean: `BSLinear.no_detection`).
 
-So α can become visible only through a *row with nonzero α-coefficient*. That is a relation
-α = f(other coordinates), in other words an injectivity statement for some map out of the α-group.
-No operator, endomorphism, projector or isogeny can create one. This is the representation-independent
-form of the S0/S1 escape. The finite statement is PROVED; its reading for BS is a heuristic
-classification of candidate inputs.
+The Campaign 2 text went on to say that "the only change of verdict that operators alone can produce
+is trivial control (t W = 0)". **That is false.** Counterexample (supplied by the user):
+R = (0, 1), t = (1, 0), A = [[0,1],[1,0]], e_α = e₁. Then t is not forced, but t A = (0, 1) = R is
+forced and *nonzero*; its value is the constrained coordinate (0), not α. Operators can therefore
+produce **transferred control**: a nonzero forced functional that reads some other coordinate.
+Campaign 2's own family Q5a was already an instance (966 forced words, all reading sp_v(α), none
+trivial), so the table below was right and the sentence was wrong. Regression:
+`tests/test_campaign3.py::test_swap_transferred`, `campaign3/controls/sa-controls.json`, Lean
+`BSLinear.swap_transferred`, Encabulator `discover_quotient` / `check_quotient` / `search_strategy` /
+`replay_strategy` records in `campaign3/certificates/sa-encabulator.json`.
+
+**Outcome classes of a word** (`qlin.classify_word`). For a word W with functional f = t W:
+- `UNFORCED`: f ∉ rowspan(R);
+- `TRIVIALLY_FORCED`: f = 0 (the zero functional; forced with no information);
+- `TRANSFERRED_CONTROL`: f ≠ 0, f ∈ rowspan(R), f(e_α) = 0 (a *nonzero functional whose value is 0*
+  and which does not see α);
+- `DETECTING_CONTROL`: f ∈ rowspan(R), f(e_α) ≠ 0 (impossible when e_α ∈ ker R);
+- `ORIGINAL_TARGET_FORCED`: the empty word, f = t, forced.
+A zero functional and a nonzero functional with value 0 are different outcomes: the second carries
+the information "this coordinate vanishes".
+
+**Proposition SA\* (word closure; PROVED, Lean `BSLinear.sa_star`).** Let U ⊆ ker R be a subspace
+with A_i U ⊆ U for all i (no invertibility needed) and t|_U ≠ 0. Let 𝓡 be the *word closure*
+of R: the span of all r W, r a row of R, W any word. Then t ∉ 𝓡, hence t is not forced by any
+set of universal relations obtained from R by applying operators. *Proof.* Each r W vanishes on U,
+because W U ⊆ U ⊆ ker R; so every element of 𝓡 vanishes on U, while t does not. ∎
+SA\* is the correct form of the "operators cannot help" statement: operators help *only* through
+relations that are not closed under them. Proposition SA above is the special case for single words
+with invertibility (there invertibility is what forbids t W from vanishing on U).
+
+**Operator classification** (`typed_ops.py`, `campaign3/controls/sa-controls.json`): on the α-group,
+an operator is *invertible* (ψ^k, [n]^*, End(E)⊗Q ∖ 0), *scalar* (ψ^k = k^q, [n] = n, π¹ = 1),
+*annihilating* (π⁰, π² = 0 on h¹), *non-invertible non-zero* (none in the registry on the α-group;
+Q5a's hypothetical transport), *moving between typed objects* (realizations, sp_v, res_L, pullbacks
+and pushforwards: these are not endomorphisms and appear only as rows or new coordinates), or
+*unknown*. Annihilating operators produce only `TRIVIALLY_FORCED`; invertible ones preserve U and
+produce nothing (SA); type-moving maps produce `TRANSFERRED_CONTROL` at best unless an injectivity
+relation is added.
+
+**Involvement, observability, identifiability, forced vanishing.** These are four different things:
+- *involvement*: the coordinate α appears in some row (R e_α ≠ 0);
+- *observability* of t on the fibre: t ∈ rowspan(R) ⟺ ker R ⊆ ker t (PROVED, `qlin.identifiability`,
+  Lean `BSLinear.dual_witness` for the dual form);
+- *identifiability* of α: e_α* ∈ rowspan(R) ⟺ ker R ⊆ ker e_α*;
+- *forced vanishing*: identifiable and the forced value is 0.
+Involvement is necessary and not sufficient: the row α − β = 0 involves α, gives no identifiability
+(the fibre contains (1,1)), and is consistent (`test_alpha_minus_beta`).
+
+So α can become visible only through a *row with nonzero α-coefficient that, together with the other
+rows, separates α from ker R*: an injectivity statement for some map out of the α-group. No operator,
+endomorphism, projector or isogeny can create one (SA\*). The finite statements are PROVED; their
+reading for BS is a heuristic classification of candidate inputs.
 
 **Motivic instance.** On the α-group, every operator in the typed registry acts in one of the
 following ways:
@@ -61,12 +107,12 @@ The engine confirms this on every family; the exhaustive word search counts are 
 | Family | Operators | Quotient dim (engine) | SA hypotheses | Words searched | Forced | of which trivial (tW = 0) | Detecting |
 |---|---|---|---|---|---|---|---|
 | Q0 | ψ², [2]^* | 1 | yes | 127 (length ≤ 6) | 0 | 0 | 0 |
-| Q1 | + π¹, π⁰ | 1 | no (π⁰ = 0 is not invertible) | 341 (≤ 4) | 220 | 220 | 0 |
+| Q1 | + π¹, π⁰ | 1 | no (π⁰ = 0 is not invertible) | 341 (≤ 4) | 220 | 220 (TRIVIALLY_FORCED) | 0 |
 | Q2 | CM, θ² = −1 | 2 | yes | 1093 (≤ 6) | 0 | 0 | 0 |
 | Q2′ | CM, θ² = −3 | 2 | yes | 1093 (≤ 6) | 0 | 0 | 0 |
 | Q3 | ψ², σ (quadratic L/K, with transfer row) | 2 | yes | 127 (≤ 6) | 0 | 0 | 0 |
 | Q4 | ψ², [2]^* on (α, α⊗α, b, r α) | 1 | yes | 127 (≤ 6) | 0 | 0 | 0 |
-| Q5a | + hypothetical transport endomorphism x₀ ← sp | 2 | no | 1093 (≤ 6) | 966 | 0 | 0 |
+| Q5a | + hypothetical transport endomorphism x₀ ← sp | 2 | no | 1093 (≤ 6) | 966 | 0 (all 966 TRANSFERRED_CONTROL) | 0 |
 | Q5b | + hypothetical link relation sp_v(α) = α | 1 | no | 127 (≤ 6) | 127 | 0 | 127 |
 | F-Frob | Frobenius (companion of T² − 2T + 5) | 2 | no | 7 (≤ 6) | 7 | 0 | 6 (the 7th reads α∘π) |
 | Q(t) | ψ² with the exactness relation | 1 | no | 7 (≤ 6) | 7 | 0 | 7 |

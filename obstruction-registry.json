@@ -83,10 +83,31 @@
    "kind": "missing relation (campaign 2 summary)",
    "statement": "A theorem giving a relation with nonzero alpha-coefficient into a group of known value (weight separation in char p; A1-invariance for Q(t)); no char-0 candidate known",
    "evidence": [
-    "proofs/P6 Cor SA-2",
+    "proofs/P6 Cor SA-2 (corrected) and SA*",
     "X7",
     "X8",
-    "campaign2/loop/round-table.md"
+    "campaign2/loop/round-table.md",
+    "campaign3/relations/open-case.json"
+   ],
+   "status": "OPEN"
+  },
+  {
+   "id": "OB-11",
+   "kind": "constructive frontier (campaign 3)",
+   "statement": "No source of closed non-boundary-candidate cycles in z^2(E,4) for E/Q: random admissible graph cycles have injective d4; a generator for closed cycles (beyond base pullbacks, whose classes vanish by Borel) is missing",
+   "evidence": [
+    "campaign3/experiments/e-cycles-E32.json",
+    "campaign3/experiments/e-cycles-E37.json",
+    "proofs/P8 §4"
+   ],
+   "status": "OPEN"
+  },
+  {
+   "id": "OB-12",
+   "kind": "control limitation (campaign 3)",
+   "statement": "Adaptive K2 loop: targets (3,3), (6,7), (2/3,5) unresolved within the height window H = 10; the dual witness concentrates on points outside the reachable generator set",
+   "evidence": [
+    "campaign3/experiments/k2-lab.json"
    ],
    "status": "OPEN"
   }

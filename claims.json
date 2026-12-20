@@ -703,12 +703,12 @@
    "id": "SA",
    "status": "PROVED_UNCONDITIONAL",
    "status_v2": "PROVED",
-   "statement": "Proposition SA: invariant subspace U in ker R with invertible operator action and t|U != 0 => no word forced; Cor SA-2: forced functionals never detect a class in ker R",
+   "statement": "Proposition SA: invariant subspace U in ker R with invertible operator action and t|U != 0 => no word forced; Cor SA-2 (corrected in campaign 3): forced functionals never detect a class in ker R",
    "hypotheses": "",
    "dependencies": [],
    "artifact": "proofs/P6 §1; adapters/qlin.py",
    "scope": "finite linear models",
-   "limitations": "",
+   "limitations": "The campaign-2 sentence 'operators alone can only produce trivial control' was false; see SA2-OLD (REFUTED) and SA2-C",
    "registry": "rational",
    "campaign": 2
   },
@@ -739,7 +739,7 @@
    ],
    "artifact": "proofs/P6 §2",
    "scope": "genus-1 curves (E elliptic)",
-   "limitations": "rests on unverified I-KUN; odd p open (OB-9)",
+   "limitations": "rests on unverified I-KUN; odd p open (OB-9) Campaign 3 audit (campaign3/literature-audit.md): references located, sign conventions cross-checked (categorical Sym^2 of the odd M1(E) is Q(1)[2]); inputs remain STANDARD_INPUT_UNVERIFIED; alpha(x)alpha=0 does not imply alpha=0 (MW control).",
    "registry": "rational",
    "campaign": 2
   },
@@ -913,6 +913,195 @@
    "limitations": "",
    "registry": "rational",
    "campaign": 2
+  },
+  {
+   "id": "SA2-OLD",
+   "status": "REFUTED",
+   "status_v2": "REFUTED",
+   "statement": "Campaign-2 wording of SA-2: the only change of verdict operators alone can produce is trivial control (tW = 0)",
+   "hypotheses": "",
+   "dependencies": [],
+   "artifact": "proofs/P6 §1; campaign3/certificates/sa-encabulator.json",
+   "scope": "finite linear models",
+   "limitations": "Counterexample R=(0,1), t=(1,0), A=swap: tA=(0,1) forced, nonzero, value 0 (TRANSFERRED_CONTROL)",
+   "registry": "rational",
+   "campaign": 3
+  },
+  {
+   "id": "SA2-C",
+   "status": "FORMALLY_VERIFIED",
+   "status_v2": "PROVED",
+   "statement": "Corrected SA-2: if e_alpha in ker R no word is DETECTING_CONTROL; TRANSFERRED_CONTROL (nonzero forced functional with value 0) can occur",
+   "hypotheses": "",
+   "dependencies": [],
+   "artifact": "proofs/P6 §1; lean/BSLinear.lean (no_detection, swap_transferred); tests/test_campaign3.py",
+   "scope": "finite linear models",
+   "limitations": "",
+   "registry": "rational",
+   "campaign": 3
+  },
+  {
+   "id": "SA-STAR",
+   "status": "FORMALLY_VERIFIED",
+   "status_v2": "PROVED",
+   "statement": "SA*: if U <= ker R is invariant under all operators (no invertibility) and t|U != 0, then t is not in the word closure of rowspan R",
+   "hypotheses": "",
+   "dependencies": [],
+   "artifact": "proofs/P6 §1; lean/BSLinear.lean sa_star; adapters/qlin.py sa_star",
+   "scope": "finite linear models",
+   "limitations": "",
+   "registry": "rational",
+   "campaign": 3
+  },
+  {
+   "id": "OUTCOMES",
+   "status": "COMPUTATIONALLY_VERIFIED",
+   "status_v2": "PROVED",
+   "statement": "Outcome classes UNFORCED / TRIVIALLY_FORCED / TRANSFERRED_CONTROL / DETECTING_CONTROL / ORIGINAL_TARGET_FORCED; observability t in rowspan R <=> ker R <= ker t; involvement (alpha - beta = 0) is not identifiability",
+   "hypotheses": "",
+   "dependencies": [
+    "SA2-C"
+   ],
+   "artifact": "adapters/qlin.py; tests/test_campaign3.py",
+   "scope": "finite linear models",
+   "limitations": "",
+   "registry": "rational",
+   "campaign": 3
+  },
+  {
+   "id": "I-CUBE",
+   "status": "UNVERIFIED_DEPENDENCY",
+   "status_v2": "STANDARD_INPUT_UNVERIFIED",
+   "statement": "The cubical cycle complex modulo degenerate cycles computes Bloch's higher Chow groups rationally (Levine; Totaro)",
+   "hypotheses": "",
+   "dependencies": [],
+   "artifact": "proofs/P8 §1; campaign3/literature-audit.md",
+   "scope": "",
+   "limitations": "",
+   "registry": "rational",
+   "campaign": 3
+  },
+  {
+   "id": "LOC-E",
+   "status": "PROVED_UNCONDITIONAL",
+   "status_v2": "PROVED",
+   "statement": "CH^2(E,n)_Q = CH^2(E minus O,n)_Q for n >= 3 (localization; CH^1(pt,m) = 0 for m >= 2)",
+   "hypotheses": "",
+   "dependencies": [
+    "I-LOC"
+   ],
+   "artifact": "proofs/P8 §1",
+   "scope": "",
+   "limitations": "",
+   "registry": "rational",
+   "campaign": 3
+  },
+  {
+   "id": "ENGINE",
+   "status": "COMPUTATIONALLY_VERIFIED",
+   "status_v2": "PROVED",
+   "statement": "Exact cubical cycle engine: graph closures, all 3^n faces, multiplicities via primary decomposition, degeneracy; dd = 0 checked on every actual chain built in campaign 3",
+   "hypotheses": "",
+   "dependencies": [
+    "I-CUBE"
+   ],
+   "artifact": "adapters/cycle_algebra.py; tests/test_campaign3.py",
+   "scope": "finite computations over Q (Singular)",
+   "limitations": "trusts Singular's Groebner/primary decomposition",
+   "registry": "rational",
+   "campaign": 3
+  },
+  {
+   "id": "K2-LAB",
+   "status": "COMPUTATIONALLY_VERIFIED",
+   "status_v2": "PROVED",
+   "statement": "Positive control K2(Q)_Q = 0 in cubical form: explicit integral chains B with dB = m z for 7/8 frozen targets of Dataset B and 3/5 holdout targets of Dataset C (geometrically re-verified); blind library solved 0/13",
+   "hypotheses": "",
+   "dependencies": [
+    "ENGINE"
+   ],
+   "artifact": "campaign3/certificates/k2-certificates.json; campaign3/experiments/k2-lab.json",
+   "scope": "z^2(Q,3) -> z^2(Q,2)",
+   "limitations": "Control only (rediscovery of Totaro/Nesterenko-Suslin); (3,3), (6,7), (2/3,5) unresolved in the library, which says nothing about their class",
+   "registry": "rational",
+   "campaign": 3
+  },
+  {
+   "id": "K2-SYM",
+   "status": "COMPUTATIONALLY_VERIFIED",
+   "status_v2": "PROVED",
+   "statement": "Uniform formulas over Q(c), Q(a1,a2,b): d(s,1-s,1-c/s) = (c,1-c) and d(s,b,(s-a1)(s-a2)/((s-a1a2)(s-1))) = (a1,b)+(a2,b)-(a1a2,b) modulo degenerate cycles, at the generic point",
+   "hypotheses": "",
+   "dependencies": [
+    "ENGINE"
+   ],
+   "artifact": "adapters/k2_symbolic.py; campaign3/certificates/k2-symbolic.json",
+   "scope": "generic point of the parameter space",
+   "limitations": "exceptional specialisations not enumerated; rediscovery",
+   "registry": "rational",
+   "campaign": 3
+  },
+  {
+   "id": "W1-CTRL",
+   "status": "COMPUTATIONALLY_VERIFIED",
+   "status_v2": "PROVED",
+   "statement": "Negative control in weight one: the prime-exponent invariant mu kills all library boundaries and mu(target) != 0; the solver returns a dual witness (certified non-boundary)",
+   "hypotheses": "",
+   "dependencies": [
+    "ENGINE"
+   ],
+   "artifact": "campaign3/controls/weight-one-negative-control.json",
+   "scope": "",
+   "limitations": "",
+   "registry": "rational",
+   "campaign": 3
+  },
+  {
+   "id": "RG-E",
+   "status": "COMPUTATIONALLY_VERIFIED",
+   "status_v2": "MODEL_ONLY",
+   "statement": "Countermodel-guided relation generator: alpha identified in the Frobenius and Q(t) controls by all-justified minimal sets; in the open case (OB-1) a fixed point is reached with alpha unidentified and every minimal closing set in the round-0 library contains a CIRCULAR injectivity relation (r_D, r_l or sp_v)",
+   "hypotheses": "",
+   "dependencies": [
+    "SA-STAR",
+    "L-CIRC"
+   ],
+   "artifact": "adapters/relation_generator.py; campaign3/relations/",
+   "scope": "generated finite libraries",
+   "limitations": "minimal within the generated library only; not a global minimality statement",
+   "registry": "rational",
+   "campaign": 3
+  },
+  {
+   "id": "E-LAB",
+   "status": "COMPUTATIONALLY_VERIFIED",
+   "status_v2": "PROVED",
+   "statement": "Admissible cycles of dimension 3 in E x box^4 and dimension 4 in E x box^5 (E32, E37) built and checked on all faces; dd = 0 on every actual 5-chain; Dataset A (planted boundaries) recovered with verified certificates",
+   "hypotheses": "",
+   "dependencies": [
+    "ENGINE",
+    "LOC-E"
+   ],
+   "artifact": "adapters/e_cycles.py; campaign3/experiments/e-cycles-*.json",
+   "scope": "finite libraries",
+   "limitations": "",
+   "registry": "rational",
+   "campaign": 3
+  },
+  {
+   "id": "E-NOTARGET",
+   "status": "COMPUTATIONALLY_VERIFIED",
+   "status_v2": "MODEL_ONLY",
+   "statement": "On the random admissible graph libraries d4 is injective (ker D4 = 0), so no closed non-trivial target of z^2(E,4) was produced; holdout boundaries do not transfer (dual witnesses)",
+   "hypotheses": "",
+   "dependencies": [
+    "E-LAB"
+   ],
+   "artifact": "campaign3/experiments/e-cycles-*.json",
+   "scope": "finite libraries",
+   "limitations": "says nothing about H^0(E,Q(2)); OB-11",
+   "registry": "rational",
+   "campaign": 3
   }
  ],
  "statuses_v2": [

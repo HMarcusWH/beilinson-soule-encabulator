@@ -105,7 +105,9 @@ None is known, and nothing here substitutes for it. Status: OPEN; no claim is ma
 | Earlier countermodels (Lean fakeModel, S1b direction) | none | ambiguous, escape e_α | n/a |
 
 In each positive control, α is forced by a *relation* with nonzero α-coefficient that comes from a
-proved theorem. Corollary SA-2 says this is the only possible mechanism. For OB-1 every candidate
+proved theorem. Corollary SA-2 (as corrected in Campaign 3, see P6 §1) together with SA\* says this is the only
+mechanism for *detection*; operators alone can additionally produce trivial or transferred control,
+neither of which reads α. For OB-1 every candidate
 relation is either circular (H1), open (H2) or unavailable (H3/X7).
 
 ## Countermodel levels (§10)

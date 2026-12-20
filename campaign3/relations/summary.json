@@ -1,0 +1,94 @@
+{
+ "frobenius-control": {
+  "identified": true,
+  "pool": 9,
+  "rounds": 3,
+  "min_cardinality": 3,
+  "n_minimal_sets": 1,
+  "minimal_sets_all_justified": [
+   true
+  ],
+  "minimal_sets": [
+   [
+    [
+     "frob(alpha) = 25 alpha",
+     "P_frob(frob) applied to alpha = 0",
+     "frob(frob(alpha)) = 25 frob(alpha)"
+    ],
+    [
+     "STANDARD_INPUT_UNVERIFIED",
+     "STANDARD_INPUT_UNVERIFIED",
+     "STANDARD_INPUT_UNVERIFIED"
+    ]
+   ]
+  ]
+ },
+ "qt-control": {
+  "identified": true,
+  "pool": 4,
+  "rounds": 3,
+  "min_cardinality": 3,
+  "n_minimal_sets": 1,
+  "minimal_sets_all_justified": [
+   true
+  ],
+  "minimal_sets": [
+   [
+    [
+     "alpha = descend^-1(descend(alpha))  [injectivity of descend]",
+     "borel(descend(alpha)) = 0  [target group vanishes]",
+     "descend(alpha) = borel^-1(borel(descend(alpha)))  [injectivity of borel]"
+    ],
+    [
+     "PROVED",
+     "STANDARD_INPUT_VERIFIED",
+     "STANDARD_INPUT_VERIFIED"
+    ]
+   ]
+  ]
+ },
+ "open-case": {
+  "identified": false,
+  "pool": 185,
+  "rounds": 5,
+  "min_cardinality": 2,
+  "n_minimal_sets": 3,
+  "minimal_sets_all_justified": [
+   false,
+   false,
+   false
+  ],
+  "minimal_sets": [
+   [
+    [
+     "r_D(alpha) = 0  [target group vanishes]",
+     "alpha = r_D^-1(r_D(alpha))  [injectivity of r_D]"
+    ],
+    [
+     "STANDARD_INPUT_UNVERIFIED",
+     "CIRCULAR"
+    ]
+   ],
+   [
+    [
+     "r_l(alpha) = 0  [target group vanishes]",
+     "alpha = r_l^-1(r_l(alpha))  [injectivity of r_l]"
+    ],
+    [
+     "STANDARD_INPUT_UNVERIFIED",
+     "CIRCULAR"
+    ]
+   ],
+   [
+    [
+     "sp_v(alpha) = 0  [target group vanishes]",
+     "alpha = sp_v^-1(sp_v(alpha))  [injectivity of sp_v]"
+    ],
+    [
+     "STANDARD_INPUT_UNVERIFIED",
+     "CIRCULAR"
+    ]
+   ]
+  ]
+ }
+}

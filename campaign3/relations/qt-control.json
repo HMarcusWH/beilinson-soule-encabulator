@@ -1,0 +1,172 @@
+{
+ "setting": "Q(t) control: alpha in H^0(Q(t),Q(2))",
+ "trace": [
+  {
+   "round": 0,
+   "counterexample_support": {
+    "alpha": "1"
+   },
+   "generated": 2,
+   "admitted": [
+    "residue(alpha) = 0  [target group vanishes]",
+    "alpha = descend^-1(descend(alpha))  [injectivity of descend]"
+   ],
+   "not_admitted": [],
+   "ambiguity_dim_after": 1,
+   "alpha_identified_after": false
+  },
+  {
+   "round": 1,
+   "counterexample_support": {
+    "alpha": "1",
+    "descend(alpha)": "1"
+   },
+   "generated": 2,
+   "admitted": [
+    "borel(descend(alpha)) = 0  [target group vanishes]",
+    "descend(alpha) = borel^-1(borel(descend(alpha)))  [injectivity of borel]"
+   ],
+   "not_admitted": [],
+   "ambiguity_dim_after": 0,
+   "alpha_identified_after": true
+  },
+  {
+   "round": 2,
+   "event": "alpha identified",
+   "nodes": [
+    "alpha",
+    "residue(alpha)",
+    "descend(alpha)",
+    "borel(descend(alpha))"
+   ]
+  }
+ ],
+ "pool": [
+  {
+   "kind": "target_zero",
+   "rel": {
+    "('residue(alpha)', 'oplus H^{-1}(k(x),Q(1))')": 1
+   },
+   "status": "STANDARD_INPUT_UNVERIFIED",
+   "text": "residue(alpha) = 0  [target group vanishes]",
+   "primitive": "residue",
+   "from_node": "alpha",
+   "score": {
+    "Cv": "0",
+    "rank_gain": 1,
+    "target_sensitive_before": 1,
+    "target_sensitive_after": 1,
+    "new_coordinates": 1
+   },
+   "generated_from_counterexample": {
+    "alpha": "1"
+   },
+   "round": 0
+  },
+  {
+   "kind": "injectivity",
+   "rel": {
+    "('alpha', 'H^0(Q(t),Q(2))')": 1,
+    "('descend(alpha)', 'H^0(Q,Q(2))')": -1
+   },
+   "status": "PROVED",
+   "text": "alpha = descend^-1(descend(alpha))  [injectivity of descend]",
+   "primitive": "descend",
+   "from_node": "alpha",
+   "score": {
+    "Cv": "1",
+    "rank_gain": 1,
+    "target_sensitive_before": 1,
+    "target_sensitive_after": 1,
+    "new_coordinates": 1
+   },
+   "generated_from_counterexample": {
+    "alpha": "1"
+   },
+   "round": 0
+  },
+  {
+   "kind": "target_zero",
+   "rel": {
+    "('borel(descend(alpha))', 'zero')": 1
+   },
+   "status": "STANDARD_INPUT_VERIFIED",
+   "text": "borel(descend(alpha)) = 0  [target group vanishes]",
+   "primitive": "borel",
+   "from_node": "descend(alpha)",
+   "score": {
+    "Cv": "0",
+    "rank_gain": 1,
+    "target_sensitive_before": 1,
+    "target_sensitive_after": 1,
+    "new_coordinates": 1
+   },
+   "generated_from_counterexample": {
+    "alpha": "1",
+    "descend(alpha)": "1"
+   },
+   "round": 1
+  },
+  {
+   "kind": "injectivity",
+   "rel": {
+    "('descend(alpha)', 'H^0(Q,Q(2))')": 1,
+    "('borel(descend(alpha))', 'zero')": -1
+   },
+   "status": "STANDARD_INPUT_VERIFIED",
+   "text": "descend(alpha) = borel^-1(borel(descend(alpha)))  [injectivity of borel]",
+   "primitive": "borel",
+   "from_node": "descend(alpha)",
+   "score": {
+    "Cv": "1",
+    "rank_gain": 1,
+    "target_sensitive_before": 1,
+    "target_sensitive_after": 1,
+    "new_coordinates": 1
+   },
+   "generated_from_counterexample": {
+    "alpha": "1",
+    "descend(alpha)": "1"
+   },
+   "round": 1
+  }
+ ],
+ "minimal_sufficient": {
+  "coordinates": [
+   "alpha",
+   "residue(alpha)",
+   "descend(alpha)",
+   "borel(descend(alpha))"
+  ],
+  "minimal_sets": [
+   {
+    "relations": [
+     "alpha = descend^-1(descend(alpha))  [injectivity of descend]",
+     "borel(descend(alpha)) = 0  [target group vanishes]",
+     "descend(alpha) = borel^-1(borel(descend(alpha)))  [injectivity of borel]"
+    ],
+    "statuses": [
+     "PROVED",
+     "STANDARD_INPUT_VERIFIED",
+     "STANDARD_INPUT_VERIFIED"
+    ],
+    "certificate_mu": [
+     "1",
+     "1",
+     "1"
+    ],
+    "certificate_verified": true,
+    "all_justified": true
+   }
+  ],
+  "necessary_in_all": [
+   "alpha = descend^-1(descend(alpha))  [injectivity of descend]",
+   "borel(descend(alpha)) = 0  [target group vanishes]",
+   "descend(alpha) = borel^-1(borel(descend(alpha)))  [injectivity of borel]"
+  ],
+  "min_cardinality": 3,
+  "caveat": "minimal inside this generated library only; not a global statement about mathematics"
+ },
+ "alpha_identified_by_justified_relations": true,
+ "seconds": 0.0
+}

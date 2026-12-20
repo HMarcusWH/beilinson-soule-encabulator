@@ -1,0 +1,30 @@
+{
+ "steinberg": {
+  "family": "Steinberg (s, 1-s, 1-c/s) over Q(c)",
+  "dim": 1,
+  "boundary": {
+   "(c)*u2+(-c+1) ; (c-1)*u1+(-c)": "1"
+  },
+  "expected": {
+   "(c)*u2+(-c+1) ; (c-1)*u1+(-c)": "1"
+  },
+  "verified": true
+ },
+ "bilinear": {
+  "family": "bilinearity (s, b, (s-a1)(s-a2)/((s-a1a2)(s-1))) over Q(a1,a2,b)",
+  "dim": 1,
+  "boundary": {
+   "(a-1)*u1+(-a) ; (b-1)*u2+(-b)": "1",
+   "(b-1)*u2+(-b) ; (e-1)*u1+(-e)": "1",
+   "(a*e-1)*u1+(-a*e) ; (b-1)*u2+(-b)": "-1"
+  },
+  "expected": {
+   "(a-1)*u1+(-a) ; (b-1)*u2+(-b)": "1",
+   "(b-1)*u2+(-b) ; (e-1)*u1+(-e)": "1",
+   "(a*e-1)*u1+(-a*e) ; (b-1)*u2+(-b)": "-1"
+  },
+  "verified": true
+ },
+ "scope": "generic point of parameter space; exceptional specialisations not enumerated",
+ "status": "REDISCOVERY of Totaro / Nesterenko-Suslin; positive control only"
+}

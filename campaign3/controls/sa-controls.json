@@ -1,0 +1,51 @@
+{
+ "swap": {
+  "words": {
+   "[]": "UNFORCED",
+   "[0]": "TRANSFERRED_CONTROL",
+   "[0, 0]": "UNFORCED"
+  },
+  "SA_star": {
+   "U": [],
+   "t_on_U_nonzero": false,
+   "closure_rank": 2,
+   "t_in_closure": true,
+   "closure_annihilates_U": true
+  }
+ },
+ "annihilating_pi0": {
+  "words": {
+   "[]": "UNFORCED",
+   "[0]": "TRIVIALLY_FORCED"
+  },
+  "SA_star": {
+   "U": [
+    [
+     "1",
+     "0"
+    ]
+   ],
+   "t_on_U_nonzero": true,
+   "closure_rank": 1,
+   "t_in_closure": false,
+   "closure_annihilates_U": true
+  }
+ },
+ "alpha_eq_beta": {
+  "identified": false,
+  "kerR_in_kert": false,
+  "consistent": true
+ },
+ "zero_vs_value_zero": {
+  "trivial": "TRIVIALLY_FORCED",
+  "nonzero_value_zero": {
+   "identified": true,
+   "kerR_in_kert": true,
+   "consistent": true,
+   "value": "0",
+   "lambda": [
+    "1"
+   ]
+  }
+ }
+}

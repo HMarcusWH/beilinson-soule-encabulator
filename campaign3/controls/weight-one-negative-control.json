@@ -1,0 +1,9 @@
+{
+ "library": 29,
+ "mu_kills_all_library_boundaries": true,
+ "mu_of_target": {
+  "2": "1"
+ },
+ "solver_status": "witness",
+ "conclusion": "target [2] is NOT a boundary (certified by the proven invariant mu, not by the finite library)"
+}

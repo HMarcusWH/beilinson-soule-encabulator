@@ -1,0 +1,3 @@
+The authoritative record of the E32 run (seed 3, 30 four-cycles, 15 five-chains, 713 s) is
+campaign3/experiments/e-cycles-E32.json. A later rerun that added the holdout dataset was interrupted
+(its process was terminated with the session shell) before writing results; it is not used.

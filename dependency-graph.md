@@ -60,3 +60,12 @@ R ──> H1-LINK (CIRCULAR)
 OB-8 ──> OB-10 (missing relation with nonzero α-coefficient; OPEN)
 ```
 `*` = STANDARD_INPUT_UNVERIFIED.
+
+## Campaign 3 additions
+
+```
+SA2-OLD (REFUTED)        SA2-C, SA-STAR (Lean) --> OUTCOMES --> RG-E (MODEL_ONLY, uses L-CIRC)
+I-CUBE --> ENGINE --> K2-LAB, K2-SYM, W1-CTRL          (positive / negative controls)
+I-LOC  --> LOC-E --+
+ENGINE ------------+--> E-LAB --> E-NOTARGET  --> OB-11 (no closed target generator)
+```

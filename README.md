@@ -23,6 +23,17 @@
 
   New: Prop SA (no word can detect α), Prop K (α⊗α = 0 for even p, which is nilpotence only),
   weight separation (X7), localization closure (X8), and OB-10. The conjecture is still not proved.
+- **Campaign 3** (`campaign3/`, `proofs/P8`, `campaign3/literature-audit.md`):
+  - **correction:** Campaign 2's SA-2 wording ("operators only give trivial control") was false.
+    The corrected SA-2 and SA\* are proved in Lean (`lean/BSLinear.lean`, no axioms).
+  - countermodel-guided relation synthesis: the controls close, and OB-1 closes only through
+    circular injectivity relations;
+  - an exact cubical higher Chow engine (Singular): the K₂(Q) control reaches explicit verified
+    boundaries for frozen and holdout targets, plus symbolic Totaro formulas (rediscovery);
+  - on E/Q, actual admissible cycles in z²(E,4) and z²(E,5) with ∂∂ = 0, but no closed target was
+    found (OB-11).
+
+  Highest level on the target: 1. BS is still open.
 - **Stacked engine campaign** (`stack/`, `proofs/P5`): Lemma R (regulator annihilation) and X6. The stack reaches a fixed point: α is never forced except under circular links.
 - **Correction.** Q(t) *does* satisfy BS. The earlier assessment in this session was wrong. See
   `proofs/P0-Qt-positive-control.md`.
@@ -35,8 +46,9 @@ numbers; `tests/audit_claims.py` lists them for each claim.
 | Path | Contents |
 |---|---|
 | `target.md`, `literature.md`, `known-results.md`, `dependency-graph.md` | Normalization, sources with quotations, known cases, dependency graph |
-| `claims.json` | 41 claims, each with status, hypotheses, dependencies, artifact, scope and limitations |
-| `obstruction-registry.json` | OB-1 … OB-7 |
+| `claims.json` | 77 claims, each with status, hypotheses, dependencies, artifact, scope and limitations |
+| `obstruction-registry.json` | OB-1 … OB-12 |
+| `campaign3/` | Campaign 3: SA controls and Encabulator records, relation synthesis, K₂ and E cycle labs, certificates, literature audit |
 | `rounds/` | Six research rounds |
 | `research-log.md` | Chronological log, including errors found and fixed |
 | `proofs/` | P0–P7 |
