@@ -10,7 +10,7 @@ established way. The strongest defensible results are:
 - a set of proved exclusion principles (S4);
 - a reusable dévissage engine with Lean skeletons (S6).
 
-The precise blocking problem is OB-1. See [Campaigns 10–13](#17-closure-campaigns) for the latest partial results on finite corrections.
+The precise blocking problem is OB-1. See [Campaign 14](#18-campaign-14) for the latest partial results on finite corrections.
 
 ## 1. Previously established mathematics (cited, not re-proved)
 
@@ -313,3 +313,20 @@ field comparison and its naturality as detailed there. Every projective
 cycle can be encoded using quadratics with distinct simple endpoint
 values. The required correction for arbitrary combinations of these
 quadratics remains unproved. No universal vanishing claim is made.
+
+## 18. Campaign 14
+
+[Campaign 14](campaign14/README.md) gives a computer-assisted argument
+for review for up to four nonalgebraic five-classes and a
+[gluing argument](campaign14/Descent.md) for arbitrarily many terms with
+at most three lacking an algebraic face. These use the earlier result on
+rational fields. The separate Galois argument needs the natural comparison
+and transfer specified in Campaign 13. The count here is on projective
+five-classes after collecting signs. It differs from the earlier count
+of reciprocal pairs.
+
+[The path construction](campaign14/Motion.md) turns any finite six-chain
+filling into individually degenerating five-words with at most three
+linear fractional movers. The exact replay checks 35,068 terms for the
+62 basis directions on three rational supports. This controls the form
+of a correction. Universal finite descent for larger cycles remains open.

@@ -6,6 +6,15 @@
 
 ## Latest work
 
+[Campaign 14](campaign14/README.md) addresses split quadratics with distinct
+simple endpoint values. The [four-word argument](campaign14/Four.md)
+covers cycles with at most **four nonalgebraic projected five-classes**
+under the rational-field result. [Gluing](campaign14/Descent.md) covers
+longer sums, including those with at most three words lacking an algebraic
+face. [The direct construction](campaign14/Motion.md) turns any six-chain
+filling into correction words with at most three moving points each.
+The universal existence of those fillings remains open.
+
 [Campaigns 10–13](campaign13/README.md) give 636 verified descent rules on
 512 complete finite support kernels. The [new support bound](campaign12/Ten.md)
 narrows a smallest height-three failure to **4–9 pairs** under the earlier
