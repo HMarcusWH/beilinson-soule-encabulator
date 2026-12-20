@@ -10,7 +10,7 @@ established way. The strongest defensible results are:
 - a set of proved exclusion principles (S4);
 - a reusable dévissage engine with Lean skeletons (S6).
 
-The precise blocking problem is OB-1. See [Campaign 15](#19-campaign-15) for the latest partial results on finite corrections.
+The precise blocking problem is OB-1. See [Campaigns 16–19](campaign19/README.md) for the latest partial results on finite corrections.
 
 ## 1. Previously established mathematics (cited, not re-proved)
 
@@ -349,3 +349,18 @@ criteria for arbitrary lengths. Under the combined inputs a minimum
 failure requires at least six nonalgebraic classes, at least five
 without an algebraic face, and no such short cut. The existence of
 finite corrections in general remains open.
+
+## 20. Campaigns 16–19
+
+[The reduced complex](campaign16/Reduction.md) removes every class with
+an algebraic four-point face. [The new argument](campaign17/FiveExceptions.md)
+covers five remaining classes, with no bound on total length, subject to
+the earlier geometric work, field comparison and transfer. It is a
+computer-assisted result for review. The classification uses 2,113 partial
+matrices and 167 integral elliptic lattices.
+
+[The compatibility test](campaign18/Gluing.md) succeeds on all tested
+label sets. [Return checks and replay](campaign19/README.md) cover the
+unreduced matrices, both triangle equations, endpoint controls and the
+conditional Lean bridge. Arbitrary finite descent, the universal correction
+problem and the full conjecture remain open.

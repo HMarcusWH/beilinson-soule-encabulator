@@ -6,6 +6,13 @@
 
 ## Latest work
 
+[Campaigns 16–19](campaign19/README.md) give an [exact reduced
+presentation](campaign16/Reduction.md) and a computer-assisted argument
+for review for [up to five classes without an algebraic face](campaign17/FiveExceptions.md)
+at arbitrary total length, under the stated field inputs. [The arbitrary
+support problem](campaign18/Gluing.md) remains open, starting with
+general six-class circuits in the reduced presentation.
+
 [Campaign 15](campaign15/README.md) gives computer-assisted arguments
 for review for [up to five nonalgebraic projective five-classes](campaign15/Five.md)
 and, with additional field inputs, [arbitrary lengths with at most four
