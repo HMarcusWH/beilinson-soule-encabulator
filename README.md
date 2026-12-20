@@ -6,6 +6,13 @@
 
 ## Latest work
 
+[Campaign 5](campaign5/README.md) proposes a reduction of arbitrary rational
+weight-two, degree-zero classes over characteristic-zero fields to finite projective
+matching problems. The [argument for review](campaign5/Reduction.md) reduces the
+remaining inputs to certain closed combinations of triangles. The full spaces
+on two nine-point elliptic configurations admit fillings. A separate seven-point
+example requires additional labels. No general repair theorem has been proved.
+
 [Campaign 4](campaign4/README.md) constructs integral fillings for a signed family over
 both elliptic function fields. It solves the 13 rational-symbol controls and reconstructs
 six earlier and four fresh graph boundaries. [The proof note](campaign4/Vanishing.md)
@@ -56,6 +63,7 @@ numbers; `tests/audit_claims.py` lists them for each claim.
 | `target.md`, `literature.md`, `known-results.md`, `dependency-graph.md` | Normalization, sources with quotations, known cases, dependency graph |
 | `claims.json` | 77 claims, each with status, hypotheses, dependencies, artifact, scope and limitations |
 | `obstruction-registry.json` | OB-1 … OB-12 |
+| [campaign5/](campaign5/README.md) | Semilocal reduction, projective orbit tests, finite extension search and Lean correction criterion |
 | [campaign4/](campaign4/README.md) | Integral fillings, face reconstruction, Lean proofs and Encabulator replays |
 | `campaign3/` | Campaign 3: SA controls and Encabulator records, relation synthesis, K₂ and E cycle labs, certificates, literature audit |
 | `rounds/` | Six research rounds |

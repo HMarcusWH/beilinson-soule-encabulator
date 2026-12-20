@@ -192,3 +192,20 @@ additional internal controls. All ten were boundaries by construction.
 OB-11 now has explicit examples within a restricted family. The unresolved step is a
 reduction preserving the class of an arbitrary closed chain. No vanishing for the full
 elliptic group or for general fields is claimed.
+
+## 12. Campaign 5
+
+The [reduction note](campaign5/Reduction.md) proposes a surjection from a quotient
+of finite projective configurations to the rational group CH²(F,4) in characteristic
+zero. It further reduces representatives to closed triangle combinations that
+vanish modulo affine transformations and are anti-invariant under inversion.
+This argument is presented for review. The [replay guide](campaign5/README.md)
+distinguishes the formal and computational checks from the comparison with motivic
+cohomology.
+
+Every closed vector on the two nine-point elliptic supports is a six-point boundary.
+Their closed dimensions are 53 and 54. An example over seven rational labels has a
+one-dimensional gap on that support, repaired by exactly seven possible single
+rational additions. This excludes a general strategy restricted to the same labels.
+The new open step is to prove that arbitrary discrepancies admit finite corrections,
+or otherwise die under the comparison. The full conjecture remains open.

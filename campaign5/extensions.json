@@ -1,0 +1,14 @@
+{
+  "nonidentity_maps": 6430,
+  "candidates": 403,
+  "with_nonzero_generators": 266,
+  "successful_rational_points": [
+    "-14",
+    "-4",
+    "-3",
+    "-1",
+    "2",
+    "4",
+    "7"
+  ]
+}
