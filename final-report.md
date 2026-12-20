@@ -155,15 +155,15 @@ arithmetic input, of the kind Borel's theorem supplies for Tate motives over num
   - Symbolic formulas over Q(c) and Q(a₁,a₂,b) rediscover Totaro / Nesterenko–Suslin.
   - Level 4, **on the control only**.
 - **§7–13 target E/Q.**
-  - E32: 30 admissible 3-dimensional cycles in E×□⁴ and 15 admissible 4-dimensional chains in
-    E×□⁵, all faces checked.
-  - ∂∂ = 0 on every actual chain; Dataset A recovered 5/5 (m = 1, verified).
-  - **ker D₄ = 0** on the random library, so no closed target arises and Dataset B is empty.
-  - E37 (non-CM, rank 1): 12 cycles in E×□⁴ and 6 chains in E×□⁵. ∂∂ = 0 on all of them;
-    Dataset A recovered 5/5; ker D₄ = 0.
-  - E37 holdout: boundaries of 3 independently generated chains do not transfer to the library.
-    Each gets a dual witness that kills the whole library. This is a library-relative
-    obstruction only, since those targets are boundaries by construction.
+  - E32 (CM): 30 admissible 3-dimensional cycles in E×□⁴ and 15 admissible 4-dimensional chains
+    in E×□⁵, all faces checked.
+  - E37 (non-CM, rank 1): 20 cycles in E×□⁴ and 10 chains in E×□⁵.
+  - Both curves: ∂∂ = 0 on every actual chain, and Dataset A (planted boundaries) is recovered 5/5
+    with verified certificates (m = 1).
+  - **ker D₄ = 0** on both random libraries, so no closed target arises and Dataset B is empty.
+  - Holdout (Dataset C): for each curve, the boundaries of 3 independently generated chains do not
+    transfer to the library. Each gets a dual witness that kills the whole library. This is a
+    library-relative obstruction only, since those targets are boundaries by construction.
   - A generator of closed cycles is the missing piece (OB-11).
   - §14–15 (uniform formulas, chain contraction) were not reached on the target. The Lean lemmas
     only record the formal implication.

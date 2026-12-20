@@ -108,8 +108,8 @@ dimension 2, against a bound of 1. It is kept as a regression test.
 
 **Results.** The JSON files `campaign3/experiments/e-cycles-E32.json` and `e-cycles-E37.json` are
 authoritative; for the numbers, see final-report §10:
-- E32: 30 cycles and 15 chains;
-- E37: 12 cycles, 6 chains and 3 holdouts.
+- E32: 30 cycles, 15 chains and 3 holdouts;
+- E37: 20 cycles, 10 chains and 3 holdouts.
 - ∂∂ = 0 holds on every actual 5-chain, and ∂₃∂₄ = 0 on every 4-cycle.
 - Dataset A (planted boundaries) is recovered 5/5 with verified integral certificates.
 - **ker D₄ = 0** on the libraries of random admissible graph 4-cycles. The random generator

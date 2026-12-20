@@ -1112,6 +1112,92 @@
  ],
  "dd_all_zero": true,
  "d3d4_all_zero": true,
+ "datasetC_holdout": [
+  {
+   "holdout_chain": [
+    [
+     "s-(4)",
+     "s-(2)"
+    ],
+    [
+     "u-(-4)",
+     "u-(-2)"
+    ],
+    [
+     "v-(0)",
+     "v-(3)"
+    ],
+    [
+     "y-v",
+     "y-s"
+    ],
+    [
+     "x+u",
+     "x-s"
+    ]
+   ],
+   "n_terms": 8,
+   "status": "witness",
+   "witness_support": 1,
+   "witness_kills_library": true
+  },
+  {
+   "holdout_chain": [
+    [
+     "x-v",
+     "x-s"
+    ],
+    [
+     "s-(-1)",
+     "s-(1)"
+    ],
+    [
+     "u-(-4)",
+     "u-(-2)"
+    ],
+    [
+     "v-(2)",
+     "v-(-3)"
+    ],
+    [
+     "y-u",
+     "y+1"
+    ]
+   ],
+   "n_terms": 7,
+   "status": "witness",
+   "witness_support": 1,
+   "witness_kills_library": true
+  },
+  {
+   "holdout_chain": [
+    [
+     "s-v",
+     "x"
+    ],
+    [
+     "s-(3)",
+     "s-(-2)"
+    ],
+    [
+     "u-(-3)",
+     "u-(1)"
+    ],
+    [
+     "v-(2)",
+     "v-(-1)"
+    ],
+    [
+     "x+u",
+     "x-s"
+    ]
+   ],
+   "n_terms": 8,
+   "status": "witness",
+   "witness_support": 1,
+   "witness_kills_library": true
+  }
+ ],
  "n_cycles4": 30,
  "n_chains5": 15,
  "rank_D4_on_library": 30,
@@ -1170,5 +1256,5 @@
   }
  ],
  "datasetB": [],
- "seconds": 713.2
+ "seconds": 673.2
 }
