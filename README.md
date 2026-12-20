@@ -6,6 +6,14 @@
 
 ## Latest work
 
+[Campaign 9](campaign9/README.md) studies **three independent algebraic constraints**.
+The [support bound](campaign9/Bounds.md) narrows a smallest counterexample
+at this height to **4–10 reciprocal pairs**. For four pairs of transcendence
+degree one the [argument](campaign9/FourPairs.md) covers two active binomial
+equations whose exponent rows span a saturated rank-two lattice, with an
+arbitrary third constraint. The [worked example](campaign9/FourPairs.md#a-genus-two-example)
+shows why a correction can require a new point. The full case remains open.
+
 [Campaign 8](campaign8/README.md) gives a [computer-assisted argument](campaign8/TwoConstraints.md)
 for finite corrections with **at most two independent algebraic constraints**
 in characteristic zero, for any number of reciprocal pairs. It covers the

@@ -10,7 +10,7 @@ established way. The strongest defensible results are:
 - a set of proved exclusion principles (S4);
 - a reusable dévissage engine with Lean skeletons (S6).
 
-The precise blocking problem is OB-1. See [Campaign 8](#15-campaign-8) for the latest partial result on finite corrections.
+The precise blocking problem is OB-1. See [Campaign 9](#16-campaign-9) for the latest partial result on finite corrections.
 
 ## 1. Previously established mathematics (cited, not re-proved)
 
@@ -269,3 +269,30 @@ A smallest counterexample would require positive transcendence degree and
 at least three independent constraints. Four pairs of transcendence degree
 one are the first remaining case. The general correction property and the
 Beilinson–Soulé conjecture remain open in this project.
+
+## 16. Campaign 9
+
+For three independent algebraic constraints in characteristic zero the
+[support argument](campaign9/Bounds.md) reduces the range for a smallest
+counterexample from 4–18 to **4–10 reciprocal pairs**. At ten pairs a
+smallest active comparison factor must involve two or three pairs.
+
+At four pairs of transcendence degree one, the [four-pair argument](campaign9/FourPairs.md)
+gives a finite correction when two active binomial equations have exponent
+rows whose two-by-two minors have gcd one. This includes representatives
+`x, y, xy, x/y` on arbitrary curves with distinct labels. The third
+constraint is unrestricted. Rank at least three among the binomial rows
+also suffices by the earlier field result.
+
+The [computation](campaign9/README.md) covers 135 charts and 3,448,448
+chart and factor combinations. It uses 1,777 distinct RE2 systems and
+checks 7,599 explicit directions. For 222 of the recorded targets in
+218 cases, the original twelve labels cannot supply a filling and one
+additional point suffices. A [genus-two example](campaign9/FourPairs.md#a-genus-two-example)
+exhibits both the rank obstruction and the correction.
+
+The argument is for review and relies on the earlier field comparison and
+support results. The remaining four-pair cases include rank zero or one
+among the active binomial rows and rank two without a qualifying pair.
+The larger sizes through ten still need a classification. The general
+finite-correction problem and Beilinson–Soulé vanishing remain open here.
