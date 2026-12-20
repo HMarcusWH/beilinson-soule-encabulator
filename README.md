@@ -6,6 +6,14 @@
 
 ## Latest work
 
+[Campaign 6](campaign6/README.md) studies the missing finite-correction theorem.
+The [support argument](campaign6/Support.md) covers every triangle input with
+at most two reciprocal pairs, and larger supports with at most one independent
+algebraic relation. The [pruning lemma](campaign6/Pruning.md) removes further
+pairs of high relative degree. A ten-label genus-one test also passes. The
+[comparison](campaign6/Comparison.md) explains why the unrestricted assertion
+would settle rational weight-two, degree-zero vanishing.
+
 [Campaign 5](campaign5/README.md) proposes a reduction of arbitrary rational
 weight-two, degree-zero classes over characteristic-zero fields to finite projective
 matching problems. The [argument for review](campaign5/Reduction.md) reduces the
@@ -63,6 +71,7 @@ numbers; `tests/audit_claims.py` lists them for each claim.
 | `target.md`, `literature.md`, `known-results.md`, `dependency-graph.md` | Normalization, sources with quotations, known cases, dependency graph |
 | `claims.json` | 77 claims, each with status, hypotheses, dependencies, artifact, scope and limitations |
 | `obstruction-registry.json` | OB-1 … OB-12 |
+| [campaign6/](campaign6/README.md) | Triangle reduction, symbolic support theorem, independent checks and genus-one corrections |
 | [campaign5/](campaign5/README.md) | Semilocal reduction, projective orbit tests, finite extension search and Lean correction criterion |
 | [campaign4/](campaign4/README.md) | Integral fillings, face reconstruction, Lean proofs and Encabulator replays |
 | `campaign3/` | Campaign 3: SA controls and Encabulator records, relation synthesis, K₂ and E cycle labs, certificates, literature audit |

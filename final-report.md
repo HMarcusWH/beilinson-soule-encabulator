@@ -209,3 +209,25 @@ one-dimensional gap on that support, repaired by exactly seven possible single
 rational additions. This excludes a general strategy restricted to the same labels.
 The new open step is to prove that arbitrary discrepancies admit finite corrections,
 or otherwise die under the comparison. The full conjecture remains open.
+
+## 13. Campaign 6
+
+The [comparison argument](campaign6/Comparison.md) uses Proposition 10.5(v)
+of Kupers, Rudenko and Sierra (2026) to identify the projective obstruction with
+rational K₄ in weight two. The conclusion is an equivalence at the level of
+vanishing. It does not assert injectivity of the particular Campaign 5 map.
+
+The [support theorem](campaign6/Support.md) covers algebraic labels and at most
+one independent algebraic relation among reciprocal-pair representatives, with
+no bound on the number of independent parameters. In particular it covers every
+input on at most two reciprocal pairs. The [pruning argument](campaign6/Pruning.md)
+reduces any minimal counterexample further. Each label transcendental over the
+rationals must have degree at most two over the other reciprocal pairs.
+The proof combines mathematical arguments
+with exact computations independently replayed using a second polynomial library.
+The cited comparisons and deductions remain open to mathematical review.
+
+The [reproduction guide](campaign6/README.md) includes two authentic failures on
+fixed rational supports and their repairs. On a genus-one support with three pairs
+and two relations all three independent projected targets have verified corrections.
+The unrestricted finite-correction theorem and the full conjecture remain open.
