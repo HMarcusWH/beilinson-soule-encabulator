@@ -1,0 +1,25 @@
+[    92s] Z0 [('s-(-1)', 's-(2)'), ('u-(1)', 'u-(-2)'), ('s-u', 'x'), ('x+u', 'x-s')] |dZ|=9
+[    93s] Z1 [('s-(-2)', 's-(-3)'), ('u-(-4)', 'u-(3)'), ('u', 'x'), ('x-s', 'x-u')] |dZ|=8
+[    99s] Z2 [('s-(4)', 's-(3)'), ('u-(-4)', 'u-(2)'), ('s-u', 'x'), ('x-2', 'u')] |dZ|=8
+[   106s] Z3 [('s-(-1)', 's-(-3)'), ('u-(-2)', 'u-(-4)'), ('x-2', 'u'), ('s', 'x')] |dZ|=6
+[   107s] Z4 [('s-(-4)', 's-(-3)'), ('u-(2)', 'u-(1)'), ('x-s', 'x-u'), ('x', 's')] |dZ|=8
+[   107s] Z5 [('s-(-2)', 's-(3)'), ('u-(4)', 'u-(-3)'), ('y-s', 'x-u'), ('x+u', 'x-s')] |dZ|=8
+[   118s] Z6 [('s-(2)', 's-(-4)'), ('u-(-1)', 'u-(1)'), ('x-2', 'u'), ('s', 'x')] |dZ|=6
+[   118s] Z7 [('s-(2)', 's-(-4)'), ('u-(-1)', 'u-(3)'), ('u', 'x'), ('x-s', 'x-u')] |dZ|=8
+[   119s] Z8 [('s-(3)', 's-(-4)'), ('u-(1)', 'u-(2)'), ('y-s', 'x-u'), ('x+u', 'x-s')] |dZ|=8
+[   121s] Z9 [('s-(3)', 's-(2)'), ('u-(-4)', 'u-(-1)'), ('x-s', 'x-1'), ('u', 'x')] |dZ|=6
+[   126s] Z10 [('s-(1)', 's-(3)'), ('u-(-3)', 'u-(-4)'), ('x-2', 'u'), ('x-s', '1')] |dZ|=6
+[   132s] Z11 [('s-(3)', 's-(-2)'), ('u-(4)', 'u-(-1)'), ('x', 's'), ('x-s', 'x-u')] |dZ|=8
+[   163s] B0 [('s-(-1)', 's-(4)'), ('u-(3)', 'u-(0)'), ('v-(-3)', 'v-(-4)'), ('y-s', 'x-u'), ('x-v', '1')] |dB|=7 ddB=0:True
+[   165s] B1 [('s-(-2)', 's-(3)'), ('u-(4)', 'u-(-3)'), ('v-(0)', 'v-(-1)'), ('x-2', 'u'), ('y-v', 'y-s')] |dB|=7 ddB=0:True
+[   171s] B2 [('s-(-2)', 's-(-4)'), ('u-(-1)', 'u-(2)'), ('v-(-3)', 'v-(1)'), ('y-v', 'y-u'), ('x-s*v', '1')] |dB|=8 ddB=0:True
+[   353s] B3 [('x-s', '1'), ('s-(4)', 's-(3)'), ('u-(-4)', 'u-(1)'), ('v-(-2)', 'v-(2)'), ('v-u', 'x')] |dB|=8 ddB=0:True
+[   359s] B4 [('x-v', 'x-s'), ('s-(3)', 's-(-3)'), ('u-(0)', 'u-(-1)'), ('v-(2)', 'v-(4)'), ('y-u', 'y+1')] |dB|=6 ddB=0:True
+[   372s] B5 [('s-(-1)', 's-(1)'), ('u-(-3)', 'u-(0)'), ('v-(3)', 'v-(-4)'), ('s-u', 'x'), ('x-v', 'x-s')] |dB|=8 ddB=0:True
+[   409s] holdout [('s-v', 'x'), ('s-(3)', 's-(-2)'), ('u-(-3)', 'u-(1)'), ('v-(2)', 'v-(-1)'), ('x+u', 'x-s')] -> witness
+[   410s] holdout [('x-v', 'x-u'), ('s-(-2)', 's-(3)'), ('u-(-4)', 'u-(1)'), ('v-(2)', 'v-(-3)'), ('x', 's')] -> witness
+[   509s] holdout [('s-(3)', 's-(2)'), ('u-(-4)', 'u-(-1)'), ('v-(-2)', 'v-(-3)'), ('x-v', 'x-u'), ('s-v', 'x')] -> witness
+{"base": "E37", "n_cycles4": 12, "n_chains5": 6, "rank_D4_on_library": 12, "dim_ker_D4_on_library": 0, "dd_all_zero": true, "d3d4_all_zero": true, "rejections": {"inadmissible": 22, "error TimeoutExpired": 1, "ok": 12, "5:inadmissible": 9, "5:ok": 6, "5:error TimeoutExpired": 2}, "seconds": 509.2}
+datasetA [{'planted': {'B1': 2, 'B2': 2, 'B0': -1}, 'status': 'solved', 'm': 1, 'verified': True}, {'planted': {'B0': 2, 'B5': 1, 'B4': -2}, 'status': 'solved', 'm': 1, 'verified': True}, {'planted': {'B1': 1, 'B4': -1, 'B2': -2}, 'status': 'solved', 'm': 1, 'verified': True}, {'planted': {'B2': 1, 'B1': 1, 'B0': -1}, 'status': 'solved', 'm': 1, 'verified': True}, {'planted': {'B1': 1, 'B2': -2, 'B4': 1}, 'status': 'solved', 'm': 1, 'verified': True}]
+datasetB []
+datasetC [{'holdout_chain': [('s-v', 'x'), ('s-(3)', 's-(-2)'), ('u-(-3)', 'u-(1)'), ('v-(2)', 'v-(-1)'), ('x+u', 'x-s')], 'n_terms': 8, 'status': 'witness', 'witness_support': 1, 'witness_kills_library': True}, {'holdout_chain': [('x-v', 'x-u'), ('s-(-2)', 's-(3)'), ('u-(-4)', 'u-(1)'), ('v-(2)', 'v-(-3)'), ('x', 's')], 'n_terms': 7, 'status': 'witness', 'witness_support': 1, 'witness_kills_library': True}, {'holdout_chain': [('s-(3)', 's-(2)'), ('u-(-4)', 'u-(-1)'), ('v-(-2)', 'v-(-3)'), ('x-v', 'x-u'), ('s-v', 'x')], 'n_terms': 8, 'status': 'witness', 'witness_support': 1, 'witness_kills_library': True}]

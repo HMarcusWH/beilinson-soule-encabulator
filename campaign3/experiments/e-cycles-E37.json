@@ -1,0 +1,603 @@
+{
+ "base": "E37",
+ "seed": 3,
+ "rejections": {
+  "inadmissible": 22,
+  "error TimeoutExpired": 1,
+  "ok": 12,
+  "5:inadmissible": 9,
+  "5:ok": 6,
+  "5:error TimeoutExpired": 2
+ },
+ "cycles4": [
+  {
+   "coords": [
+    [
+     "s-(-1)",
+     "s-(2)"
+    ],
+    [
+     "u-(1)",
+     "u-(-2)"
+    ],
+    [
+     "s-u",
+     "x"
+    ],
+    [
+     "x+u",
+     "x-s"
+    ]
+   ],
+   "n_boundary_terms": 9
+  },
+  {
+   "coords": [
+    [
+     "s-(-2)",
+     "s-(-3)"
+    ],
+    [
+     "u-(-4)",
+     "u-(3)"
+    ],
+    [
+     "u",
+     "x"
+    ],
+    [
+     "x-s",
+     "x-u"
+    ]
+   ],
+   "n_boundary_terms": 8
+  },
+  {
+   "coords": [
+    [
+     "s-(4)",
+     "s-(3)"
+    ],
+    [
+     "u-(-4)",
+     "u-(2)"
+    ],
+    [
+     "s-u",
+     "x"
+    ],
+    [
+     "x-2",
+     "u"
+    ]
+   ],
+   "n_boundary_terms": 8
+  },
+  {
+   "coords": [
+    [
+     "s-(-1)",
+     "s-(-3)"
+    ],
+    [
+     "u-(-2)",
+     "u-(-4)"
+    ],
+    [
+     "x-2",
+     "u"
+    ],
+    [
+     "s",
+     "x"
+    ]
+   ],
+   "n_boundary_terms": 6
+  },
+  {
+   "coords": [
+    [
+     "s-(-4)",
+     "s-(-3)"
+    ],
+    [
+     "u-(2)",
+     "u-(1)"
+    ],
+    [
+     "x-s",
+     "x-u"
+    ],
+    [
+     "x",
+     "s"
+    ]
+   ],
+   "n_boundary_terms": 8
+  },
+  {
+   "coords": [
+    [
+     "s-(-2)",
+     "s-(3)"
+    ],
+    [
+     "u-(4)",
+     "u-(-3)"
+    ],
+    [
+     "y-s",
+     "x-u"
+    ],
+    [
+     "x+u",
+     "x-s"
+    ]
+   ],
+   "n_boundary_terms": 8
+  },
+  {
+   "coords": [
+    [
+     "s-(2)",
+     "s-(-4)"
+    ],
+    [
+     "u-(-1)",
+     "u-(1)"
+    ],
+    [
+     "x-2",
+     "u"
+    ],
+    [
+     "s",
+     "x"
+    ]
+   ],
+   "n_boundary_terms": 6
+  },
+  {
+   "coords": [
+    [
+     "s-(2)",
+     "s-(-4)"
+    ],
+    [
+     "u-(-1)",
+     "u-(3)"
+    ],
+    [
+     "u",
+     "x"
+    ],
+    [
+     "x-s",
+     "x-u"
+    ]
+   ],
+   "n_boundary_terms": 8
+  },
+  {
+   "coords": [
+    [
+     "s-(3)",
+     "s-(-4)"
+    ],
+    [
+     "u-(1)",
+     "u-(2)"
+    ],
+    [
+     "y-s",
+     "x-u"
+    ],
+    [
+     "x+u",
+     "x-s"
+    ]
+   ],
+   "n_boundary_terms": 8
+  },
+  {
+   "coords": [
+    [
+     "s-(3)",
+     "s-(2)"
+    ],
+    [
+     "u-(-4)",
+     "u-(-1)"
+    ],
+    [
+     "x-s",
+     "x-1"
+    ],
+    [
+     "u",
+     "x"
+    ]
+   ],
+   "n_boundary_terms": 6
+  },
+  {
+   "coords": [
+    [
+     "s-(1)",
+     "s-(3)"
+    ],
+    [
+     "u-(-3)",
+     "u-(-4)"
+    ],
+    [
+     "x-2",
+     "u"
+    ],
+    [
+     "x-s",
+     "1"
+    ]
+   ],
+   "n_boundary_terms": 6
+  },
+  {
+   "coords": [
+    [
+     "s-(3)",
+     "s-(-2)"
+    ],
+    [
+     "u-(4)",
+     "u-(-1)"
+    ],
+    [
+     "x",
+     "s"
+    ],
+    [
+     "x-s",
+     "x-u"
+    ]
+   ],
+   "n_boundary_terms": 8
+  }
+ ],
+ "chains5": [
+  {
+   "name": "B0",
+   "coords": [
+    [
+     "s-(-1)",
+     "s-(4)"
+    ],
+    [
+     "u-(3)",
+     "u-(0)"
+    ],
+    [
+     "v-(-3)",
+     "v-(-4)"
+    ],
+    [
+     "y-s",
+     "x-u"
+    ],
+    [
+     "x-v",
+     "1"
+    ]
+   ],
+   "n_boundary_terms": 7
+  },
+  {
+   "name": "B1",
+   "coords": [
+    [
+     "s-(-2)",
+     "s-(3)"
+    ],
+    [
+     "u-(4)",
+     "u-(-3)"
+    ],
+    [
+     "v-(0)",
+     "v-(-1)"
+    ],
+    [
+     "x-2",
+     "u"
+    ],
+    [
+     "y-v",
+     "y-s"
+    ]
+   ],
+   "n_boundary_terms": 7
+  },
+  {
+   "name": "B2",
+   "coords": [
+    [
+     "s-(-2)",
+     "s-(-4)"
+    ],
+    [
+     "u-(-1)",
+     "u-(2)"
+    ],
+    [
+     "v-(-3)",
+     "v-(1)"
+    ],
+    [
+     "y-v",
+     "y-u"
+    ],
+    [
+     "x-s*v",
+     "1"
+    ]
+   ],
+   "n_boundary_terms": 8
+  },
+  {
+   "name": "B3",
+   "coords": [
+    [
+     "x-s",
+     "1"
+    ],
+    [
+     "s-(4)",
+     "s-(3)"
+    ],
+    [
+     "u-(-4)",
+     "u-(1)"
+    ],
+    [
+     "v-(-2)",
+     "v-(2)"
+    ],
+    [
+     "v-u",
+     "x"
+    ]
+   ],
+   "n_boundary_terms": 8
+  },
+  {
+   "name": "B4",
+   "coords": [
+    [
+     "x-v",
+     "x-s"
+    ],
+    [
+     "s-(3)",
+     "s-(-3)"
+    ],
+    [
+     "u-(0)",
+     "u-(-1)"
+    ],
+    [
+     "v-(2)",
+     "v-(4)"
+    ],
+    [
+     "y-u",
+     "y+1"
+    ]
+   ],
+   "n_boundary_terms": 6
+  },
+  {
+   "name": "B5",
+   "coords": [
+    [
+     "s-(-1)",
+     "s-(1)"
+    ],
+    [
+     "u-(-3)",
+     "u-(0)"
+    ],
+    [
+     "v-(3)",
+     "v-(-4)"
+    ],
+    [
+     "s-u",
+     "x"
+    ],
+    [
+     "x-v",
+     "x-s"
+    ]
+   ],
+   "n_boundary_terms": 8
+  }
+ ],
+ "dd_checks": [
+  {
+   "chain": "B0",
+   "n_terms_dB": 7,
+   "dd_zero": true
+  },
+  {
+   "chain": "B1",
+   "n_terms_dB": 7,
+   "dd_zero": true
+  },
+  {
+   "chain": "B2",
+   "n_terms_dB": 8,
+   "dd_zero": true
+  },
+  {
+   "chain": "B3",
+   "n_terms_dB": 8,
+   "dd_zero": true
+  },
+  {
+   "chain": "B4",
+   "n_terms_dB": 6,
+   "dd_zero": true
+  },
+  {
+   "chain": "B5",
+   "n_terms_dB": 8,
+   "dd_zero": true
+  }
+ ],
+ "dd_all_zero": true,
+ "d3d4_all_zero": true,
+ "datasetC_holdout": [
+  {
+   "holdout_chain": [
+    [
+     "s-v",
+     "x"
+    ],
+    [
+     "s-(3)",
+     "s-(-2)"
+    ],
+    [
+     "u-(-3)",
+     "u-(1)"
+    ],
+    [
+     "v-(2)",
+     "v-(-1)"
+    ],
+    [
+     "x+u",
+     "x-s"
+    ]
+   ],
+   "n_terms": 8,
+   "status": "witness",
+   "witness_support": 1,
+   "witness_kills_library": true
+  },
+  {
+   "holdout_chain": [
+    [
+     "x-v",
+     "x-u"
+    ],
+    [
+     "s-(-2)",
+     "s-(3)"
+    ],
+    [
+     "u-(-4)",
+     "u-(1)"
+    ],
+    [
+     "v-(2)",
+     "v-(-3)"
+    ],
+    [
+     "x",
+     "s"
+    ]
+   ],
+   "n_terms": 7,
+   "status": "witness",
+   "witness_support": 1,
+   "witness_kills_library": true
+  },
+  {
+   "holdout_chain": [
+    [
+     "s-(3)",
+     "s-(2)"
+    ],
+    [
+     "u-(-4)",
+     "u-(-1)"
+    ],
+    [
+     "v-(-2)",
+     "v-(-3)"
+    ],
+    [
+     "x-v",
+     "x-u"
+    ],
+    [
+     "s-v",
+     "x"
+    ]
+   ],
+   "n_terms": 8,
+   "status": "witness",
+   "witness_support": 1,
+   "witness_kills_library": true
+  }
+ ],
+ "n_cycles4": 12,
+ "n_chains5": 6,
+ "rank_D4_on_library": 12,
+ "dim_ker_D4_on_library": 0,
+ "n_faces_basis_z2E3": 89,
+ "datasetA": [
+  {
+   "planted": {
+    "B1": 2,
+    "B2": 2,
+    "B0": -1
+   },
+   "status": "solved",
+   "m": 1,
+   "verified": true
+  },
+  {
+   "planted": {
+    "B0": 2,
+    "B5": 1,
+    "B4": -2
+   },
+   "status": "solved",
+   "m": 1,
+   "verified": true
+  },
+  {
+   "planted": {
+    "B1": 1,
+    "B4": -1,
+    "B2": -2
+   },
+   "status": "solved",
+   "m": 1,
+   "verified": true
+  },
+  {
+   "planted": {
+    "B2": 1,
+    "B1": 1,
+    "B0": -1
+   },
+   "status": "solved",
+   "m": 1,
+   "verified": true
+  },
+  {
+   "planted": {
+    "B1": 1,
+    "B2": -2,
+    "B4": 1
+   },
+   "status": "solved",
+   "m": 1,
+   "verified": true
+  }
+ ],
+ "datasetB": [],
+ "seconds": 509.2
+}
