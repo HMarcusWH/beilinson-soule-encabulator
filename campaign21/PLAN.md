@@ -1,0 +1,9 @@
+# Campaign 21 · Remaining six-class cases
+
+The target is the exact reduced complex of [Campaign 16](../campaign16/Reduction.md) over characteristic-zero fields with rational coefficients. Retain the comparison, injection and transfer hypotheses used by [Campaign 20](../campaign20/Six.md). A proposed six-class failure has a one-variable field of definition and six exceptional columns forming a circuit. Other words are unrestricted.
+
+1. Audit the published tree of Campaign 20, including the two separate generation and descent arguments. Replay all seven native archives and the independent signed checks. Merge the reviewed commit only if its parent is still main.
+2. With no active fields, enumerate support diagrams for two through six short words. Apply small cuts, rational subfields, parity, coefficient equations and two-row recovery. Separate shape counts from geometric results. A pair of rows in a short word imposes a duplication or cubic identity. Use these equations to force curves and look for signed reductions.
+3. With active fields, start at the extremal seven-field case of Campaign 20. Use the actual degree-two maps and the multiplicities of their fibres. Test simultaneous compatibility, including coincident points, torsion and signs. Seek an argument that applies to other numbers of fields as well.
+4. For arbitrary support, seek a way to turn local reductions into an induction. Check whether each operation decreases a well-founded measure or gives a finite boundary directly. Test all auxiliary terms in the count. Keep track of what remains on curves and in higher dimension.
+5. Use native Encabulator systems with independent exact verification. Recheck witnesses on the original rows. Publish the evidence, the argument and the outstanding cases, without inferring vanishing from a finite survey.

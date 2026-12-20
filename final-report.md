@@ -10,7 +10,7 @@ established way. The strongest defensible results are:
 - a set of proved exclusion principles (S4);
 - a reusable dévissage engine with Lean skeletons (S6).
 
-The precise blocking problem is OB-1. See [Campaign 20](campaign20/README.md) for the latest partial results on finite corrections.
+The precise blocking problem is OB-1. See [Campaign 21](campaign21/README.md) for the latest partial results on finite corrections.
 
 ## 1. Previously established mathematics (cited, not re-proved)
 
@@ -382,3 +382,24 @@ at most two after extending constants. This does not give vanishing over
 those fields. These are computer-assisted arguments for review, subject
 to the earlier classification and field inputs. The general six-exception
 case, arbitrary descent and universal correction are open.
+
+## 22. Campaign 21
+
+The [repeated-face argument](campaign21/Short.md) completes the conditional
+case of six exceptions whose own boundary vanishes. It works with
+arbitrary remaining auxiliary words. Among the 80 final curve records,
+74 are signed six-boundaries and six reduce to Campaign 20.
+
+[Seven active fields](campaign21/Seven.md) are covered by a containment
+argument and cancellation under translations of order seven. At
+[six active fields](campaign21/SixFields.md) the argument covers all
+degree-two rows using two elliptic parameters and normalized
+specialization. Without containment, a failure at six fields would need
+six tetrahedra, three cancelling pairs and some nonquadratic row.
+
+[Translation descent](campaign21/Descent.md) gives an arbitrary-length
+criterion on elliptic fields and isolates an additional condition for
+two independent translations. These are computer-assisted arguments
+for review under the earlier field inputs. The outstanding six-exception
+cases have one through six active fields. There is still no universal
+descent argument or proof of the correction problem.

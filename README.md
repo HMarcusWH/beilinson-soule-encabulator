@@ -6,6 +6,13 @@
 
 ## Latest work
 
+[Campaign 21](campaign21/README.md) gives conditional arguments for all
+[closed exceptional parts of size six](campaign21/Short.md), [seven
+active fields](campaign21/Seven.md) and the [degree-two case at six
+active fields](campaign21/SixFields.md). It also gives an
+[arbitrary-support test using translations](campaign21/Descent.md).
+The general six-exception case and universal correction remain open.
+
 [Campaign 20](campaign20/README.md) reduces a possible six-exception
 failure to a curve. Its conditional argument covers a closed exceptional
 part with at least five ordinary words. It also gives an
