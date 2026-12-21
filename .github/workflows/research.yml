@@ -1,0 +1,32 @@
+name: Research checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name != github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Check the claim graph and early regressions
+        run: |
+          python -IB tests/audit_claims.py
+          python -IB tests/test_workspace.py
+      - name: Install exact arithmetic dependencies
+        run: >-
+          python -m pip install --only-binary=:all: sympy==1.14.0 mpmath==1.3.0 python-flint==0.9.0
+      - name: Verify the archive and replay all six pilot sets
+        run: python -B verify.py --enumerate
+      - name: Confirm replay did not rewrite evidence
+        run: git diff --exit-code
