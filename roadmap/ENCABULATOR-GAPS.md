@@ -6,6 +6,26 @@
 
 **Correction to the first draft.** The first draft treated the MCP server's 24×24 cap as the engine's limit. It is not. The Rust core certifies the exact rank of every pilot matrix (up to 515 × 165) directly, in under 0.1 s. The degree-5 overflow seen earlier came from reducing the problem in SymPy before calling the engine, not from the problem itself. See [§1](#1-what-already-works-at-full-size).
 
+## Requests at a glance
+
+| ID | Request | Priority | Accept when |
+|---|---|---|---|
+| G1 | Expose the uncapped Rust routines through MCP or a command-line tool, with sparse input, handles, queued jobs and short replies | P0 | Every number from `re2_ranks.py` comes from one call per matrix, each reply under 2 KiB |
+| G2 | One relative-kernel call: gap dimension and basis, obstruction functionals, inherited and new parts, portable proofs above dimension 24 | P0 | Elliptic gap 1 and control gap 0, with proofs accepted by the verifier |
+| G3 | Exact linear algebra past 128 bits, sparse storage, checkable modular pivots, a faster `SolutionModule` | P1 | Certified rank of a random sparse 2,000 × 2,000 matrix in under a minute |
+| G4 | A polylogarithm symbol domain that builds $J$ and $S$ from an alphabet and a degree bound | P0 | Symbol and relation counts of the pilot, `nonsplit.py` and `encoder2.py` reproduced |
+| G5 | Multivariate factorization over $\mathbb Q$ with content | P0 | Every encoder-2 argument factored |
+| G6 | $S$-unit pairs and backward 22-term search | P1 | The 15 control instances recovered |
+| G7 | Points, group law and divisors on elliptic curves | P1 | Integral points and secant letters on $x^2=y^3+17$ |
+| G8 | Linear algebra over $\mathbb Q[\text{parameters}]$ with exceptional strata | P1 | The quadratic split family solved with its strata |
+| G9 | Minimum-support search: linear and integer programming at hundreds of columns, plus LLL | P1 | Campaign 22 minimum supports with optimality certificates |
+| G10 | A claim graph with statuses, dependencies and evidence hashes | P1 | `audit_claims.py` output reproduced |
+| G11 | Lean output for kernel and rank certificates at pilot size, and user Lean source | P2 | A pilot certificate checked by Lean with `--trust=0` |
+| G12 | Smith normal form past 128 bits | P2 | Campaign 22 parity reproduced |
+| G13–G15 | Finite and number fields, higher weight, mining of decompositions | P2–P3 | See §4 |
+
+Details, evidence and acceptance tests for each are in §4. §1 lists what already works and should be reused.
+
 **The workload in one paragraph.** Each experiment builds a sparse integer matrix from polynomial factorizations. Columns are formal symbols $[f]$, where $f$ and $1-f$ factor over a fixed alphabet of polynomials in $\mathbb Q[x_1,\dots,x_n,t]$. Rows are coordinates of $\bigwedge^2\otimes$ of the multiplicative group. A second matrix $S$ lists known relations (inversion, the three-term relation and Goncharov's 22-term relation) and base symbols. Every column of $S$ lies in $\ker J$. The research quantity is the **gap** $\dim\ker J-\operatorname{rank}S$, and a nonzero gap needs an obstruction certificate. The definitions are in [Campaign 22 PLAN §3](../campaign22/PLAN.md#3-a-proposed-exact-matrix-test) and the reference code is [pilot.py](../campaign22/pilot/pilot.py).
 
 ## 1. What already works at full size
@@ -14,12 +34,14 @@
 |---|---|---|---|
 | `elimination::rank_with_certificate` | Core `riemann-encabulator-2` | Exact rank with a verified certificate (invertible minor plus dependency coefficients) for every pilot matrix at degrees 4 and 5, up to 515 × 165, each in under 0.1 s. Equal to FLINT | Checked 128-bit rationals. Refused with `Capacity(EliminationProduct)` on random full-rank sparse matrices of 400 columns with entries up to 8. Dense workspace of rows × columns integers |
 | `SolutionModule` | `riemann-encabulator-2-integer-lattice` | Rank modulo $2^{61}-1$ equal to FLINT on every pilot matrix. Random full-rank tests: 400 columns in 1.6 s, 1,000 in 40 s, 2,000 in 240 s (FLINT: 0.0–2.8 s) | At most 4,096 columns (256 MiB workspace). Soundness of the basis is checked. Completeness rests on the construction |
-| `solve::solve_into`, `check_inconsistency_witness`, `nullspace_basis_into`, `check_kernel_basis` | Core | Same API family and arithmetic as the rank routine. Not yet run on pilot data | As above |
-| Proof rules `rationalLinearSystem`, `kernelBasis`, `affineFeasibility`, `linearInconsistency` | `encabulator-proof-verifier` | Portable certificates for exactly our claims. Not yet run on pilot data | Frames up to 1 MiB in batch mode, plus policy budgets |
-| Lean adapter for `linearInconsistency` | Proof runtime, through `lean_export` | Turns an obstruction certificate into a Lean consumer. Not yet run on pilot data | Supported rules only |
-| Reduction routes: Schur and canonical-response checks, `block_decomposition` (commutant), polynomial lumping, Dixon lifting with rational reconstruction | Core and the discovery strategy engine | Not needed at pilot size | Order 12–24. Built for operator families and vector fields |
+| `solve::nullspace_basis_into`, `check_kernel_basis`, `solve_into`, `check_solution`, `check_inconsistency_witness` | Core | A checked kernel basis of $J$, then membership of every basis vector in the span of $S$, each with a checked solution or inconsistency witness: 81/81 for the control arm, 100/100 and 105/105 for the elliptic arm at degrees 4 and 5. The elliptic gap shows as six kernel vectors outside the span, each with a checked obstruction functional (2 nonzero entries at degree 4, 14 at degree 5) | As above |
+| Proof rules `rationalLinearSystem`, `kernelBasis`, `affineFeasibility`, `linearInconsistency` | `encabulator-proof-verifier` | Portable certificates for exactly our claims | Every packet is capped at dimension 24 (`MAX_DIMENSION` in the wire format), so pilot certificates cannot be packaged. Also 1 MiB, 131,072 nodes and $10^6$ work units |
+| Lean adapter for `linearInconsistency` | Proof runtime, through `lean_export` | Turns an obstruction certificate into a Lean consumer | Inherits the dimension-24 cap. No adapter for `kernelBasis` |
+| `construct_smith_log`, `verify_smith_log` | `riemann-encabulator-2-integer-lattice` | Refused with `Capacity` within milliseconds on the 150 × 115 and 156 × 151 span matrices | 128-bit integer arithmetic |
+| Reduction routes: Schur and canonical-response checks, `block_decomposition` (commutant), polynomial lumping, Dixon lifting with rational reconstruction (`solve_strategy`) | Core and the discovery strategy engine | Not needed at pilot size | Order 12–24. Built for operator families and vector fields |
+| Python SDK | `companions/python-sdk` | Wraps the proof verifier only | No access to the core routines |
 
-Reproduce the first two rows with [re2_ranks.py](re2_ranks.py) and the [re2 tool](re2/src/main.rs).
+Reproduce the measured rows with [re2_ranks.py](re2_ranks.py) and the [re2 tool](re2/), which has `re2-rank`, `re2-gap` and `re2-smith`.
 
 **How to use it on this program.**
 1. **Send the raw sparse integer matrix to the Rust core.** The [Campaign 6 engine](../campaign6/engine.py) eliminates in SymPy until 24 columns remain, to fit the MCP tool. The remaining block is dense with large entries, and that block is what overflowed at degree 5.
@@ -45,7 +67,7 @@ The pilot is within reach of the core today. The estimated Phase 2 sizes are not
 |---|---|---|
 | Exact rank, solve, kernel | `core_linear` and `core_rank_check` at most 24×24. `exact_matrix` at most 24×24 with no native certificate | No fixed cap. The 128-bit arithmetic refuses generic full-rank problems at about 400 columns |
 | Linear algebra modulo $m$ | `lattice_module`: at most 12 rows and 12 columns | `SolutionModule`: at most 4,096 columns, any `u128` modulus. About 100 times slower than FLINT |
-| Smith, Hermite, homology | At most 12×12 and 10,000 elementary transformations | `construct_smith_log`. Not measured at pilot size |
+| Smith, Hermite, homology | At most 12×12 and 10,000 elementary transformations | `construct_smith_log` refuses the pilot span matrices (128-bit overflow) |
 | Homology of a complex | `domain_call` homology: at most 24 generators per group | — |
 | Tensor contractions | `domain_call` tensors: 6 axes, extent 24, 4,096 entries | — |
 | Polynomial ideals | `domain_call` ideal: 8 variables, 16 generators, 256 terms, total degree 64, work up to $10^6$ | — |
@@ -54,7 +76,8 @@ The pilot is within reach of the core today. The estimated Phase 2 sizes are not
 | Linear programming | Dimension 24 | — |
 | Lattice reduction | None | None |
 | Claim bookkeeping | `compose_analysis`: eight analytic rules | `verify_conditional` checks sequents with explicit hypotheses |
-| Lean | Named shipped groups. `lean_export` for supported rules, including `linearInconsistency`. No user source | Separate Mathlib environment |
+| Portable proofs | `verify_proof`, `plan_proof`: dimension at most 24 | Same verifier and cap |
+| Lean | Named shipped groups. `lean_export` for supported rules, including `linearInconsistency` at dimension at most 24. No user source | Separate Mathlib environment |
 | Pattern discovery | `discover_*` and `native_*`: fixed linear models, `native_observable` up to dimension 128 | Same |
 | Transport | Requests up to 256 KiB, results up to 512 KiB, two workers, 25 s default timeout. `BUSY` is not queued | Caller's process |
 
@@ -78,11 +101,14 @@ Priorities: **P0** blocks offloading. **P1** is needed for the next research pha
 
 **Need.** The gap, a basis of representatives, and an obstruction functional for each: $\varphi$ with $\varphi S=0$ and $\varphi z\neq0$ for some $z\in\ker J$.
 
-**Feature.** Compose existing routines. Take a kernel basis of $J$, test each basis vector for membership in the span of $S$, and return either a solution or an inconsistency witness. Report the inherited and new parts relative to a column subset, as `nonsplit.py` does. Emit proof-v1 packets (`kernelBasis`, `linearInconsistency`) and, for obstructions, the Lean consumer.
+**Today.** The core routines already do the work at pilot size: see [re2-gap](re2/src/bin/re2-gap.rs) and §1. Three things are missing.
+1. One call that returns the quotient dimension and a basis of the gap. Today the program tests kernel vectors one at a time, so a gap of 1 shows up as six vectors outside the span.
+2. The inherited and new parts relative to a column subset, as `nonsplit.py` reports them.
+3. Portable proofs. The `kernelBasis` and `linearInconsistency` rules exist, but packets are capped at dimension 24, and Lean export covers only `linearInconsistency`.
 
 **Acceptance.**
 - Gap 1 (inherited 1, new 0) for the elliptic arm at degrees 4 and 5. Gap 0 for every control arm. Gap 2 for the control arm under encoder 2.
-- The obstruction packet passes `encabulator-proof-verifier`, and its Lean consumer checks.
+- The obstruction for the elliptic arm at degree 5 (a 165 × 160 system) is packaged as a proof-v1 packet, accepted by `encabulator-proof-verifier` and exported to Lean.
 
 ### G3 · Past the 128-bit ceiling (P1)
 
@@ -160,13 +186,13 @@ Priorities: **P0** blocks offloading. **P1** is needed for the next research pha
 
 **Acceptance.** Ingest [claims.json](../claims.json) and reproduce [tests/audit_claims.py](../tests/audit_claims.py), including lines such as `E-LAB rests on unverified citations: I-CUBE, I-LOC`.
 
-### G11 · Lean for every linear certificate (P2)
+### G11 · Lean and portable proofs at pilot size (P2)
 
-Extend Lean export from `linearInconsistency` to `kernelBasis` and rank certificates at pilot size. Add `lean_check(source)` against the pinned Mathlib environment with the `lean_replay` axiom policy. Accept when the degree-3 elliptic targets are proved to be single three-term relations, checked with `--trust=0`.
+Raise the proof-v1 dimension cap of 24 to at least 1,000 for the linear rules, with work limits scaled to match. Add a Lean adapter for `kernelBasis` and rank certificates. Add `lean_check(source)` against the pinned Mathlib environment with the `lean_replay` axiom policy. Accept when the degree-3 elliptic targets are proved to be single three-term relations, checked with `--trust=0`.
 
-### G12 · Integral structure at scale (P2)
+### G12 · Smith normal form past 128 bits (P2)
 
-Measure `construct_smith_log` on the pilot matrices and expose it beyond 12×12. Accept when the Campaign 22 parity result (index $2\mathbb Z$) is reproduced.
+`construct_smith_log` overflows within milliseconds on the pilot span matrices. Use big integers, or elementary divisors from determinantal divisors computed modulo a multiple of the determinant. Return a replayable certificate. Accept when the Campaign 22 parity result (index $2\mathbb Z$) and the torsion of the pilot span matrices are reproduced.
 
 ### G13 · Other fields (P3)
 
@@ -201,4 +227,6 @@ Run from the repository root with the [standard setup](../ENCABULATOR.md#run-now
 | `roadmap/encoder2.py 3` | Step 2 rank equality (82 = 82 and 45 = 45). Control gap 2 inherited. Secant gap 0 |
 | `roadmap/certify_nonsplit.py 3` | 3/3 targets, each one three-term relation |
 | `cargo build --release --offline --manifest-path roadmap/re2/Cargo.toml`, then `roadmap/re2_ranks.py 4 5` | Exact and modular Encabulator ranks equal FLINT on every line. Elliptic degree 5: $J$ rank 60 of 165, $S$ rank 104, gap 1 |
+| `roadmap/re2_ranks.py --gap 4 5` | Every certificate checked. Control: all kernel vectors in the span. Elliptic: six kernel vectors outside, each with a checked obstruction |
+| `roadmap/re2_ranks.py --smith 4` | Refused with `Capacity` today. G12 changes this |
 | `tests/audit_claims.py` | `audit ok: 77 claims, acyclic` |

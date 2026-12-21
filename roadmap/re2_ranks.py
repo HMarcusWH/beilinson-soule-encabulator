@@ -1,10 +1,14 @@
-"""Recompute the non-split pilot ranks with Encabulator 2's Rust routines.
+"""Run the non-split pilot through Encabulator 2's Rust routines.
 
 Build first: cargo build --release --offline --manifest-path roadmap/re2/Cargo.toml
-Run from the repository root: .venv/bin/python -B roadmap/re2_ranks.py 4
-Prints, per arm, the closed-space matrix J and the span matrix S with the FLINT
-rank, the exact certified rank from the Encabulator core and the rank modulo
-2^61 - 1 from its SolutionModule. The gap is (columns of J - rank J) - rank S.
+Run from the repository root:
+
+    .venv/bin/python -B roadmap/re2_ranks.py 4 5            ranks: FLINT, exact core, modular
+    .venv/bin/python -B roadmap/re2_ranks.py --gap 4 5      kernel basis, membership, obstructions
+    .venv/bin/python -B roadmap/re2_ranks.py --smith 4      Smith form of the span matrix
+
+J is the closed-space matrix and S holds the relation and base columns. The gap is
+(columns of J - rank J) - rank S.
 """
 import subprocess
 import sys
@@ -13,7 +17,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nonsplit as N  # noqa: E402
 
-BIN = Path(__file__).resolve().parent / "re2/target/release/re2-rank"
+BIN = Path(__file__).resolve().parent / "re2/target/release"
 PRIME = 2**61 - 1
 captured = []
 _mat = N.mat
@@ -25,21 +29,39 @@ def mat(nr, nc, f):
     return m
 
 
-def re2(m, modulus):
+def text(m):
     rows = "\n".join(" ".join(str(int(m[i, j])) for j in range(m.ncols())) for i in range(m.nrows()))
-    return subprocess.run([str(BIN)], input=f"{m.nrows()} {m.ncols()} {modulus}\n{rows}",
-                          capture_output=True, text=True, check=True).stdout.strip()
+    return f"{m.nrows()} {m.ncols()}\n{rows}\n"
+
+
+def run(binary, data):
+    return subprocess.run([str(BIN / binary)], input=data, capture_output=True, text=True,
+                          check=True).stdout.strip()
+
+
+def rank(m, modulus):
+    head, body = text(m).split("\n", 1)
+    return run("re2-rank", f"{head} {modulus}\n{body}")
 
 
 def main():
+    args = sys.argv[1:]
+    mode = args.pop(0) if args and args[0].startswith("--") else "--ranks"
     N.mat = mat
-    for depth in map(int, sys.argv[1:] or ["4"]):
+    for depth in map(int, args or ["4"]):
         for arm in N.ARMS[:2]:
             captured.clear()
             N.study(arm[0], depth, *arm[1:])
-            for name, m in (("J", captured[0]), ("S", captured[2])):
-                print(f"{arm[0]} degree={depth} {name}={m.nrows()}x{m.ncols()} flint={m.rank()} "
-                      f"| {re2(m, 0)} | {re2(m, PRIME)}")
+            J, S = captured[0], captured[2]
+            label = f"{arm[0]} degree={depth}"
+            if mode == "--gap":
+                print(f"== {label}\n{run('re2-gap', text(J) + text(S))}")
+            elif mode == "--smith":
+                print(f"{label} S: {run('re2-smith', text(S))}")
+            else:
+                for name, m in (("J", J), ("S", S)):
+                    print(f"{label} {name}={m.nrows()}x{m.ncols()} flint={m.rank()} "
+                          f"| {rank(m, 0)} | {rank(m, PRIME)}")
 
 
 if __name__ == "__main__":
