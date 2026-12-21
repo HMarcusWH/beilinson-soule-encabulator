@@ -128,6 +128,8 @@ Assemble (G3), then the surjectivity, KRS 10.9 and finite-generation steps. Retu
 | Proof bookkeeping | `claims.json` and `tests/audit_claims.py` in this repository | `compose_analysis` has only analytic rules (energy, moments, Weil) and does not apply | — |
 | Formal proofs | Lean 4.35.0 compiler from the full install, with Mathlib | MCP Lean tools take no user Lean source | Keep imported statements visible as hypotheses |
 
+**Gaps.** [ENCABULATOR-GAPS.md](ENCABULATOR-GAPS.md) lists what the engine cannot yet do for this program, as a ranked feature brief.
+
 **Operational notes.** The server runs at most two workers. Send one request at a time. A `BUSY` reply is not retried for you. Requests are capped at 256 KiB and results at 512 KiB. Treat a capacity or timeout error as *no verdict*.
 
 ## 6. Risks
