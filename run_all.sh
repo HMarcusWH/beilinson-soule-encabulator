@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Reproduce every computational artifact in this workspace.
+# Original Campaigns 1–3 generator. This can rewrite tracked experiments.
+# For a read-only replay of the current experiment see verify.py.
 set -euo pipefail
 cd "$(dirname "$0")"
 LEAN="${LEAN:-$(command -v lean || echo ../Riemann-Encabulator-2/.mcp-local/lean/lean-4.35.0-linux/bin/lean)}"

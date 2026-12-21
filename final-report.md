@@ -1,4 +1,6 @@
-# Final report — Beilinson–Soulé research mission
+# Beilinson–Soulé · Research report
+
+[Overview](README.md) · [Campaign index](CAMPAIGNS.md) · [Latest experiment](campaign22/README.md) · [Plan for Campaigns 22–26](campaign22/PLAN.md)
 
 **Bottom line.** The conjecture is **not** proved. Success levels S1 and S2 were not reached in an
 established way. The strongest defensible results are:
@@ -10,7 +12,7 @@ established way. The strongest defensible results are:
 - a set of proved exclusion principles (S4);
 - a reusable dévissage engine with Lean skeletons (S6).
 
-The precise blocking problem is OB-1. See [Campaign 21](campaign21/README.md) for the latest partial results on finite corrections.
+The initial obstruction is OB-1. [Campaign 21](campaign21/README.md) records the current direct approach to six exceptional classes. [Campaign 22](campaign22/README.md) tests a second route through formal trilogarithm identities.
 
 ## 1. Previously established mathematics (cited, not re-proved)
 
@@ -403,3 +405,22 @@ two independent translations. These are computer-assisted arguments
 for review under the earlier field inputs. The outstanding six-exception
 cases have one through six active fields. There is still no universal
 descent argument or proof of the correction problem.
+
+## 23. Campaign 22 · Pilot and follow-up
+
+The [plan for Campaigns 22–26](campaign22/PLAN.md) proposes testing formal
+trilogarithm relations over rational function fields. The comparison and
+the argument removing mixed tensor terms are explicit review items.
+
+In the two-variable degree-four pilot, 61 columns have rank 48 in a
+49-dimensional kernel. Closing the factors under sign changes introduces
+$xy+1$. The extended 116 columns have rank 81, equal to the enlarged
+kernel dimension. A [stored solution](campaign22/pilot/README.md)
+recovers the initial target with all 54 extra symbol coordinates zero.
+
+The [follow-up](campaign22/README.md) proves a minimum of four columns
+to detect the missed direction inside that enlarged list. An independent
+two-row parity check explains the factor of two in its integral pairing.
+These finite results leave the general formal generation theorem and
+universal correction open. The next symbolic test is the split quadratic
+with two independent parameters.
