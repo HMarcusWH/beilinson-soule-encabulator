@@ -1,0 +1,364 @@
+{
+ "format": "beilinson-soule/mined-rewrites-v1",
+ "source": {
+  "file": "campaign22/pilot/evidence.json",
+  "sha256": "75f0386ded3c9312d06bb5a78f9690d36700d9bbbe00d2b8654cc50134d29b8c",
+  "decompositions": 58
+ },
+ "minimum": 20,
+ "candidates": [
+  {
+   "relations": [
+    [
+     "three",
+     [
+      "(x^2*y + 2*x*y + y)/(x^2*y - x*y^2 - x + y)"
+     ]
+    ],
+    [
+     "twenty-two",
+     [
+      "(-1)/(x)",
+      "(x - y)/(x + 1)",
+      "(-x - 1)/(x*y - 1)"
+     ]
+    ]
+   ],
+   "ratio": "1",
+   "decompositions": 29,
+   "sets": [
+    "extended",
+    "wide3",
+    "wide4"
+   ],
+   "certified": [
+    {
+     "set": "extended",
+     "gap": 0,
+     "column_nonzeros": 15,
+     "certificate_sha256": "6f9cd6e2e01127430ef087e267ccdc45071e65106e884c7c1adce265a8456d47"
+    },
+    {
+     "set": "wide3",
+     "gap": 0,
+     "column_nonzeros": 15,
+     "certificate_sha256": "a223ba187b0caff5c66fa55ed6db48376ece587083e4c2b566b58a8da205bc02"
+    },
+    {
+     "set": "wide4",
+     "gap": 1,
+     "column_nonzeros": 15,
+     "certificate_sha256": "4d18b0d3426ae04b030f58ba83501bd1d1666b4c0056bff46abd071dd13104c8"
+    }
+   ]
+  },
+  {
+   "relations": [
+    [
+     "three",
+     [
+      "(-x*y + 1)/(x + 1)"
+     ]
+    ],
+    [
+     "three",
+     [
+      "(-x*y - y)/(x - y)"
+     ]
+    ]
+   ],
+   "ratio": "-1",
+   "decompositions": 27,
+   "sets": [
+    "extended",
+    "wide3",
+    "wide4"
+   ],
+   "certified": [
+    {
+     "set": "extended",
+     "gap": 0,
+     "column_nonzeros": 6,
+     "certificate_sha256": "a08ffcd3f888c279bdd1c635c821fd7554b45300e47b13e6a83639912776a43b"
+    },
+    {
+     "set": "wide3",
+     "gap": 0,
+     "column_nonzeros": 6,
+     "certificate_sha256": "cb55d96f6fa66ed2fcbed1e4d2c36eba4a89296b8244bfdb5263e326ad40d96c"
+    },
+    {
+     "set": "wide4",
+     "gap": 1,
+     "column_nonzeros": 6,
+     "certificate_sha256": "c00b1311a885dce96a1af2df10596a0414adf010dbdb6098fd26556a0c7b0c0a"
+    }
+   ]
+  },
+  {
+   "relations": [
+    [
+     "three",
+     [
+      "(x^2*y + 2*x*y + y)/(x^2*y - x*y^2 - x + y)"
+     ]
+    ],
+    [
+     "twenty-two",
+     [
+      "(-1)/(x)",
+      "(1)/(1)",
+      "(x + 1)/(y + 1)"
+     ]
+    ]
+   ],
+   "ratio": "1",
+   "decompositions": 26,
+   "sets": [
+    "extended",
+    "wide3",
+    "wide4"
+   ],
+   "certified": [
+    {
+     "set": "extended",
+     "gap": 0,
+     "column_nonzeros": 10,
+     "certificate_sha256": "662a6aca6b70595c6163fe15771352e07bc29622e23efc3fb671634df07e9886"
+    },
+    {
+     "set": "wide3",
+     "gap": 0,
+     "column_nonzeros": 10,
+     "certificate_sha256": "5160c3bc6ecf95643eb148db0f612f6bbc617ac8caa87a07a022eab4fe806d65"
+    },
+    {
+     "set": "wide4",
+     "gap": 1,
+     "column_nonzeros": 10,
+     "certificate_sha256": "1f2485c983e2165f5cb63107d3737bf48e926188fbe43a5edc5cdc20f50cc437"
+    }
+   ]
+  },
+  {
+   "relations": [
+    [
+     "twenty-two",
+     [
+      "(-1)/(x)",
+      "(1)/(1)",
+      "(x + 1)/(y + 1)"
+     ]
+    ],
+    [
+     "twenty-two",
+     [
+      "(-1)/(x)",
+      "(x - y)/(x + 1)",
+      "(-x - 1)/(x*y - 1)"
+     ]
+    ]
+   ],
+   "ratio": "1",
+   "decompositions": 26,
+   "sets": [
+    "extended",
+    "wide3",
+    "wide4"
+   ],
+   "certified": [
+    {
+     "set": "extended",
+     "gap": 0,
+     "column_nonzeros": 16,
+     "certificate_sha256": "30dc39d7b5b4d7e31a4d29d77ed92c9c9baa00a6bf2abd618dcca6407abdebef"
+    },
+    {
+     "set": "wide3",
+     "gap": 0,
+     "column_nonzeros": 16,
+     "certificate_sha256": "2fe5eb7f7cea0efe51e1be7660e6a9e77ce6fe4b7d96af41c369e5778ba00537"
+    },
+    {
+     "set": "wide4",
+     "gap": 1,
+     "column_nonzeros": 16,
+     "certificate_sha256": "7e30baad6b3be3c807c13bce3febca15719da0fa8893cefa8e87e025381bac63"
+    }
+   ]
+  },
+  {
+   "relations": [
+    [
+     "three",
+     [
+      "(-x*y + 1)/(x + 1)"
+     ]
+    ],
+    [
+     "three",
+     [
+      "(x - 1)/(x*y - 1)"
+     ]
+    ]
+   ],
+   "ratio": "1",
+   "decompositions": 24,
+   "sets": [
+    "extended",
+    "wide3",
+    "wide4"
+   ],
+   "certified": [
+    {
+     "set": "extended",
+     "gap": 0,
+     "column_nonzeros": 6,
+     "certificate_sha256": "8f2fdea6b8daffdcda381ab0dcdb5b2cedae736c185b8095cdf3342dbd11ed07"
+    },
+    {
+     "set": "wide3",
+     "gap": 0,
+     "column_nonzeros": 6,
+     "certificate_sha256": "ff3ccdf17c8b2fd237b01eb6b797cf234ebeb29fde1f70a495eef5fbd81d3853"
+    },
+    {
+     "set": "wide4",
+     "gap": 1,
+     "column_nonzeros": 6,
+     "certificate_sha256": "e753d822a582ea987d639d91f413e25dce8c4cd28ea2fa08dc62c59f5c13b9d5"
+    }
+   ]
+  },
+  {
+   "relations": [
+    [
+     "three",
+     [
+      "(-x*y + 1)/(y + 1)"
+     ]
+    ],
+    [
+     "three",
+     [
+      "(x + 1)/(y + 1)"
+     ]
+    ]
+   ],
+   "ratio": "1",
+   "decompositions": 23,
+   "sets": [
+    "extended",
+    "wide3",
+    "wide4"
+   ],
+   "certified": [
+    {
+     "set": "extended",
+     "gap": 0,
+     "column_nonzeros": 6,
+     "certificate_sha256": "eff1063fe9057c94ef2897e2d546b5db9557125c6430875122c95e2722a90cf3"
+    },
+    {
+     "set": "wide3",
+     "gap": 0,
+     "column_nonzeros": 6,
+     "certificate_sha256": "a603540c4a9dbe8a06abb2cb6c1057d342e8fc9293905b4c006b202e0bfd5ce4"
+    },
+    {
+     "set": "wide4",
+     "gap": 1,
+     "column_nonzeros": 6,
+     "certificate_sha256": "b71b79decb887a350dd016045b252cfa3887802caaed0fbc6dba21a9e401618f"
+    }
+   ]
+  },
+  {
+   "relations": [
+    [
+     "three",
+     [
+      "(y)/(y + 1)"
+     ]
+    ],
+    [
+     "three",
+     [
+      "(y)/(y - 1)"
+     ]
+    ]
+   ],
+   "ratio": "1",
+   "decompositions": 23,
+   "sets": [
+    "extended",
+    "wide3",
+    "wide4"
+   ],
+   "certified": [
+    {
+     "set": "extended",
+     "gap": 0,
+     "column_nonzeros": 6,
+     "certificate_sha256": "a3edbdbbfa7ccf1bb5da012b49dce74a50728081b264ca2370d6c678ca0466e0"
+    },
+    {
+     "set": "wide3",
+     "gap": 0,
+     "column_nonzeros": 6,
+     "certificate_sha256": "6930eeb15dbb08316cd875efcfd6837e822800d8da2e045c8e27741a732b2271"
+    },
+    {
+     "set": "wide4",
+     "gap": 1,
+     "column_nonzeros": 6,
+     "certificate_sha256": "ced7104e6786ff9b78186da426070a5363461e54642b9a740f2770a2302912da"
+    }
+   ]
+  },
+  {
+   "relations": [
+    [
+     "three",
+     [
+      "(-x + y)/(x*y - 1)"
+     ]
+    ],
+    [
+     "three",
+     [
+      "(x - y)/(x*y - 1)"
+     ]
+    ]
+   ],
+   "ratio": "1",
+   "decompositions": 23,
+   "sets": [
+    "extended",
+    "wide3",
+    "wide4"
+   ],
+   "certified": [
+    {
+     "set": "extended",
+     "gap": 0,
+     "column_nonzeros": 6,
+     "certificate_sha256": "087d5010bb86a1db3e6964fcc01afe2df2e42c43b75d29986ddeb9dd9b2fc77b"
+    },
+    {
+     "set": "wide3",
+     "gap": 0,
+     "column_nonzeros": 6,
+     "certificate_sha256": "003ffd3ff5988c12692e1b5b5ad931bfc5c8265609935b1e3032c507b15e8da9"
+    },
+    {
+     "set": "wide4",
+     "gap": 1,
+     "column_nonzeros": 6,
+     "certificate_sha256": "f834e6e8efb0fbfd8d1691d3d672e8ff0844d56b8c4e4e4c47c5c829046f69f1"
+    }
+   ]
+  }
+ ],
+ "scope": "rewrite candidates for decompositions in these pilot sets; each lies in the span of S"
+}

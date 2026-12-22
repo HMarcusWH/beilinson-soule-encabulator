@@ -2,6 +2,11 @@
 
 21 December 2026 · Feature brief for the Encabulator 2 builder · Measured against [Encabulator 2 at 1c4ec7b](https://github.com/HMarcusWH/Riemann-Encabulator-2/tree/1c4ec7b720e4936a06e8395b42f477731c5dedce) (MCP 0.4.0, Rust 2.0.0-alpha.6) · Research context: [the map](README.md)
 
+**Status, 22 December 2026.** Encabulator 2 MCP 0.5.0 ([issue 48](https://github.com/HMarcusWH/Riemann-Encabulator-2/issues/48)) and this repository now cover most requests. The brief below is kept as written.
+- **Engine:** G1, G2, G3 and G12 through the arbitrary-precision `encabulator-linear` command and the `linear_*` tools, with certificates replayed by `verification/check_linear.py`. G5 and G8 through `polynomial_factor`, `polynomial_gcd`, `polynomial_resultant` and `parametric_solve`. G9 through `linear_support`, `linear_program` and `linear_lll`. G11: the Lean kernel lane checks the 165 × 160 degree-5 obstruction with `--trust=0`.
+- **This repository:** G4 [`build.py`](build.py), G6 the `--manifest` of [`backward.py`](backward.py), G7 [`curves.py`](curves.py), G10 [the evidence registry](evidence/registry.json) with `tests/audit_evidence.py`, G15 [`mine.py`](mine.py). [The map, §7](README.md#7-reproduce) has the commands.
+- **Not done:** G13 beyond prime fields (`linear_rank` takes a prime $p<2^{63}$; extension and number fields are later), G14 (later), user Lean source in MCP, and a Lean export of the solvability goals. Generation of $E(\mathbb Q)$ and nonexistence beyond a searched bound stay out of scope.
+
 **Purpose.** The research program should hand every finite computation to the Encabulator and keep the agent's context for mathematics. This brief says what already works, what works but cannot be reached through the MCP server, and what is missing. Gaps are ranked and each has an acceptance test.
 
 **Correction to the first draft.** The first draft treated the MCP server's 24×24 cap as the engine's limit. It is not. The Rust core certifies the exact rank of every pilot matrix (up to 515 × 165) directly, in under 0.1 s. The degree-5 overflow seen earlier came from reducing the problem in SymPy before calling the engine, not from the problem itself. See [§1](#1-what-already-works-at-full-size).

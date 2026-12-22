@@ -23,6 +23,7 @@ jobs:
         run: |
           python -IB tests/audit_claims.py
           python -IB tests/test_workspace.py
+          python -IB tests/test_roadmap.py
       - name: Install exact arithmetic dependencies
         run: >-
           python -m pip install --only-binary=:all: sympy==1.14.0 mpmath==1.3.0 python-flint==0.9.0
@@ -30,3 +31,15 @@ jobs:
         run: python -B verify.py --enumerate
       - name: Confirm replay did not rewrite evidence
         run: git diff --exit-code
+      - name: Check out the Encabulator 2 checkers
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: HMarcusWH/Riemann-Encabulator-2
+          ref: d05262c66bb6525f1c23d316ee22e18258df5a24
+          path: engine
+          sparse-checkout: verification
+          persist-credentials: false
+      - name: Replay the evidence registry with standard-library checkers
+        run: |
+          python -IB tests/audit_evidence.py --engine engine --python-only --require-recheck
+          python -IB tests/test_evidence.py engine

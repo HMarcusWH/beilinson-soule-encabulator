@@ -1,0 +1,78 @@
+{
+ "format": "beilinson-soule/symbol-build-v1",
+ "family": "pilot",
+ "label": "cyclic",
+ "degree": 4,
+ "variable": "z",
+ "letters": [
+  "x",
+  "y",
+  "z",
+  "x - 1",
+  "y - 1",
+  "z - 1",
+  "x*z - x + 1",
+  "x*y - y + 1",
+  "y*z - z + 1",
+  "x*y*z + 1"
+ ],
+ "built": {
+  "symbols": 66,
+  "shape": [
+   231,
+   66
+  ],
+  "relations": 23,
+  "three_term": 22,
+  "oriented": 132
+ },
+ "research": {
+  "symbols": 66,
+  "shape": [
+   231,
+   66
+  ],
+  "rank": 43,
+  "kernel": 23,
+  "relative_rank": 33,
+  "three_rank": 22,
+  "relation_rank": 23,
+  "relative_gap": 0
+ },
+ "research_gap": 0,
+ "files": {
+  "J": {
+   "file": "J.json",
+   "rows": 198,
+   "columns": 66,
+   "nonzeros": 878,
+   "sha256": "5a0b287332fa84382fde42eb0947b08936304829e0709831d64ef67633495a5a"
+  },
+  "S": {
+   "file": "S.json",
+   "rows": 66,
+   "columns": 38,
+   "nonzeros": 103,
+   "sha256": "ff685af9fd21cb33a2c4e06a38f4faa156558c5c31d91be0d095c832cef84295"
+  },
+  "factorizations": {
+   "file": "factorizations.json",
+   "polynomials": 57,
+   "factors": 100,
+   "irreducible_unchecked": 0,
+   "sha256": "6cb3aba806f67bb43bccbe06df25eaca3f413a97fddcf0a43a34d9247fd27df0",
+   "checker": {
+    "status": "checked",
+    "replies": 57,
+    "claims": 157
+   }
+  }
+ },
+ "certified": {
+  "gap": 0,
+  "rank_J": 33,
+  "kernel_J": 33,
+  "rank_S": 33,
+  "certificate_sha256": "c4a66d41e6e1d45dd184b4876f26c0d10ada1bea521f38bdf2303078d3f555e0"
+ }
+}

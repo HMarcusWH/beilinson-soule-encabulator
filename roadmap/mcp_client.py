@@ -1,4 +1,4 @@
-"""Minimal stdio MCP client for a full Encabulator 2 installation (MCP 0.4.0).
+"""Minimal stdio MCP client for a full Encabulator 2 installation (MCP 0.4.0 or later).
 
 Sends one request at a time (the server runs at most two workers). Point ENCABULATOR_MCP_JSON at the
 generated .mcp-local/mcp.json, then:  python3 -I roadmap/mcp_client.py calls.json

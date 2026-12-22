@@ -18,6 +18,7 @@ Three findings change the plan.
 |---|---|---|
 | Archive and Campaign 22 replay | PASS. 339 manifest entries, both certificates, minimum support, parity and 115 native requests | `.venv/bin/python -B verify.py --enumerate` |
 | Encabulator 2 full installation | 121 tools listed, 121 self-tests passed, Lean 4.35.0 ready | `python3 -I companions/mcp/install.py --full` in RE2 |
+| Encabulator 2 MCP 0.5.0 full installation (22 December 2026) | 134 tools listed, 134 self-tests passed, Lean 4.37.1 ready, `encabulator-linear` installed | the same command |
 | KRS statements used by the plan | Def. 7.20 is exactly (39)–(41). Thm 10.9(i) and Cor. 10.13 are stated for all fields. Ex. 10.8 gives $K_4^{(2)}(R_n)=0$. Remark 10.10 says the specialisation map is **not** established, and the plan's Step 3 correctly avoids it | Read §7.3.1 and §10.4–10.5 of the PDF |
 | Pilot encoding of (41) | Matches KRS term by term, including $[-abc]$ and $-3[1]$ | [`rel22` in pilot.py](../campaign22/pilot/pilot.py) |
 | Relations closed generically | (39), (40) and (41) lie in $\ker\Theta$ over $\mathbb Q(a,b,c)$. Two controls fail as required: $[a]+[1/a]$ and a single flipped sign | [`check_relations.py`](check_relations.py) |
@@ -70,9 +71,9 @@ Work over $\mathbb Q(y)(x)$. Every letter is linear in $x$ or free of $x$, excep
 | **Mordell–Weil alphabet + conics, backward search** (Phase 2), 6 points | — | 405 | 135 | 57 | 57 / 45 / 57 | **18** | **0** |
 | same, 8 points | — | 963 | 315 | 137 | 137 / 105 / 137 | **48** | **0** |
 
-**What this establishes.** Every closed direction touching the elliptic prime is a single three-term orbit $[f]+[1-f]+[1-1/f]$. Encabulator 2 certifies this: 3/3 natively at degree 3, and 6/6 at degree 5 through the registered `exact_matrix` fallback after the reduced block exceeded native capacity ([`certify_nonsplit.py`](certify_nonsplit.py)). The full unreduced matrices are certified directly by the Rust core ([`re2_ranks.py`](re2_ranks.py)). The control prime carries genuine 22-term content, all of it spanned in the list. **These lists contain no information about $K_4^{(2)}(\mathbb Q(E))$.** That's a property of the lists, not a verdict on the group. The secant arm uses lines through rational points of a curve of positive rank, which split $u^2-f(y)$ completely. For example $(y+5)^2-(y^3+17)=-(y-4)(y+1)(y+2)$. That richer local structure still produced no 22-term instance at $p$ under forward enumeration.
+**What this establishes.** Every closed direction touching the elliptic prime is a single three-term orbit $[f]+[1-f]+[1-1/f]$. Encabulator 2 certifies this: 3/3 natively at degree 3, and 6/6 at degree 5 through the registered `exact_matrix` fallback after the reduced block exceeded native capacity ([`certify_nonsplit.py`](certify_nonsplit.py)). The full unreduced matrices are certified directly by `encabulator-linear` ([`re2_ranks.py`](re2_ranks.py)), and every gap in the table has a stored certificate (§7, [evidence](evidence/registry.json)). The control prime carries genuine 22-term content, all of it spanned in the list. **These lists contain no information about $K_4^{(2)}(\mathbb Q(E))$.** That's a property of the lists, not a verdict on the group. The secant arm uses lines through rational points of a curve of positive rank, which split $u^2-f(y)$ completely. For example $(y+5)^2-(y^3+17)=-(y-4)(y+1)(y+2)$. That richer local structure still produced no 22-term instance at $p$ under forward enumeration.
 
-**Phase 2 result: backward search.** [`backward.py`](backward.py) fixes $a$ and two cyclic arguments $U, V$ from the list and solves exactly for $b$ and $c$ with no degree cap. [`mordell_weil.py`](mordell_weil.py) runs it on a curve of rank 2. Every rank is computed by the Encabulator core (`re2-rank`): exact and certified where the core accepts, modular where it refuses. Here the core refused only the two $J$ matrices (405 and 963 columns), and every rank was replayed by FLINT. $JS=0$ is checked exactly, so the modular ranks can only overstate the gap. A gap of 0 is therefore exact.
+**Phase 2 result: backward search.** [`backward.py`](backward.py) fixes $a$ and two cyclic arguments $U, V$ from the list and solves exactly for $b$ and $c$ with no degree cap. [`mordell_weil.py`](mordell_weil.py) runs it on a curve of rank 2. Every rank comes from Encabulator 2's `encabulator-linear`: exact over $\mathbb Q$ at every size, with a certificate that an independent checker replays, and FLINT replays every rank again. The earlier 128-bit core refused the two $J$ matrices (405 and 963 columns) and fell back to modular ranks; both are now exact. $JS=0$ is checked exactly.
 
 | Run | Symbol list | Instances found (outside the forward search) | Instances touching $p$ | Gap |
 |---|---|---:|---:|---|
@@ -88,7 +89,7 @@ Work over $\mathbb Q(y)(x)$. Every letter is linear in $x$ or free of $x$, excep
 1. **Degree-bounded lists are exhausted.** With no degree cap on $b$ and $c$, the backward search finds about twice as many instances as the forward search on every arm. At both genus-one primes it still finds none touching $p$.
 2. **One obstruction.** On the Mordell–Weil alphabet, $a$ is a secant symbol $t=\ell\ell'/(D^2p)$, with $\ell$ and $\ell'$ a secant line and its mirror. The search finds 1,440 near-instances, in which $a, b, c, U, V, W$ are all symbols. Each fails in the same seven arguments ($-abc$ and $-WA/U$, $W/(UBC)$ for each rotation), and always for one reason: $1+abc$ has a single irreducible factor of degree 2 in $x$, a new non-split prime ([`check_one_plus_abc.py`](check_one_plus_abc.py): 1,440 of 1,440). Its genus is 2 in 752 cases, 1 in 544, 3 in 96 and 0 in 48.
 3. **Conics are free.** For a conic $C$, $K_4^{(2)}(\mathbb Q(C))_{\mathbb Q}=0$ is already known (Quillen's computation for Severi–Brauer curves, Borel, and localization). Admitting the 12 genus-0 primes as letters completes 18 instances, all touching $p$. These are the first 22-term instances at a genus-one prime in this program.
-4. **They are needed and they suffice.** On the enlarged list, 57 closed directions need $p$. Three-term relations span 45 of them, and the 22-term relations span the remaining 12. The gap is 0. With 8 points the numbers are 137 directions, 105 spanned by three-term relations and 32 more by 22-term relations, again with gap 0 (963 symbols; 10 minutes, mostly the modular ranks of $J$).
+4. **They are needed and they suffice.** On the enlarged list, 57 closed directions need $p$. Three-term relations span 45 of them, and the 22-term relations span the remaining 12. The gap is 0. With 8 points the numbers are 137 directions, 105 spanned by three-term relations and 32 more by 22-term relations, again with gap 0 (963 symbols; the exact ranks take about 3.5 minutes).
 
 What this does not show by itself: the list was built from the instances, so a gap of 0 there could not have come out otherwise. Two further tests do not use them.
 
@@ -129,7 +130,7 @@ The quadratic family $f=(1-a)(1-b)t/((t-a)(t-b))$ is expected to be decomposable
 3. **Graded problem at $p$.** Contract with $\operatorname{ord}_p$ to get $\sum n_f\operatorname{ord}_p(f)\,f\wedge(1-f)=0$. Produce the five-term witness in $B_2(L)$, which exists by Step 1. Assemble witnesses across primes into one linear system that allows six-boundary changes ([plan, Campaign 24](../campaign22/PLAN.md#24--eliminate-arbitrary-closed-points-over-the-original-field)). Then compute the induction target $\ker(\mathrm{gr}_d J)$ against the image of relations, degree by degree.
 4. **Decision.** A rule that is uniform in the curve data proves M1 for that $E$. A new gap that survives every enlargement is a candidate counterexample to Beilinson–Soulé. It needs an invariant that vanishes on all relations and base symbols before anyone may call it more than a cutoff artifact.
 
-*Encabulator:* certify each finite statement on the unreduced matrix with the Rust core, as in [`re2_ranks.py`](re2_ranks.py), and keep native certificates separate from portable fallbacks. Use `lattice_homology` for torsion in synchronized systems. If a graded dimension really follows a fixed linear transition across a family, `discover_recurrence` and `native_observable` can propose and check the law. A sequence of ranks alone proves nothing.
+*Encabulator:* certify each finite statement on the unreduced matrix with `encabulator-linear`, as in [`build.py`](build.py) and [`re2_ranks.py`](re2_ranks.py), and register the certificate in [the evidence registry](evidence/registry.json). Use `lattice_homology` for torsion in synchronized systems. If a graded dimension really follows a fixed linear transition across a family, `discover_recurrence` and `native_observable` can propose and check the law. A sequence of ranks alone proves nothing.
 
 *Exit:* a symbolic, degree-decreasing rule at $p_E$, or a precisely stated smallest obstruction with its search domain.
 
@@ -145,16 +146,18 @@ Assemble (G3), then the surjectivity, KRS 10.9 and finite-generation steps. Retu
 
 | Question | Tool | Limits observed | When it fails |
 |---|---|---|---|
-| Exact rank, kernel and span membership at pilot size | Rust core: `rank_with_certificate`, `solve_into`, `nullspace_basis_into` ([re2 tool](re2/src/main.rs)) | Checked 128-bit rationals. All pilot matrices up to 515 × 165 in under 0.1 s. Refuses generic full-rank matrices at about 400 columns | Rank modulo a prime with `SolutionModule` (up to 4,096 columns). A modular gap of 0 bounds the rational gap once $JS=0$ is checked. Do not Schur-reduce in SymPy first |
-| Small checks through MCP | `core_linear`, `core_rank_check`, `core_witness_check` | At most 24×24 | The registered `exact_matrix` route is exact at the same shape but has no native certificate |
+| Exact rank, kernel, solutions, gap and Smith form at any pilot size | `encabulator-linear` and the `linear_*` MCP tools, through [`encabulator.py`](encabulator.py) | Arbitrary-precision rationals. Every pilot matrix in under 0.2 s, the 963-column Phase 2 matrix in minutes. Each result carries a certificate replayed by an independent checker, and again by `verification/check_linear.py` | Raise `--budget`. The 128-bit [re2 tool](re2/src/main.rs) is superseded |
+| Symbol lists, $J$ and $S$ as files | [`build.py`](build.py) (G4) | The research code's own encoders; every factorization certified by `polynomial_factor` | — |
+| Curves: points, torsion, group law, secant letters, functions with a divisor | [`curves.py`](curves.py) (G7) | Exact. Integral points up to a stated bound | Generation of $E(\mathbb Q)$ needs descent; not attempted |
+| Small checks through MCP | `core_linear`, `core_rank_check`, `core_witness_check` | At most 24×24 | Use the `linear_*` tools or `encabulator-linear` for anything larger |
 | Independent replay | FLINT `fmpz_mat` and SymPy | Not Encabulator | — |
 | Integral structure, parity, torsion | `lattice_smith`, `lattice_hermite`, `lattice_homology`, `lattice_module` | At most 12×12 and 10,000 transformations | Clear denominators. Choose rows unimodularly when an integral image claim is needed |
 | Gap basis of a truncated complex | `domain_call` homology: construct, verify and classify | At most 24 generators per group | Reduce first. Torsion is lost over $\mathbb Q$ |
 | Tensor contractions ($\operatorname{ord}_p$, Step 2) on small supports | `domain_call` tensors | 6 axes, extent 24, 4,096 entries | Fine for supports up to about 16 points |
-| Parameter identities and strata | `domain_call` ideal (`verifyIdealMembership`) and factor, `multivariate_*` | `factor` is a bounded Kronecker search. `multivariate_polynomial` takes 1–4 variables. `multivariate_residue` and `multivariate_roots` work modulo $m$ | Recompute final identities over $\mathbb Q$ |
+| Factorization, gcd, resultants, parameter identities and strata | `polynomial_factor`, `polynomial_gcd`, `polynomial_resultant`, `parametric_solve` | Up to 12 variables. python-flint or SymPy proposes; `verification/check_polynomial.py` checks with Python integers only | Irreducibility without a cheap certificate is reported as `unchecked` |
 | Patterns in families | `discover_quotient`, `discover_recurrence`, `native_*` | Only for a fixed linear model | Treat outputs as proposals |
-| Proof bookkeeping | `claims.json` and `tests/audit_claims.py` in this repository | `compose_analysis` has only analytic rules (energy, moments, Weil) and does not apply | — |
-| Formal proofs | Lean 4.35.0 compiler from the full install, with Mathlib | MCP Lean tools take no user Lean source | Keep imported statements visible as hypotheses |
+| Proof bookkeeping | `claims.json` and `tests/audit_claims.py` (historical); [the evidence registry](evidence/registry.json) and `tests/audit_evidence.py` for certified gaps | The audit recomputes every digest and replays every certificate | — |
+| Formal proofs | Lean 4.37.1 compiler from the full install, with Mathlib | MCP Lean tools take no user Lean source | Keep imported statements visible as hypotheses |
 
 **Gaps.** [ENCABULATOR-GAPS.md](ENCABULATOR-GAPS.md) lists what the engine cannot yet do for this program, as a ranked feature brief.
 
@@ -190,17 +193,33 @@ PYTHONPATH="$deps" ../Riemann-Encabulator-2/.mcp-local/venv/bin/python -B roadma
 python3 -I roadmap/mcp_client.py roadmap/calls.example.json
 ~~~
 
-Phase 2, backward search (ranks from the Encabulator core; a minute per run at degree 3):
+Phase 2, backward search (exact ranks from `encabulator-linear`, found through `ENCABULATOR_LINEAR`, `PATH` or the full installation next to this repository; a minute per run at degree 3). `--manifest FILE` records the search space and digests of the result:
 
 ~~~sh
-cargo build --release --offline --manifest-path roadmap/re2/Cargo.toml
 for arm in 0 1 2 3; do .venv/bin/python -B roadmap/backward.py $arm 3; done
+.venv/bin/python -B roadmap/backward.py 1 3 --manifest /tmp/elliptic-d3.json   # equals evidence/search/backward-arm1-d3.json
 .venv/bin/python -B roadmap/backward.py 3 3 --encoder2
 .venv/bin/python -B roadmap/mordell_weil.py 3
 .venv/bin/python -B roadmap/closure_test.py 3 4
 .venv/bin/python -B roadmap/prescribed.py 3 3
 .venv/bin/python -B roadmap/check_one_plus_abc.py 3
 ~~~
+
+Matrices, certificates and the evidence audit (issue 48: G4, G6, G7, G10, G15):
+
+~~~sh
+.venv/bin/python -B roadmap/build.py pilot wide4 --out /tmp/wide4 --certify --factorizations
+.venv/bin/python -B roadmap/build.py arm 1 5 --out /tmp/elliptic-d5
+encabulator-linear gap /tmp/elliptic-d5/J.json /tmp/elliptic-d5/S.json --old-columns /tmp/elliptic-d5/old.json
+.venv/bin/python -B roadmap/re2_ranks.py --smith 4
+python3 -IB roadmap/curves.py check
+python3 -IB tests/audit_evidence.py
+python3 -IB tests/test_evidence.py
+.venv/bin/python -B roadmap/mine.py --reload
+.venv/bin/python -B roadmap/evidence.py        # regenerates roadmap/evidence; compare before committing
+~~~
+
+`build.py` writes the research code's own $J$ and $S$; for every arm it reproduces the engine fixtures in `qa/integration/beilinson-soule` byte for byte. `tests/audit_evidence.py` recomputes each digest in [the registry](evidence/registry.json) and replays each certificate; `tests/test_evidence.py` changes certificates, inputs and factorizations and checks that the audit fails. [`evidence/search`](evidence/search) holds the search manifests of the control arm (51 instances, 28 at $p$), the elliptic arm (none at $p$ in its search space) and the Mordell–Weil run (18 instances, all at $p$). Each records the search space, its counts and digests of the symbols and instances; a rerun reproduces it byte for byte. `mine.py` proposes recurring pairs of relations from the pilot's decompositions as rewrite candidates and admits each only with a gap certificate ([mined.json](mined.json)).
 
 Lean (Step 2) and the paper:
 

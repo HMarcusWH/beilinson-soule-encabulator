@@ -16,11 +16,13 @@ complement has one irreducible factor of degree 2 in x: a new non-split prime. W
 genus 0 (a conic), its residue field has K4^(2) = 0, so the script adds it as a letter and keeps the
 completed instance. Near-instances that need a prime of genus 1 or more are counted, not used.
 
-Run from the repository root:  .venv/bin/python -B roadmap/mordell_weil.py [number of y-values]
+Run from the repository root:  .venv/bin/python -B roadmap/mordell_weil.py [number of y-values] [--manifest FILE]
+The integral points come from curves.py; --manifest writes the backward search's manifest (backward.py).
 """
 from collections import Counter
 from fractions import Fraction
 from itertools import combinations
+import json
 from math import gcd, isqrt
 from pathlib import Path
 import sys
@@ -28,12 +30,14 @@ import time
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import backward as B  # noqa: E402
+import curves  # noqa: E402
 import encoder2  # noqa: E402
 
 N, P = B.N, B.P
 x, y = P.x, P.y
 PRIME = x**2 - y**3 - 17
-YS = [-2, -1, 2, 4, 8, 43, 52]          # x-coordinates on y^2 = x^3 + 17 in the usual notation
+# x-coordinates on y^2 = x^3 + 17 in the usual notation: -2, -1, 2, 4, 8, 43, 52
+YS = [int(y) for y, x in curves.Curve(0, 17).integral_points(100) if x > 0]
 
 
 def points(count):
@@ -168,8 +172,16 @@ def report(name, F):
 
 
 def main():
-    count = int(sys.argv[1]) if len(sys.argv) > 1 else 4
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    if "--manifest" in sys.argv:
+        out = sys.argv[sys.argv.index("--manifest") + 1]
+        args.remove(out)
+    count = int(args[0]) if args else 4
     _, _, seeds, _, hits = setup(count, log=lambda m: print(m, flush=True))
+    if "--manifest" in sys.argv:
+        record = B.manifest(f"Mordell-Weil secants x^2-(y^3+17), {count} y-values", None, 2)
+        Path(out).write_text(json.dumps(record, indent=1) + "\n")
+        print(f"  manifest: {record['result']}; instances {record['instances']['sha256'][:12]}", flush=True)
     for args in list(hits.values())[:2]:
         print("  example:", ", ".join(P.name(t) for t in args)[:400])
     report("seeds", seeds)
