@@ -65,8 +65,30 @@ Work over $\mathbb Q(y)(x)$. Every letter is linear in $x$ or free of $x$, excep
 | Curve-adapted letters | 5 | 201 | 24 | 8 | 8 / 8 / 8 | 0 | 1 (1 / 0) |
 | Mordell–Weil secants, $x^2-(y^3+17)$, encoder 2 | 3 | 138 | 15 | 5 | 5 / 5 / 5 | 0 | 0 |
 | Control $x^2-y$, encoder 2 | 3 | 189 | 45 | 24 | 24 / 15 / 24 | 18 | 2 (2 / 0) |
+| **Mordell–Weil alphabet + conics, backward search** (Phase 2), 6 points | — | 405 | 135 | 57 | 57 / 45 / 57 | **18** | **0** |
+| same, 8 points | — | 963 | 315 | 137 | 137 / 105 / 137 | **48** | **0** |
 
 **What this establishes.** Every closed direction touching the elliptic prime is a single three-term orbit $[f]+[1-f]+[1-1/f]$. Encabulator 2 certifies this: 3/3 natively at degree 3, and 6/6 at degree 5 through the registered `exact_matrix` fallback after the reduced block exceeded native capacity ([`certify_nonsplit.py`](certify_nonsplit.py)). The full unreduced matrices are certified directly by the Rust core ([`re2_ranks.py`](re2_ranks.py)). The control prime carries genuine 22-term content, all of it spanned in the list. **These lists contain no information about $K_4^{(2)}(\mathbb Q(E))$.** That's a property of the lists, not a verdict on the group. The secant arm uses lines through rational points of a curve of positive rank, which split $u^2-f(y)$ completely. For example $(y+5)^2-(y^3+17)=-(y-4)(y+1)(y+2)$. That richer local structure still produced no 22-term instance at $p$ under forward enumeration.
+
+**Phase 2 result: backward search.** [`backward.py`](backward.py) fixes $a$ and two cyclic arguments $U, V$ from the list and solves exactly for $b$ and $c$ with no degree cap. [`mordell_weil.py`](mordell_weil.py) runs it on a curve of rank 2. Every rank is computed by the Encabulator core (`re2-rank`): exact and certified where the core accepts, modular where it refuses. Here the core refused only the two $J$ matrices (405 and 963 columns), and every rank was replayed by FLINT. $JS=0$ is checked exactly, so the modular ranks can only overstate the gap. A gap of 0 is therefore exact.
+
+| Run | Symbol list | Instances found (outside the forward search) | Instances touching $p$ | Gap |
+|---|---|---:|---:|---|
+| Control $x^2-y$, degree 3 | degree-bounded | 51 (21) | 28 | 0 |
+| Elliptic $x^2-(y^3-y)$, degree 3 | degree-bounded | 47 (27) | 0 | 0 |
+| Curve-adapted letters, degree 3 | degree-bounded | 46 (24) | 0 | 0 |
+| Elliptic, encoder 2, degree 3 | degree-bounded | 99 (63) | 0 | 3 (3 / 0) |
+| Secants $x^2-(y^3+17)$, encoder 2, degree 3 | degree-bounded | 10 (9) | 0 | 0 |
+| $x^2-(y^3+17)$, 6 points, 12 secants | secant symbols $\ell\ell'/(D^2p)$ and their $x$-free quotients | 0 | 0 | 0 |
+| same, plus the 12 conics that complete near-instances | enlarged by the 18 instances | 18 | **18** | **0** |
+| 8 points, 16 secants, plus 30 conics | enlarged by the 46 instances | 46 | **46** | **0** |
+
+1. **Degree-bounded lists are exhausted.** With no degree cap on $b$ and $c$, the backward search finds about twice as many instances as the forward search on every arm. At both genus-one primes it still finds none touching $p$.
+2. **One obstruction.** On the Mordell–Weil alphabet, $a$ is a secant symbol $t=\ell\ell'/(D^2p)$, with $\ell$ and $\ell'$ a secant line and its mirror. The search finds 1,440 near-instances, in which $a, b, c, U, V, W$ are all symbols. Each fails in the same seven arguments ($-abc$ and $-WA/U$, $W/(UBC)$ for each rotation), and always for one reason: $1+abc$ has a single irreducible factor of degree 2 in $x$, a new non-split prime. Its genus is 2 in 752 cases, 1 in 544, 3 in 96 and 0 in 48.
+3. **Conics are free.** For a conic $C$, $K_4^{(2)}(\mathbb Q(C))_{\mathbb Q}=0$ is already known (Quillen's computation for Severi–Brauer curves, Borel, and localization). Admitting the 12 genus-0 primes as letters completes 18 instances, all touching $p$. These are the first 22-term instances at a genus-one prime in this program.
+4. **They are needed and they suffice.** On the enlarged list, 57 closed directions need $p$. Three-term relations span 45 of them, and the 22-term relations span the remaining 12. The gap is 0. With 8 points the numbers are 137 directions, 105 spanned by three-term relations and 32 more by 22-term relations, again with gap 0 (963 symbols; 10 minutes, mostly the modular ranks of $J$).
+
+What this does not show: the list was built from the instances themselves, so a gap of 0 is supporting evidence, not a test that could have failed for an unrelated reason. The next test is whether a closed direction made from *other* $p$-symbols on this alphabet needs more than these 18 instances. The cheaper alternative is to prescribe $1+abc$ as a product of letters from the start: one more equation in $(b,c)$, which removes the conic step.
 
 **Design rule.** For a 22-term instance to touch $p$, some $U=1+a(c-1)$ must be divisible by $p$ while all 22 arguments still factor over the alphabet. Forward enumeration almost never meets both conditions at a genus-one prime. Use the plan's *backward* search instead. Prescribe an argument $p\cdot s/s'$ with $s,s'$ $S$-units, solve for the parameters, and keep instances whose other arguments factor. Run it on the Mordell–Weil alphabet with encoder 2.
 
@@ -98,7 +120,7 @@ The quadratic family $f=(1-a)(1-b)t/((t-a)(t-b))$ is expected to be decomposable
 **M1.** Prove (G3) for every closed combination over $\mathbb Q(y)(x)$ whose only non-split prime is $p_E$, for one elliptic curve $E/\mathbb Q$. Given KRS and purity, $K_4^{(2)}(E)_{\mathbb Q}=0$ implies M1, so a counterexample to M1 is a nonzero class in $K_4^{(2)}(E)_{\mathbb Q}$. The converse also needs a moving lemma: every class of $K_4^{(2)}(\mathbb Q(E))$ is a residue of a combination whose only non-split prime is $p_E$.
 
 1. **Test bed.** Use a curve of positive rank, such as $x^2=y^3+17$, with secant and tangent letters through its rational points, under encoder 2. Keep $x^2-y$ and a pointless conic as controls in every run.
-2. **Backward 22-term search at $p$** (§3, design rule). Log every new prime and its degree.
+2. **Backward 22-term search at $p$.** *Started.* §3 has the results: 18 instances at $p_E$ for $E: x^2=y^3+17$, completed by 12 conic letters, with gap 0. The only obstruction is the factor of $1+abc$ (§3, point 2). Next: prescribe $1+abc$ directly, and test closed directions not built from the instances.
 3. **Graded problem at $p$.** Contract with $\operatorname{ord}_p$ to get $\sum n_f\operatorname{ord}_p(f)\,f\wedge(1-f)=0$. Produce the five-term witness in $B_2(L)$, which exists by Step 1. Assemble witnesses across primes into one linear system that allows six-boundary changes ([plan, Campaign 24](../campaign22/PLAN.md#24--eliminate-arbitrary-closed-points-over-the-original-field)). Then compute the induction target $\ker(\mathrm{gr}_d J)$ against the image of relations, degree by degree.
 4. **Decision.** A rule that is uniform in the curve data proves M1 for that $E$. A new gap that survives every enlargement is a candidate counterexample to Beilinson–Soulé. It needs an invariant that vanishes on all relations and base symbols before anyone may call it more than a cutoff artifact.
 
@@ -161,6 +183,15 @@ deps=$(mktemp -d)
 ../Riemann-Encabulator-2/.mcp-local/venv/bin/python -m pip install --target "$deps" python-flint==0.9.0
 PYTHONPATH="$deps" ../Riemann-Encabulator-2/.mcp-local/venv/bin/python -B roadmap/certify_nonsplit.py 3
 python3 -I roadmap/mcp_client.py roadmap/calls.example.json
+~~~
+
+Phase 2, backward search (ranks from the Encabulator core; a minute per run at degree 3):
+
+~~~sh
+cargo build --release --offline --manifest-path roadmap/re2/Cargo.toml
+for arm in 0 1 2 3; do .venv/bin/python -B roadmap/backward.py $arm 3; done
+.venv/bin/python -B roadmap/backward.py 3 3 --encoder2
+.venv/bin/python -B roadmap/mordell_weil.py 3
 ~~~
 
 Degree 5 in `nonsplit.py` takes several minutes. The curve-adapted arm is the slowest. The degree-5 certification exercises the `exact_matrix` fallback. These scripts read the Campaign 22 encoder and write nothing.
