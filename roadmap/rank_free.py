@@ -36,7 +36,8 @@ import mordell_weil as M  # noqa: E402
 
 B, P, N = M.B, M.P, M.N
 x, y = P.x, P.y
-CURVES = {"seven": y**3 + 7, "torsion": y**3 - y, "seventeen": y**3 + 17}
+CURVES = {"seven": y**3 + 7, "torsion": y**3 - y, "seventeen": y**3 + 17,
+          "line": y, "pointless": -y**2 - 1}                # genus-0 controls: K4^(2) of the residue field is 0
 U_GRID = [(0, 1), (0, 2), (1, 0), (1, 1), (1, -1), (-1, 1), (2, 1), (1, 2), (2, -1), (Fraction(1, 2), 1),
           (0, 3), (3, 1)]                                   # u = m y + k
 

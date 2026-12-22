@@ -2,7 +2,7 @@
 
 [Overview](README.md) · [Campaign index](CAMPAIGNS.md) · [Latest experiment](campaign22/README.md) · [Plan for Campaigns 22–26](campaign22/PLAN.md) · [Roadmap](roadmap/README.md) · [Status paper](paper/weight-two.pdf)
 
-This is the project's main research document. It records everything established so far, what each result depends on, and what remains open. §25 has the newest result: the rank-free test and σ-descent, which correct the reading of Phase 2. §24 covers the roadmap, the Encabulator assessment, Phase 2 at a genus-one prime, and the Lean proof of Step 2.
+This is the project's main research document. It records everything established so far, what each result depends on, and what remains open. §26 has the newest work: growing the anti-invariant lists, and why lists generic in $f$ cannot see the curve. §25 has the rank-free test and σ-descent, which correct the reading of Phase 2. §24 covers the roadmap, the Encabulator assessment, Phase 2 at a genus-one prime, and the Lean proof of Step 2.
 
 ### Status at a glance
 
@@ -14,7 +14,7 @@ This is the project's main research document. It records everything established 
 | Machine-checked (core Lean) | Skeletons of Theorems A and H, a consistency model and the countermodel X4 | §3 (E5) |
 | Proved, pending novelty review | Theorem A (weight 2 for purely transcendental extensions), Theorem H (reduction to h¹ of curves), exclusion principles X1–X6 | §5 |
 | Proved modulo [KRS](https://arxiv.org/abs/2606.23863) | Weight-2 BS in characteristic 0 ⇔ the linear generation statement (G3) for all $n$ | §24.1 |
-| Certified computation | Campaign 22 pilot; Phase 2 lists (σ-fixed, so they test a split prime of $R(x^2)$, §25.2); the first anti-invariant lists, which can see the genus-one field; gap 0 on every list tested | §23–§25 |
+| Certified computation | Campaign 22 pilot; Phase 2 lists (σ-fixed, so they test a split prime of $R(x^2)$, §25.2); anti-invariant lists up to 13,653 symbols, where 22-term relations become essential (44 odd directions at $p$). A certified gap of 2 is an artefact: it appears identically at genus-0 controls, and near-instance completion fills it | §23–§26 |
 
 **Bottom line.** The conjecture is **not** proved. Success levels S1 and S2 were not reached in an
 established way. The strongest defensible results are:
@@ -32,6 +32,10 @@ established way. The strongest defensible results are:
   the genus-one residue field: every symbol in them is a function of $x^2$, and over $\mathbb Q(y)(x^2)$
   the prime is split. The first lists that can reach that field are the anti-invariant ones in §25.3.
   Their gap is 0 as well, using three-term relations only.
+- Larger anti-invariant lists (§26), with every rank from the Encabulator core through a sparse streaming
+  front end. In them 22-term relations are essential, and after near-instance completion the gap is
+  exactly 0. These lists are generic in $f$, so they cannot see the curve either (§26.3). A test that can
+  needs curve-specific seeds; the first ones add no gap.
 
 The initial obstruction is OB-1. [Campaign 21](campaign21/README.md) records the current direct approach to six exceptional classes. [Campaign 22](campaign22/README.md) tests a second route through formal trilogarithm identities.
 
@@ -613,4 +617,50 @@ All ranks come from the Encabulator core (`re2-rank`).
 .venv/bin/python -B roadmap/odd_test.py torsion --u 4 --cand
 .venv/bin/python -B roadmap/odd_test.py seven --u 5
 cd lean && lake build && cd ..
+~~~
+
+## 26. Growing the anti-invariant lists
+
+### 26.1 Tooling: everything at full size through the Encabulator core
+
+- **`re2-srank`** ([`roadmap/re2/src/bin/re2-srank.rs`](roadmap/re2/src/bin/re2-srank.rs)) streams sparse rows into Encabulator 2's integer-lattice `SolutionModule`. The swapped pairs are the columns, at most 4,096, so memory is $O(\text{pairs}^2)$ however many rows there are. Every run also checks the module's soundness witness on every row. Ranks are taken modulo $2^{61}-1$ and $10^9+7$, and the larger one is kept. Each is a lower bound on the rational rank, so **a reported gap is an upper bound and a reported gap of 0 is exact**. Every relation is also checked exactly to lie in $\ker J$.
+- **Relation enumeration** ([`odd_grow.py`](roadmap/odd_grow.py)). The 22-term graph $\{(a,b):1+(a-1)b\in E\}$ is found with a random linear hash of divisors, using $D(1-U)=D(1-a)+D(b)$. Every argument of a candidate triple is a monomial in $a,b,c,U,W$, so it is pre-tested by hash. Every hit is confirmed exactly. On a 1,140-symbol list the output is **identical** to `pilot.relations` (190 three-term, 2 twenty-two), and the run takes 1.4 s instead of 55 s.
+- **Exact certificates** ([`odd_certify.py`](roadmap/odd_certify.py)). The script takes kernels of $J^-$ and $S^-$ modulo $2^{61}-1$ and lifts them by rational reconstruction. It then verifies over $\mathbb Q$ that $J^-v_i=0$, that each $w_j$ kills every relation row, and that $\det(w_j\cdot v_i)\ne0$. This gives gap ≥ $g$. With the modular upper bound, the gap is exactly $g$.
+- **Enlargement** ([`odd_enlarge.py`](roadmap/odd_enlarge.py)) uses near-instance completion. It takes the 22-term triples through the support of the certified vectors whose $U,V,W$ are already in the list. If at most 2 arguments are missing and they are admissible symbols, it adds them. It then tests whether each certified vector lies in the span of the enlarged relations.
+
+### 26.2 Results
+
+Odd seeds are $s_{u,v}=p/((x-u)(x-v))$, $u,v$ from $\{0,\pm1,\pm2,\pm y\}$, followed by rounds of solving $b=(w-1)/(a-1)$. All lists are σ-stable. Admissible factors are those free of $x$, linear in $x$, or $p$.
+
+| List ($x^2=y^3-y$) | Symbols | Pairs | Odd closed | Relations | Gap | Needing $p$ | Three-term | All | 22-term (at $p$) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| $u$ from 5 values, round 1 | 1,140 | 276 | 87 | 87 | 0 | 36 | 36 | 36 | 2 (0) |
+| 7 values, round 1 | 4,608 | 1,134 | 367 | 367 | 0 | 144 | 144 | 144 | 2 (0) |
+| 5 values, round 2 | 4,614 | 1,140 | 392 | 390 | **2 (certified)** | 142 | 127 | 140 | 56 (50) |
+| … + near-instance completion | 5,244 | 1,297 | 485 | 485 | **0** | 179 | 135 | **179** | 174 (146) |
+| curve-adapted seeds, round 2 | 13,653 | 3,365 | 1,178 | 1,176 | 2 (certified) | — | — | — | — |
+
+- **Three-term relations stop being enough at round 2.** After completion, 44 of the 179 odd directions needing $p$ are spanned only through 22-term relations, and all 179 are spanned. This is the first list in the project where the 22-term relation is essential in the anti-invariant part, and its gap is exactly 0.
+- **The certified gap of 2 is a finite-list artefact.** It appears identically for $f=y$, a rational residue field, and $f=-y^2-1$, a pointless conic. In both, $K_4^{(2)}$ of the residue field is known to vanish. Near-instance completion fills it, identically on the curve and on the control. Both certified vectors lie in the span of the enlarged relations. This is exact: they remain closed, and the enlarged gap is exactly 0.
+
+### 26.3 Why these lists cannot yet see the curve (f-genericity)
+
+For seeds with constant or linear $u,v$, **every** measurement is identical for $f=y^3-y$, $y^3+7$, $y^3+17$ and $y$: the same list size, ranks, gap and certificate support. The reason:
+- $J$ uses divisors in $x$ over $R=\mathbb Q(y)$, so factorisations of $x$-free polynomials are invisible to it.
+- The $x$-dependent factors, such as $x-\frac{f+uv}{u+v}$, coincide only in ways that hold for an indeterminate $f$.
+- Such a list is therefore a specialisation of one over $\mathbb Q(y,f)$. There the residue field of $x^2-f$ is $\mathbb Q(y,\sqrt f)$, which is rational, so the list cannot detect $K_4^{(2)}(\mathbb Q(E))$.
+
+**To see $E$, a list must contain $f$-specific coincidences.** The first such construction is [`odd_grow.adapted_pairs`](roadmap/odd_grow.py). It uses $(u-w)(v-w)=w^2-f$ with $g=u-w$ a divisor of $w^2-f$ in $\mathbb Q[y]$. Then $1-s_{u,v}=(u+v)(w-x)/((x-u)(x-v))$, and every such seed shares the letter $x-w$. Which divisors exist depends on the curve: for $w=0$ on $y^3-y$ they come from the 2-torsion points.
+
+On the curve-adapted list (last row of the table), the gap is again 2, with the same support sizes (29 and 20 pairs) as on the genus-0 controls. The curve-specific seeds add about 2,000 pairs and no gap. The enlargement test was not run on this list: it is near the 4,096-column cap.
+
+### 26.4 Reproduce
+
+~~~sh
+cargo build --release --offline --manifest-path roadmap/re2/Cargo.toml
+.venv/bin/python -B roadmap/odd_grow.py torsion --u 4 --rounds 2
+.venv/bin/python -B roadmap/odd_certify.py torsion --u 4 --rounds 2 --out cert.json
+.venv/bin/python -u -B roadmap/odd_enlarge.py cert.json --u 4 --rounds 2 --near 2
+.venv/bin/python -B roadmap/odd_certify.py line --u 4 --rounds 2
+.venv/bin/python -B roadmap/odd_certify.py torsion --u 2 --w 3 --rounds 2
 ~~~

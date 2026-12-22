@@ -193,13 +193,15 @@ $y^3-y$ & 189 & 59 & 59 & 25 & 25 & 0\\
 \bottomrule
 \end{tabular}
 \end{center}
-On $y^3-y$ the full gap is also 0. These lists are small: their odd closed directions are three-term orbits. Generically ($f$ and the $u$'s indeterminate), none of the 216 orbit choices of three odd seeds gives a 22-term instance whose new primes are all split.
+On $y^3-y$ the full gap is also 0. These lists are small: their odd closed directions are three-term orbits.
+
+\emph{Larger lists.} With a second round of solving (4{,}614 symbols, 1{,}140 swapped pairs) three-term relations no longer suffice. A gap of 2 is certified exactly: two vectors verified in $\ker J^-$ over $\Q$, and two functionals verified to kill every relation, with nonzero pairing determinant. It is an artefact. It appears identically for $f=y$ and $f=-y^2-1$, where $K_4^{(2)}$ of the residue field vanishes, and completing near-instances of the 22-term relation through its support fills it. On the completed list (5{,}244 symbols), 44 of the 179 odd directions needing $p$ are spanned only through 22-term relations, and the gap is exactly 0. Every number above is the same for all $f$ tested. Such lists are specialisations of lists over $\Q(y,f)$, where the residue field $\Q(y,\sqrt f)$ is rational, so they cannot detect $K_4^{(2)}(\Q(E))$. Seeing $E$ needs $f$-specific coincidences, for instance seeds with $(u-w)(v-w)=w^2-f$, whose existence depends on how $w^2-f$ factors. On the first such list (13{,}653 symbols) the gap is again 2, with the same supports as on the controls. All ranks come from the Encabulator core, through a sparse front end to its integer-lattice module. Generically ($f$ and the $u$'s indeterminate), none of the 216 orbit choices of three odd seeds gives a 22-term instance whose new primes are all split.
 
 \section{What a proof still needs}
 
 (G3) at a single prime of genus $\ge1$ would already settle the smallest open case of Beilinson--Soul\'e for curves over $\Q$. By \S\ref{sec:descent}, only anti-invariant combinations can carry the genus-one field, and on the lists tested so far they are spanned by three-term relations. No unspanned direction has appeared. A proof needs a \emph{uniform} rule, degree-decreasing in a well-founded order, that rewrites every closed combination at every prime into $V_0+\R$, allowing temporary new primes. This is a Milnor-type theorem for the formal weight-three complex (Phase~3 of the project map). By Proposition~\ref{prop:equiv} it is equivalent to the conjecture, and no finite computation replaces it.
 
-Two concrete next steps follow from \S\S\ref{sec:pilot}--\ref{sec:tests}. First, grow the anti-invariant lists until three-term relations no longer suffice, and look for 22-term instances with odd arguments. Second, prove the specialisation map of \cite[Rem.~10.10]{KRS}, a finite case analysis on valuations that would split $A(F)\to A(F(t))$.
+Two concrete next steps follow from \S\S\ref{sec:pilot}--\ref{sec:tests}. First, build anti-invariant lists that are specific to $f$ at scale, compare them with genus-zero controls built the same way, and look for a gap that persists on $E$ but fills at the controls. Second, prove the specialisation map of \cite[Rem.~10.10]{KRS}, a finite case analysis on valuations that would split $A(F)\to A(F(t))$.
 
 \begin{thebibliography}{9}
 \bibitem{KRS} A.~Kupers, D.~Rudenko, I.~Sierra, \emph{The Goncharov Lie coalgebra of a field}, arXiv:2606.23863 (2026), preprint.
