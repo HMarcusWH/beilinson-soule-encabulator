@@ -1,6 +1,6 @@
 # Campaign index
 
-[Overview](README.md) · [Research report](final-report.md) · [Next five campaigns](campaign22/PLAN.md) · [Run instructions](ENCABULATOR.md)
+[Overview](README.md) · [Main research document](final-report.md) · [Next five campaigns](campaign22/PLAN.md) · [Run instructions](ENCABULATOR.md)
 
 The project began with the [general conjecture](target.md). The current finite-correction question concerns rational weight two, degree zero in characteristic zero. The [report](final-report.md) records each stage in order. The table below points to the underlying arguments.
 
@@ -30,6 +30,7 @@ The project began with the [general conjecture](target.md). The current finite-c
 | [20](campaign20/README.md) | Constrains six-exception failures to curves and treats closed parts with at most one short word. | [Six](campaign20/Six.md) · [Support bound](campaign20/Support.md) |
 | [21](campaign21/README.md) | Treats closed exceptional parts of size six, seven active fields and six active fields with quadratic rows. General six-class configurations remain open. | [Short words](campaign21/Short.md) · [Seven](campaign21/Seven.md) · [Six](campaign21/SixFields.md) · [Translations](campaign21/Descent.md) |
 | [22 · in progress](campaign22/README.md) | Proposes a weight-three criterion and checks a bounded enlargement, a minimum support and a parity witness. | [Pilot](campaign22/pilot/README.md) · [Follow-up](campaign22/search.py) · [Plan for 22–26](campaign22/PLAN.md) |
+| [Roadmap · Phase 2](roadmap/README.md) | Maps the linear route, assesses Encabulator 2, finds the first 22-term relations at a genus-one prime, and machine-checks Step 2 in Lean. | [Main research document §24](final-report.md) · [Paper](paper/weight-two.pdf) · [Lean](lean/BeilinsonSoule/MixedTerms.lean) |
 
 ## Reading the evidence
 
