@@ -86,7 +86,7 @@ Work over $\mathbb Q(y)(x)$. Every letter is linear in $x$ or free of $x$, excep
 | 8 points, 16 secants, plus 30 conics | enlarged by the 46 instances | 46 | **46** | **0** |
 
 1. **Degree-bounded lists are exhausted.** With no degree cap on $b$ and $c$, the backward search finds about twice as many instances as the forward search on every arm. At both genus-one primes it still finds none touching $p$.
-2. **One obstruction.** On the Mordell–Weil alphabet, $a$ is a secant symbol $t=\ell\ell'/(D^2p)$, with $\ell$ and $\ell'$ a secant line and its mirror. The search finds 1,440 near-instances, in which $a, b, c, U, V, W$ are all symbols. Each fails in the same seven arguments ($-abc$ and $-WA/U$, $W/(UBC)$ for each rotation), and always for one reason: $1+abc$ has a single irreducible factor of degree 2 in $x$, a new non-split prime. Its genus is 2 in 752 cases, 1 in 544, 3 in 96 and 0 in 48.
+2. **One obstruction.** On the Mordell–Weil alphabet, $a$ is a secant symbol $t=\ell\ell'/(D^2p)$, with $\ell$ and $\ell'$ a secant line and its mirror. The search finds 1,440 near-instances, in which $a, b, c, U, V, W$ are all symbols. Each fails in the same seven arguments ($-abc$ and $-WA/U$, $W/(UBC)$ for each rotation), and always for one reason: $1+abc$ has a single irreducible factor of degree 2 in $x$, a new non-split prime ([`check_one_plus_abc.py`](check_one_plus_abc.py): 1,440 of 1,440). Its genus is 2 in 752 cases, 1 in 544, 3 in 96 and 0 in 48.
 3. **Conics are free.** For a conic $C$, $K_4^{(2)}(\mathbb Q(C))_{\mathbb Q}=0$ is already known (Quillen's computation for Severi–Brauer curves, Borel, and localization). Admitting the 12 genus-0 primes as letters completes 18 instances, all touching $p$. These are the first 22-term instances at a genus-one prime in this program.
 4. **They are needed and they suffice.** On the enlarged list, 57 closed directions need $p$. Three-term relations span 45 of them, and the 22-term relations span the remaining 12. The gap is 0. With 8 points the numbers are 137 directions, 105 spanned by three-term relations and 32 more by 22-term relations, again with gap 0 (963 symbols; 10 minutes, mostly the modular ranks of $J$).
 
@@ -199,6 +199,7 @@ for arm in 0 1 2 3; do .venv/bin/python -B roadmap/backward.py $arm 3; done
 .venv/bin/python -B roadmap/mordell_weil.py 3
 .venv/bin/python -B roadmap/closure_test.py 3 4
 .venv/bin/python -B roadmap/prescribed.py 3 3
+.venv/bin/python -B roadmap/check_one_plus_abc.py 3
 ~~~
 
 Lean (Step 2) and the paper:
