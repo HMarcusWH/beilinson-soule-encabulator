@@ -6,7 +6,7 @@ blocks, then SymPy replay on the full matrices. When a reduced block exceeds the
 capacity, it follows the registered MCP recovery route core_linear -> exact_matrix (rational_elimination)
 and replays that result too. The summary separates native certificates from portable fallbacks.
 
-Needs a full RE2 installation (MCP 0.4.0) and python-flint on PYTHONPATH, e.g. from the repository root:
+Needs a full RE2 installation (MCP 0.4.0 or later) and python-flint on PYTHONPATH, e.g. from the repository root:
   deps=$(mktemp -d); ../Riemann-Encabulator-2/.mcp-local/venv/bin/python -m pip install --target "$deps" python-flint==0.9.0
   PYTHONPATH="$deps" ../Riemann-Encabulator-2/.mcp-local/venv/bin/python -B roadmap/certify_nonsplit.py 3
 """

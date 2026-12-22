@@ -7,29 +7,33 @@ b = (U - 1)/(a - 1) and c = (V - 1)/(b - 1) with no degree bound, and keeps an i
 arguments and their complements factor over the alphabet (content +-1, the pilot's encoding).
 
 The symbol list is then enlarged by the arguments of the new instances (closed under 1/t and 1 - t),
-and the pilot's pipeline is rerun. Every rank comes from the Encabulator core (re2-rank, exact with a
-verified certificate; modular rank as a recorded fallback). FLINT supplies kernel bases only, and
-J S = 0 is checked exactly.
+and the pilot's pipeline is rerun. Every rank comes from Encabulator 2's encabulator-linear command:
+exact over Q at every size, with a certificate replayed by an independent checker (see encabulator.py).
+FLINT supplies kernel bases and an independent replay of every rank, and J S = 0 is checked exactly.
 
-Build first:  cargo build --release --offline --manifest-path roadmap/re2/Cargo.toml
-Run:          .venv/bin/python -B roadmap/backward.py ARM DEPTH [--encoder2]
+Needs:  encabulator-linear (ENCABULATOR_LINEAR, PATH or a sibling Riemann-Encabulator-2 full install)
+Run:    .venv/bin/python -B roadmap/backward.py ARM DEPTH [--encoder2] [--manifest FILE]
 ARM is an index into nonsplit.ARMS. --encoder2 admits rational content: its primes become base symbols.
+--manifest writes the search space, every count and SHA-256 digests of the symbol list, the alphabet
+and the instances found (Riemann-Encabulator-2 issue 48, G6). A search that finds no instance at p is
+then reproducible as "none in this search space"; it says nothing beyond it.
 """
 from collections import Counter
+import hashlib
+import json
 from pathlib import Path
-import subprocess
 import sys
 import time
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+import encabulator  # noqa: E402
 import nonsplit as N  # noqa: E402
 
 P = N.P
-RANK = HERE / "re2/target/release/re2-rank"
-PRIME = 2**61 - 1
 _known = {}
 CONTENT = False   # set by --encoder2: any rational content is allowed
+LAST = {}         # counts of the last search, for its manifest
 
 
 def over(poly, letters):
@@ -69,14 +73,17 @@ def search(E, letters, prime, starts=None):
     pairs = [(a, b) for a in (starts or syms) for u in syms
              if (b := solve(u, a)) is not None and symbol(b, letters)]
     found, forward = {}, 0
+    counts = Counter()
     for a, b in pairs:
         for v in syms:
             c = solve(v, b)
             if c is None or not symbol(c, letters):
                 continue
+            counts["c_symbols"] += 1
             w = P.other(c, a)
             if not w[0] or not symbol(w, letters):
                 continue
+            counts["w_symbols"] += 1
             args, coeff = [], Counter()
             for s, t in P.rel22(a, b, c):
                 if t == P.unit:
@@ -91,20 +98,41 @@ def search(E, letters, prime, starts=None):
                     found[k] = args
                     forward += all(P.name(t) in E for t in args)
     hits = {k: v for k, v in found.items() if any(N.touches(t, prime) for t in v)}
+    LAST.clear()
+    LAST.update(symbols=sorted(P.name(t) for t in syms), starts=len(starts or syms),
+                letters=sorted(letters), prime=str(prime), a_u_pairs=len(starts or syms) * len(syms),
+                b_symbols=len(pairs), b_v_pairs=len(pairs) * len(syms), **counts,
+                instances=sorted(map(str, found)), at_p=sorted(map(str, hits)))
     return len(pairs), found, hits, forward
 
 
+def digest(items):
+    return hashlib.sha256("\n".join(items).encode()).hexdigest()
+
+
+def manifest(label, depth, encoder):
+    """The search space of the last search and digests that make its result reproducible."""
+    space = ("a from the starting symbols; U, V from the symbol list; b = (U - 1)/(a - 1), "
+             "c = (V - 1)/(b - 1), W = the third cyclic argument; kept when b, c, W and all 22 arguments "
+             "of rel22(a, b, c) are symbols over the alphabet (content +-1 for encoder 1, any rational "
+             "content for encoder 2). No degree bound on b and c.")
+    return {"format": "beilinson-soule/search-manifest-v1", "arm": label, "degree": depth,
+            "encoder": encoder, "search_space": space, "prime": LAST["prime"],
+            "alphabet": {"count": len(LAST["letters"]), "sha256": digest(LAST["letters"])},
+            "symbols": {"count": len(LAST["symbols"]), "sha256": digest(LAST["symbols"])},
+            "counts": {k: LAST.get(k, 0) for k in ("starts", "a_u_pairs", "b_symbols", "b_v_pairs",
+                                                    "c_symbols", "w_symbols")},
+            "instances": {"count": len(LAST["instances"]), "sha256": digest(LAST["instances"])},
+            "at_p": {"count": len(LAST["at_p"]), "sha256": digest(LAST["at_p"])},
+            "result": "instances at p" if LAST["at_p"] else "none at p in this search space",
+            "scope": "finite: these symbols, this alphabet, this relation family; no claim beyond it"}
+
+
 def rank(rows, ncols):
-    """Exact certified rank from the Encabulator core, or modular rank if the core refuses."""
+    """Exact rank over Q from encabulator-linear, with its certificate replayed."""
     if not rows or not ncols:
         return 0, "empty"
-    body = "\n".join(" ".join(map(str, r)) for r in rows)
-    for modulus, kind in ((0, "exact"), (PRIME, "modular")):
-        out = subprocess.run([str(RANK)], input=f"{len(rows)} {ncols} {modulus}\n{body}",
-                             capture_output=True, text=True, check=True).stdout
-        if "rank=" in out:
-            return int(out.split("rank=")[1].split()[0]), kind
-    raise RuntimeError(out)
+    return encabulator.rank(rows, ncols)["rank"], "exact"
 
 
 def evaluate(E, prime):
@@ -147,7 +175,7 @@ def evaluate(E, prime):
                 p_all=r("S_p", [Sm[i] for i in tp], len(cols)),
                 twenty_two=sum(kind == "twenty-two" for kind in kinds), twenty_two_at_p=len(twenty),
                 gap=kernel - rS, inherited=rSZ - rS, new_gap=kernel - rS - (rSZ - rS),
-                modular=",".join(k for k, v in certs.items() if v == "modular") or "none",
+                ranks="exact" if all(v in ("exact", "empty") for v in certs.values()) else "INEXACT",
                 flint_replay="match" if all(replay) else "MISMATCH")
 
 
@@ -162,6 +190,11 @@ def main():
     t0 = time.time()
     E = P.build(depth, letters)
     pairs, found, hits, forward = search(E, L, prime)
+    if "--manifest" in sys.argv:
+        record = manifest(label, depth, 2 if CONTENT else 1)
+        Path(sys.argv[sys.argv.index("--manifest") + 1]).write_text(json.dumps(record, indent=1) + "\n")
+        print(f"  manifest: {record['result']}; symbols {record['symbols']['sha256'][:12]}, "
+              f"instances {record['instances']['sha256'][:12]}", flush=True)
     print(f"arm={label} degree={depth} encoder={2 if CONTENT else 1} symbols={len(E)} solved_pairs={pairs} instances={len(found)} "
           f"forward_only={forward} touching_p={len(hits)} seconds={time.time() - t0:.0f}", flush=True)
     for k, args in list(hits.items())[:3]:

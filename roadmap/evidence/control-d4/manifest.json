@@ -1,0 +1,79 @@
+{
+ "format": "beilinson-soule/symbol-build-v1",
+ "family": "arm",
+ "arm": "control x^2-y",
+ "degree": 4,
+ "encoder": 1,
+ "prime": "x^2 - y",
+ "letters": [
+  "x",
+  "y",
+  "x - 1",
+  "y - 1",
+  "x - y",
+  "x*y - 1",
+  "x + 1",
+  "y + 1",
+  "x + y",
+  "x^2 - y"
+ ],
+ "built": {
+  "symbols": 150,
+  "rows": 339,
+  "relations": 106,
+  "three_term": 50,
+  "twenty_two": 56,
+  "oriented": 300
+ },
+ "research": {
+  "symbols": 150,
+  "p_symbols": 48,
+  "kernel": 81,
+  "rank_S": 81,
+  "gap": 0,
+  "inherited": 0,
+  "new": 0
+ },
+ "research_gap": 0,
+ "files": {
+  "J": {
+   "file": "J.json",
+   "rows": 339,
+   "columns": 150,
+   "nonzeros": 4002,
+   "sha256": "37df707a14b5d41a979323cdcdbcbdf145a20a686b3fccc31f386e7dab6867f6"
+  },
+  "S": {
+   "file": "S.json",
+   "rows": 150,
+   "columns": 115,
+   "nonzeros": 950,
+   "sha256": "a2b920603df983e1b68ab24f3ff5d5cd17e9c420963b8db5e1528b9462fead21"
+  },
+  "old_columns": {
+   "file": "old.json",
+   "count": 102
+  },
+  "factorizations": {
+   "file": "factorizations.json",
+   "polynomials": 80,
+   "factors": 144,
+   "irreducible_unchecked": 0,
+   "sha256": "1e3eeacc9cc011eb9891eb4efd808f68ce2cff995b23a073f7281b9dae6644ca",
+   "checker": {
+    "status": "checked",
+    "replies": 80,
+    "claims": 224
+   }
+  }
+ },
+ "certified": {
+  "gap": 0,
+  "inherited": 0,
+  "new": 0,
+  "rank_J": 69,
+  "kernel_J": 81,
+  "rank_S": 81,
+  "certificate_sha256": "8738ae1824b6d5fec81024a0d11e524b1a3f29960cbaf665eea565d8b85fc8b5"
+ }
+}

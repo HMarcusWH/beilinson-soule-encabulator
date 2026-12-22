@@ -1,0 +1,518 @@
+{
+ "format": "beilinson-soule/evidence-v1",
+ "about": "Certified gaps of the roadmap. Replay with tests/audit_evidence.py.",
+ "engine": {
+  "repository": "HMarcusWH/Riemann-Encabulator-2",
+  "checkers": [
+   "encabulator-linear check",
+   "verification/check_linear.py",
+   "verification/check_polynomial.py"
+  ]
+ },
+ "entries": [
+  {
+   "id": "pilot-base",
+   "statement": "Campaign 22 pilot set base (degree 2, letters x, y, x - 1, y - 1, x - y): with J the coproduct rows involving x and S the relation columns and the x-free symbols, dim ker J - rank S = 0.",
+   "scope": "the 15 symbols of pilot.py for this set; no claim about other symbols",
+   "source": "campaign22/pilot/pilot.py",
+   "command": "python -B roadmap/build.py pilot base --out roadmap/evidence/pilot-base --certify --factorizations",
+   "certificate": {
+    "file": "pilot-base/gap.json",
+    "sha256": "9cd4bad0e24362796ac25656485a8130e447e5f4c1c7334578726c17262b82d0",
+    "kind": "gap",
+    "sha256_of_certificate_json": "bd94a2fad51c53375bb6615d0fef669aa08b154d312765e26e4c644b5b9585b9"
+   },
+   "inputs": [
+    {
+     "file": "pilot-base/J.json",
+     "sha256": "1023affac1574c191b03b6f252b76a935cf3c185db59b1749d9793d87ed37bbd",
+     "rows": 38,
+     "columns": 15
+    },
+    {
+     "file": "pilot-base/S.json",
+     "sha256": "acd5d6be7009fd00dc3aa100db716d56bfe28322e198926c130f688d0a310e7e",
+     "rows": 15,
+     "columns": 8
+    }
+   ],
+   "expect": {
+    "gap": 0
+   },
+   "factorizations": {
+    "file": "pilot-base/factorizations.json",
+    "sha256": "51ab075455bac8141b93a0749ea9a97979cf5ad687152f877c4395f35ad1328f",
+    "polynomials": 12
+   },
+   "manifest": {
+    "file": "pilot-base/manifest.json",
+    "sha256": "23a7181c395da81c11458924d2d015bb62e0b08e94a76af11627ae4ba6b50d67"
+   }
+  },
+  {
+   "id": "pilot-wide2",
+   "statement": "Campaign 22 pilot set wide2 (degree 2, letters x, y, x - 1, y - 1, x - y, x*y - 1, x + 1, y + 1, x + y): with J the coproduct rows involving x and S the relation columns and the x-free symbols, dim ker J - rank S = 0.",
+   "scope": "the 81 symbols of pilot.py for this set; no claim about other symbols",
+   "source": "campaign22/pilot/pilot.py",
+   "command": "python -B roadmap/build.py pilot wide2 --out roadmap/evidence/pilot-wide2 --certify --factorizations",
+   "certificate": {
+    "file": "pilot-wide2/gap.json",
+    "sha256": "18d55c45790f507624bebce4cacb5c5c188b8becc1bfbe2c085428583b3d06fd",
+    "kind": "gap",
+    "sha256_of_certificate_json": "cf5ef2f8d2e26b54618831d468cc1f3f562e3c6a8f50ce768f571903ccf6c799"
+   },
+   "inputs": [
+    {
+     "file": "pilot-wide2/J.json",
+     "sha256": "b4e208554c941147dc41cff1b131a8e4793ac20449bdb609c9c5d6590c12d014",
+     "rows": 228,
+     "columns": 81
+    },
+    {
+     "file": "pilot-wide2/S.json",
+     "sha256": "1cd2ab5b4663823ba9223806544eb1bc1444eb275eea0c5a28b898293dc7e1b0",
+     "rows": 81,
+     "columns": 39
+    }
+   ],
+   "expect": {
+    "gap": 0
+   },
+   "factorizations": {
+    "file": "pilot-wide2/factorizations.json",
+    "sha256": "4f4c09c9734cabd15051911fa2c38023fbc3a21941f524b40040655155e2e06e",
+    "polynomials": 42
+   },
+   "manifest": {
+    "file": "pilot-wide2/manifest.json",
+    "sha256": "d88081d94423a11bdce81b3b9385631344e606c0f1d8d3a1692325b1c8050743"
+   }
+  },
+  {
+   "id": "pilot-wide3",
+   "statement": "Campaign 22 pilot set wide3 (degree 3, letters x, y, x - 1, y - 1, x - y, x*y - 1, x + 1, y + 1, x + y): with J the coproduct rows involving x and S the relation columns and the x-free symbols, dim ker J - rank S = 0.",
+   "scope": "the 96 symbols of pilot.py for this set; no claim about other symbols",
+   "source": "campaign22/pilot/pilot.py",
+   "command": "python -B roadmap/build.py pilot wide3 --out roadmap/evidence/pilot-wide3 --certify --factorizations",
+   "certificate": {
+    "file": "pilot-wide3/gap.json",
+    "sha256": "80a3675b3620e2fb504e27b3b1b30e0ad9aaefaaab03c42affa7462dda9b7c81",
+    "kind": "gap",
+    "sha256_of_certificate_json": "0bc52cd85ecb4e8921ff89ddec30611334d515f0a5fefe689ed57b8d9aef7242"
+   },
+   "inputs": [
+    {
+     "file": "pilot-wide3/J.json",
+     "sha256": "fb5756a9220549349e70459dea54eae15aa40f652f9b89ac85a049fc453f505b",
+     "rows": 245,
+     "columns": 96
+    },
+    {
+     "file": "pilot-wide3/S.json",
+     "sha256": "24f85456ede9392525fd1317c3f3c27965866a3eba05c7c7cafdd3f2f87f364b",
+     "rows": 96,
+     "columns": 59
+    }
+   ],
+   "expect": {
+    "gap": 0
+   },
+   "factorizations": {
+    "file": "pilot-wide3/factorizations.json",
+    "sha256": "3a7de2957f31d1a39d68ee20a81fe07f0c822e072e508b9ecad93712edb9ea01",
+    "polynomials": 58
+   },
+   "manifest": {
+    "file": "pilot-wide3/manifest.json",
+    "sha256": "90ce1ef146289473fe6bebca3bef1d3042f2b919ab0eeecb54ebc77d01fdcee2"
+   }
+  },
+  {
+   "id": "pilot-cyclic",
+   "statement": "Campaign 22 pilot set cyclic (degree 4, letters x, y, z, x - 1, y - 1, z - 1, x*z - x + 1, x*y - y + 1, y*z - z + 1, x*y*z + 1): with J the coproduct rows involving z and S the relation columns and the z-free symbols, dim ker J - rank S = 0.",
+   "scope": "the 66 symbols of pilot.py for this set; no claim about other symbols",
+   "source": "campaign22/pilot/pilot.py",
+   "command": "python -B roadmap/build.py pilot cyclic --out roadmap/evidence/pilot-cyclic --certify --factorizations",
+   "certificate": {
+    "file": "pilot-cyclic/gap.json",
+    "sha256": "aa657b860d99e2a14209fc77e0e451bba3ec5056d56383ca5625427167e82e22",
+    "kind": "gap",
+    "sha256_of_certificate_json": "c4a66d41e6e1d45dd184b4876f26c0d10ada1bea521f38bdf2303078d3f555e0"
+   },
+   "inputs": [
+    {
+     "file": "pilot-cyclic/J.json",
+     "sha256": "259bd70cad1e88d92181e836cc4e7fa009a55214b82524cb2d7511f1ad5ff625",
+     "rows": 198,
+     "columns": 66
+    },
+    {
+     "file": "pilot-cyclic/S.json",
+     "sha256": "681a689ae722b14f4b414b51b8db3e96f7ff63942f9691d4b34963a48b4d6c1e",
+     "rows": 66,
+     "columns": 38
+    }
+   ],
+   "expect": {
+    "gap": 0
+   },
+   "factorizations": {
+    "file": "pilot-cyclic/factorizations.json",
+    "sha256": "f8110a09131ec2343081e61af58558716a71f0c23a084f88a8b25d6aa0ed06c2",
+    "polynomials": 57
+   },
+   "manifest": {
+    "file": "pilot-cyclic/manifest.json",
+    "sha256": "a8fb3e01e6f7174abb98691a7587d08db006d473760aae9c9dfd11751dee2893"
+   }
+  },
+  {
+   "id": "pilot-wide4",
+   "statement": "Campaign 22 pilot set wide4 (degree 4, letters x, y, x - 1, y - 1, x - y, x*y - 1, x + 1, y + 1, x + y): with J the coproduct rows involving x and S the relation columns and the x-free symbols, dim ker J - rank S = 1.",
+   "scope": "the 102 symbols of pilot.py for this set; no claim about other symbols",
+   "source": "campaign22/pilot/pilot.py",
+   "command": "python -B roadmap/build.py pilot wide4 --out roadmap/evidence/pilot-wide4 --certify --factorizations",
+   "certificate": {
+    "file": "pilot-wide4/gap.json",
+    "sha256": "9a5b0accc39457adfacfb5219c7028e5eafee6649841e1ab9dccdea4d6f649dc",
+    "kind": "gap",
+    "sha256_of_certificate_json": "e0b2462198cc3589b3108aaf8d10df9a7a23aa6c8935ac6816dbbe00a2eae49f"
+   },
+   "inputs": [
+    {
+     "file": "pilot-wide4/J.json",
+     "sha256": "1bdf6307c56940151de0b750a4f47f6a671892c5343cf737a244d68614e90720",
+     "rows": 245,
+     "columns": 102
+    },
+    {
+     "file": "pilot-wide4/S.json",
+     "sha256": "4438fa11bc5304c21a56f87254858fbf70cff876c03539714251eaa0db37ffbf",
+     "rows": 102,
+     "columns": 70
+    }
+   ],
+   "expect": {
+    "gap": 1
+   },
+   "factorizations": {
+    "file": "pilot-wide4/factorizations.json",
+    "sha256": "da63207278dba0149021e60e3efa2653c99ef93d1bcfd0b1f1fcedcef89f2064",
+    "polynomials": 66
+   },
+   "manifest": {
+    "file": "pilot-wide4/manifest.json",
+    "sha256": "593736e9555ba3cd04a63250367ab5d701b1a89247bf99992dfaac136342cc10"
+   }
+  },
+  {
+   "id": "pilot-extended",
+   "statement": "Campaign 22 pilot set extended (degree 4, letters x, y, x - 1, y - 1, x - y, x*y - 1, x + 1, y + 1, x + y, x*y + 1): with J the coproduct rows involving x and S the relation columns and the x-free symbols, dim ker J - rank S = 0.",
+   "scope": "the 156 symbols of pilot.py for this set; no claim about other symbols",
+   "source": "campaign22/pilot/pilot.py",
+   "command": "python -B roadmap/build.py pilot extended --out roadmap/evidence/pilot-extended --certify --factorizations",
+   "certificate": {
+    "file": "pilot-extended/gap.json",
+    "sha256": "5293ef0eb5e530960fd10947e44f476b695df4f06ecafd832656d952738d6418",
+    "kind": "gap",
+    "sha256_of_certificate_json": "eddc0e718f8b6814897dbb92bcaeac8719fb1867c4e4e69832aab435ae439991"
+   },
+   "inputs": [
+    {
+     "file": "pilot-extended/J.json",
+     "sha256": "d7abab502b630b89b758d66aa42277e39b4964612aa6bdc639e94f7d3b19c96f",
+     "rows": 340,
+     "columns": 156
+    },
+    {
+     "file": "pilot-extended/S.json",
+     "sha256": "a44affef6c0a0489763d972804f15fdbf708dff7a1abe9e78381029bcf668cfb",
+     "rows": 156,
+     "columns": 125
+    }
+   ],
+   "expect": {
+    "gap": 0
+   },
+   "factorizations": {
+    "file": "pilot-extended/factorizations.json",
+    "sha256": "a9d95ccd21316f310af058f4acad861447bf65545d5eb49aa56b6b7768885eb5",
+    "polynomials": 88
+   },
+   "manifest": {
+    "file": "pilot-extended/manifest.json",
+    "sha256": "12e9b19e6d2421d1fc4aaee32bce6bbafc2f13ce0f3b8ea4d18fdb9c4ed29cb9"
+   }
+  },
+  {
+   "id": "control-d4",
+   "statement": "Non-split pilot, arm control x^2-y, degree 4, encoder 1: gap 0, of which 0 inherited from the symbols that do not touch p = x^2 - y and 0 new.",
+   "scope": "the 150 symbols of the degree-4 list; says nothing about K4^(2) of the function field",
+   "source": "roadmap/nonsplit.py",
+   "command": "python -B roadmap/build.py arm 0 4 --out roadmap/evidence/control-d4 --certify --factorizations",
+   "certificate": {
+    "file": "control-d4/gap.json",
+    "sha256": "072c1205e6d3367ba807452fce487963e00ecfaec7dce5413ee141f2829a3496",
+    "kind": "gap",
+    "sha256_of_certificate_json": "8738ae1824b6d5fec81024a0d11e524b1a3f29960cbaf665eea565d8b85fc8b5"
+   },
+   "inputs": [
+    {
+     "file": "control-d4/J.json",
+     "sha256": "cac8747a2292656561238b3a4c0e113c964e50ecf65625d1faf2bdf67f3d0c72",
+     "rows": 339,
+     "columns": 150
+    },
+    {
+     "file": "control-d4/S.json",
+     "sha256": "28222f2f510ce1de7f23c037b881964cba356704eda3c35be916bc44e0c894b9",
+     "rows": 150,
+     "columns": 115
+    }
+   ],
+   "expect": {
+    "gap": 0,
+    "inherited": 0,
+    "new": 0
+   },
+   "factorizations": {
+    "file": "control-d4/factorizations.json",
+    "sha256": "2bd4db747a6939d6db699b7006af23f47daa20f7c5e811edcfd7d2cc863769d6",
+    "polynomials": 80
+   },
+   "manifest": {
+    "file": "control-d4/manifest.json",
+    "sha256": "2986811ddc43fc29760350e5b6c04d54d0ef0d620430c9264dab55ff3803fe02"
+   },
+   "old_columns": {
+    "file": "control-d4/old.json",
+    "sha256": "3e292babba8b1a9b5ab910634ed6f86cad0887e5b94284b867bf8129081e3127"
+   }
+  },
+  {
+   "id": "control-d5",
+   "statement": "Non-split pilot, arm control x^2-y, degree 5, encoder 1: gap 0, of which 0 inherited from the symbols that do not touch p = x^2 - y and 0 new.",
+   "scope": "the 150 symbols of the degree-5 list; says nothing about K4^(2) of the function field",
+   "source": "roadmap/nonsplit.py",
+   "command": "python -B roadmap/build.py arm 0 5 --out roadmap/evidence/control-d5 --certify --factorizations",
+   "certificate": {
+    "file": "control-d5/gap.json",
+    "sha256": "072c1205e6d3367ba807452fce487963e00ecfaec7dce5413ee141f2829a3496",
+    "kind": "gap",
+    "sha256_of_certificate_json": "8738ae1824b6d5fec81024a0d11e524b1a3f29960cbaf665eea565d8b85fc8b5"
+   },
+   "inputs": [
+    {
+     "file": "control-d5/J.json",
+     "sha256": "cac8747a2292656561238b3a4c0e113c964e50ecf65625d1faf2bdf67f3d0c72",
+     "rows": 339,
+     "columns": 150
+    },
+    {
+     "file": "control-d5/S.json",
+     "sha256": "28222f2f510ce1de7f23c037b881964cba356704eda3c35be916bc44e0c894b9",
+     "rows": 150,
+     "columns": 115
+    }
+   ],
+   "expect": {
+    "gap": 0,
+    "inherited": 0,
+    "new": 0
+   },
+   "factorizations": {
+    "file": "control-d5/factorizations.json",
+    "sha256": "2bd4db747a6939d6db699b7006af23f47daa20f7c5e811edcfd7d2cc863769d6",
+    "polynomials": 80
+   },
+   "manifest": {
+    "file": "control-d5/manifest.json",
+    "sha256": "a2866f4d9c30516232d6201c27afcbfe55ff01560706f3a2f8edea5bf495644f"
+   },
+   "old_columns": {
+    "file": "control-d5/old.json",
+    "sha256": "3e292babba8b1a9b5ab910634ed6f86cad0887e5b94284b867bf8129081e3127"
+   }
+  },
+  {
+   "id": "elliptic-d4",
+   "statement": "Non-split pilot, arm elliptic x^2-(y^3-y), degree 4, encoder 1: gap 1, of which 1 inherited from the symbols that do not touch p = x^2 - y^3 + y and 0 new.",
+   "scope": "the 156 symbols of the degree-4 list; says nothing about K4^(2) of the function field",
+   "source": "roadmap/nonsplit.py",
+   "command": "python -B roadmap/build.py arm 1 4 --out roadmap/evidence/elliptic-d4 --certify --factorizations",
+   "certificate": {
+    "file": "elliptic-d4/gap.json",
+    "sha256": "d44deb49a674fbe3c3a27a56422a75a6de7c23bc928da517c3a7f8d4efea584e",
+    "kind": "gap",
+    "sha256_of_certificate_json": "48102388964d48bd57f3e37764615a04c16af50f3bf3b73a78fff127b720f2ab"
+   },
+   "inputs": [
+    {
+     "file": "elliptic-d4/J.json",
+     "sha256": "008cf97b4bb136ac9940ef36a992f2f96c55ba631d0897366698c2bf9924d4bb",
+     "rows": 377,
+     "columns": 156
+    },
+    {
+     "file": "elliptic-d4/S.json",
+     "sha256": "807148468fc3789527477251426e08afc21b74888f149b2e522e330f94c3bc21",
+     "rows": 156,
+     "columns": 151
+    }
+   ],
+   "expect": {
+    "gap": 1,
+    "inherited": 1,
+    "new": 0
+   },
+   "factorizations": {
+    "file": "elliptic-d4/factorizations.json",
+    "sha256": "d8e18160feaa9b10958a42c5a968f0f1bbacf4bbf5bc34f7b62a68ebd705b5dc",
+    "polynomials": 81
+   },
+   "manifest": {
+    "file": "elliptic-d4/manifest.json",
+    "sha256": "ad7031c775e72137d318b1d6f61e753f3420008f2e3c44a182c17250e6fdd841"
+   },
+   "old_columns": {
+    "file": "elliptic-d4/old.json",
+    "sha256": "712dd6e720bd1abc2f35ef3e51a3857d9605bebc274095a64096b657ec470b52"
+   }
+  },
+  {
+   "id": "elliptic-d5",
+   "statement": "Non-split pilot, arm elliptic x^2-(y^3-y), degree 5, encoder 1: gap 1, of which 1 inherited from the symbols that do not touch p = x^2 - y^3 + y and 0 new.",
+   "scope": "the 165 symbols of the degree-5 list; says nothing about K4^(2) of the function field",
+   "source": "roadmap/nonsplit.py",
+   "command": "python -B roadmap/build.py arm 1 5 --out roadmap/evidence/elliptic-d5 --certify --factorizations",
+   "certificate": {
+    "file": "elliptic-d5/gap.json",
+    "sha256": "04a3c4bd9de90cbf2add462668e13d222e697661364de744e83ce29330710342",
+    "kind": "gap",
+    "sha256_of_certificate_json": "681d5c4b30cfe0d7e014cbed72ea6b7086f943b2272fac8ac0ad8b0dd83f5ef1"
+   },
+   "inputs": [
+    {
+     "file": "elliptic-d5/J.json",
+     "sha256": "d652b7f2fe756ac7408ba42a5b1e0f17f1c2f5aaf07113e240cf33ae756d9067",
+     "rows": 515,
+     "columns": 165
+    },
+    {
+     "file": "elliptic-d5/S.json",
+     "sha256": "19dad88f1903bf75e34981a43c731b693f2757907dad3f5349b271fe214edb78",
+     "rows": 165,
+     "columns": 160
+    }
+   ],
+   "expect": {
+    "gap": 1,
+    "inherited": 1,
+    "new": 0
+   },
+   "factorizations": {
+    "file": "elliptic-d5/factorizations.json",
+    "sha256": "7b32f390e7674c42d26e343b092793fd44c8a6fe21b18d7a9f5a26c4810cfc8b",
+    "polynomials": 91
+   },
+   "manifest": {
+    "file": "elliptic-d5/manifest.json",
+    "sha256": "472c15e54221bb873493d7dd0ffc2ba318343c994727814d8dc15a0c1b28b621"
+   },
+   "old_columns": {
+    "file": "elliptic-d5/old.json",
+    "sha256": "07cfd9e087c209afa5315db7f8f9a8f8a9d08b30f7e25bcc714621ad0578b862"
+   }
+  },
+  {
+   "id": "encoder2-control-d3",
+   "statement": "Non-split pilot, arm control x^2-y, degree 3, encoder 2: gap 2, of which 2 inherited from the symbols that do not touch p = x^2 - y and 0 new.",
+   "scope": "the 189 symbols of the degree-3 list; says nothing about K4^(2) of the function field",
+   "source": "roadmap/nonsplit.py with roadmap/encoder2.py",
+   "command": "python -B roadmap/build.py arm 0 3 --encoder2 --out roadmap/evidence/encoder2-control-d3 --certify --factorizations",
+   "certificate": {
+    "file": "encoder2-control-d3/gap.json",
+    "sha256": "f6637fd1f16b2fe14c5b7233cdac4a1a23470c2671127d2930b6e1dff2f86a1e",
+    "kind": "gap",
+    "sha256_of_certificate_json": "18315afa7169daef00508ca84e9ef40f25811d3ccf336e43f0b98f1a5a2c5d01"
+   },
+   "inputs": [
+    {
+     "file": "encoder2-control-d3/J.json",
+     "sha256": "37aee85dea118754cd71fd55f3797cbbf9c9cf7c9af6da47d77b5acb4bd3d56e",
+     "rows": 428,
+     "columns": 189
+    },
+    {
+     "file": "encoder2-control-d3/S.json",
+     "sha256": "a029aca0c1ec6fa4bc2eb3286355eada1eeb4aa61cef394befe453d40b9325ee",
+     "rows": 189,
+     "columns": 136
+    }
+   ],
+   "expect": {
+    "gap": 2,
+    "inherited": 2,
+    "new": 0
+   },
+   "factorizations": {
+    "file": "encoder2-control-d3/factorizations.json",
+    "sha256": "7619545b80883b5f5bd82bda54621ad2c924b2e316d6048010d0b088c0b6cea5",
+    "polynomials": 109
+   },
+   "manifest": {
+    "file": "encoder2-control-d3/manifest.json",
+    "sha256": "e902b9bdd8773e4a9159ec6b6a6fc47f9e63417b2db99410f3b4db858e58e6f5"
+   },
+   "old_columns": {
+    "file": "encoder2-control-d3/old.json",
+    "sha256": "c438f1f910049bbb497177a106d768495488a465ea65be6a60e459bc66053cea"
+   }
+  },
+  {
+   "id": "encoder2-secant-d3",
+   "statement": "Non-split pilot, arm Mordell-Weil secants x^2-(y^3+17), degree 3, encoder 2: gap 0, of which 0 inherited from the symbols that do not touch p = x^2 - y^3 - 17 and 0 new.",
+   "scope": "the 138 symbols of the degree-3 list; says nothing about K4^(2) of the function field",
+   "source": "roadmap/nonsplit.py with roadmap/encoder2.py",
+   "command": "python -B roadmap/build.py arm 3 3 --encoder2 --out roadmap/evidence/encoder2-secant-d3 --certify --factorizations",
+   "certificate": {
+    "file": "encoder2-secant-d3/gap.json",
+    "sha256": "4911dc2cba0eea68aadfcd61e61323d10bae5d5332ec23bab702719ab1ceb339",
+    "kind": "gap",
+    "sha256_of_certificate_json": "a52c6f78987e4d481dceb8e1b56b446efbbb4b3be2785b1e806e7027a6020992"
+   },
+   "inputs": [
+    {
+     "file": "encoder2-secant-d3/J.json",
+     "sha256": "98f61ad0f53dc7ded6d2fc8caae0fbef6c089d3d5bf46a21eedb3019e9451624",
+     "rows": 700,
+     "columns": 138
+    },
+    {
+     "file": "encoder2-secant-d3/S.json",
+     "sha256": "a83e2622947d253b5e0c5b96a45d2473cd55305c5884a91f4affbdcd77e052b9",
+     "rows": 138,
+     "columns": 116
+    }
+   ],
+   "expect": {
+    "gap": 0,
+    "inherited": 0,
+    "new": 0
+   },
+   "factorizations": {
+    "file": "encoder2-secant-d3/factorizations.json",
+    "sha256": "a7f9d2ab0b3a585b9133cd09c9eff390fae7d414261a4a85c5b7f5bce49dc422",
+    "polynomials": 99
+   },
+   "manifest": {
+    "file": "encoder2-secant-d3/manifest.json",
+    "sha256": "14bb65f1e080fc15ef01fe26e2689f9dd75321f90424ca2fcd814aaae671d43e"
+   },
+   "old_columns": {
+    "file": "encoder2-secant-d3/old.json",
+    "sha256": "958eb27de8a0ca4bbb50f6b6f52fdd1e36ec87ee0af793f5fa495c25d7ed3b66"
+   }
+  }
+ ]
+}
