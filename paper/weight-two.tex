@@ -1,0 +1,180 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,booktabs,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathcal{R}}
+\newcommand{\ord}{\operatorname{ord}}
+
+\title[Weight-two Beilinson--Soul\'e vanishing]{Weight-two Beilinson--Soul\'e vanishing as a linear generation problem:\\ a machine-checked reduction lemma and evidence at a genus-one prime}
+\author{The beilinson-soule-encabulator project}
+\date{\today}
+
+\begin{document}
+
+\begin{abstract}
+Kupers, Rudenko and Sierra show that rational Beilinson--Soul\'e vanishing in weight two, $K_4^{(2)}(F)_\Q=0$ for every field $F$, is equivalent to Goncharov's homotopy-invariance conjecture for the weight-three polylogarithmic complex. We record a reformulation of the characteristic-zero case as a single linear generation statement (G3) about formal trilogarithm symbols over $\Q(x_1,\dots,x_n)(t)$. One step of that reduction is machine-checked in Lean 4 with Mathlib: on a finite sum of symbols, the vanishing of the purely polynomial part of $\Theta$ forces $\Theta$ to be constant. We then test (G3) at the first open prime type: a prime $p$ of $\Q(y)[x]$ whose residue field is the function field of an elliptic curve. A backward search for Goncharov's 22-term relation over an alphabet of secant lines through rational points of $x^2=y^3+17$ finds that every near-instance fails for the same reason: $1+abc$ acquires one new prime of degree two in $x$. When that prime is a conic, its residue field has vanishing $K_4^{(2)}$, and the completed instances are the first 22-term relations touching a genus-one prime that we know of in this setting. On every list we tested they span all closed combinations, with ranks certified by an exact linear-algebra core. \textbf{The conjecture is not proved here.} Statement (G3) is equivalent to it, and we state precisely what a proof would still have to supply.
+\end{abstract}
+
+\maketitle
+
+\section{Status}
+
+Nothing in this paper proves Beilinson--Soul\'e vanishing, in weight two or otherwise. It contributes three things:
+\begin{enumerate}
+\item an exact statement of what remains, as one linear generation problem (G3), with its dependencies on the literature made explicit (\S\ref{sec:reduction});
+\item a Lean 4 proof of Step~2 of the reduction, with its field-theoretic inputs isolated as named hypotheses (\S\ref{sec:lean});
+\item certified computations at a genus-one prime, including a structural obstruction and a way around it in the genus-zero case (\S\S\ref{sec:pilot}--\ref{sec:tests}).
+\end{enumerate}
+The main input, the preprint of Kupers--Rudenko--Sierra \cite{KRS}, has not been refereed. All code, data and proofs are in the project repository.\footnote{\url{https://github.com/HMarcusWH/beilinson-soule-encabulator}, branch \texttt{claude/determined-bardeen-nrol2a}; the map is \texttt{roadmap/README.md}.}
+
+\section{The reduction}\label{sec:reduction}
+
+Let $R=R_n=\Q(x_1,\dots,x_n)$ and $L=R(t)$. Let $V$ be the rational vector space on symbols $[f]$, $f\in L^\times$, let $V_0\subset V$ be spanned by base symbols ($f\in R$), and let $\R\subset V$ be spanned by the relations (39)--(41) of \cite[Def.~7.20]{KRS}: inversion, the three-term relation, and Goncharov's 22-term relation with its constant correction. For $f\in L^\times$ write $D_tf=\sum_p \ord_p(f)\,e_p$ in the free space $U$ on monic irreducibles of $R[t]$, and set
+\[
+J[f]=(D_tf\wedge D_t(1-f))\otimes D_tf,\qquad J|_{V_0}=0.
+\]
+
+\begin{definition}[G3]
+For all $n\ge 0$: $\ker J=V_0+\R$.
+\end{definition}
+
+\begin{proposition}\label{prop:equiv}
+Assume the results of \cite{KRS} used below and Step~1 of \S\ref{sec:steps}. Then (G3) for all $n$ is equivalent to $K_4^{(2)}(F)_\Q=0$ for all fields $F$ of characteristic zero.
+\end{proposition}
+
+\begin{proof}[Sketch]
+By \cite[Prop.~10.5]{KRS}, $H^1\Gamma_3(F)$ is the formal weight-three group $A(F)$ cut out by $\Theta$ modulo relations. Steps 1--3 below show that (G3) for $R_n$ is equivalent to surjectivity of $A(R_n)\to A(R_n(t))$. By \cite[Thm.~10.9(i)]{KRS} the cokernel is $\bigoplus_p K_4^{(2)}(R_n[t]/p)/K_4^{(2)}(R_n)$, and $K_4^{(2)}(R_n)_\Q=0$ by \cite[Thm.~10.8]{KRS} and Borel. Every finitely generated field of characteristic zero is some $R_n[t]/p$ by the primitive element theorem, and $K$-theory commutes with filtered colimits.
+\end{proof}
+
+So (G3) is not a weakening: it is the conjecture, rewritten as a statement that finite linear algebra can test. \cite[Cor.~10.13]{KRS} records the same equivalence with Goncharov's homotopy-invariance conjecture.
+
+\subsection{Steps 1--3}\label{sec:steps}
+Let $M=L^\times_\Q$ and $C=R^\times_\Q$, so $M=C\oplus U$, and let $\Theta[f]=(f\wedge(1-f))\otimes f\in\Lambda^2M\otimes M$.
+
+\emph{Step 1.} The kernel defining $A(L)$ before dividing by relations is detected by $\Theta$, by injectivity of $B_2(L)\to\Lambda^2 L^\times_\Q$ for $L$ purely transcendental over $\Q$ (Borel, Suslin; Rudenko \cite[Cor.~4.2]{Rud}).
+
+\emph{Step 2.} For a finite sum $v$ of symbols, $Jv=0$ if and only if $\Theta v\in\Lambda^2C\otimes C$. This is Theorem~\ref{thm:mixed}.
+
+\emph{Step 3.} If $Jv=0$, evaluate at a point $t_0\in R$ avoiding all zeros and poles. Step~2 gives $\Theta(v-v(t_0))=0$, so surjectivity $A(R)\to A(L)$ is equivalent to $v\in V_0+\R$. No specialisation map on the formal quotient is used; compare \cite[Rem.~10.10]{KRS}.
+
+\section{A machine-checked Step 2}\label{sec:lean}
+
+Write elements of $\Lambda^2M\otimes M$ in a basis indexed by $C\sqcup U$ as arrays $T_{ijk}$, alternating in $i,j$. Let $W\subset\Lambda^2M$ be the span of the wedges $f\wedge(1-f)$.
+
+\begin{theorem}[Lean: \texttt{BeilinsonSoule.mixed\_terms}]\label{thm:mixed}
+Let $A$ be an abelian group and $T\colon (C\sqcup U)^3\to A$. Suppose:
+\begin{enumerate}
+\item every slice $T_{\cdot\cdot k}$ lies in $W$;
+\item (\emph{wedge observation}) every $w\in W$ with zero $U\times U$ block vanishes on all entries with an index in $U$;
+\item $T_{iik}=0$, and $T_{ijk}+T_{jki}+T_{kij}=0$ for distinct $i,j,k$;
+\item the $U\times U\times U$ block of $T$ vanishes.
+\end{enumerate}
+Then every entry of $T$ with an index in $U$ vanishes, i.e.\ $T\in\Lambda^2C\otimes C$.
+\end{theorem}
+
+For $T=\Theta v$: (1) holds because $W$ is a subspace; (3) is $f\wedge(1-f)\wedge f=0$; (4) is $Jv=0$. The proof has four steps. Slices ending in $U$ lie in $\Lambda^2C$ by (2) and (4). The $\Lambda^2U\otimes C$ block vanishes by (3). Slices ending in $C$ then lie in $\Lambda^2C$ by (2). The $\Lambda^2C\otimes U$ block vanishes by (3).
+
+\begin{theorem}[Lean: \texttt{BeilinsonSoule.wedgeObservation\_of\_tame}]
+Hypothesis (2) follows from two facts about tame symbols $\tau_p$: $\tau_p$ vanishes on $W$, and on elements with zero $U\times U$ block $\tau_p$ factors through an injective map from the column $c\mapsto w(c,p)$.
+\end{theorem}
+
+Both theorems are in \texttt{lean/BeilinsonSoule/MixedTerms.lean}. They build against Mathlib with \texttt{lake build}. \texttt{\#print axioms} reports only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The two tame-symbol facts, Step~1 and the results of \cite{KRS} are \emph{hypotheses}, not formalised: Mathlib has no higher algebraic $K$-theory.
+
+\section{The first open prime}\label{sec:pilot}
+
+Under the purity property for symbols defined over $S$-integers, split primes ($\deg_t p=1$) contribute nothing, and finite searches only show how. The first prime type that carries information is one whose residue field is the function field of a curve of genus $\ge 1$. Take $n=1$, rename $(x_1,t)$ as $(y,x)$, and let $p=x^2-f(y)$ with $f$ a cubic. Localisation on the curve $E$ gives $K_4^{(2)}(\Q(E))_\Q\cong K_4^{(2)}(E)_\Q$, which is open.
+
+We test (G3) on finite lists. A \emph{list} is a finite set of symbols closed under $f\mapsto 1/f$ and $f\mapsto 1-f$, built from an alphabet of letters. For a list we compute $J$ and the matrix $S$ of relation and base columns, and report:
+\begin{itemize}
+\item the number of closed directions needing $p$, i.e. $\dim\ker J-\dim\ker J|_{p\text{-free}}$;
+\item the rank of the $p$-rows of $S$ using three-term relations only, and using all relations;
+\item the \emph{gap} $\dim\ker J-\operatorname{rank}S$, split into an inherited part from the $p$-free sublist and a new part.
+\end{itemize}
+$JS=0$ is checked exactly. Ranks come from the exact elimination core of Encabulator~2 \cite{RE2}, which returns certified ranks over $\Q$ (checked 128-bit rationals). Where the core refuses for capacity, we use its modular solution-module rank modulo $2^{61}-1$. Every rank is recomputed independently with FLINT. Since $JS=0$, a modular rank can only overstate the gap, so a reported gap of $0$ is exact.
+
+\subsection{Degree-bounded lists}
+With all letters of bounded degree, the forward search, the backward search with no degree cap on $b,c$, and both encoders find \emph{no} 22-term instance touching an elliptic prime ($x^2-(y^3-y)$, curve-adapted letters, or $x^2-(y^3+17)$). There, every closed direction needing $p$ is a single three-term orbit. The genus-zero control $x^2-y$ has 28 instances at $p$ and gap $0$. On these lists the computations therefore say nothing about $K_4^{(2)}(E)$.
+
+\subsection{A Mordell--Weil alphabet}
+$E\colon x^2=y^3+17$ has rank $2$. Take $2m$ rational points with $m$ distinct $y$-values. For a secant line $x=u(y)$ through two of them, with primitive form $\ell=D(x-u)$ and mirror $\ell'=D(x+u)$,
+\[
+\ell\ell'=D^2p-D^2(y-y_P)(y-y_Q)(y-y_R),
+\]
+so $a=\ell\ell'/(D^2p)$ is a symbol touching $p$. The alphabet consists of the secant lines, their mirrors, and the linear $y$-letters needed by the $x$-free quotients $b=(U-1)/(a-1)$.
+
+\begin{proposition}[computational; $m=3,4$]\label{prop:obstruction}
+Let $a$ be a secant symbol, and choose $U,V$ from the list of secant symbols and their $x$-free quotients. Solve $b=(U-1)/(a-1)$ and $c=(V-1)/(b-1)$ exactly. Call the result a \emph{near-instance} if $a,b,c$ and $W=1+(c-1)a$ are all symbols. For $m=3$ there are 1{,}440 near-instances, and for $m=4$ there are 4{,}032. Each one fails in the same seven arguments of the 22-term relation. In every case the only factor outside the alphabet is one irreducible factor of $1+abc$, of degree two in $x$. Its genus is distributed as follows:
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+& genus 0 & genus 1 & genus 2 & genus 3\\
+\midrule
+$m=3$ & 48 & 544 & 752 & 96\\
+$m=4$ & 124 & 1{,}312 & 2{,}188 & 408\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{proposition}
+
+A genus-zero factor is a conic $Q$. Its residue field has $K_4^{(2)}(\Q(Q))_\Q=0$. Indeed, Quillen's computation for Severi--Brauer varieties gives $K_*(Q)_\Q\cong K_*(\Q)_\Q\oplus K_*(D)_\Q$ for the associated quaternion algebra $D$, both summands vanish in degree $4$ by Borel, and localisation with $K_3^{(1)}$ of fields zero finishes the argument. So conics may be added to the alphabet without changing what is being tested.
+
+\begin{proposition}[computational]\label{prop:instances}
+With the genus-zero factors added as letters (12 for $m=3$, 30 for $m=4$), the search completes 18 instances for $m=3$ and 46 for $m=4$, all of them 22-term relations touching $p$. On the list enlarged by their arguments:
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+& symbols & directions needing $p$ & three-term rank & all relations & gap\\
+\midrule
+$m=3$ & 405 & 57 & 45 & 57 & 0\\
+$m=4$ & 963 & 137 & 105 & 137 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The 22-term relations are needed (three-term relations leave 12 and 32 directions unspanned), and they suffice.
+\end{proposition}
+
+\section{Tests that could have failed}\label{sec:tests}
+
+The lists of Proposition~\ref{prop:instances} are built from the instances themselves. Two further tests do not use them.
+
+\emph{Independent symbols.} Two products $A,C$ of letters satisfy $A\equiv\mu C\pmod p$ exactly when their normal forms in $\Q[E]$ are proportional. Then $B=\gamma A-\alpha C$ is divisible by $p$, and $\gamma A/B$ is a symbol whenever $B/p$ factors. Bucketing normal forms finds all such pairs among products of at most $k$ letters, without reference to any relation. For $m=3$ and $k=4$ this gives 372 symbols (186 keys), 138 of them new. On their own, their closed directions are exactly the three-term orbits: 62 directions, 62 spanned by three-term relations. On the union with the list of Proposition~\ref{prop:instances}:
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+list & symbols & needing $p$ & three-term & all & gap\\
+\midrule
+instances only & 405 & 57 & 45 & 57 & 0\\
+instances $\cup$ independent ($k=4$) & 474 & 82 & 68 & 82 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The union contains four more 22-term instances at $p$, found by the forward search across the two lists. Of the 25 new directions, 2 need them, and every direction is spanned.
+
+\emph{Prescribing $1+abc$.} Choosing a symbol $t$ and setting $c=-t/(ab)$ makes $1+abc=1-t$ factor by construction. Over the original alphabet, with no conics, the only solutions in which $c$ and $V$ are symbols are the degenerate ones $c=1-1/a$, for which $1+abc=U$ and $W=0$: 720 of 720 for $m=3$. For $m=4$ there are 1{,}344 degenerate solutions and 4 others, and in those $W$ needs a new prime of degree two in $x$, of genus 1 or 2. The obstruction moves from $1+abc$ to $W$. Within these pools, therefore, the conic letters cannot be dropped: the genus-zero completions are the only non-degenerate 22-term instances at $p$ that we found.
+
+\section{What a proof still needs}
+
+(G3) at a single prime of genus $\ge1$ would already settle the smallest open case of Beilinson--Soul\'e for curves over $\Q$. The computations suggest, but do not prove, the following picture at such a prime. Closed directions arise from three-term orbits and from 22-term relations whose $1+abc$ factor is a genus-zero prime. No unspanned direction has appeared. A proof needs a \emph{uniform} rule, degree-decreasing in a well-founded order, that rewrites every closed combination at every prime into $V_0+\R$, allowing temporary new primes. This is a Milnor-type theorem for the formal weight-three complex (Phase~3 of the project map). By Proposition~\ref{prop:equiv} it is equivalent to the conjecture, and no finite computation replaces it.
+
+Two concrete next steps follow from \S\S\ref{sec:pilot}--\ref{sec:tests}. First, decide whether genus-$\ge1$ factors of $1+abc$ can be avoided systematically, for instance by choosing the secant data so that $1+abc$ splits. Second, prove the specialisation map of \cite[Rem.~10.10]{KRS}, a finite case analysis on valuations that would split $A(F)\to A(F(t))$.
+
+\begin{thebibliography}{9}
+\bibitem{KRS} A.~Kupers, D.~Rudenko, I.~Sierra, \emph{The Goncharov Lie coalgebra of a field}, arXiv:2606.23863 (2026), preprint.
+\bibitem{Rud} D.~Rudenko, \emph{The strong Suslin reciprocity law}, arXiv:1511.00520.
+\bibitem{Gon} A.~B.~Goncharov, \emph{Geometry of configurations, polylogarithms, and motivic cohomology}, Adv.\ Math.\ 114 (1995).
+\bibitem{RE2} Riemann-Encabulator-2, exact linear-algebra and certificate engine, \url{https://github.com/HMarcusWH/Riemann-Encabulator-2}.
+\bibitem{Q} D.~Quillen, \emph{Higher algebraic K-theory I}, Lecture Notes in Math.\ 341 (1973), \S8.
+\end{thebibliography}
+
+\end{document}

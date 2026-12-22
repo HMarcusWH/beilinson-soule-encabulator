@@ -1,5 +1,7 @@
 # A map for Beilinson–Soulé with Encabulator 2
 
+> **Status (December 2026).** The conjecture is **not** proved. Weight-two Beilinson–Soulé is equivalent to Goncharov's weight-three homotopy-invariance conjecture ([KRS Cor. 10.13](https://arxiv.org/pdf/2606.23863#page=105)), and to (G3) below. What is new on this branch: a Lean-checked Step 2, the first 22-term relations at a genus-one prime, and two independent tests. All are written up in [`paper/weight-two.pdf`](../paper/weight-two.pdf).
+
 21 December 2026 · [Research baseline 488efb0](https://github.com/HMarcusWH/beilinson-soule-encabulator/tree/488efb0462aadce75ea2630cf14946a4929adb47) · [Encabulator 2 at 1c4ec7b](https://github.com/HMarcusWH/Riemann-Encabulator-2/tree/1c4ec7b720e4936a06e8395b42f477731c5dedce) (MCP 0.4.0, full install) · [Current plan](../campaign22/PLAN.md)
 
 **Bottom line.** Beilinson–Soulé remains open, and no finite computation will settle it. Encabulator 2 checks exact finite claims. A proof needs a **uniform** theorem: (G3) from the [plan](../campaign22/PLAN.md#3-a-proposed-exact-matrix-test) for every rational base and every prime. The engine's job is to make every finite step checkable, find reusable moves and reject bad ideas cheaply. This page reviews the current route, records what was checked on 21 December, and lays out the order of work, the tool for each step and the exit criterion.
@@ -88,7 +90,10 @@ Work over $\mathbb Q(y)(x)$. Every letter is linear in $x$ or free of $x$, excep
 3. **Conics are free.** For a conic $C$, $K_4^{(2)}(\mathbb Q(C))_{\mathbb Q}=0$ is already known (Quillen's computation for Severi–Brauer curves, Borel, and localization). Admitting the 12 genus-0 primes as letters completes 18 instances, all touching $p$. These are the first 22-term instances at a genus-one prime in this program.
 4. **They are needed and they suffice.** On the enlarged list, 57 closed directions need $p$. Three-term relations span 45 of them, and the 22-term relations span the remaining 12. The gap is 0. With 8 points the numbers are 137 directions, 105 spanned by three-term relations and 32 more by 22-term relations, again with gap 0 (963 symbols; 10 minutes, mostly the modular ranks of $J$).
 
-What this does not show: the list was built from the instances themselves, so a gap of 0 is supporting evidence, not a test that could have failed for an unrelated reason. The next test is whether a closed direction made from *other* $p$-symbols on this alphabet needs more than these 18 instances. The cheaper alternative is to prescribe $1+abc$ as a product of letters from the start: one more equation in $(b,c)$, which removes the conic step.
+What this does not show by itself: the list was built from the instances, so a gap of 0 there could not have come out otherwise. Two further tests do not use them.
+
+5. **Independent symbols** ([`closure_test.py`](closure_test.py)). Two products $A,C$ of letters satisfy $A\equiv\mu C \pmod p$ exactly when their normal forms in $\mathbb Q[E]$ are proportional. Then $B=\gamma A-\alpha C$ is divisible by $p$, and $\gamma A/B$ is a symbol when $B/p$ factors. Bucketing normal forms finds every such pair among products of at most $k$ letters, without reference to any relation. With 6 points and $k=4$ this gives 372 symbols, 138 of them new. On their own, their closed directions are only the three-term orbits (62 of 62). The union with the instance list has 474 symbols and 82 directions needing $p$: three-term relations span 68, all relations span 82, and four further 22-term instances appear across the two lists. The gap is 0.
+6. **Prescribing $1+abc$** ([`prescribed.py`](prescribed.py)). Choose a symbol $t$ and set $c=-t/(ab)$, so $1+abc=1-t$ factors by construction. Over the original alphabet with no conics, the only solutions in which $c$ and $V$ are symbols are degenerate: $c=1-1/a$, so that $1+abc=U$ and $W=0$ (720 of 720 with 6 points, for $k=3$ and $k=4$). With 8 points, 1,344 solutions are degenerate. In the other 4, $c$ and $V$ are symbols but $W$ needs a new prime of degree 2 in $x$, of genus 1 or 2: the same obstruction, one step later. **Within these pools the conic letters cannot be dropped.** The genus-zero completions are the only non-degenerate 22-term instances at $p$ found so far.
 
 **Design rule.** For a 22-term instance to touch $p$, some $U=1+a(c-1)$ must be divisible by $p$ while all 22 arguments still factor over the alphabet. Forward enumeration almost never meets both conditions at a genus-one prime. Use the plan's *backward* search instead. Prescribe an argument $p\cdot s/s'$ with $s,s'$ $S$-units, solve for the parameters, and keep instances whose other arguments factor. Run it on the Mordell–Weil alphabet with encoder 2.
 
@@ -100,7 +105,7 @@ Phases run in order, but Phase 1 can run alongside Phase 2. Each phase lists the
 
 1. **Import audit.** Record exact statements and page numbers for KRS Def. 7.20, Prop. 10.5(iii, v), Ex. 10.8, Thm 10.9(i) and Cor. 10.13 in `claims.json`, as dependencies of the §3 reduction. Add **purity** as an open dependency. Seek an expert reading of KRS §10. It is a preprint.
 2. **Encoder 2.** Extend [`encoder2.py`](encoder2.py) to homogeneous divisors with the point at infinity and degree weights. Check that the full and relative kernels agree with encoder 1 on all six Campaign 22 lists, including constants 2 and 3, repeated roots, $[1]$ and zero denominators.
-3. **Formalize Steps 2–3** in Lean with Mathlib. They are pure linear algebra over $\mathbb Q$ plus an evaluation argument. MCP's Lean tools only compile generated recurrences and named groups, so use the installed Lean 4.35.0 compiler with a separate Mathlib project.
+3. **Formalize Steps 2–3** in Lean with Mathlib. *Step 2 is done:* [`lean/BeilinsonSoule/MixedTerms.lean`](../lean/BeilinsonSoule/MixedTerms.lean) proves it in coordinates over any abelian group (`mixed_terms`) and derives the wedge observation from two named tame-symbol facts (`wedgeObservation_of_tame`). `lake build` passes against Mathlib `v4.35.0`, and `#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`. They are pure linear algebra over $\mathbb Q$ plus an evaluation argument. MCP's Lean tools only compile generated recurrences and named groups, so use the installed Lean 4.35.0 compiler with a separate Mathlib project.
 4. **Optional: the specialisation map of KRS Remark 10.10.** KRS leave open whether $\mathrm{Li}_3(f(t))\mapsto\mathrm{Li}_3(f(0))$ (or $0$) respects the 22-term relation, and call the check possibly computer-aided. It is a finite case analysis over valuations and leading coefficients of $a,b,c$ at $t=0$. Each stratum yields a parametric combination to certify in $B_3(F)$ with the pilot's relation machinery. The plan's Step 3 does not need it, but it would split $H^1(\Gamma_3(F))\to H^1(\Gamma_3(F(t)))$ and give a second check on the reduction.
 
 *Encabulator:* `core_linear`, `core_rank_check` and `core_witness_check` on reduced blocks through [campaign6/engine.py](../campaign6/engine.py). Use `lattice_smith` and `lattice_homology` for integrality. Use the `ideal` domain (`verifyIdealMembership`) to certify parameter identities.
@@ -120,7 +125,7 @@ The quadratic family $f=(1-a)(1-b)t/((t-a)(t-b))$ is expected to be decomposable
 **M1.** Prove (G3) for every closed combination over $\mathbb Q(y)(x)$ whose only non-split prime is $p_E$, for one elliptic curve $E/\mathbb Q$. Given KRS and purity, $K_4^{(2)}(E)_{\mathbb Q}=0$ implies M1, so a counterexample to M1 is a nonzero class in $K_4^{(2)}(E)_{\mathbb Q}$. The converse also needs a moving lemma: every class of $K_4^{(2)}(\mathbb Q(E))$ is a residue of a combination whose only non-split prime is $p_E$.
 
 1. **Test bed.** Use a curve of positive rank, such as $x^2=y^3+17$, with secant and tangent letters through its rational points, under encoder 2. Keep $x^2-y$ and a pointless conic as controls in every run.
-2. **Backward 22-term search at $p$.** *Started.* §3 has the results: 18 instances at $p_E$ for $E: x^2=y^3+17$, completed by 12 conic letters, with gap 0. The only obstruction is the factor of $1+abc$ (§3, point 2). Next: prescribe $1+abc$ directly, and test closed directions not built from the instances.
+2. **Backward 22-term search at $p$.** *Done for $x^2=y^3+17$; see §3, points 1–6.* §3 has the results: 18 instances at $p_E$ for $E: x^2=y^3+17$, completed by 12 conic letters, with gap 0. The only obstruction is the factor of $1+abc$ (§3, point 2). Next: prescribe $1+abc$ directly, and test closed directions not built from the instances.
 3. **Graded problem at $p$.** Contract with $\operatorname{ord}_p$ to get $\sum n_f\operatorname{ord}_p(f)\,f\wedge(1-f)=0$. Produce the five-term witness in $B_2(L)$, which exists by Step 1. Assemble witnesses across primes into one linear system that allows six-boundary changes ([plan, Campaign 24](../campaign22/PLAN.md#24--eliminate-arbitrary-closed-points-over-the-original-field)). Then compute the induction target $\ker(\mathrm{gr}_d J)$ against the image of relations, degree by degree.
 4. **Decision.** A rule that is uniform in the curve data proves M1 for that $E$. A new gap that survives every enlargement is a candidate counterexample to Beilinson–Soulé. It needs an invariant that vanishes on all relations and base symbols before anyone may call it more than a cutoff artifact.
 
@@ -192,6 +197,15 @@ cargo build --release --offline --manifest-path roadmap/re2/Cargo.toml
 for arm in 0 1 2 3; do .venv/bin/python -B roadmap/backward.py $arm 3; done
 .venv/bin/python -B roadmap/backward.py 3 3 --encoder2
 .venv/bin/python -B roadmap/mordell_weil.py 3
+.venv/bin/python -B roadmap/closure_test.py 3 4
+.venv/bin/python -B roadmap/prescribed.py 3 3
+~~~
+
+Lean (Step 2) and the paper:
+
+~~~sh
+cd lean && lake exe cache get && lake build && cd ..
+cd paper && pdflatex weight-two.tex && cd ..
 ~~~
 
 Degree 5 in `nonsplit.py` takes several minutes. The curve-adapted arm is the slowest. The degree-5 certification exercises the `exact_matrix` fallback. These scripts read the Campaign 22 encoder and write nothing.

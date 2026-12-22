@@ -114,8 +114,8 @@ def near(candidates, starts, L):
     return out
 
 
-def main():
-    count = int(sys.argv[1]) if len(sys.argv) > 1 else 4
+def setup(count, log=print):
+    """Alphabet (with the completing conics), seed symbols, candidates and the 22-term instances at p."""
     P.divisor, B.CONTENT = encoder2.divisor, True
     letters, secants, seeds = alphabet(count)
     L = {str(f) for f in letters}
@@ -129,10 +129,9 @@ def main():
             b = B.solve(u, a)
             if b is not None and B.symbol(b, L):
                 candidates.update(B.orbit(b))
-    # Round 2: a is a secant symbol, so every instance touches p; U and V range over all candidates.
+    # Round 2: near-instances with a a secant symbol (so every instance touches p), U and V from the
+    # candidates. Round 3: add the genus-0 primes that complete them as letters, then search again.
     starts = list(seeds.values())
-    pairs, found, hits, _ = B.search(candidates, L, PRIME, starts=starts)
-    # Round 3: add the conics that complete near-instances, then search again.
     needs = near(list(candidates.values()), starts, L)
     genera = {}
     for need in needs:
@@ -140,25 +139,41 @@ def main():
             genera.setdefault(k, (genus(f), f))
     pattern = Counter(tuple(sorted(genera[k][0] for k in need)) for need in needs)
     conics = {k: f for k, (g, f) in genera.items() if g == 0}
-    print(f"near-instances={len(needs)} by genus of the primes they need: {dict(pattern)} "
-          f"conics added={len(conics)}", flush=True)
+    log(f"near-instances={len(needs)} by genus of the primes they need: {dict(pattern)} "
+        f"conics added={len(conics)}")
     L |= set(conics)
     B._known.clear()                                          # factor verdicts depend on L
     pairs, found, hits, _ = B.search(candidates, L, PRIME, starts=starts)
-    print(f"y-values={count} points={2 * count} secants={len(secants)} letters={len(letters)} "
-          f"seed symbols={len(seeds)} candidates={len(candidates)} solved_pairs={pairs} instances={len(found)} touching_p={len(hits)} "
-          f"seconds={time.time() - t0:.0f}", flush=True)
+    log(f"y-values={count} points={2 * count} secants={len(secants)} letters={len(L)} "
+        f"seed symbols={len(seeds)} candidates={len(candidates)} solved_pairs={pairs} "
+        f"instances={len(found)} touching_p={len(hits)} seconds={time.time() - t0:.0f}")
+    alphabet_polys = letters + list(conics.values())
+    return alphabet_polys, L, seeds, candidates, hits
+
+
+def enlarge(base, instances):
+    F = dict(base)
+    for args in instances.values():
+        for t in args:
+            F.update(B.orbit(t))
+    return F
+
+
+def report(name, F):
+    t0 = time.time()
+    row = B.evaluate(F, PRIME)
+    print(f"  {name}: " + " ".join(f"{k}={v}" for k, v in row.items()) +
+          f" seconds={time.time() - t0:.0f}", flush=True)
+    return row
+
+
+def main():
+    count = int(sys.argv[1]) if len(sys.argv) > 1 else 4
+    _, _, seeds, _, hits = setup(count, log=lambda m: print(m, flush=True))
     for args in list(hits.values())[:2]:
         print("  example:", ", ".join(P.name(t) for t in args)[:400])
-    for name, extra in (("seeds", {}), ("seeds + instances at p", hits)):
-        F = dict(seeds)
-        for args in extra.values():
-            for t in args:
-                F.update(B.orbit(t))
-        t0 = time.time()
-        row = B.evaluate(F, PRIME)
-        print(f"  {name}: " + " ".join(f"{k}={v}" for k, v in row.items()) +
-              f" seconds={time.time() - t0:.0f}", flush=True)
+    report("seeds", seeds)
+    report("seeds + instances at p", enlarge(seeds, hits))
 
 
 if __name__ == "__main__":

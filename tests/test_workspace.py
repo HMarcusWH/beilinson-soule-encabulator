@@ -44,7 +44,7 @@ def test_coniveau_support():
 
 
 def test_lean_sources_clean():
-    for f in (ROOT / "lean").glob("*.lean"):
+    for f in (p for p in (ROOT / "lean").rglob("*.lean") if ".lake" not in p.parts):
         s = f.read_text()
         assert "sorry" not in s.replace("sorryAx", "") and "admit" not in s, f
         assert not any(line.startswith("axiom") for line in s.splitlines()), f
