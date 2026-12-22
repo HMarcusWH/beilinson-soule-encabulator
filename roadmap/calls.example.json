@@ -1,0 +1,7 @@
+[["engine_status", {}],
+ ["core_linear", {"matrix": [[0, 1, 1], [0, 2, 2]], "rhs": [3, 7]}],
+ ["core_witness_check", {"kind": "obstruction", "matrix": [[0, 1, 1], [0, 2, 2]], "rhs": [3, 7], "witness": ["-2", "1"]}],
+ ["lattice_smith", {"matrix": [[2, 4]], "rhs": [2], "modulus": 6}],
+ ["domain_call", {"domain": "homology", "operation": "classifyRationalCycle",
+   "args": [{"lower": 1, "current": 2, "upper": 1, "boundary": [["1", "-1"]], "nextBoundary": [["1"], ["1"]]}, ["1", "1"]]}],
+ ["exact_matrix", {"operation": "solve", "matrix": [[2, 1], [1, -1]], "rhs": [7, 2]}]]

@@ -1,0 +1,10 @@
+[package]
+name = "re2-rank"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+# Encabulator 2 checked out next to this repository.
+[dependencies]
+core2 = { package = "riemann-encabulator-2", path = "../../../Riemann-Encabulator-2" }
+lattice = { package = "riemann-encabulator-2-integer-lattice", path = "../../../Riemann-Encabulator-2/profiles/integer-lattice" }

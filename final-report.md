@@ -1,6 +1,19 @@
-# Beilinson–Soulé · Research report
+# Beilinson–Soulé · Main research document
 
-[Overview](README.md) · [Campaign index](CAMPAIGNS.md) · [Latest experiment](campaign22/README.md) · [Plan for Campaigns 22–26](campaign22/PLAN.md)
+[Overview](README.md) · [Campaign index](CAMPAIGNS.md) · [Latest experiment](campaign22/README.md) · [Plan for Campaigns 22–26](campaign22/PLAN.md) · [Roadmap](roadmap/README.md) · [Status paper](paper/weight-two.pdf)
+
+This is the project's main research document. It records everything established so far, what each result depends on, and what remains open. §24 covers the newest work: the roadmap, the Encabulator assessment, Phase 2 at a genus-one prime, and the Lean proof of Step 2.
+
+### Status at a glance
+
+| Kind | Result | Where |
+|---|---|---|
+| Open | Rational Beilinson–Soulé, including weight 2, degree 0, characteristic 0 | §7, §24.7 |
+| Machine-checked (Lean + Mathlib) | Step 2 of the Campaign 22 reduction: mixed terms cannot hide a condition | §24.4 |
+| Machine-checked (core Lean) | Skeletons of Theorems A and H, a consistency model and the countermodel X4 | §3 (E5) |
+| Proved, pending novelty review | Theorem A (weight 2 for purely transcendental extensions), Theorem H (reduction to h¹ of curves), exclusion principles X1–X6 | §5 |
+| Proved modulo [KRS](https://arxiv.org/abs/2606.23863) | Weight-2 BS in characteristic 0 ⇔ the linear generation statement (G3) for all $n$ | §24.1 |
+| Certified computation | Campaign 22 pilot; first 22-term relations at a genus-one prime, with gap 0 on every list tested | §23, §24.3 |
 
 **Bottom line.** The conjecture is **not** proved. Success levels S1 and S2 were not reached in an
 established way. The strongest defensible results are:
@@ -10,7 +23,10 @@ established way. The strongest defensible results are:
 - an equivalence reducing the conjecture to h¹ of curves over finitely generated fields
   (S3-candidate);
 - a set of proved exclusion principles (S4);
-- a reusable dévissage engine with Lean skeletons (S6).
+- a reusable dévissage engine with Lean skeletons (S6);
+- an exact linear reformulation (G3) of the weight-2 case, equivalent to it given KRS, with Step 2
+  of the reduction machine-checked in Lean against Mathlib, and certified evidence at the first open
+  prime type (§24).
 
 The initial obstruction is OB-1. [Campaign 21](campaign21/README.md) records the current direct approach to six exceptional classes. [Campaign 22](campaign22/README.md) tests a second route through formal trilogarithm identities.
 
@@ -42,6 +58,8 @@ The initial obstruction is OB-1. [Campaign 21](campaign21/README.md) records the
 | E4 | `exact_matrix` observe | forced, λ = (1,1,1) | Q(t) positive control |
 | E5 | Lean 4.35.0 (full install) | 7 declarations; axioms only `propext`, `Quot.sound` | abstract skeletons of A and H, plus a consistency model and a countermodel |
 | E6 | `devissage.py`, `coniveau.py` | frontier map; 80/80 coniveau cases pass | see below |
+| E7 | Lean 4.35.0 + Mathlib v4.35.0 | `mixed_terms`, `wedgeObservation_of_tame`; axioms only `propext`, `Classical.choice`, `Quot.sound` | Step 2 of the reduction (§24.4) |
+| E8 | Encabulator 2 Rust core (`roadmap/re2`) | exact certified ranks up to 515×165; modular ranks beyond, all replayed by FLINT | every rank in §24.3 |
 
 All of these concern finite truncations or abstract models. The bridges to the real groups are the
 proofs in `proofs/`. None of them is a proof about the real groups by itself.
@@ -90,6 +108,10 @@ listed per claim by `tests/audit_claims.py`.
 | OB-6 | Route C (cycle-level contractions), which is undeveloped |
 | — | Verification of the exact references for I-GY, I-HI, I-DEC, I-CAN and I-TR |
 | — | Expert novelty review of Theorems A and H |
+| OB-9 | (G3) for all $n$: a uniform, well-founded rewriting of closed combinations into $V_0+\mathcal R$. Equivalent to weight-2 BS in characteristic 0 given KRS (§24.1); the smallest instance is (G3) at one genus-one prime, i.e. OB-1 |
+| OB-10 | KRS Remark 10.10: the specialisation-at-zero map respects the 22-term relation. A finite case analysis; it would split $H^1\Gamma_3(F)\to H^1\Gamma_3(F(t))$ |
+| — | Purity for symbols over $S$-integers, used to treat split primes as calibration (§24.1) |
+| — | Expert reading of KRS, an unrefereed preprint |
 
 ## 7b. Stacked engine campaign (Round 7, `proofs/P5`, `stack/`)
 
@@ -115,6 +137,11 @@ Rational Beilinson–Soulé remains open. The work here gives three things:
 3. Proofs that finite-coefficient methods, formal Adams/λ-arguments and divisibility weakenings of
    Bass cannot by themselves close that gap. Neither can the structural dévissage inputs, as shown by
    the Lean countermodel.
+
+4. A second, linear route (§24): by KRS Cor. 10.13 the weight-2 case is equivalent to Goncharov's
+   weight-3 homotopy-invariance conjecture, and here to the generation statement (G3). Step 2 of that
+   reduction is machine-checked. At a genus-one prime the computations find no unspanned closed
+   direction, but they prove nothing uniform.
 
 The decisive missing mathematics is a vanishing theorem for
 Hom_{DM(K,Q)}(h¹(C), Q(2)[p]), p ≤ 0, for curves over number fields. It would need genuinely
@@ -424,3 +451,89 @@ two-row parity check explains the factor of two in its integral pairing.
 These finite results leave the general formal generation theorem and
 universal correction open. The next symbolic test is the split quadratic
 with two independent parameters.
+
+## 24. Roadmap and Phase 2 · The first open prime (branch `claude/determined-bardeen-nrol2a`)
+
+This work takes the Campaign 22 route forward. The [roadmap](roadmap/README.md) is the working map, the [Encabulator brief](roadmap/ENCABULATOR-GAPS.md) records the tooling assessment, and the [status paper](paper/weight-two.pdf) is the write-up.
+
+### 24.1 The reduction, and what it is worth
+
+Let $R=R_n=\mathbb Q(x_1,\dots,x_n)$ and $L=R(t)$. Let $V$ be the rational space on symbols $[f]$, $V_0$ the base symbols, and $\mathcal R$ the span of the KRS relations (39)–(41): inversion, three-term, and Goncharov's 22-term relation. With $J[f]=(D_tf\wedge D_t(1-f))\otimes D_tf$, the statement is
+
+$$
+\text{(G3)}\qquad \ker J=V_0+\mathcal R\quad\text{for all } n\ge 0 .
+$$
+
+- **Reduction, proved modulo KRS.** (G3) for all $n$ ⇔ $K_4^{(2)}(F)_{\mathbb Q}=0$ for every field of characteristic 0. The inputs are KRS Prop. 10.5, Thm 10.8 and Thm 10.9(i), Borel, the primitive element theorem, filtered colimits, and [Steps 1–3](campaign22/PLAN.md#proof-of-the-reduction-for-review), which I reviewed line by line without finding a gap. [KRS Cor. 10.13–10.14](https://arxiv.org/pdf/2606.23863#page=105) give the same equivalence with Goncharov's weight-3 homotopy-invariance conjecture. **So (G3) is the conjecture itself in linear form, not a weaker statement.**
+- **Relations checked.** [`check_relations.py`](roadmap/check_relations.py) verifies that KRS (39)–(41) lie in $\ker\Theta$ for generic parameters.
+- **Which primes matter.** Given purity for symbols over $S$-integers (an open dependency), split primes only calibrate. The first informative prime type has a residue field that is the function field of a curve of genus ≥ 1. For $p=x^2-f(y)$ that is $K_4^{(2)}(\mathbb Q(E))_{\mathbb Q}\cong K_4^{(2)}(E)_{\mathbb Q}$, i.e. OB-1.
+
+### 24.2 Encabulator 2: what it can and cannot do
+
+- The MCP tools cap linear algebra at 24×24 (lattice tools at 12). The **Rust core does not**. `elimination::rank_with_certificate` returns certified exact ranks of every pilot matrix, up to 515×165, in under 0.1 s, matching FLINT. The integer-lattice `SolutionModule` gives modular ranks up to 4,096 columns. The core's solve, kernel and obstruction checkers work at full size.
+- [`roadmap/re2`](roadmap/re2) links the core directly (`re2-rank`, `re2-gap`, `re2-smith`). [`re2_ranks.py`](roadmap/re2_ranks.py) drives it. The older route, Campaign 6's Schur reduction to a 24×24 block, densifies the matrix and overflows, and should not be used.
+- What is missing is recorded as a feature request, G1–G15 with an acceptance suite, in [`ENCABULATOR-GAPS.md`](roadmap/ENCABULATOR-GAPS.md), filed as [Riemann-Encabulator-2#48](https://github.com/HMarcusWH/Riemann-Encabulator-2/issues/48).
+
+### 24.3 Computations at a genus-one prime
+
+Every rank comes from the Encabulator core: exact and certified where it accepts, modular modulo $2^{61}-1$ where it refuses for capacity. Every rank is replayed by FLINT. $JS=0$ is checked exactly, so a modular rank can only overstate a gap, and a reported gap of 0 is exact.
+
+**Degree-bounded lists** ([`nonsplit.py`](roadmap/nonsplit.py), [`backward.py`](roadmap/backward.py)):
+- At the elliptic primes $x^2-(y^3-y)$ and $x^2-(y^3+17)$, every closed direction needing $p$ is a single three-term orbit.
+- The gap of 1 at degrees 4–5 is inherited from the $p$-free sublist. `re2-gap` certifies the 6 unspanned kernel vectors with checked obstructions.
+- A backward search with no degree cap on $b,c$ finds about twice the forward instances, but none touching a genus-one prime. The genus-0 control has 28 and gap 0.
+
+**Mordell–Weil alphabet** ([`mordell_weil.py`](roadmap/mordell_weil.py)): secant lines through rational points of $x^2=y^3+17$, with $a=\ell\ell'/(D^2p)$.
+- **Obstruction.** All 1,440 near-instances (6 points) fail for one reason: $1+abc$ has a single new prime of degree 2 in $x$ ([`check_one_plus_abc.py`](roadmap/check_one_plus_abc.py)). Its genus is 0 in 48 cases, 1 in 544, 2 in 752 and 3 in 96. With 8 points there are 4,032 near-instances, of which 124 have genus 0.
+- **Genus-0 completion.** For a conic $Q$, $K_4^{(2)}(\mathbb Q(Q))_{\mathbb Q}=0$ (Quillen on Severi–Brauer curves, Borel, localisation), so conics are admissible letters. Adding them completes **18 instances (6 points) and 46 (8 points), all 22-term relations touching $p$**. These are the first such relations at a genus-one prime in this project.
+
+| List | Symbols | Directions needing $p$ | Spanned by three-term | Spanned by all | Gap |
+|---|---:|---:|---:|---:|---:|
+| 6 points + instances | 405 | 57 | 45 | 57 | 0 |
+| 8 points + instances | 963 | 137 | 105 | 137 | 0 |
+| 6 points + instances + independent symbols ($k=4$) | 474 | 82 | 68 | 82 | 0 |
+
+**Tests not built from the instances:**
+- **Independent symbols** ([`closure_test.py`](roadmap/closure_test.py)). Pairs of letter products that agree modulo $p$ are found by bucketing normal forms in $\mathbb Q[E]$, without reference to any relation. On their own their closed directions are only three-term orbits (62 of 62). In the union (last row above), 25 new directions appear and all are spanned, 2 of them only through 4 further 22-term instances.
+- **Prescribed $1+abc$** ([`prescribed.py`](roadmap/prescribed.py)). Setting $c=-t/(ab)$ for a symbol $t$ makes $1+abc$ factor by construction. Without conics, the only solutions are degenerate ($c=1-1/a$, so $W=0$): 720 of 720 with 6 points. With 8 points, 4 solutions are not degenerate, but $W$ then needs a genus 1 or 2 prime. Within these pools the conic letters cannot be dropped.
+- **Not completed:** the union with 3,852 generic degree-1 symbols did not finish within its time limit. The FLINT kernel at about 4,000 symbols was the bottleneck. No result is claimed.
+
+### 24.4 Machine-checked: Step 2 in Lean with Mathlib
+
+[`lean/BeilinsonSoule/MixedTerms.lean`](lean/BeilinsonSoule/MixedTerms.lean) contains three theorems.
+- **`mixed_terms`.** Write $T\in\Lambda^2M\otimes M$ as an array over $C\sqcup U$ with values in any abelian group. Suppose: the slices of $T$ lie in $W$; the wedge observation holds for $W$; $T_{iik}=0$; $T_{ijk}+T_{jki}+T_{kij}=0$ on distinct indices; and the $UUU$ block vanishes ($Jv=0$). Then $T\in\Lambda^2C\otimes C$.
+- **`wedgeObservation_of_tame`.** Derives the wedge observation from two named tame-symbol facts: Steinberg elements have trivial tame symbol, and $R^\times_{\mathbb Q}$ injects into the residue units.
+- **`mixed_terms_of_tame`.** The combination of the two.
+
+`lake build` passes against Mathlib `v4.35.0`. `#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`, and the workspace test now scans this library for `sorry` and `axiom`. **Not formalised:** the tame-symbol facts, Step 1, Step 3 and every KRS input. Mathlib has no higher algebraic K-theory.
+
+### 24.5 Literature check (December 2026)
+
+No claimed proof of weight-2 Beilinson–Soulé was found. KRS treat it as a conjecture and prove its equivalence with Goncharov's weight-3 homotopy invariance and with the weight-3 Goncharov conjecture (Cor. 10.13–10.14). Their Prop. 10.15 restates it through products in K-theory. That the 22-term relation generates all trilogarithm functional equations is still only expected, not proved.
+
+### 24.6 What a proof still needs
+
+- **OB-9.** A uniform rewriting rule, well-founded in a degree order, that puts every closed combination at every prime into $V_0+\mathcal R$, allowing temporary new primes. This is a Milnor-type theorem for the formal weight-3 complex. It is equivalent to the conjecture, and no finite computation replaces it. The computations suggest what it must do at a genus-one prime: produce three-term orbits and 22-term relations whose $1+abc$ factor is harmless. Genus-≥1 factors of $1+abc$ are the obstacle seen so far.
+- **OB-10.** KRS Remark 10.10, the specialisation-at-zero map. It is a finite case analysis that KRS call possibly computer-aided. It is the most tractable next target, and it would split $H^1\Gamma_3(F)\to H^1\Gamma_3(F(t))$.
+
+### 24.7 Reproduce
+
+From the repository root:
+
+~~~sh
+cargo build --release --offline --manifest-path roadmap/re2/Cargo.toml
+.venv/bin/python -B roadmap/check_relations.py
+.venv/bin/python -B roadmap/mordell_weil.py 3
+.venv/bin/python -B roadmap/check_one_plus_abc.py 3
+.venv/bin/python -B roadmap/closure_test.py 3 4
+.venv/bin/python -B roadmap/prescribed.py 3 3
+~~~
+
+Lean and the paper:
+
+~~~sh
+cd lean && lake exe cache get && lake build && cd ..
+cd paper && pdflatex weight-two.tex && cd ..
+~~~
+
+The full command list is in [roadmap §7](roadmap/README.md#7-reproduce).
