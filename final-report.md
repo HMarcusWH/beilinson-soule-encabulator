@@ -2,7 +2,7 @@
 
 [Overview](README.md) · [Campaign index](CAMPAIGNS.md) · [Latest experiment](campaign22/README.md) · [Plan for Campaigns 22–26](campaign22/PLAN.md) · [Roadmap](roadmap/README.md) · [Status paper](paper/weight-two.pdf)
 
-This is the project's main research document. It records everything established so far, what each result depends on, and what remains open. §24 covers the newest work: the roadmap, the Encabulator assessment, Phase 2 at a genus-one prime, and the Lean proof of Step 2.
+This is the project's main research document. It records everything established so far, what each result depends on, and what remains open. §25 has the newest result: the rank-free test and σ-descent, which correct the reading of Phase 2. §24 covers the roadmap, the Encabulator assessment, Phase 2 at a genus-one prime, and the Lean proof of Step 2.
 
 ### Status at a glance
 
@@ -10,10 +10,11 @@ This is the project's main research document. It records everything established 
 |---|---|---|
 | Open | Rational Beilinson–Soulé, including weight 2, degree 0, characteristic 0 | §7, §24.7 |
 | Machine-checked (Lean + Mathlib) | Step 2 of the Campaign 22 reduction: mixed terms cannot hide a condition | §24.4 |
+| Machine-checked (Lean + Mathlib) | σ-descent: closedness of symbols in $R(x^2)$ is the same over $R(x^2)$ and $R(x)$ | §25.2 |
 | Machine-checked (core Lean) | Skeletons of Theorems A and H, a consistency model and the countermodel X4 | §3 (E5) |
 | Proved, pending novelty review | Theorem A (weight 2 for purely transcendental extensions), Theorem H (reduction to h¹ of curves), exclusion principles X1–X6 | §5 |
 | Proved modulo [KRS](https://arxiv.org/abs/2606.23863) | Weight-2 BS in characteristic 0 ⇔ the linear generation statement (G3) for all $n$ | §24.1 |
-| Certified computation | Campaign 22 pilot; first 22-term relations at a genus-one prime, with gap 0 on every list tested | §23, §24.3 |
+| Certified computation | Campaign 22 pilot; Phase 2 lists (σ-fixed, so they test a split prime of $R(x^2)$, §25.2); the first anti-invariant lists, which can see the genus-one field; gap 0 on every list tested | §23–§25 |
 
 **Bottom line.** The conjecture is **not** proved. Success levels S1 and S2 were not reached in an
 established way. The strongest defensible results are:
@@ -26,7 +27,11 @@ established way. The strongest defensible results are:
 - a reusable dévissage engine with Lean skeletons (S6);
 - an exact linear reformulation (G3) of the weight-2 case, equivalent to it given KRS, with Step 2
   of the reduction machine-checked in Lean against Mathlib, and certified evidence at the first open
-  prime type (§24).
+  prime type (§24);
+- σ-descent (§25), with its linear-algebra core in Lean. It shows that the Phase 2 lists never reached
+  the genus-one residue field: every symbol in them is a function of $x^2$, and over $\mathbb Q(y)(x^2)$
+  the prime is split. The first lists that can reach that field are the anti-invariant ones in §25.3.
+  Their gap is 0 as well, using three-term relations only.
 
 The initial obstruction is OB-1. [Campaign 21](campaign21/README.md) records the current direct approach to six exceptional classes. [Campaign 22](campaign22/README.md) tests a second route through formal trilogarithm identities.
 
@@ -487,6 +492,8 @@ Every rank comes from the Encabulator core: exact and certified where it accepts
 - **Obstruction.** All 1,440 near-instances (6 points) fail for one reason: $1+abc$ has a single new prime of degree 2 in $x$ ([`check_one_plus_abc.py`](roadmap/check_one_plus_abc.py)). Its genus is 0 in 48 cases, 1 in 544, 2 in 752 and 3 in 96. With 8 points there are 4,032 near-instances, of which 124 have genus 0.
 - **Genus-0 completion.** For a conic $Q$, $K_4^{(2)}(\mathbb Q(Q))_{\mathbb Q}=0$ (Quillen on Severi–Brauer curves, Borel, localisation), so conics are admissible letters. Adding them completes **18 instances (6 points) and 46 (8 points), all 22-term relations touching $p$**. These are the first such relations at a genus-one prime in this project.
 
+> **Correction (§25).** Every symbol in these lists, and in the independent and prescribed lists below, is a function of $x^2$. Over $\mathbb Q(y)(x^2)$, $p=x^2-f$ is a degree-one prime with residue field $\mathbb Q(y)$, and by σ-descent the closed directions are the same over both fields. So these computations test a split prime, not the genus-one residue field. They are correct as computations, but they are not evidence about OB-1.
+
 | List | Symbols | Directions needing $p$ | Spanned by three-term | Spanned by all | Gap |
 |---|---:|---:|---:|---:|---:|
 | 6 points + instances | 405 | 57 | 45 | 57 | 0 |
@@ -513,7 +520,7 @@ No claimed proof of weight-2 Beilinson–Soulé was found. KRS treat it as a con
 
 ### 24.6 What a proof still needs
 
-- **OB-9.** A uniform rewriting rule, well-founded in a degree order, that puts every closed combination at every prime into $V_0+\mathcal R$, allowing temporary new primes. This is a Milnor-type theorem for the formal weight-3 complex. It is equivalent to the conjecture, and no finite computation replaces it. The computations suggest what it must do at a genus-one prime: produce three-term orbits and 22-term relations whose $1+abc$ factor is harmless. Genus-≥1 factors of $1+abc$ are the obstacle seen so far.
+- **OB-9.** A uniform rewriting rule, well-founded in a degree order, that puts every closed combination at every prime into $V_0+\mathcal R$, allowing temporary new primes. This is a Milnor-type theorem for the formal weight-3 complex. It is equivalent to the conjecture, and no finite computation replaces it. The computations suggest what it must do at a genus-one prime: produce three-term orbits and 22-term relations whose $1+abc$ factor is harmless. The genus-≥1 factors of $1+abc$ in §24.3 are not an obstacle: they have the form $x^2-g(y)$, a split prime of $\mathbb Q(y)(x^2)$ (§25.1). The obstacle, if there is one, lies in the anti-invariant part (§25.3).
 - **OB-10.** KRS Remark 10.10, the specialisation-at-zero map. It is a finite case analysis that KRS call possibly computer-aided. It is the most tractable next target, and it would split $H^1\Gamma_3(F)\to H^1\Gamma_3(F(t))$.
 
 ### 24.7 Reproduce
@@ -537,3 +544,73 @@ cd paper && pdflatex weight-two.tex && cd ..
 ~~~
 
 The full command list is in [roadmap §7](roadmap/README.md#7-reproduce).
+
+## 25. The rank-free test and σ-descent
+
+Throughout, $R=\mathbb Q(y)$, $L=R(x)$, $p=x^2-f(y)$ with $f$ not a square, $\sigma:x\mapsto -x$, and $X=x^2$, so $L^\sigma=R(X)$.
+
+### 25.1 The rank-free test
+
+For any $u\in\mathbb Q[y]$,
+
+$$
+t_u=\frac{p}{(x-u)(x+u)},\qquad 1-t_u=\frac{f-u^2}{(x-u)(x+u)} ,
+$$
+
+and $f-u^2$ is free of $x$, a constant of $R$. So $t_u$ is a symbol touching $p$ for **every** $u$. No rational point of $E:x^2=f(y)$ is used. [`rank_free.py`](roadmap/rank_free.py) runs the Phase 2 search from these seeds, admitting only factors that are free of $x$, linear in $x$, or $p$. It uses three curves: $y^3+7$ (no affine rational points), $y^3-y$ (rank 0) and $y^3+17$ (rank 2).
+
+- **No instances.** With 6 values $u=my+k$ there are 30 seeds and 210 candidates. Each curve gives 0 instances and 720 near-instances.
+- **One kind of blocker.** Every near-instance is blocked by a new prime of degree 2 in $x$, of genus 1, 2 or 3. On $y^3-y$, all 720 blockers are σ-stable, of the form $x^2-g(y)$.
+- **Generic check.** With $f,u_1,u_2,u_3$ indeterminates, each of the 216 orbit choices of three seeds produces 3 or 4 new primes. None produces split primes only.
+
+### 25.2 σ-descent
+
+**Lemma (σ-descent).** For $q$ monic irreducible in $R[X]$, write $q(x^2)=\prod Q^{e_Q}$ in $R[x]$. Distinct $q$ have disjoint sets of factors, and every $e_Q\ge1$. For $g\in L^\sigma$ this gives $D_xg=\iota(D_Xg)$ with $\iota(e_q)=\sum_{Q\mid q}e_Q\,e_Q$, and hence $J_x=(\iota\wedge\iota\otimes\iota)\,J_X$ on symbols from $L^\sigma$. Because $\iota$ has disjoint supports and nonzero weights, its tensor cube is injective. So **a combination of symbols from $L^\sigma$ is closed over $L$ if and only if it is closed over $L^\sigma$.**
+
+The linear-algebra core is machine-checked: [`lean/BeilinsonSoule/EvenReduction.lean`](lean/BeilinsonSoule/EvenReduction.lean), `closed_iff_closed_below`. The factorisation of $q(x^2)$ enters only as named hypotheses. `lake build` passes; the axioms are `propext`, `Classical.choice` and `Quot.sound`.
+
+**Consequences.**
+- Over $L^\sigma$, $p=X-f$ has degree one, and its summand $K_4^{(2)}(R)/K_4^{(2)}(R)$ in KRS Thm 10.9(i) is zero. So does every σ-stable prime $x^2-g(y)$.
+- [`anti_invariant.py`](roadmap/anti_invariant.py) finds that **every key of every Phase 2 list is σ-fixed**: 405/405 (instances), 186/186 (independent), 474/474 (union). The reason is structural: the seeds $\ell\ell'/(D^2p)$ pair each secant with its mirror, and the 22-term arguments are rational in $a,b,c$.
+- **Conclusion.** Phase 2 measured (G3) at split primes of $\mathbb Q(y)(X)$. Its gap-0 results are correct, but they are evidence about the split case only. The genus-≥1 blockers of §24.3 and §25.1 are split primes there.
+
+**What the genus-one field can contribute.** By transfer for the degree-2 extension $\mathbb Q(E)/\mathbb Q(y)$, the σ-invariant part of $K_4^{(2)}(\mathbb Q(E))_{\mathbb Q}$ is $K_4^{(2)}(\mathbb Q(y))_{\mathbb Q}=0$ (Thm 10.8 and Borel). Only the anti-invariant part can obstruct, and it is the contribution of $h^1(E)$, as in Theorem H (§5). $\sigma$ commutes with $J$, fixes $V_0$ and maps relations to relations. So $\ker J$ and $V_0+\mathcal R$ both split into $\pm$ parts. The informative test is on the $-$ part, spanned by $[g]-[\sigma g]$ for symbols $g$ **not** fixed by σ.
+
+### 25.3 The anti-invariant test
+
+**Odd seeds.** For $u,v\in\mathbb Q[y]$ with $u+v\ne0$,
+
+$$
+s_{u,v}=\frac{p}{(x-u)(x-v)},\qquad 1-s_{u,v}=\frac{f+uv-(u+v)x}{(x-u)(x-v)} .
+$$
+
+Here $\sigma s_{u,v}=s_{-u,-v}$ is a different symbol, and again no rational point is used.
+
+**Method.** [`odd_test.py`](roadmap/odd_test.py) builds the σ-stable lists "seeds" and "seeds + round-1 solved symbols $b=(U-1)/(a-1)$". Admissible factors are those free of $x$, linear in $x$, or $p$. The script measures:
+- the anti-invariant closed space $\ker J^-$, on columns $e_g-e_{\sigma g}$;
+- the anti-symmetrised relations;
+- the directions needing $p$ and their span by three-term relations and by all relations;
+- the full gap.
+
+All ranks come from the Encabulator core (`re2-rank`).
+
+| Curve | $u$ values | Keys | Swapped pairs | Odd closed | Odd relations | Needing $p$ | Three-term | All | Odd gap | Full gap |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| $y^3+7$, seeds | 5 | 60 | 30 | 10 | 10 | 10 | 10 | 10 | 0 | — |
+| $y^3+7$, + round 1 | 4 | 393 | 189 | 59 | 59 | 25 | 25 | 25 | 0 | — |
+| $y^3-y$, + round 1 | 4 | 393 | 189 | 59 | 59 | 25 | 25 | 25 | 0 | 0 |
+
+**Findings.**
+- Every anti-invariant closed direction is a combination of relations, and three-term relations already suffice.
+- No 22-term instance with odd arguments was found. Generically ($f$ and the $u$'s indeterminate), none of the 216 orbit choices of three odd seeds gives an instance whose new primes are all split. The concrete backward search was not run beyond $u=3$ because of its cost.
+- **This is the first test in the project that can see $K_4^{(2)}(\mathbb Q(E))^-$, and it is small.** At this size the odd closed directions are three-term orbits. The next step is richer odd lists: higher-degree $u$, and products of odd seeds with σ-fixed symbols. Those should reach a regime where three-term relations no longer suffice, and should find 22-term instances with odd arguments.
+
+### 25.4 Reproduce
+
+~~~sh
+.venv/bin/python -B roadmap/rank_free.py torsion
+.venv/bin/python -B roadmap/anti_invariant.py 3 4
+.venv/bin/python -B roadmap/odd_test.py torsion --u 4 --cand
+.venv/bin/python -B roadmap/odd_test.py seven --u 5
+cd lean && lake build && cd ..
+~~~

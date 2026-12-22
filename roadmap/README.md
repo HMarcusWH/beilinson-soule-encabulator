@@ -1,16 +1,17 @@
 # A map for Beilinson–Soulé with Encabulator 2
 
-> **Status (December 2026).** The conjecture is **not** proved. Weight-two Beilinson–Soulé is equivalent to Goncharov's weight-three homotopy-invariance conjecture ([KRS Cor. 10.13](https://arxiv.org/pdf/2606.23863#page=105)), and to (G3) below. What is new on this branch: a Lean-checked Step 2, the first 22-term relations at a genus-one prime, and two independent tests. All are written up in [`paper/weight-two.pdf`](../paper/weight-two.pdf).
+> **Status (December 2026).** The conjecture is **not** proved. Weight-two Beilinson–Soulé is equivalent to Goncharov's weight-three homotopy-invariance conjecture ([KRS Cor. 10.13](https://arxiv.org/pdf/2606.23863#page=105)), and to (G3) below. What is new on this branch: a Lean-checked Step 2, 22-term relations at a genus-one prime, and two independent tests. σ-descent then shows these lists are σ-fixed, so they test a split prime of $\mathbb Q(y)(x^2)$ (finding 4). The anti-invariant test that can see the genus-one field has started; its gap is 0 so far. All are written up in [`paper/weight-two.pdf`](../paper/weight-two.pdf).
 
 21 December 2026 · [Research baseline 488efb0](https://github.com/HMarcusWH/beilinson-soule-encabulator/tree/488efb0462aadce75ea2630cf14946a4929adb47) · [Encabulator 2 at 1c4ec7b](https://github.com/HMarcusWH/Riemann-Encabulator-2/tree/1c4ec7b720e4936a06e8395b42f477731c5dedce) (MCP 0.4.0, full install) · [Current plan](../campaign22/PLAN.md)
 
 **Bottom line.** Beilinson–Soulé remains open, and no finite computation will settle it. Encabulator 2 checks exact finite claims. A proof needs a **uniform** theorem: (G3) from the [plan](../campaign22/PLAN.md#3-a-proposed-exact-matrix-test) for every rational base and every prime. The engine's job is to make every finite step checkable, find reusable moves and reject bad ideas cheaply. This page reviews the current route, records what was checked on 21 December, and lays out the order of work, the tool for each step and the exit criterion.
 
-Three findings change the plan.
+Four findings change the plan.
 
 1. **The imported theorem is real and unconditional, but it is a preprint.** [KRS](https://arxiv.org/abs/2606.23863) (v1, 22 June 2026, 129 pp.) presents $B_3(F)_{\mathbb Q}$ by (39)–(41) in Definition 7.20 and proves Theorem 10.9(i) for every field. The pilot's encoding of (41) matches term by term, and all three relation families are closed for indeterminate parameters. See [§1](#1-what-was-checked).
 2. **Split inputs cannot produce evidence about the conjecture.** In Theorem 10.9(i) the summand of a prime $p$ is $K_4^{(2)}(R[t]/p)/K_4^{(2)}(R)$. For a linear prime the residue field is $R$, so the summand is zero. Assuming one purity property, every split input is therefore decomposable. Campaigns 22–23 are calibration, and a persistent split failure would refute KRS, that purity property or the encoding. See [§2](#2-where-the-difficulty-is).
 3. **The first genuinely open prime is the old obstruction OB-1, and bounded forward search cannot reach it.** Over $\mathbb Q(y)$ the prime $x^2-(y^3-y)$ has residue field $\mathbb Q(E)$, and $K_4^{(2)}(\mathbb Q(E))_{\mathbb Q}\cong K_4^{(2)}(E)_{\mathbb Q}$ is the [report's OB-1](../final-report.md#7-remaining-open-obligations). In four alphabet designs and two encoders, **no 22-term instance touches a genus-one prime**. A genus-zero control prime gets 15–29. See [§3](#3-the-non-split-pilot).
+4. **Phase 2 never reached the genus-one field (σ-descent, [main document §25](../final-report.md#25-the-rank-free-test-and-σ-descent)).** Every symbol in the Phase 2 lists is a function of $x^2$. Over $\mathbb Q(y)(x^2)$ the prime $x^2-f$ has degree one, and closedness is the same over both fields (Lean: `closed_iff_closed_below`). So those lists test a split prime. Only symbols not fixed by $\sigma:x\mapsto-x$ can reach $K_4^{(2)}(\mathbb Q(E))^-$. The anti-invariant test ([`odd_test.py`](odd_test.py)) uses odd seeds $p/((x-u)(x-v))$ and needs no rational points. So far its gap is 0, with three-term relations only.
 
 ## 1. What was checked
 
@@ -95,6 +96,9 @@ What this does not show by itself: the list was built from the instances, so a g
 5. **Independent symbols** ([`closure_test.py`](closure_test.py)). Two products $A,C$ of letters satisfy $A\equiv\mu C \pmod p$ exactly when their normal forms in $\mathbb Q[E]$ are proportional. Then $B=\gamma A-\alpha C$ is divisible by $p$, and $\gamma A/B$ is a symbol when $B/p$ factors. Bucketing normal forms finds every such pair among products of at most $k$ letters, without reference to any relation. With 6 points and $k=4$ this gives 372 symbols, 138 of them new. On their own, their closed directions are only the three-term orbits (62 of 62). The union with the instance list has 474 symbols and 82 directions needing $p$: three-term relations span 68, all relations span 82, and four further 22-term instances appear across the two lists. The gap is 0.
 6. **Prescribing $1+abc$** ([`prescribed.py`](prescribed.py)). Choose a symbol $t$ and set $c=-t/(ab)$, so $1+abc=1-t$ factors by construction. Over the original alphabet with no conics, the only solutions in which $c$ and $V$ are symbols are degenerate: $c=1-1/a$, so that $1+abc=U$ and $W=0$ (720 of 720 with 6 points, for $k=3$ and $k=4$). With 8 points, 1,344 solutions are degenerate. In the other 4, $c$ and $V$ are symbols but $W$ needs a new prime of degree 2 in $x$, of genus 1 or 2: the same obstruction, one step later. **Within these pools the conic letters cannot be dropped.** The genus-zero completions are the only non-degenerate 22-term instances at $p$ found so far.
 
+7. **Rank-free test** ([`rank_free.py`](rank_free.py)). The seeds $p/((x-u)(x+u))$ work for every $u\in\mathbb Q[y]$, with no rational points. On $y^3+7$, $y^3-y$ and $y^3+17$ they give 0 instances and 720 near-instances, each blocked by a prime of degree 2 in $x$. On $y^3-y$, all 720 blockers have the form $x^2-g(y)$.
+8. **σ-descent** ([`anti_invariant.py`](anti_invariant.py), [`EvenReduction.lean`](../lean/BeilinsonSoule/EvenReduction.lean)). Points 1–7 use σ-fixed symbols only: 405/405, 186/186 and 474/474 keys. They are therefore computations at split primes of $\mathbb Q(y)(x^2)$, and the blockers in points 2 and 7 are split primes there. The informative part is anti-invariant. On odd seeds plus round-1 symbols (393 keys, 189 swapped pairs), 59 odd closed directions are all relations, the 25 that need $p$ are spanned by three-term relations, and the full gap is 0. See [main document §25](../final-report.md#25-the-rank-free-test-and-σ-descent).
+
 **Design rule.** For a 22-term instance to touch $p$, some $U=1+a(c-1)$ must be divisible by $p$ while all 22 arguments still factor over the alphabet. Forward enumeration almost never meets both conditions at a genus-one prime. Use the plan's *backward* search instead. Prescribe an argument $p\cdot s/s'$ with $s,s'$ $S$-units, solve for the parameters, and keep instances whose other arguments factor. Run it on the Mordell–Weil alphabet with encoder 2.
 
 ## 4. The map
@@ -127,7 +131,8 @@ The quadratic family $f=(1-a)(1-b)t/((t-a)(t-b))$ is expected to be decomposable
 1. **Test bed.** Use a curve of positive rank, such as $x^2=y^3+17$, with secant and tangent letters through its rational points, under encoder 2. Keep $x^2-y$ and a pointless conic as controls in every run.
 2. **Backward 22-term search at $p$.** *Done for $x^2=y^3+17$; see §3, points 1–6.* §3 has the results: 18 instances at $p_E$ for $E: x^2=y^3+17$, completed by 12 conic letters, with gap 0. The only obstruction is the factor of $1+abc$ (§3, point 2). Next: prescribe $1+abc$ directly, and test closed directions not built from the instances.
 3. **Graded problem at $p$.** Contract with $\operatorname{ord}_p$ to get $\sum n_f\operatorname{ord}_p(f)\,f\wedge(1-f)=0$. Produce the five-term witness in $B_2(L)$, which exists by Step 1. Assemble witnesses across primes into one linear system that allows six-boundary changes ([plan, Campaign 24](../campaign22/PLAN.md#24--eliminate-arbitrary-closed-points-over-the-original-field)). Then compute the induction target $\ker(\mathrm{gr}_d J)$ against the image of relations, degree by degree.
-4. **Decision.** A rule that is uniform in the curve data proves M1 for that $E$. A new gap that survives every enlargement is a candidate counterexample to Beilinson–Soulé. It needs an invariant that vanishes on all relations and base symbols before anyone may call it more than a cutoff artifact.
+4. **Anti-invariant lists (next).** Grow the odd lists of point 8: odd seeds of higher degree in $u$, and products of odd seeds with σ-fixed symbols. Look for 22-term instances with odd arguments, and for the first odd direction that three-term relations do not span. Compute gaps with modular ranks only, because the FLINT kernel does not scale.
+5. **Decision.** A rule that is uniform in the curve data proves M1 for that $E$. A new gap that survives every enlargement is a candidate counterexample to Beilinson–Soulé. It needs an invariant that vanishes on all relations and base symbols before anyone may call it more than a cutoff artifact.
 
 *Encabulator:* certify each finite statement on the unreduced matrix with the Rust core, as in [`re2_ranks.py`](re2_ranks.py), and keep native certificates separate from portable fallbacks. Use `lattice_homology` for torsion in synchronized systems. If a graded dimension really follows a fixed linear transition across a family, `discover_recurrence` and `native_observable` can propose and check the law. A sequence of ranks alone proves nothing.
 
@@ -202,7 +207,16 @@ for arm in 0 1 2 3; do .venv/bin/python -B roadmap/backward.py $arm 3; done
 .venv/bin/python -B roadmap/check_one_plus_abc.py 3
 ~~~
 
-Lean (Step 2) and the paper:
+Rank-free test, σ-descent and the anti-invariant test:
+
+~~~sh
+.venv/bin/python -B roadmap/rank_free.py torsion
+.venv/bin/python -B roadmap/anti_invariant.py 3 4
+.venv/bin/python -B roadmap/odd_test.py torsion --u 4 --cand
+.venv/bin/python -B roadmap/odd_test.py seven --u 5
+~~~
+
+Lean (Step 2 and σ-descent) and the paper:
 
 ~~~sh
 cd lean && lake exe cache get && lake build && cd ..

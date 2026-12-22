@@ -23,7 +23,7 @@
 \begin{document}
 
 \begin{abstract}
-Kupers, Rudenko and Sierra show that rational Beilinson--Soul\'e vanishing in weight two, $K_4^{(2)}(F)_\Q=0$ for every field $F$, is equivalent to Goncharov's homotopy-invariance conjecture for the weight-three polylogarithmic complex. We record a reformulation of the characteristic-zero case as a single linear generation statement (G3) about formal trilogarithm symbols over $\Q(x_1,\dots,x_n)(t)$. One step of that reduction is machine-checked in Lean 4 with Mathlib: on a finite sum of symbols, the vanishing of the purely polynomial part of $\Theta$ forces $\Theta$ to be constant. We then test (G3) at the first open prime type: a prime $p$ of $\Q(y)[x]$ whose residue field is the function field of an elliptic curve. A backward search for Goncharov's 22-term relation over an alphabet of secant lines through rational points of $x^2=y^3+17$ finds that every near-instance fails for the same reason: $1+abc$ acquires one new prime of degree two in $x$. When that prime is a conic, its residue field has vanishing $K_4^{(2)}$, and the completed instances are the first 22-term relations touching a genus-one prime that we know of in this setting. On every list we tested they span all closed combinations, with ranks certified by an exact linear-algebra core. \textbf{The conjecture is not proved here.} Statement (G3) is equivalent to it, and we state precisely what a proof would still have to supply.
+Kupers, Rudenko and Sierra show that rational Beilinson--Soul\'e vanishing in weight two, $K_4^{(2)}(F)_\Q=0$ for every field $F$, is equivalent to Goncharov's homotopy-invariance conjecture for the weight-three polylogarithmic complex. We record a reformulation of the characteristic-zero case as a single linear generation statement (G3) about formal trilogarithm symbols over $\Q(x_1,\dots,x_n)(t)$. One step of that reduction is machine-checked in Lean 4 with Mathlib: on a finite sum of symbols, the vanishing of the purely polynomial part of $\Theta$ forces $\Theta$ to be constant. We then test (G3) at the first open prime type: a prime $p$ of $\Q(y)[x]$ whose residue field is the function field of an elliptic curve. A backward search for Goncharov's 22-term relation over an alphabet of secant lines through rational points of $x^2=y^3+17$ finds that every near-instance fails for the same reason: $1+abc$ acquires one new prime of degree two in $x$. When that prime is a conic, its residue field has vanishing $K_4^{(2)}$, and the completed instances span all closed combinations on every list we tested, with ranks certified by an exact linear-algebra core. We then prove a descent lemma, with its linear-algebra core checked in Lean: every symbol in those lists is a function of $x^2$, and over $\Q(y)(x^2)$ the prime has degree one. So the lists test a split prime, not the genus-one residue field. Only symbols moved by $x\mapsto -x$ can see $K_4^{(2)}$ of the elliptic curve. A first anti-invariant test, with seeds that need no rational points, again has gap zero, and three-term relations suffice so far. \textbf{The conjecture is not proved here.} Statement (G3) is equivalent to it, and we state precisely what a proof would still have to supply.
 \end{abstract}
 
 \maketitle
@@ -34,7 +34,8 @@ Nothing in this paper proves Beilinson--Soul\'e vanishing, in weight two or othe
 \begin{enumerate}
 \item an exact statement of what remains, as one linear generation problem (G3), with its dependencies on the literature made explicit (\S\ref{sec:reduction});
 \item a Lean 4 proof of Step~2 of the reduction, with its field-theoretic inputs isolated as named hypotheses (\S\ref{sec:lean});
-\item certified computations at a genus-one prime, including a structural obstruction and a way around it in the genus-zero case (\S\S\ref{sec:pilot}--\ref{sec:tests}).
+\item certified computations at a genus-one prime, including a structural obstruction and a way around it in the genus-zero case (\S\S\ref{sec:pilot}--\ref{sec:tests});
+\item a descent lemma (Lean-checked core) showing that those computations test a split prime of $\Q(y)(x^2)$, and the first anti-invariant test, which can see the genus-one field (\S\ref{sec:descent}).
 \end{enumerate}
 The main input, the preprint of Kupers--Rudenko--Sierra \cite{KRS}, has not been refereed. All code, data and proofs are in the project repository.\footnote{\url{https://github.com/HMarcusWH/beilinson-soule-encabulator}, branch \texttt{claude/determined-bardeen-nrol2a}; the map is \texttt{roadmap/README.md}.}
 
@@ -163,11 +164,42 @@ The union contains four more 22-term instances at $p$, found by the forward sear
 
 \emph{Prescribing $1+abc$.} Choosing a symbol $t$ and setting $c=-t/(ab)$ makes $1+abc=1-t$ factor by construction. Over the original alphabet, with no conics, the only solutions in which $c$ and $V$ are symbols are the degenerate ones $c=1-1/a$, for which $1+abc=U$ and $W=0$: 720 of 720 for $m=3$. For $m=4$ there are 1{,}344 degenerate solutions and 4 others, and in those $W$ needs a new prime of degree two in $x$, of genus 1 or 2. The obstruction moves from $1+abc$ to $W$. Within these pools, therefore, the conic letters cannot be dropped: the genus-zero completions are the only non-degenerate 22-term instances at $p$ that we found.
 
+\section{$\sigma$-descent and the anti-invariant test}\label{sec:descent}
+
+Let $R=\Q(y)$, $L=R(x)$, $p=x^2-f$ with $f$ not a square, $\sigma\colon x\mapsto-x$, and $X=x^2$, so $L^\sigma=R(X)$.
+
+\begin{lemma}[$\sigma$-descent]\label{lem:descent}
+For $v$ a finite combination of symbols from $L^\sigma$, $J_xv=0$ if and only if $J_Xv=0$.
+\end{lemma}
+
+\begin{proof}
+For $q$ monic irreducible in $R[X]$, write $q(x^2)=\prod_Q Q^{e_Q}$ in $R[x]$. Distinct $q$ have disjoint sets of factors, and every $e_Q\geq1$. Put $\iota(e_q)=\sum_{Q\mid q}e_Q\,e_Q$. For $g\in L^\sigma$, $D_xg=\iota(D_Xg)$, so $J_x=(\iota\wedge\iota\otimes\iota)J_X$ on such symbols. A map with disjoint supports and nonzero weights has injective tensor cube: evaluate at $(\mathrm{pick}\,q_1,\mathrm{pick}\,q_2,\mathrm{pick}\,q_3)$. This last step is \texttt{BeilinsonSoule.closed\_iff\_closed\_below}, checked in Lean against Mathlib, with the factorisation as named hypotheses.
+\end{proof}
+
+Over $L^\sigma$, $p=X-f$ has degree one, and its summand $K_4^{(2)}(R)/K_4^{(2)}(R)$ in \cite[Thm.~10.9(i)]{KRS} is zero. So does every $\sigma$-stable prime $x^2-g(y)$. Every key of every list in \S\S\ref{sec:pilot}--\ref{sec:tests} is fixed by $\sigma$ (405/405, 186/186 and 474/474). The seeds pair each secant with its mirror, and 22-term arguments are rational in $a,b,c$. \emph{Those computations are therefore computations at a split prime of $\Q(y)(X)$.} The genus-$\geq1$ blockers of Proposition~\ref{prop:obstruction} are split primes there. Seeds that need no rational points, $p/((x-u)(x+u))$ for $u\in\Q[y]$, give 0 instances and 720 near-instances on each of $y^3+7$, $y^3-y$ and $y^3+17$. On $y^3-y$ all 720 blockers have the form $x^2-g(y)$.
+
+By transfer for $\Q(E)/\Q(y)$, the $\sigma$-invariant part of $K_4^{(2)}(\Q(E))_\Q$ is $K_4^{(2)}(\Q(y))_\Q=0$. Since $\sigma$ commutes with $J$, fixes $V_0$ and preserves $\R$, the informative test is on the anti-invariant part, spanned by $[g]-[\sigma g]$. Odd seeds
+\[
+s_{u,v}=\frac{p}{(x-u)(x-v)},\qquad 1-s_{u,v}=\frac{f+uv-(u+v)x}{(x-u)(x-v)}\qquad(u+v\neq0)
+\]
+are symbols for all $u,v\in\Q[y]$, with $\sigma s_{u,v}=s_{-u,-v}$. On odd seeds together with the round-one symbols $b=(U-1)/(a-1)$, with admissible factors those free of $x$, linear in $x$, or $p$:
+\begin{center}
+\begin{tabular}{lrrrrrr}
+\toprule
+curve & pairs & odd closed & odd relations & needing $p$ & three-term & gap\\
+\midrule
+$y^3+7$ & 189 & 59 & 59 & 25 & 25 & 0\\
+$y^3-y$ & 189 & 59 & 59 & 25 & 25 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+On $y^3-y$ the full gap is also 0. These lists are small: their odd closed directions are three-term orbits. Generically ($f$ and the $u$'s indeterminate), none of the 216 orbit choices of three odd seeds gives a 22-term instance whose new primes are all split.
+
 \section{What a proof still needs}
 
-(G3) at a single prime of genus $\ge1$ would already settle the smallest open case of Beilinson--Soul\'e for curves over $\Q$. The computations suggest, but do not prove, the following picture at such a prime. Closed directions arise from three-term orbits and from 22-term relations whose $1+abc$ factor is a genus-zero prime. No unspanned direction has appeared. A proof needs a \emph{uniform} rule, degree-decreasing in a well-founded order, that rewrites every closed combination at every prime into $V_0+\R$, allowing temporary new primes. This is a Milnor-type theorem for the formal weight-three complex (Phase~3 of the project map). By Proposition~\ref{prop:equiv} it is equivalent to the conjecture, and no finite computation replaces it.
+(G3) at a single prime of genus $\ge1$ would already settle the smallest open case of Beilinson--Soul\'e for curves over $\Q$. By \S\ref{sec:descent}, only anti-invariant combinations can carry the genus-one field, and on the lists tested so far they are spanned by three-term relations. No unspanned direction has appeared. A proof needs a \emph{uniform} rule, degree-decreasing in a well-founded order, that rewrites every closed combination at every prime into $V_0+\R$, allowing temporary new primes. This is a Milnor-type theorem for the formal weight-three complex (Phase~3 of the project map). By Proposition~\ref{prop:equiv} it is equivalent to the conjecture, and no finite computation replaces it.
 
-Two concrete next steps follow from \S\S\ref{sec:pilot}--\ref{sec:tests}. First, decide whether genus-$\ge1$ factors of $1+abc$ can be avoided systematically, for instance by choosing the secant data so that $1+abc$ splits. Second, prove the specialisation map of \cite[Rem.~10.10]{KRS}, a finite case analysis on valuations that would split $A(F)\to A(F(t))$.
+Two concrete next steps follow from \S\S\ref{sec:pilot}--\ref{sec:tests}. First, grow the anti-invariant lists until three-term relations no longer suffice, and look for 22-term instances with odd arguments. Second, prove the specialisation map of \cite[Rem.~10.10]{KRS}, a finite case analysis on valuations that would split $A(F)\to A(F(t))$.
 
 \begin{thebibliography}{9}
 \bibitem{KRS} A.~Kupers, D.~Rudenko, I.~Sierra, \emph{The Goncharov Lie coalgebra of a field}, arXiv:2606.23863 (2026), preprint.

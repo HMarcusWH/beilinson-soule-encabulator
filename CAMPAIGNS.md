@@ -30,7 +30,7 @@ The project began with the [general conjecture](target.md). The current finite-c
 | [20](campaign20/README.md) | Constrains six-exception failures to curves and treats closed parts with at most one short word. | [Six](campaign20/Six.md) · [Support bound](campaign20/Support.md) |
 | [21](campaign21/README.md) | Treats closed exceptional parts of size six, seven active fields and six active fields with quadratic rows. General six-class configurations remain open. | [Short words](campaign21/Short.md) · [Seven](campaign21/Seven.md) · [Six](campaign21/SixFields.md) · [Translations](campaign21/Descent.md) |
 | [22 · in progress](campaign22/README.md) | Proposes a weight-three criterion and checks a bounded enlargement, a minimum support and a parity witness. | [Pilot](campaign22/pilot/README.md) · [Follow-up](campaign22/search.py) · [Plan for 22–26](campaign22/PLAN.md) |
-| [Roadmap · Phase 2](roadmap/README.md) | Maps the linear route, assesses Encabulator 2, finds the first 22-term relations at a genus-one prime, and machine-checks Step 2 in Lean. | [Main research document §24](final-report.md) · [Paper](paper/weight-two.pdf) · [Lean](lean/BeilinsonSoule/MixedTerms.lean) |
+| [Roadmap · Phase 2](roadmap/README.md) | Maps the linear route, assesses Encabulator 2, finds 22-term relations at a genus-one prime, then shows by σ-descent that these test only a split prime of $\mathbb Q(y)(x^2)$. Starts the anti-invariant test and machine-checks Step 2 and σ-descent in Lean. | [Main research document §24](final-report.md) · [Paper](paper/weight-two.pdf) · [Lean](lean/BeilinsonSoule/MixedTerms.lean) |
 
 ## Reading the evidence
 
