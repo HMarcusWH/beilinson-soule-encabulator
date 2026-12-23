@@ -9,8 +9,13 @@ kernels with every identity verified over Q), and each earlier vector is tested 
 span of the enlarged relations. With --iterate N this repeats up to N times, completing around each new
 certified gap, until the gap is 0.
 
+Every certificate is kept as a stage of an evidence file (--save FILE.json.gz; see evidence.py), and an evidence
+file can be given as SOURCE to resume. --random-support N starts from N random pairs of the 22-term region at p
+instead (a control); with --keep-going it draws fresh ones whenever the gap is 0.
+
 Run from the repository root:
-  .venv/bin/python -u -B roadmap/odd_enlarge.py CERT.json [list options as for odd_certify.py] --near 2 [--iterate N]
+  .venv/bin/python -u -B roadmap/odd_enlarge.py SOURCE [list options as for odd_certify.py] --near 2
+      [--iterate N] [--save FILE.json.gz] [--random-support N [--keep-going]]
 """
 from fractions import Fraction
 from pathlib import Path
@@ -21,29 +26,12 @@ import time
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import anti_invariant as AI  # noqa: E402
+import evidence as EV  # noqa: E402
 import odd_certify as OC  # noqa: E402
 import odd_grow as G  # noqa: E402
 
 B, P = G.B, G.P
 MASK = (1 << 63) - 1
-
-
-def dump(E, prime, curve, pairs, vectors, path):
-    """Save a list and its current certificate (polynomials as exponent dictionaries)."""
-    enc = lambda q: [[[int(e) for e in m], int(c)] for m, c in q.to_dict().items()]
-    Path(path).write_text(json.dumps({
-        "curve": curve, "prime": enc(prime), "symbols": [[enc(t[0]), enc(t[1])] for t in E.values()],
-        "pairs": [list(pr) for pr in pairs], "vectors": [[str(c) for c in v] for v in vectors]}))
-
-
-def load(path):
-    d = json.loads(Path(path).read_text())
-    dec = lambda q: P.ctx.from_dict({tuple(m): c for m, c in q})
-    E = {}
-    for a, b in d["symbols"]:
-        t = (dec(a), dec(b))
-        E[P.name(t)] = t
-    return d, dec(d["prime"]), E
 
 
 def complete(E, support, near, log):
@@ -101,38 +89,46 @@ def complete(E, support, near, log):
 
 
 def main():
-    cert = json.loads(Path(sys.argv[1]).read_text()) if sys.argv[1].endswith(".json") else \
-        {"curve": sys.argv[1], "pairs": [], "vectors": []}
+    """SOURCE is an evidence file (resume from its list and last certificate), a certificate from an older
+    odd_certify.py (rebuild its list with the list options), or a curve name (with --random-support)."""
+    src = sys.argv[1]
     arg = lambda name, d: sys.argv[sys.argv.index(name) + 1] if name in sys.argv else d
     log = lambda m: print(m, flush=True)
     random.seed(20261222)
-    if "--load" in sys.argv:                               # resume from a saved list and certificate
-        cert, prime, E0 = load(arg("--load", None))
-        G.M.PRIME = prime
-        adm = G.RF.Admissible(prime, False, True, set())
-        G.B.over = adm.over
-        G.B._known.clear()
-        P.divisor, G.B.CONTENT = G.encoder2.divisor, True
-        lists = [("loaded", E0)]
+    old = json.loads(Path(src).read_text()) if src.endswith(".json") else None
+    stages, pairs, vectors = [], [], []
+    if src.endswith(".gz") or (old and "stages" in old):  # resume from an evidence file
+        d, prime, symbols = EV.read(src)
+        EV.setup(prime)
+        curve, E, stages = d["curve"], EV.as_list(symbols), d["stages"]
+        last = stages[-1]["vectors"] if stages else []
+        pairs = sorted({(a, b) for v in last for a, b, _ in v})
+        vectors = [EV.dense({pr: n for n, pr in enumerate(pairs)}, len(pairs), v) for v in last]
+        log(f"loaded {len(E)} symbols and {len(stages)} stages; completing around {len(vectors)} vectors")
     else:
-        prime, lists = G.grow(cert["curve"], int(arg("--u", 4)), int(arg("--rounds", 2)), "--deg2" in sys.argv, 0,
+        curve = old["curve"] if old else src
+        prime, lists = G.grow(curve, int(arg("--u", 4)), int(arg("--rounds", 2)), "--deg2" in sys.argv, 0,
                               lambda m: None, int(arg("--w", 0)), int(arg("--points", 0)), int(arg("--slopes", 2)),
                               "--twin" in sys.argv)
-    E = dict(lists[-1][1])
+        E = dict(lists[-1][1])
+        if old:
+            pairs, vectors = [tuple(pr) for pr in old["pairs"]], [[Fraction(c) for c in v] for v in old["vectors"]]
+            stages = [{"label": "start", "symbols": len(E), "gap": len(vectors),
+                       "vectors": [EV.sparse(pairs, v) for v in vectors],
+                       "functionals": [EV.sparse(pairs, [Fraction(c) for c in w]) for w in old["functionals"]],
+                       "pairing": old["pairing"]}]
     near_list, rounds = [int(v) for v in str(arg("--near", "2")).split(",")], int(arg("--iterate", 1))
-    pairs, vectors = [tuple(pr) for pr in cert["pairs"]], [[Fraction(s) for s in v] for v in cert["vectors"]]
     if "--random-support" in sys.argv:                     # control: start from random pairs touching p
-        K = sorted({P.key(t) for t in E.values()})
-        image = {k: P.key(AI.sigma(E[k])) for k in K}
-        pairs = sorted({tuple(sorted((k, image[k]))) for k in K if image[k] != k})
-        rels, _ = G.relations(E)                            # draw from pairs in 22-term relations at p
-        active = {k for kind, _, c in rels if kind == "twenty-two" for k in c}
-        at_p = [j for j, (a, b) in enumerate(pairs) if G.N.touches(E[a], prime) and (a in active or b in active)]
+        s = OC.system(E, prime)                            # draw from pairs in 22-term relations at p
+        pairs = s["pairs"]
+        active = {k for kind, _, c in s["rels"] if kind == "twenty-two" for k in c}
+        at_p = [j for j, (a, b) in enumerate(pairs) if a in s["touch"] and (a in active or b in active)]
         pick = random.Random(7).sample(at_p, min(len(at_p), int(arg("--random-support", 27))))
         vectors = [[Fraction(int(j == q)) for j in range(len(pairs))] for q in pick]
         log(f"control: random support of {len(pick)} pairs touching p in 22-term relations (of {len(at_p)})")
     targeted = "--random-support" not in sys.argv              # vectors come from a certificate
     n_random = int(arg("--random-support", 27))
+    done = sum(st["label"].startswith("completion") for st in stages)
     for it in range(1, rounds + 1):
         support = {k for v in vectors for j, c in enumerate(v) if c for k in pairs[j]}
         t0 = time.time()
@@ -143,10 +139,11 @@ def main():
             break
         E.update(new)
         log(f"iteration {it}: list has {len(E)} symbols ({time.time() - t0:.0f} s)")
-        res = OC.certify(E, prime, cert["curve"], extra=(pairs, vectors) if targeted else None)
+        res = OC.certify(E, prime, curve, extra=(pairs, vectors) if targeted else None)
         pairs, vectors = [tuple(pr) for pr in res["pairs"]], res["vectors"]
+        stages.append(EV.stage(f"completion {done + it}" + ("" if targeted else " (random support)"), len(E), res))
         if "--save" in sys.argv:
-            dump(E, prime, cert["curve"], pairs, vectors, arg("--save", None))
+            EV.save(arg("--save", None), curve, prime, E, stages, EV.command())
         if res["gap"] == 0:
             log(f"iteration {it}: gap 0, so every certified vector met so far is spanned exactly (it stays closed)")
             if "--keep-going" not in sys.argv or not res["active_p"]:

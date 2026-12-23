@@ -2,7 +2,7 @@
 
 **Open problem** · Rational coefficients · Characteristic zero · Weight two, degree zero
 
-[Latest result](campaign22/README.md) · [Research plan](campaign22/PLAN.md) · [Encabulator runs](ENCABULATOR.md) · [All campaigns](CAMPAIGNS.md) · [**Main research document**](final-report.md) · [Roadmap](roadmap/README.md) · [Status paper](paper/weight-two.pdf)
+[Latest result](final-report.md#27-curve-specific-anti-invariant-lists) · [Next steps](roadmap/README.md#phase-2--the-first-open-prime-milestone-m1) · [Research plan](campaign22/PLAN.md) · [Encabulator runs](ENCABULATOR.md) · [All campaigns](CAMPAIGNS.md) · [**Main research document**](final-report.md) · [Roadmap](roadmap/README.md) · [Status paper](paper/weight-two.pdf)
 
 Can every closed configuration of points in this problem be filled by finitely many larger configurations over the **same field**?
 
@@ -14,7 +14,19 @@ $$
 
 The [full Beilinson–Soulé conjecture](target.md) covers more degrees, weights and fields. **Universal correction and the full conjecture remain open.**
 
-## The latest experiment
+## Current frontier
+
+Given the preprint [KRS](https://arxiv.org/abs/2606.23863), the weight-two case is equivalent to a linear generation statement (G3) over rational function fields. The first prime where (G3) is not automatic has a genus-one residue field, $x^2=f(y)$. Only *anti-invariant* lists, built from $[g]-[\sigma g]$ with $\sigma:x\mapsto-x$, can see that field ([σ-descent](final-report.md#25-the-rank-free-test-and-σ-descent), checked in Lean).
+
+| Anti-invariant list | Symbols | Certified gap | Genus-0 control built the same way |
+|---|---:|---:|---|
+| Generic in $f$, $y^3-y$ | 4,614 | 2, filled by one completion step | the same gap, filled the same way |
+| Rational-point seeds, $y^3-y$, round 2 | 17,847 | 2 | nodal cubic: 0 |
+| The same, after four completion steps | 18,879 | 2 → 1 → 3 → 3 → **5** | nodal cubic: 0 at every step |
+
+This is the first behaviour that depends on the genus. It concerns a bounded completion procedure, and is not an obstruction; Beilinson–Soulé predicts that a larger enlargement fills these gaps. The certificates are [stored](roadmap/README.md#evidence) and replay exactly. [Main research document §27](final-report.md#27-curve-specific-anti-invariant-lists) · [Next steps](roadmap/README.md#phase-2--the-first-open-prime-milestone-m1)
+
+## The Campaign 22 experiment
 
 Start with nine polynomial factors and form a list of rational functions. Their tensor equations have 49 independent solutions. The formal identities confined to that list explain only 48. A change of sign in one variable suggests adding a single factor, $xy+1$.
 
@@ -37,7 +49,20 @@ python3 -m venv .venv
 .venv/bin/python -B verify.py
 ~~~
 
-This checks the archived manifests, rebuilds both critical matrices, verifies the two certificates and rejects a deliberately damaged solution. It needs no native installation. [Full enumeration and fresh Encabulator generation](ENCABULATOR.md#run-now) are separate options.
+This checks the archived manifests, rebuilds both critical matrices, verifies the two certificates and rejects a deliberately damaged solution. It needs no native installation. [Full enumeration and fresh Encabulator generation](ENCABULATOR.md#run-now) are separate options. With python-flint 0.9.0 installed, `sh roadmap/check.sh` re-verifies the stored anti-invariant certificates over $\mathbb Q$.
+
+## Repository layout
+
+| Path | Contents |
+|---|---|
+| [`final-report.md`](final-report.md) | The main research document: every stage in order, with a status table |
+| [`roadmap/`](roadmap/README.md) | The current line of work (§24–27): the map, next steps, tools, [stored certificates](roadmap/README.md#evidence) and their checks |
+| [`lean/`](lean/) | Lean proofs: early skeletons and countermodels, and, with Mathlib, Step 2 of the reduction and σ-descent (`BeilinsonSoule/`) |
+| [`paper/`](paper/weight-two.pdf) | Status paper on the weight-two route |
+| `campaign2/` … `campaign22/` | Earlier campaigns, each with its notes, scripts, data, `SHA256SUMS` and checks ([index](CAMPAIGNS.md)) |
+| [`proofs/`](proofs/), [`adapters/`](adapters/), [`experiments/`](experiments/), [`stack/`](stack/), [`rounds/`](rounds/), [`manuscript/`](manuscript/manuscript.md), [`certificates/`](certificates/), [`counterexamples/`](counterexamples/README.md) | Campaigns 1–3: proofs, engine adapters, round notes and their records |
+| [`claims.json`](claims.json), [`obstruction-registry.json`](obstruction-registry.json), [`research-log.md`](research-log.md) | The early claim registry; historical ([scope](CAMPAIGNS.md#reading-the-evidence)) |
+| [`verify.py`](verify.py), [`tests/`](tests/), [`.github/workflows/`](.github/workflows/) | Read-only checks, also run in CI |
 
 ## Where the proof stands
 
@@ -54,4 +79,4 @@ This checks the archived manifests, rebuilds both critical matrices, verifies th
 - **Check a computation** with the [independent SymPy verifier](campaign22/pilot/check_lift.py) or inspect the [Encabulator 2](https://github.com/HMarcusWH/Riemann-Encabulator-2) [search certificates](campaign22/search.json).
 - **Trace the history** through the [campaign index](CAMPAIGNS.md), including corrected claims, formalization scope and reproduction commands. [Review guidance](CONTRIBUTING.md) explains how to report a gap or supply a witness.
 
-The next proof target is a symbolic identity for a [two-parameter family of split quadratics](campaign22/PLAN.md#23--derive-a-formal-split-fibre-rule), including exceptional parameter values.
+The next computational targets are in the [roadmap](roadmap/README.md#phase-2--the-first-open-prime-milestone-m1): decide the persistent anti-invariant vectors at $y^3-y$, and match the genus-0 control. The plan's next proof target is a symbolic identity for a [two-parameter family of split quadratics](campaign22/PLAN.md#23--derive-a-formal-split-fibre-rule), including exceptional parameter values.

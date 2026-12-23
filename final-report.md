@@ -2,7 +2,7 @@
 
 [Overview](README.md) · [Campaign index](CAMPAIGNS.md) · [Latest experiment](campaign22/README.md) · [Plan for Campaigns 22–26](campaign22/PLAN.md) · [Roadmap](roadmap/README.md) · [Status paper](paper/weight-two.pdf)
 
-This is the project's main research document. It records everything established so far, what each result depends on, and what remains open. §27 has the newest work: curve-specific lists, where the first genus-dependent behaviour appears. §26 covers growing the anti-invariant lists, and why lists generic in $f$ cannot see the curve. §25 has the rank-free test and σ-descent, which correct the reading of Phase 2. §24 covers the roadmap, the Encabulator assessment, Phase 2 at a genus-one prime, and the Lean proof of Step 2.
+This is the project's main research document. It records everything established so far, what each result depends on, and what remains open. §27 has the newest work: curve-specific lists, where the first genus-dependent behaviour appears. Next steps are in [roadmap Phase 2, item 4](roadmap/README.md#phase-2--the-first-open-prime-milestone-m1). §26 covers growing the anti-invariant lists, and why lists generic in $f$ cannot see the curve. §25 has the rank-free test and σ-descent, which correct the reading of Phase 2. §24 covers the roadmap, the Encabulator assessment, Phase 2 at a genus-one prime, and the Lean proof of Step 2.
 
 ### Status at a glance
 
@@ -14,7 +14,7 @@ This is the project's main research document. It records everything established 
 | Machine-checked (core Lean) | Skeletons of Theorems A and H, a consistency model and the countermodel X4 | §3 (E5) |
 | Proved, pending novelty review | Theorem A (weight 2 for purely transcendental extensions), Theorem H (reduction to h¹ of curves), exclusion principles X1–X6 | §5 |
 | Proved modulo [KRS](https://arxiv.org/abs/2606.23863) | Weight-2 BS in characteristic 0 ⇔ the linear generation statement (G3) for all $n$ | §24.1 |
-| Certified computation | Campaign 22 pilot; Phase 2 lists (σ-fixed, so they test a split prime of $R(x^2)$, §25.2); anti-invariant lists up to 13,653 symbols, where 22-term relations become essential (44 odd directions at $p$). A certified gap of 2 is an artefact: it appears identically at genus-0 controls, and near-instance completion fills it | §23–§26 |
+| Certified computation | Campaign 22 pilot; Phase 2 lists (σ-fixed, so they test a split prime of $R(x^2)$, §25.2); anti-invariant lists up to 13,653 symbols, where 22-term relations become essential (44 odd directions at $p$). A certified gap of 2 is an artefact: it appears identically at genus-0 controls, and near-instance completion fills it. Curve-specific lists on $y^3-y$ (up to 18,879 symbols): certified gaps survive four completion steps ($2\to5$), while a matched genus-0 control keeps gap 0. Certificates in [`roadmap/evidence/`](roadmap/evidence/) | §23–§27 |
 
 **Bottom line.** The conjecture is **not** proved. Success levels S1 and S2 were not reached in an
 established way. The strongest defensible results are:
@@ -715,7 +715,7 @@ Every gap in the table is certified exactly: the closed vectors are verified in 
   - From completion 3 on it **fails**: none of the three vectors from completion 2 is spanned after completion 3. Two of them, with supports 44 and 49 pairs, survive completion 4 unchanged.
   - The gap goes $2\to1\to3\to3\to5$. The 22-term relation is essential throughout: three-term relations span 533 of the 637 directions at $p$, and 22-term relations bring that to 633.
 - **Nodal control under the same procedure.** Its round-2 list has no gap, so each step completes around 27 random pairs from its 22-term region at $p$ (`--random-support 27 --keep-going`). Its gap stays 0 for four iterations, and each completion adds fewer symbols (168, 168, 60, 24): the genus-0 list saturates.
-- **$y^3-y$ under the same symmetric procedure** (random support whenever the gap is 0). Its first random step leaves the round-2 gap alone: gap 2 on 17,901 symbols, the same two vectors. From then on it reproduces the targeted run one step later: gap 1 (18,225 symbols, 595 of 596 at $p$), then gap 3 (18,441 symbols, 618 of 620 at $p$), with the same certified supports (67, 72 and 78 pairs) as completion 2 of the targeted run. Iteration 4 was cut off by a worker restart, so no result is reported for it. Its list, 18,441 symbols, and the iteration-3 certificate are saved and can be resumed with `--load`.
+- **$y^3-y$ under the same symmetric procedure** (random support whenever the gap is 0). Its first random step leaves the round-2 gap alone: gap 2 on 17,901 symbols, the same two vectors. From then on it reproduces the targeted run one step later: gap 1 (18,225 symbols, 595 of 596 at $p$), then gap 3 (18,441 symbols, 618 of 620 at $p$), with the same certified supports (67, 72 and 78 pairs) as completion 2 of the targeted run. Iteration 4 was cut off by a worker restart, so no result is reported for it. Its list (18,441 symbols) and the iteration-3 certificate were saved, but are not part of the stored evidence; the targeted run covers the same ground.
 
 ### 27.4 Reading
 
@@ -747,3 +747,5 @@ Every gap in the table is certified exactly: the closed vectors are verified in 
 ~~~
 
 The round-2 runs on $y^3-y$ take about 15 minutes per certificate and about 8 GB of memory.
+
+**Stored certificates.** The certificates of §26–27 are in [`roadmap/evidence/`](roadmap/evidence/), one file per list, with every stage. The completion of $y^3-y$ is in `torsion_points_r2_completion.json.gz`, and the nodal control in `nodal_points_r2_control.json.gz`. `sh roadmap/check.sh` re-verifies them over $\mathbb Q$ without recomputing any kernel, and `--full` also recomputes the modular upper bounds. To continue the completion, pass the file to `odd_enlarge.py` ([roadmap §8](roadmap/README.md#8-files-evidence-and-checks)).

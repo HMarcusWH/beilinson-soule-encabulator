@@ -1,6 +1,6 @@
 # A map for Beilinson–Soulé with Encabulator 2
 
-> **Status (December 2026).** The conjecture is **not** proved. Weight-two Beilinson–Soulé is equivalent to Goncharov's weight-three homotopy-invariance conjecture ([KRS Cor. 10.13](https://arxiv.org/pdf/2606.23863#page=105)), and to (G3) below. What is new on this branch: a Lean-checked Step 2, 22-term relations at a genus-one prime, and two independent tests. σ-descent then shows these lists are σ-fixed, so they test a split prime of $\mathbb Q(y)(x^2)$ (finding 4). The anti-invariant test that can see the genus-one field has started; its gap is 0 so far. All are written up in [`paper/weight-two.pdf`](../paper/weight-two.pdf).
+> **Status (December 2026).** The conjecture is **not** proved. Weight-two Beilinson–Soulé is equivalent to Goncharov's weight-three homotopy-invariance conjecture ([KRS Cor. 10.13](https://arxiv.org/pdf/2606.23863#page=105)), and to (G3) below. What is new on this branch: a Lean-checked Step 2, 22-term relations at a genus-one prime, and two independent tests. σ-descent then shows these lists are σ-fixed, so they test a split prime of $\mathbb Q(y)(x^2)$ (finding 4). The anti-invariant lists that can see the genus-one field are under way. On lists generic in $f$, every gap is an artefact. On curve-specific lists at $y^3-y$, certified gaps survive bounded completion, while a matched genus-0 control has none (§3, point 10). All are written up in [`paper/weight-two.pdf`](../paper/weight-two.pdf). **Next steps** are in [Phase 2, item 4](#phase-2--the-first-open-prime-milestone-m1); the files, stored certificates and checks are listed in [§8](#8-files-evidence-and-checks).
 
 21 December 2026 · [Research baseline 488efb0](https://github.com/HMarcusWH/beilinson-soule-encabulator/tree/488efb0462aadce75ea2630cf14946a4929adb47) · [Encabulator 2 at 1c4ec7b](https://github.com/HMarcusWH/Riemann-Encabulator-2/tree/1c4ec7b720e4936a06e8395b42f477731c5dedce) (MCP 0.4.0, full install) · [Current plan](../campaign22/PLAN.md)
 
@@ -135,7 +135,16 @@ The quadratic family $f=(1-a)(1-b)t/((t-a)(t-b))$ is expected to be decomposable
 1. **Test bed.** Use a curve of positive rank, such as $x^2=y^3+17$, with secant and tangent letters through its rational points, under encoder 2. Keep $x^2-y$ and a pointless conic as controls in every run.
 2. **Backward 22-term search at $p$.** *Done for $x^2=y^3+17$; see §3, points 1–6.* §3 has the results: 18 instances at $p_E$ for $E: x^2=y^3+17$, completed by 12 conic letters, with gap 0. The only obstruction is the factor of $1+abc$ (§3, point 2). Next: prescribe $1+abc$ directly, and test closed directions not built from the instances.
 3. **Graded problem at $p$.** Contract with $\operatorname{ord}_p$ to get $\sum n_f\operatorname{ord}_p(f)\,f\wedge(1-f)=0$. Produce the five-term witness in $B_2(L)$, which exists by Step 1. Assemble witnesses across primes into one linear system that allows six-boundary changes ([plan, Campaign 24](../campaign22/PLAN.md#24--eliminate-arbitrary-closed-points-over-the-original-field)). Then compute the induction target $\ker(\mathrm{gr}_d J)$ against the image of relations, degree by degree.
-4. **Anti-invariant lists.** *Started; see §3, points 8–10.* Next on the curve-specific side: complete the persistent $y^3-y$ vectors with 3 or more missing arguments, run a backward 22-term search through their support, and scale the nodal control until its 22-term density matches. The 22-term relation is now essential in the odd part, and every gap found so far is an artefact that also appears at genus 0. **Next:** $f$-specific lists at scale, using curve-adapted seeds with more $w$ and higher-degree divisors, compared against genus-0 controls built the same way. Look for a gap that persists on $E$ under completion but fills at the controls. The 4,096-column cap of `SolutionModule` is the limit; split by $p$-coordinates when it binds.
+4. **Anti-invariant lists.** *In progress; see §3, points 8–10, and [main document §26–27](../final-report.md#27-curve-specific-anti-invariant-lists).* On lists generic in $f$, every gap is an artefact: it also appears at genus 0 and fills under completion. On curve-specific lists at $y^3-y$, certified gaps survive four completion steps ($2\to1\to3\to3\to5$). The matched nodal control keeps gap 0. The 22-term relation is essential throughout. **Next**, in order:
+   1. **Decide the persistent vectors.**
+      - Complete them with 3 or more missing arguments (`--near 3`, untested at this size).
+      - Run a backward 22-term search through their support, with $b$ and $c$ solved rather than taken from the list.
+      - Start from the last stage of [`evidence/torsion_points_r2_completion.json.gz`](evidence/torsion_points_r2_completion.json.gz) by passing it to `odd_enlarge.py`.
+   2. **Match the control.** Grow the nodal control (more points or slopes) until its density of 22-term relations matches $y^3-y$. At present it has 3–4 times fewer.
+   3. **Residues.** Compute the residue at $p$ of a persistent vector (its image in $B_2$ of the residue field) to see whether its anti-invariant part is nonzero.
+   4. **Rank 2.** Repeat at round 2 on $y^3+17$.
+
+   `SolutionModule` refuses more than 4,096 columns. Above that, `odd_certify.py` takes kernels with FLINT and verifies every identity over $\mathbb Q$.
 5. **Decision.** A rule that is uniform in the curve data proves M1 for that $E$. A new gap that survives every enlargement is a candidate counterexample to Beilinson–Soulé. It needs an invariant that vanishes on all relations and base symbols before anyone may call it more than a cutoff artifact.
 
 *Encabulator:* certify each finite statement on the unreduced matrix with the Rust core, as in [`re2_ranks.py`](re2_ranks.py), and keep native certificates separate from portable fallbacks. Use `lattice_homology` for torsion in synchronized systems. If a graded dimension really follows a fixed linear transition across a family, `discover_recurrence` and `native_observable` can propose and check the law. A sequence of ranks alone proves nothing.
@@ -219,8 +228,25 @@ Rank-free test, σ-descent and the anti-invariant test:
 .venv/bin/python -B roadmap/odd_test.py torsion --u 4 --cand
 .venv/bin/python -B roadmap/odd_test.py seven --u 5
 .venv/bin/python -B roadmap/odd_grow.py torsion --u 4 --rounds 2
-.venv/bin/python -B roadmap/odd_certify.py torsion --u 4 --rounds 2 --out cert.json
-.venv/bin/python -u -B roadmap/odd_enlarge.py cert.json --u 4 --rounds 2 --near 2
+.venv/bin/python -B roadmap/odd_certify.py torsion --u 4 --rounds 2 --out cert.json.gz
+.venv/bin/python -u -B roadmap/odd_enlarge.py cert.json.gz --near 2
+~~~
+
+Curve-specific lists, controls and completion (§27; about 15 minutes and 8 GB per certificate at round 2):
+
+~~~sh
+.venv/bin/python -B roadmap/odd_certify.py torsion --u 0 --points 4 --slopes 2 --rounds 2 --out torsion_r2.json.gz
+.venv/bin/python -B roadmap/odd_certify.py torsion --u 0 --points 4 --slopes 2 --rounds 2 --twin
+.venv/bin/python -B roadmap/odd_certify.py nodal --u 0 --points 3 --slopes 2 --rounds 2
+.venv/bin/python -u -B roadmap/odd_enlarge.py torsion_r2.json.gz --near 2 --iterate 4 --save completion.json.gz
+.venv/bin/python -u -B roadmap/odd_enlarge.py nodal --u 0 --points 3 --slopes 2 --rounds 2 --near 2 --iterate 4 --random-support 27 --keep-going
+~~~
+
+Stored certificates ([§8](#8-files-evidence-and-checks)):
+
+~~~sh
+sh roadmap/check.sh --small
+sh roadmap/check.sh
 ~~~
 
 Lean (Step 2 and σ-descent) and the paper:
@@ -231,3 +257,72 @@ cd paper && pdflatex weight-two.tex && cd ..
 ~~~
 
 Degree 5 in `nonsplit.py` takes several minutes. The curve-adapted arm is the slowest. The degree-5 certification exercises the `exact_matrix` fallback. These scripts read the Campaign 22 encoder and write nothing.
+
+## 8. Files, evidence and checks
+
+All scripts run from the repository root. They import one another from this directory, and the Campaign 22 pilot ([`campaign22/pilot/pilot.py`](../campaign22/pilot/pilot.py): symbols, $\Theta$, the 22-term relation). The list tools form one chain: `odd_enlarge` → `odd_certify` → `odd_grow` → `rank_free`, `anti_invariant` → `closure_test`, `mordell_weil` → `encoder2`, `backward` → `nonsplit` → `pilot`. They need Python 3.12, SymPy 1.14.0 and python-flint 0.9.0 ([setup](../ENCABULATOR.md#run-now)). Ranks through the Encabulator core also need the Rust front ends in `re2/`.
+
+### Tools
+
+| File | What it does | Main document |
+|---|---|---|
+| *Phase 2 at a genus-one prime* | | |
+| [`check_relations.py`](check_relations.py) | Checks that KRS (39)–(41), as the Campaign 22 pilot encodes them, lie in $\ker\Theta$ | §24.1 |
+| [`nonsplit.py`](nonsplit.py) | Non-split pilot: adds one prime of degree 2 in $x$ to the Campaign 22 lists | §24.3 |
+| [`certify_nonsplit.py`](certify_nonsplit.py) | Certifies the non-split pilot with a full Encabulator 2 installation | §24.3 |
+| [`encoder2.py`](encoder2.py) | Second encoder: S-unit identities with rational content | §24.3 |
+| [`re2_ranks.py`](re2_ranks.py) | Runs the non-split pilot through the Rust core: ranks, kernel basis, Smith form | §24.2 |
+| [`mcp_client.py`](mcp_client.py), [`calls.example.json`](calls.example.json) | Minimal stdio MCP client for Encabulator 2, and an example call list | §24.2 |
+| [`backward.py`](backward.py) | Backward 22-term search at a non-split prime | §24.3 |
+| [`mordell_weil.py`](mordell_weil.py) | Mordell–Weil alphabet for $x^2=y^3+17$, searched backwards | §24.3 |
+| [`closure_test.py`](closure_test.py) | Independent closure test at $x^2=y^3+17$ | §24.3 |
+| [`prescribed.py`](prescribed.py) | 22-term search with $1+abc$ prescribed and no conic letters | §24.3 |
+| [`check_one_plus_abc.py`](check_one_plus_abc.py) | Checks that $1+abc$ is the only obstruction on the Mordell–Weil alphabet | §24.3 |
+| *σ-descent and anti-invariant lists* | | |
+| [`rank_free.py`](rank_free.py) | Rank-free 22-term search; the curves and controls (`CURVES`) and admissible factors | §25.1 |
+| [`anti_invariant.py`](anti_invariant.py) | Splits a list into its σ-invariant and anti-invariant parts | §25.3 |
+| [`odd_test.py`](odd_test.py) | First anti-invariant test, with odd seeds | §25.3 |
+| [`odd_grow.py`](odd_grow.py) | Grows anti-invariant lists: generic, curve-adapted, rational-point seeds, generic twins. Measures them through the core | §26–27 |
+| [`odd_certify.py`](odd_certify.py) | Exact certificate of the anti-invariant gap: FLINT kernels, every identity verified over $\mathbb Q$ | §26–27 |
+| [`odd_enlarge.py`](odd_enlarge.py) | Iterated near-instance completion around certified vectors; random-support control | §26–27 |
+| [`evidence.py`](evidence.py), [`check.sh`](check.sh) | Evidence file format and exact replay | §26–27 |
+| *Rust front ends to the Encabulator core* (`re2/`) | | |
+| `re2-rank` ([`src/main.rs`](re2/src/main.rs)) | Exact rank of an integer matrix with Encabulator 2's routines | `backward.py` |
+| `re2-srank` ([source](re2/src/bin/re2-srank.rs)) | Rank modulo $m$ of sparse rows streamed into `SolutionModule`, with a soundness witness; at most 4,096 columns | `odd_grow.py` |
+| `re2-gap` ([source](re2/src/bin/re2-gap.rs)) | Checked kernel basis of $J$, the gap, and obstructions | `re2_ranks.py --gap` |
+| `re2-smith` ([source](re2/src/bin/re2-smith.rs)) | Smith normal form with a transformation log and independent replay | `re2_ranks.py --smith` |
+| [`ENCABULATOR-GAPS.md`](ENCABULATOR-GAPS.md) | What Encabulator 2 cannot do yet; filed as [RE2 issue 48](https://github.com/HMarcusWH/Riemann-Encabulator-2/issues/48) | §24.2 |
+
+Build the Rust front ends with `cargo build --release --offline --manifest-path roadmap/re2/Cargo.toml`. This needs Encabulator 2 checked out next to this repository.
+
+### Evidence
+
+Each file in [`evidence/`](evidence/) holds a list of symbols and exact certificates for prefixes of it, one per stage; the format is in [`evidence.py`](evidence.py). A certificate consists of:
+- closed vectors, with $J^-v=0$;
+- functionals that kill every relation row;
+- a nonsingular pairing between them.
+
+Together these prove the gap is at least the number of vectors, over $\mathbb Q$. The matching upper bound is modular, because a rank modulo a prime is at most the rational rank; `--full` recomputes it.
+
+| File | List | Certified gap per stage | Main document |
+|---|---|---|---|
+| `generic_u4r2_{torsion,seven,seventeen,line,pointless}.json.gz` | Generic in $f$, round 2, 4,614 symbols (5,004 for the pointless conic) | 2 on every curve, controls included | §26.2–26.3 |
+| `generic_u4r2_torsion_completion.json.gz` | The $y^3-y$ list above, then one near-instance completion | 2, then 0 | §26.2 |
+| `generic_adapted_{torsion,line,pointless}.json.gz` | Curve-adapted $w$, round 2: 13,653 symbols on $y^3-y$, 5,367 at the controls | 2 on every curve, controls included | §26.2 |
+| `torsion_points_r2_completion.json.gz` | Rational-point seeds on $y^3-y$, round 2 (17,847 symbols), then four completions (18,879) | 2, 1, 3, 3, 5 | §27.3 |
+| `nodal_points_r2_control.json.gz` | Matched nodal control, round 2 (12,402 symbols), then four random-support completions (12,822) | 0, 0, 0, 0, 0 (`--full` only) | §27.3 |
+
+| Check | What it does | Cost |
+|---|---|---|
+| `python3 -B verify.py --enumerate` | Checksums, plus exact replay of the two smallest files (also run in CI) | about 1 minute |
+| `sh roadmap/check.sh --small` | Checksums, plus exact lower bounds for every list of at most 6,000 symbols | a few minutes |
+| `sh roadmap/check.sh` | Exact lower bounds for every stored certificate | about 20 minutes |
+| `sh roadmap/check.sh --full` | Also recomputes every modular upper bound, gap-0 stages included | hours, about 8 GB |
+
+### Conventions for new runs
+
+- **Evidence.** Every gap reported in the main document needs an evidence file here. Write one with `odd_certify.py --out FILE.json.gz` or `odd_enlarge.py --save FILE.json.gz`. Then update the manifest (`cd roadmap/evidence && sha256sum *.json.gz > SHA256SUMS`) and the table above.
+- **Resume.** To continue from the last stage of an evidence file, pass the file to `odd_enlarge.py`. Lists keep their insertion order, so every stage is a prefix of the final list.
+- **Controls.** Build a genus-0 control the same way, with the same number of distinct seeds, before reading anything into a gap. Add the twin (`--twin`) to separate what depends on the curve from what depends on the seed pattern.
+- **Resources.** A certificate on 18,000 symbols takes about 15 minutes and 8 GB of memory. Run at most two at once on 16 GB.
+- **Scratch.** Logs and temporary certificates stay out of the repository.

@@ -1,4 +1,4 @@
-"""Read-only checks for the research archive and the Campaign 22 pilot."""
+"""Read-only checks for the research archive, the Campaign 22 pilot and the roadmap evidence."""
 import argparse
 import hashlib
 import importlib.util
@@ -33,8 +33,9 @@ def main():
         parser.error("Assertions must be enabled")
     manifests = [ROOT / f"campaign{n}" for n in range(4, 23)]
     manifests.append(ROOT / "campaign22/pilot")
+    manifests.append(ROOT / "roadmap/evidence")
     total = sum(check_manifest(d) for d in manifests)
-    print(f"PASS. {total} manifest entries matched in Campaigns 4–22.", flush=True)
+    print(f"PASS. {total} manifest entries matched in Campaigns 4–22 and the roadmap evidence.", flush=True)
     if args.archive:
         return
 
@@ -52,6 +53,9 @@ def main():
     run("campaign22/search.py")
     if args.enumerate:
         run("campaign22/pilot/pilot.py", str(ROOT))
+        # Exact replay of the smallest anti-invariant certificates (all of them: sh roadmap/check.sh)
+        run("roadmap/evidence.py", "check", "roadmap/evidence/generic_u4r2_torsion_completion.json.gz",
+            "roadmap/evidence/generic_u4r2_line.json.gz")
     print("Finite checks passed. Universal correction remains open.")
 
 

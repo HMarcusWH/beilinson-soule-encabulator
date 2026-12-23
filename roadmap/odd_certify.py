@@ -7,14 +7,15 @@ gap = dim ker J^- - rank S^-, with S^- (anti-symmetrized relations) inside ker J
     w_j . s = 0 exactly for every relation row s, and det(w_j . v_i) != 0 exactly. Then the v_i are
     independent modulo the span of the relations, so gap >= g.
 Kernels are taken modulo 2^61 - 1 (python-flint nmod_mat) and lifted by rational reconstruction; every
-identity is then verified over Q. Writes the certified vectors to a JSON file.
+identity is then verified over Q. --out writes the list and its certificate as an evidence file
+(evidence.py, which also replays it exactly).
 
 Run from the repository root:
-  .venv/bin/python -B roadmap/odd_certify.py CURVE --u N --rounds R [--out FILE]
+  .venv/bin/python -B roadmap/odd_certify.py CURVE --u N --rounds R [--w N] [--points N --slopes N] [--twin]
+      [--out FILE.json.gz]
 """
 from fractions import Fraction
 from pathlib import Path
-import json
 import random
 import sys
 import time
@@ -75,13 +76,16 @@ def main():
     random.seed(20261222)
     prime, lists = G.grow(curve, int(arg("--u", 4)), int(arg("--rounds", 2)), "--deg2" in sys.argv, 0,
                           lambda m: None, int(arg("--w", 0)), int(arg("--points", 0)), int(arg("--slopes", 2)), "--twin" in sys.argv)
-    certify(lists[-1][1], prime, curve, arg("--out", None))
+    E = lists[-1][1]
+    res = certify(E, prime, curve)
+    if "--out" in sys.argv:
+        import evidence as EV
+        EV.save(arg("--out", None), curve, prime, E, [EV.stage("certificate", len(E), res)], EV.command())
 
 
-def certify(E, prime, curve, out=None, extra=None):
-    """Certify the anti-invariant gap of E exactly. With extra = (pairs0, vectors), also report whether each
-    given vector (indexed by pairs0) lies in the span of the relations of E, modulo MOD."""
-    t0 = time.time()
+def system(E, prime):
+    """The anti-invariant system of a list: the swapped pairs {k, sigma k} (column j <-> pairs[j]), the rows of
+    J^- on them, and the anti-symmetrized relation rows (with their kinds)."""
     K = sorted({P.key(t) for t in E.values()})
     image = {k: P.key(AI.sigma(E[k])) for k in K}
     pairs = sorted({tuple(sorted((k, image[k]))) for k in K if image[k] != k})
@@ -107,6 +111,33 @@ def certify(E, prime, curve, out=None, extra=None):
         if row:
             rowsS.append(row)
             kinds.append(kind)
+    return {"pairs": pairs, "pidx": pidx, "touch": touch, "rowsJ": rowsJ, "rowsS": rowsS, "kinds": kinds,
+            "rels": rels}
+
+
+def determinant(M):
+    """Exact determinant of a square matrix of Fractions, by elimination."""
+    det, Mx, g = Fraction(1), [row[:] for row in M], len(M)
+    for c in range(g):
+        piv = next((r for r in range(c, g) if Mx[r][c] != 0), None)
+        if piv is None:
+            return Fraction(0)
+        Mx[c], Mx[piv] = Mx[piv], Mx[c]
+        det *= Mx[c][c] * (1 if piv == c else -1)
+        for r in range(c + 1, g):
+            f = Mx[r][c] / Mx[c][c]
+            Mx[r] = [a - f * b for a, b in zip(Mx[r], Mx[c])]
+    return det
+
+
+def certify(E, prime, curve, extra=None):
+    """Certify the anti-invariant gap of E exactly. With extra = (pairs0, vectors), also report whether each
+    given vector (indexed by pairs0) lies in the span of the relations of E, modulo MOD. Returns the gap, the
+    pairs, the certified vectors and functionals, the pairing matrix and the 22-term pairs at p."""
+    t0 = time.time()
+    s = system(E, prime)
+    pairs, pidx, touch, rowsJ, rowsS, kinds, rels = (s[k] for k in ("pairs", "pidx", "touch", "rowsJ", "rowsS",
+                                                                      "kinds", "rels"))
     n = len(pairs)
     KJ, nJ = kernel(rowsJ, n)                              # closed directions (columns)
     KS, nS = kernel(rowsS, n)                              # functionals killing every relation (columns)
@@ -152,15 +183,7 @@ def certify(E, prime, curve, out=None, extra=None):
     for w in W:                                            # exact: w kills every relation
         assert all(sum(c * w[j] for j, c in r.items()) == 0 for r in rowsS)
     pairing = [[sum(w[i] * v[i] for i in range(n)) for v in V] for w in W]
-    det = Fraction(1)
-    Mx = [row[:] for row in pairing]                       # exact determinant by elimination
-    for c in range(g):
-        piv = next(r for r in range(c, g) if Mx[r][c] != 0)
-        Mx[c], Mx[piv] = Mx[piv], Mx[c]
-        det *= Mx[c][c] * (1 if piv == c else -1)
-        for r in range(c + 1, g):
-            f = Mx[r][c] / Mx[c][c]
-            Mx[r] = [a - f * b for a, b in zip(Mx[r], Mx[c])]
+    det = determinant(pairing)
     assert det != 0
     print(f"CERTIFIED: anti-invariant gap >= {g} (and <= {g} by the modular ranks): "
           f"{g} closed vectors verified in ker J^- over Q, {g} functionals verified to kill all "
@@ -180,14 +203,9 @@ def certify(E, prime, curve, out=None, extra=None):
             hit = sum(1 for j in range(nS) if sum(int(KS[a, j]) * vec[a] for a in range(n) if vec[a]) % MOD)
             print(f"  given vector {i + 1}: {'in the span of the relations' if hit == 0 else 'NOT in the span'}"
                   f" (modulo {MOD})", flush=True)
-    if out:
-        Path(out).write_text(json.dumps({
-            "curve": curve, "pairs": [list(pr) for pr in pairs],
-            "vectors": [[str(x) for x in v] for v in V], "functionals": [[str(x) for x in w] for w in W],
-            "pairing": [[str(x) for x in row] for row in pairing]}, indent=0))
     active = {k for kind, _, c in rels if kind == "twenty-two" for k in c}
     active_p = [j for j, (a, b) in enumerate(pairs) if a in touch and (a in active or b in active)]
-    return {"gap": g, "pairs": pairs, "vectors": V, "active_p": active_p}
+    return {"gap": g, "pairs": pairs, "vectors": V, "functionals": W, "pairing": pairing, "active_p": active_p}
 
 
 if __name__ == "__main__":

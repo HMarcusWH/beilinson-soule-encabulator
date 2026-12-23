@@ -30,7 +30,7 @@ The project began with the [general conjecture](target.md). The current finite-c
 | [20](campaign20/README.md) | Constrains six-exception failures to curves and treats closed parts with at most one short word. | [Six](campaign20/Six.md) · [Support bound](campaign20/Support.md) |
 | [21](campaign21/README.md) | Treats closed exceptional parts of size six, seven active fields and six active fields with quadratic rows. General six-class configurations remain open. | [Short words](campaign21/Short.md) · [Seven](campaign21/Seven.md) · [Six](campaign21/SixFields.md) · [Translations](campaign21/Descent.md) |
 | [22 · in progress](campaign22/README.md) | Proposes a weight-three criterion and checks a bounded enlargement, a minimum support and a parity witness. | [Pilot](campaign22/pilot/README.md) · [Follow-up](campaign22/search.py) · [Plan for 22–26](campaign22/PLAN.md) |
-| [Roadmap · Phase 2](roadmap/README.md) | Maps the linear route, assesses Encabulator 2, finds 22-term relations at a genus-one prime, then shows by σ-descent that these test only a split prime of $\mathbb Q(y)(x^2)$. Starts the anti-invariant test and machine-checks Step 2 and σ-descent in Lean. | [Main research document §24](final-report.md) · [Paper](paper/weight-two.pdf) · [Lean](lean/BeilinsonSoule/MixedTerms.lean) |
+| [Roadmap · Phase 2](roadmap/README.md) | Maps the linear route, assesses Encabulator 2, finds 22-term relations at a genus-one prime, then shows by σ-descent that these test only a split prime of $\mathbb Q(y)(x^2)$. Machine-checks Step 2 and σ-descent in Lean. Anti-invariant lists then reach the genus-one field. Gaps on lists generic in $f$ are artefacts. On curve-specific lists at $y^3-y$, certified gaps survive bounded completion, while a matched genus-0 control has none. | [Main research document §24–27](final-report.md#24-roadmap-and-phase-2--the-first-open-prime-branch-claudedetermined-bardeen-nrol2a) · [Files and next steps](roadmap/README.md#8-files-evidence-and-checks) · [Paper](paper/weight-two.pdf) · [Lean](lean/BeilinsonSoule/) |
 
 ## Reading the evidence
 
@@ -55,5 +55,6 @@ Run from the root with assertions enabled. Use each campaign's instructions for 
 | 16–19 | `sh campaign19/check.sh` with [additional options](campaign19/README.md#reproduction) |
 | 20–21 | `sh campaign20/check.sh` and `sh campaign21/check.sh`. For a shorter Campaign 21 check, run `python3 -B campaign21/recheck21.py`. |
 | 22 | `python3 -B verify.py --enumerate` for full pilot replay. [Native regeneration](ENCABULATOR.md#regenerate-the-pilot) rewrites the JSON evidence. |
+| Roadmap | `sh roadmap/check.sh` replays the stored anti-invariant certificates exactly; [`--full` and the generating commands](roadmap/README.md#8-files-evidence-and-checks) recompute them. |
 
 The original project notes record RE2 revision `c2c7ebc` for the early experiments. The new pilot uses [a451445](https://github.com/HMarcusWH/Riemann-Encabulator-2/tree/a451445f641d75728bd57e2e3af860cc90af2eb2). The [early call records](experiments/engine-calls.json) preserve the original inputs.
