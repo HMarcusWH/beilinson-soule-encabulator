@@ -2,7 +2,7 @@
 
 [Overview](README.md) · [Campaign index](CAMPAIGNS.md) · [Latest experiment](campaign22/README.md) · [Plan for Campaigns 22–26](campaign22/PLAN.md) · [Roadmap](roadmap/README.md) · [Status paper](paper/weight-two.pdf)
 
-This is the project's main research document. It records everything established so far, what each result depends on, and what remains open. §26 has the newest work: growing the anti-invariant lists, and why lists generic in $f$ cannot see the curve. §25 has the rank-free test and σ-descent, which correct the reading of Phase 2. §24 covers the roadmap, the Encabulator assessment, Phase 2 at a genus-one prime, and the Lean proof of Step 2.
+This is the project's main research document. It records everything established so far, what each result depends on, and what remains open. §27 has the newest work: curve-specific lists, where the first genus-dependent behaviour appears. §26 covers growing the anti-invariant lists, and why lists generic in $f$ cannot see the curve. §25 has the rank-free test and σ-descent, which correct the reading of Phase 2. §24 covers the roadmap, the Encabulator assessment, Phase 2 at a genus-one prime, and the Lean proof of Step 2.
 
 ### Status at a glance
 
@@ -36,6 +36,10 @@ established way. The strongest defensible results are:
   front end. In them 22-term relations are essential, and after near-instance completion the gap is
   exactly 0. These lists are generic in $f$, so they cannot see the curve either (§26.3). A test that can
   needs curve-specific seeds; the first ones add no gap.
+- Curve-specific lists (§27). At round 2 on $y^3-y$, certified gaps survive iterated near-instance
+  completion and grow ($2\to5$), while a matched genus-0 control keeps gap 0 under the same procedure.
+  This is the first genus-dependent behaviour in the project. It is a statement about a bounded
+  completion procedure, not an obstruction (§27.4).
 
 The initial obstruction is OB-1. [Campaign 21](campaign21/README.md) records the current direct approach to six exceptional classes. [Campaign 22](campaign22/README.md) tests a second route through formal trilogarithm identities.
 
@@ -664,3 +668,82 @@ cargo build --release --offline --manifest-path roadmap/re2/Cargo.toml
 .venv/bin/python -B roadmap/odd_certify.py line --u 4 --rounds 2
 .venv/bin/python -B roadmap/odd_certify.py torsion --u 2 --w 3 --rounds 2
 ~~~
+
+## 27. Curve-specific anti-invariant lists
+
+§26.3 showed that lists built from constant or linear $u,v$ are generic in $f$, so they cannot see $E$. This section builds lists that are specific to the curve, and compares them with genus-0 controls built the same way.
+
+### 27.1 Construction and controls
+
+**Seeds from rational points** ([`odd_grow.point_pairs`](roadmap/odd_grow.py)). For a rational point $P$ and a slope $m$, put $w=m(y-y_P)+x_P$. For every factorisation $w^2-f=g\,h$ in $\mathbb Q[y]$ with **both** $g$ and $h$ non-constant, put $u=w+g$ and $v=w+h$. Then $1-s_{u,v}=(u+v)(w-x)/((x-u)(x-v))$, so the seed shares the letter $x-w$. Such factorisations exist because $P$ lies on the curve, and they fail for an indeterminate $f$. The lists are these seeds, closed under σ and the anharmonic orbit, followed by rounds of solving.
+
+**Controls.**
+- **Genus-0 cubics.** The nodal cubic $x^2=y^2(y+1)$ and the cuspidal cubic $x^2=y^3$ have the same degree as $E$ and many rational points. Their residue fields are rational, so $K_4^{(2)}$ of the residue field is 0. A *matched* control uses the same number of distinct seeds: 3 points and 2 slopes on the nodal cubic give 12, as on $y^3-y$.
+- **Generic twin** (`--twin`). The same $(u,v)$, computed from the curve, but with the prime $x^2-z$ for an indeterminate $z$. This breaks every coincidence that depends on $f$.
+
+**Certificates at full size** ([`odd_certify.py`](roadmap/odd_certify.py)). Above about 2,000 swapped pairs, `SolutionModule` (O(cols²) per row) is too slow, and above 4,096 it refuses. So kernels and ranks come from FLINT `nmod_mat`, filled sparsely; every certificate is still verified exactly over $\mathbb Q$. The certifier also reports the counts localised at $p$. On a 4,614-symbol list they agree exactly with the core-based ones (142 / 127 / 140).
+
+### 27.2 Round 1: gap 0 everywhere
+
+| Curve | Genus | Symbols | Pairs | Odd closed | Relations | Gap | Needing $p$ | Three-term | All | 22-term |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| $y^3+17$ (rank 2) | 1 | 9,732 | 2,374 | 780 | 780 | 0 | 272 | 272 | 272 | 0 |
+| $y^3-y$ (rank 0) | 1 | 3,495 | 837 | 273 | 273 | 0 | 96 | 96 | 96 | 9 |
+| nodal | 0 | 9,384 | 2,304 | 756 | 756 | 0 | — | — | — | — |
+| cuspidal | 0 | 11,826 | 2,905 | 956 | 956 | 0 | — | — | — | — |
+| twin of $y^3+17$ / nodal | — | 9,120 | 2,256 | 736 | 736 | 0 | — | — | — | — |
+| twin of $y^3-y$ | — | 2,862 | 702 | 225 | 225 | 0 | — | — | — | — |
+
+The curve-specific closed directions are real: the curve adds 44 (for $y^3+17$) and 48 (for $y^3-y$) beyond the twin, against 20 for the nodal control. The relations span all of them. At this size three-term relations suffice.
+
+### 27.3 Round 2 and iterated completion
+
+| List | Symbols | Pairs | Odd closed | Relations | Gap | Needing $p$ | Three-term | All | 22-term |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| $y^3-y$, round 2 | 17,847 | 4,413 | 1,523 | 1,521 | **2** | — | — | — | — |
+| its twin, round 2 | 4,698 | 1,161 | 378 | 378 | 0 | — | — | — | — |
+| matched nodal control, round 2 | 12,402 | 3,060 | 1,032 | 1,032 | 0 | — | — | — | — |
+| $y^3-y$, completion 1 | 18,213 | 4,491 | 1,573 | 1,572 | 1 | 594 | 522 | 593 | 258 |
+| completion 2 | 18,429 | 4,542 | 1,614 | 1,611 | 3 | 618 | 529 | 616 | 380 |
+| completion 3 | 18,663 | 4,591 | 1,648 | 1,645 | 3 | 627 | 531 | 625 | 442 |
+| completion 4 | 18,879 | 4,640 | 1,682 | 1,677 | 5 | 637 | 533 | 633 | 528 |
+| nodal control, completions 1–4 | 12,570 → 12,822 | 3,098 → 3,151 | 1,056 → 1,090 | equal | 0, 0, 0, 0 | 332 → 339 | 305 → 306 | 332 → 339 | 84 → 152 |
+
+Every gap in the table is certified exactly: the closed vectors are verified in $\ker J^-$ over $\mathbb Q$, and the functionals are verified to kill every relation, with a nonzero pairing determinant. The upper bound comes from the modular ranks.
+- **Completion on $y^3-y$** ([`odd_enlarge.py`](roadmap/odd_enlarge.py) `--iterate`, at most 2 missing arguments, hash-prefiltered):
+  - Completion 1 spans both round-2 vectors, and completion 2 spans the vector from completion 1 (both checked modulo $2^{61}-1$).
+  - From completion 3 on it **fails**: none of the three vectors from completion 2 is spanned after completion 3. Two of them, with supports 44 and 49 pairs, survive completion 4 unchanged.
+  - The gap goes $2\to1\to3\to3\to5$. The 22-term relation is essential throughout: three-term relations span 533 of the 637 directions at $p$, and 22-term relations bring that to 633.
+- **Nodal control under the same procedure.** Its round-2 list has no gap, so each step completes around 27 random pairs from its 22-term region at $p$ (`--random-support 27 --keep-going`). Its gap stays 0 for four iterations, and each completion adds fewer symbols (168, 168, 60, 24): the genus-0 list saturates.
+- **$y^3-y$ under the same symmetric procedure** (random support whenever the gap is 0). Its first random step leaves the round-2 gap alone: gap 2 on 17,901 symbols, the same two vectors. From then on it reproduces the targeted run one step later: gap 1 (18,225 symbols, 595 of 596 at $p$), then gap 3 (18,441 symbols, 618 of 620 at $p$), with the same certified supports (67, 72 and 78 pairs) as completion 2 of the targeted run. Iteration 4 was cut off by a worker restart; it would repeat completion 3 above.
+
+### 27.4 Reading
+
+**What is established.**
+- On a genus-one prime there are certified anti-invariant gaps on lists of about 18,000 symbols built from the curve's rational points.
+- A bounded completion procedure does not fill them: at most 2 missing arguments, through triples whose $U,V,W$ are already in the list, iterated four times. The gap grows.
+- On a genus-0 cubic with the same number of seeds, the same procedure keeps the gap at 0 and saturates.
+- Lists that are generic in $f$ never showed this: every gap they had also appeared at genus 0 and filled in one step (§26).
+
+**What is not established.**
+- **Not an obstruction.** Beilinson–Soulé predicts that some larger enlargement spans these vectors. The procedure is narrow, and it is unknown how many missing arguments, or which 22-term instances with $a,b,c$ outside the list, a spanning relation needs.
+- **The lists are not perfectly matched.** The $y^3-y$ lists have about 1.5 times as many symbols and 3 to 4 times as many 22-term relations as the nodal control. The gap growth may track the density of near-instances rather than the genus.
+
+**Next.**
+1. Complete the persistent vectors with 3 or more missing arguments.
+2. Run a backward 22-term search through their support, with $b$ and $c$ solved and not required to be in the list.
+3. Scale the nodal control (more points) until its 22-term density matches.
+4. Compute the residue at $p$ of a persistent vector, to see whether its anti-invariant part is nonzero.
+
+### 27.5 Reproduce
+
+~~~sh
+.venv/bin/python -u -B roadmap/odd_certify.py torsion --u 0 --points 4 --slopes 2 --rounds 1
+.venv/bin/python -u -B roadmap/odd_certify.py torsion --u 0 --points 4 --slopes 2 --rounds 1 --twin
+.venv/bin/python -u -B roadmap/odd_certify.py torsion --u 0 --points 4 --slopes 2 --rounds 2 --out cs_torsion_r2.json
+.venv/bin/python -u -B roadmap/odd_certify.py nodal --u 0 --points 3 --slopes 2 --rounds 2
+.venv/bin/python -u -B roadmap/odd_enlarge.py cs_torsion_r2.json --u 0 --points 4 --slopes 2 --rounds 2 --near 2 --iterate 4
+.venv/bin/python -u -B roadmap/odd_enlarge.py nodal --u 0 --points 3 --slopes 2 --rounds 2 --near 2 --iterate 4 --random-support 27 --keep-going
+~~~
+
+The round-2 runs on $y^3-y$ take about 15 minutes per certificate and about 8 GB of memory.

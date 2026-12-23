@@ -40,6 +40,37 @@ SRANK = Path(__file__).resolve().parent / "re2" / "target" / "release" / "re2-sr
 MODULI = (2**61 - 1, 10**9 + 7)
 U_BASE = [0 * y, 0 * y + 1, 0 * y - 1, 0 * y + 2, y, y + 1, -y, y - 1, 2 * y + 1, 0 * y + 3]
 U_DEG2 = [y**2, y**2 + 1, y**2 - y, y**2 + y + 1, 2 * y**2 - 1]
+# Rational points (x, y) used for curve-specific seeds; one of each pair (x, y), (-x, y) suffices because the
+# lists are closed under sigma. The genus-0 cubics are controls built the same way.
+POINTS = {"seventeen": [(3, -2), (4, -1), (5, 2), (9, 4)], "torsion": [(0, 0), (0, 1), (0, -1)],
+          "nodal": [(6, 3), (24, 8), (60, 15), (120, 24)], "cusp": [(1, 1), (8, 4), (27, 9), (64, 16)]}
+SLOPES = [0, 1, -1, 2]
+
+
+def point_pairs(curve, f, n_points, n_slopes, constants=(1, -1)):
+    """Curve-specific seeds: for w = m (y - y_P) + x_P through a rational point P, every factorization
+    w^2 - f = g h in Q[y] with g, h both NONconstant gives (u, v) = (w + c g, w + h / c). Then
+    1 - s_{u,v} = (u + v)(w - x)/((x - u)(x - v)): the seed shares the letter x - w, a coincidence that
+    holds only because P lies on the curve (it fails for an indeterminate f)."""
+    out = []
+    for xp, yp in POINTS.get(curve, [])[:n_points]:
+        for m in SLOPES[:n_slopes]:
+            w = m * (y - yp) + xp
+            target = w * w - f
+            _, facs = target.factor()
+            divisors = [1 + 0 * y]
+            for g, e in facs:
+                divisors = [d * g**k for d in divisors for k in range(e + 1)]
+            tdeg = target.degrees()[1]
+            for d in divisors:
+                if 0 < d.degrees()[1] < tdeg:
+                    for c in constants:
+                        q, r = divmod(target, c * d)
+                        if r == 0:
+                            out.append((w + c * d, w + q))
+    return out
+
+
 W_ADAPTED = [0 * y, 0 * y + 1, 0 * y - 1, y, -y, y + 1]
 CONSTANTS = [1, -1, 2, -2]
 
@@ -220,9 +251,12 @@ def measure(E, prime, log):
     return out
 
 
-def grow(curve, n_u, rounds, deg2, cap, log, n_w=0):
+def grow(curve, n_u, rounds, deg2, cap, log, n_w=0, n_points=0, n_slopes=2, twin=False):
+    """twin=True: the same (u, v) pairs, computed from the curve, but with the prime x^2 - z for an
+    indeterminate z, so every coincidence that depends on f is broken (the generic twin)."""
     P.divisor, B.CONTENT = encoder2.divisor, True
-    f = RF.CURVES[curve]
+    f_curve = RF.CURVES[curve]
+    f = P.z if twin else f_curve
     prime = x**2 - f
     M.PRIME = prime
     adm = RF.Admissible(prime, False, True, set())
@@ -234,7 +268,8 @@ def grow(curve, n_u, rounds, deg2, cap, log, n_w=0):
         if all(str(u) != str(v) for v in vals):
             vals.append(u)
     seeds = {}
-    uv = [(u, v) for u, v in combinations_with_replacement(vals, 2)] + adapted_pairs(f, n_w)
+    uv = ([(u, v) for u, v in combinations_with_replacement(vals, 2)] + adapted_pairs(f_curve, n_w)
+          + point_pairs(curve, f_curve, n_points, n_slopes))
     for u, v in uv:
         if u + v != 0:
             t = P.norm(prime, (x - u) * (x - v))
@@ -268,7 +303,7 @@ def main():
     log = lambda m: print(m, flush=True)
     random.seed(20261222)
     prime, lists = grow(curve, arg("--u", 4), arg("--rounds", 1), "--deg2" in sys.argv, arg("--cap", 0), log,
-                        arg("--w", 0))
+                        arg("--w", 0), arg("--points", 0), arg("--slopes", 2), "--twin" in sys.argv)
     if "--mix" in sys.argv:                                # union with the sigma-fixed Phase 2 list
         letters, L, seeds, _, hits = M.setup(3, log=log)
         F = M.enlarge(seeds, hits)

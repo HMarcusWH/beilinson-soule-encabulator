@@ -1,17 +1,18 @@
 """Does a certified anti-invariant gap survive enlargement?
 
-Reads the certificate written by odd_certify.py, rebuilds the list, and enlarges it around the support
-of the certified vectors: new symbols b = (w - 1)/(a - 1) with a, w in (seeds + support), at least one
-in the support, closed under sigma and the anharmonic orbit (mode "support"); with --wide also every
-w in the list for a in the support. On the enlarged list it reports the overall measurements
-(odd_grow.measure) and, for each certified vector v, whether v lies in the span of the enlarged
-anti-symmetrized relations: rank(S' + v) - rank(S'), with Encabulator ranks (0 = spanned).
+Reads a certificate written by odd_certify.py, rebuilds its list, and enlarges the list by near-instance
+completion around the support of the certified vectors. It takes the 22-term triples (a, b, c) through
+the support whose U, V, W are already in the list, and with at most `--near` arguments missing (pre-tested
+by a divisor hash, then exactly). When those arguments are admissible symbols, it adds them, closed under
+sigma and the anharmonic orbit. The enlarged list is then certified again (odd_certify.certify, FLINT
+kernels with every identity verified over Q), and each earlier vector is tested for membership in the
+span of the enlarged relations. With --iterate N this repeats up to N times, completing around each new
+certified gap, until the gap is 0.
 
 Run from the repository root:
-  .venv/bin/python -B roadmap/odd_enlarge.py CERT.json --u N --rounds R [--wide]
+  .venv/bin/python -u -B roadmap/odd_enlarge.py CERT.json [list options as for odd_certify.py] --near 2 [--iterate N]
 """
 from fractions import Fraction
-from math import lcm
 from pathlib import Path
 import json
 import random
@@ -20,109 +21,143 @@ import time
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import anti_invariant as AI  # noqa: E402
+import odd_certify as OC  # noqa: E402
 import odd_grow as G  # noqa: E402
 
 B, P = G.B, G.P
+MASK = (1 << 63) - 1
 
 
-def anti_rows(E, rels):
-    K = sorted({P.key(t) for t in E.values()})
-    image = {k: P.key(AI.sigma(E[k])) for k in K}
-    pairs = sorted({tuple(sorted((k, image[k]))) for k in K if image[k] != k})
-    pidx = {pr: n for n, pr in enumerate(pairs)}
-    rows = []
-    for _, _, c in rels:
-        row = {}
-        for k, n in c.items():
-            if image[k] != k:
-                pr = tuple(sorted((k, image[k])))
-                row[pidx[pr]] = row.get(pidx[pr], 0) + (n if k == pr[0] else -n)
-        row = {j: v for j, v in row.items() if v}
-        if row:
-            rows.append(row)
-    return pairs, pidx, rows
+def dump(E, prime, curve, pairs, vectors, path):
+    """Save a list and its current certificate (polynomials as exponent dictionaries)."""
+    enc = lambda q: [[[int(e) for e in m], int(c)] for m, c in q.to_dict().items()]
+    Path(path).write_text(json.dumps({
+        "curve": curve, "prime": enc(prime), "symbols": [[enc(t[0]), enc(t[1])] for t in E.values()],
+        "pairs": [list(pr) for pr in pairs], "vectors": [[str(c) for c in v] for v in vectors]}))
+
+
+def load(path):
+    d = json.loads(Path(path).read_text())
+    dec = lambda q: P.ctx.from_dict({tuple(m): c for m, c in q})
+    E = {}
+    for a, b in d["symbols"]:
+        t = (dec(a), dec(b))
+        E[P.name(t)] = t
+    return d, dec(d["prime"]), E
+
+
+def complete(E, support, near, log):
+    """Admissible missing arguments of 22-term near-instances through the support (keys of E)."""
+    supp = {}
+    for k in support:
+        supp.update(B.orbit(E[k]))
+    names = sorted(E)
+    weight = {}
+    def h(d):
+        return sum(n * weight.setdefault(q, random.getrandbits(62)) for q, n in d.items() if n) & MASK
+    hD, h1 = {}, {}
+    for k in names:
+        d, e = G.divisors(E[k])
+        hD[k], h1[k] = h(d), h(e)
+    present1, presentD = set(h1.values()), set(hD.values()) | {0}
+    link, edge = {a: set() for a in names}, {}
+    def connect(a, b):                                     # 1 + (a - 1) b in E, prefiltered by hash
+        if (h1[a] + hD[b]) & MASK in present1:
+            u = P.other(E[a], E[b])
+            if u[0] and u[0] != u[1] and P.name(u) in E:
+                link[a].add(b)
+                edge[a, b] = P.name(u)
+    for a in supp:
+        for b in names:
+            connect(a, b)
+            connect(b, a)
+    def missing(i, j, k):
+        v = [hD[i], hD[j], hD[k]]
+        u = [hD[edge[k, i]], hD[edge[i, j]], hD[edge[j, k]]]
+        n = (v[0] + v[1] + v[2]) & MASK not in presentD
+        for r in range(3):
+            A, Bv, C, U, W = v[r], v[(r + 1) % 3], v[r - 1], u[r], u[r - 1]
+            n += sum((t & MASK) not in presentD for t in (U - C - A, W - U - Bv, U - C, W + A - U, W - U - Bv - C))
+        return n
+    new, tried, done = {}, 0, 0
+    for i in supp:
+        for j in link[i]:
+            for k in link[j]:
+                if i not in link[k] or missing(i, j, k) > near:
+                    continue
+                tried += 1
+                miss = {}
+                for _, t in P.rel22(E[i], E[j], E[k]):
+                    if t != P.unit and t[0] and t[0] != t[1] and P.name(t) not in E:
+                        miss[P.name(t)] = t
+                if 0 < len(miss) <= near and all(B.symbol(t, set()) for t in miss.values()):
+                    done += 1
+                    for t in miss.values():
+                        new.update(B.orbit(t))
+                        new.update(B.orbit(AI.sigma(t)))
+    log(f"  completion: support {len(support)} keys ({len(supp)} symbols), {tried} candidate triples, "
+        f"{done} completed, +{len(new)} symbols")
+    return new
 
 
 def main():
-    cert = json.loads(Path(sys.argv[1]).read_text())
+    cert = json.loads(Path(sys.argv[1]).read_text()) if sys.argv[1].endswith(".json") else \
+        {"curve": sys.argv[1], "pairs": [], "vectors": []}
     arg = lambda name, d: sys.argv[sys.argv.index(name) + 1] if name in sys.argv else d
     log = lambda m: print(m, flush=True)
     random.seed(20261222)
-    prime, lists = G.grow(cert["curve"], int(arg("--u", 4)), int(arg("--rounds", 2)), "--deg2" in sys.argv, 0,
-                          lambda m: None)
-    E = dict(lists[-1][1])
-    seeds = lists[0][1]
-    pairs0 = [tuple(pr) for pr in cert["pairs"]]
-    vectors = [[Fraction(s) for s in v] for v in cert["vectors"]]
-    support = set()
-    for v in vectors:
-        for j, c in enumerate(v):
-            if c:
-                support.update(pairs0[j])
-    supp_syms = {}
-    for k in support:                                     # keys are names of list members
-        supp_syms.update(B.orbit(E[k]))
-    pool = {**seeds, **supp_syms}
-    t0, new = time.time(), {}
-    near = int(arg("--near", 0))
-    def add(b):
-        if b is not None and B.symbol(b, set()) and P.name(b) not in E:
-            new.update(B.orbit(b))
-            new.update(B.orbit(AI.sigma(b)))
-    if near:
-        # Near-instance completion: triples through the support whose U, V, W are in the list and whose
-        # missing arguments (at most `near`) are admissible symbols; add those arguments.
-        names = sorted(E)
-        G_ = {a: set() for a in names}
-        for a in supp_syms:
-            for b in names:
-                u = P.other(E[a], E[b])
-                if u[0] and u[0] != u[1] and P.name(u) in E:
-                    G_[a].add(b)
-                u = P.other(E[b], E[a])
-                if u[0] and u[0] != u[1] and P.name(u) in E:
-                    G_[b].add(a)
-        tried = completed = 0
-        for i in supp_syms:
-            for j in G_[i]:
-                for k in G_[j]:
-                    if i not in G_[k]:
-                        continue
-                    tried += 1
-                    missing = {}
-                    for _, t in P.rel22(E[i], E[j], E[k]):
-                        if t != P.unit and t[0] and t[0] != t[1] and P.name(t) not in E:
-                            missing[P.name(t)] = t
-                            if len(missing) > near:
-                                break
-                    if 0 < len(missing) <= near and all(B.symbol(t, set()) for t in missing.values()):
-                        completed += 1
-                        for t in missing.values():
-                            new.update(B.orbit(t))
-                            new.update(B.orbit(AI.sigma(t)))
-        log(f"near-instance completion: {tried} triples through the support, {completed} completed")
+    if "--load" in sys.argv:                               # resume from a saved list and certificate
+        cert, prime, E0 = load(arg("--load", None))
+        G.M.PRIME = prime
+        adm = G.RF.Admissible(prime, False, True, set())
+        G.B.over = adm.over
+        G.B._known.clear()
+        P.divisor, G.B.CONTENT = G.encoder2.divisor, True
+        lists = [("loaded", E0)]
     else:
-        for an, a in pool.items():
-            for wn, w in pool.items():
-                if an in supp_syms or wn in supp_syms:
-                    add(B.solve(w, a))
-    if "--wide" in sys.argv:
-        for a in supp_syms.values():
-            for w in list(E.values()):
-                add(B.solve(w, a))
-    E.update(new)
-    log(f"support: {len(support)} keys, {len(supp_syms)} symbols; enlargement +{len(new)} symbols, "
-        f"total {len(E)} ({time.time() - t0:.0f} s)")
-    G.measure(E, prime, log)
-    rels, _ = G.relations(E)
-    pairs, pidx, rows = anti_rows(E, rels)
-    base = G.srank(rows, len(pairs))
-    for i, v in enumerate(vectors):
-        d = lcm(*[x.denominator for x in v if x])
-        vec = {pidx[pairs0[j]]: int(x * d) for j, x in enumerate(v) if x}
-        extra = G.srank(rows + [vec], len(pairs)) - base
-        log(f"  certified vector {i + 1}: rank(S' + v) - rank(S') = {extra} "
-            f"({'spanned by the enlarged relations' if extra == 0 else 'still unspanned'})")
+        prime, lists = G.grow(cert["curve"], int(arg("--u", 4)), int(arg("--rounds", 2)), "--deg2" in sys.argv, 0,
+                              lambda m: None, int(arg("--w", 0)), int(arg("--points", 0)), int(arg("--slopes", 2)),
+                              "--twin" in sys.argv)
+    E = dict(lists[-1][1])
+    near_list, rounds = [int(v) for v in str(arg("--near", "2")).split(",")], int(arg("--iterate", 1))
+    pairs, vectors = [tuple(pr) for pr in cert["pairs"]], [[Fraction(s) for s in v] for v in cert["vectors"]]
+    if "--random-support" in sys.argv:                     # control: start from random pairs touching p
+        K = sorted({P.key(t) for t in E.values()})
+        image = {k: P.key(AI.sigma(E[k])) for k in K}
+        pairs = sorted({tuple(sorted((k, image[k]))) for k in K if image[k] != k})
+        rels, _ = G.relations(E)                            # draw from pairs in 22-term relations at p
+        active = {k for kind, _, c in rels if kind == "twenty-two" for k in c}
+        at_p = [j for j, (a, b) in enumerate(pairs) if G.N.touches(E[a], prime) and (a in active or b in active)]
+        pick = random.Random(7).sample(at_p, min(len(at_p), int(arg("--random-support", 27))))
+        vectors = [[Fraction(int(j == q)) for j in range(len(pairs))] for q in pick]
+        log(f"control: random support of {len(pick)} pairs touching p in 22-term relations (of {len(at_p)})")
+    targeted = "--random-support" not in sys.argv              # vectors come from a certificate
+    n_random = int(arg("--random-support", 27))
+    for it in range(1, rounds + 1):
+        support = {k for v in vectors for j, c in enumerate(v) if c for k in pairs[j]}
+        t0 = time.time()
+        near = near_list[min(it - 1, len(near_list) - 1)]
+        new = complete(E, support, near, log)
+        if not new:
+            log(f"iteration {it}: no completion possible; stopping")
+            break
+        E.update(new)
+        log(f"iteration {it}: list has {len(E)} symbols ({time.time() - t0:.0f} s)")
+        res = OC.certify(E, prime, cert["curve"], extra=(pairs, vectors) if targeted else None)
+        pairs, vectors = [tuple(pr) for pr in res["pairs"]], res["vectors"]
+        if "--save" in sys.argv:
+            dump(E, prime, cert["curve"], pairs, vectors, arg("--save", None))
+        if res["gap"] == 0:
+            log(f"iteration {it}: gap 0, so every certified vector met so far is spanned exactly (it stays closed)")
+            if "--keep-going" not in sys.argv or not res["active_p"]:
+                break
+            # Symmetric procedure: with no gap, complete around fresh random pairs of the 22-term region at p.
+            pick = random.Random(7 + it).sample(res["active_p"], min(len(res["active_p"]), n_random))
+            vectors = [[Fraction(int(j == q)) for j in range(len(pairs))] for q in pick]
+            targeted = False
+            log(f"iteration {it}: next support: {len(pick)} random pairs of {len(res['active_p'])} in 22-term relations at p")
+        else:
+            targeted = True
 
 
 if __name__ == "__main__":

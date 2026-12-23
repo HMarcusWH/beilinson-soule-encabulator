@@ -42,14 +42,24 @@ def reconstruct(r, m=MOD):
 
 
 def kernel(rows, ncols):
-    """Basis of {v : row . v = 0 for all rows} modulo MOD, as lists of residues."""
-    dense = [[0] * ncols for _ in rows]
+    """Basis of {v : row . v = 0 for all rows} modulo MOD, as an nmod_mat with one basis vector per column.
+    Sparse rows are written straight into FLINT; no dense Python copy is made."""
+    A = nmod_mat(max(len(rows), 1), ncols, MOD)
     for i, r in enumerate(rows):
         for c, v in r.items():
-            dense[i][c] = v % MOD
-    A = nmod_mat(len(rows), ncols, [e for row in dense for e in row], MOD)
+            A[i, c] = v % MOD
     X, nullity = A.nullspace()
-    return [[int(X[i, j]) for i in range(ncols)] for j in range(nullity)]
+    Kb = nmod_mat(ncols, max(nullity, 1), MOD)
+    for j in range(nullity):
+        for i in range(ncols):
+            e = X[i, j]
+            if int(e):
+                Kb[i, j] = e
+    return Kb, nullity
+
+
+def column(Kb, j):
+    return [int(Kb[i, j]) for i in range(Kb.nrows())]
 
 
 def lift(vec):
@@ -63,10 +73,15 @@ def main():
     curve = sys.argv[1]
     arg = lambda name, d: sys.argv[sys.argv.index(name) + 1] if name in sys.argv else d
     random.seed(20261222)
-    t0 = time.time()
     prime, lists = G.grow(curve, int(arg("--u", 4)), int(arg("--rounds", 2)), "--deg2" in sys.argv, 0,
-                          lambda m: None, int(arg("--w", 0)))
-    E = lists[-1][1]
+                          lambda m: None, int(arg("--w", 0)), int(arg("--points", 0)), int(arg("--slopes", 2)), "--twin" in sys.argv)
+    certify(lists[-1][1], prime, curve, arg("--out", None))
+
+
+def certify(E, prime, curve, out=None, extra=None):
+    """Certify the anti-invariant gap of E exactly. With extra = (pairs0, vectors), also report whether each
+    given vector (indexed by pairs0) lies in the span of the relations of E, modulo MOD."""
+    t0 = time.time()
     K = sorted({P.key(t) for t in E.values()})
     image = {k: P.key(AI.sigma(E[k])) for k in K}
     pairs = sorted({tuple(sorted((k, image[k]))) for k in K if image[k] != k})
@@ -81,7 +96,7 @@ def main():
                 rowsJ[r][n] = rowsJ[r].get(n, 0) + sgn * v
     rowsJ = [r for r in rowsJ.values() if any(r.values())]
     rels, _ = G.relations(E)
-    rowsS = []
+    rowsS, kinds = [], []
     for kind, _, c in rels:
         row = {}
         for k, n in c.items():
@@ -91,17 +106,34 @@ def main():
         row = {j: v for j, v in row.items() if v}
         if row:
             rowsS.append(row)
+            kinds.append(kind)
     n = len(pairs)
-    KJ = kernel(rowsJ, n)                                  # closed directions
-    KS = kernel(rowsS, n)                                  # functionals killing every relation
-    # Pairing W^T V modulo MOD; find a nonsingular minor greedily.
-    Pm = nmod_mat(len(KS), len(KJ), [sum(w[i] * v[i] for i in range(n)) % MOD for w in KS for v in KJ], MOD)
-    g = Pm.rank()
-    print(f"list: symbols={len(E)} pairs={n} closed={len(KJ)} annihilator={len(KS)} "
-          f"relations rank={n - len(KS)} gap mod p={g} ({time.time() - t0:.0f} s)", flush=True)
+    KJ, nJ = kernel(rowsJ, n)                              # closed directions (columns)
+    KS, nS = kernel(rowsS, n)                              # functionals killing every relation (columns)
+    Pm = KS.transpose() * KJ                               # pairing W^T V modulo MOD, in FLINT
+    g = Pm.rank() if nJ and nS else 0
+    print(f"list: symbols={len(E)} pairs={n} closed={nJ} annihilator={nS} "
+          f"relations rank={n - nS} gap mod p={g} ({time.time() - t0:.0f} s)", flush=True)
+    # Localised at p (FLINT ranks modulo MOD): closed directions needing p, and the rank of three-term and
+    # of all relations on the p-coordinates.
+    def rank_of(rows, cols):
+        idx = {c: i for i, c in enumerate(cols)}
+        A = nmod_mat(max(len(rows), 1), max(len(cols), 1), MOD)
+        for i, r in enumerate(rows):
+            for c, v in r.items():
+                if c in idx:
+                    A[i, idx[c]] = v % MOD
+        return A.rank()
+    old_cols = [j for j, (a, b) in enumerate(pairs) if a not in touch]
+    p_cols = [j for j, (a, b) in enumerate(pairs) if a in touch]
+    need_p = nJ - (len(old_cols) - rank_of(rowsJ, old_cols))
+    p3 = rank_of([r for r, k in zip(rowsS, kinds) if k == "three"], p_cols)
+    pall = rank_of(rowsS, p_cols)
+    n22 = sum(k == "twenty-two" for k in kinds)
+    print(f"  at p: need_p={need_p} three-term={p3} all={pall} (22-term relations: {n22})", flush=True)
     rows_sel, cols_sel = [], []
-    for i in range(len(KS)):
-        for j in range(len(KJ)):
+    for i in range(nS if g else 0):
+        for j in range(nJ):
             if j in cols_sel:
                 continue
             sub = nmod_mat(len(rows_sel) + 1, len(cols_sel) + 1,
@@ -112,8 +144,8 @@ def main():
                 break
         if len(rows_sel) == g:
             break
-    V = [lift(KJ[j]) for j in cols_sel]
-    W = [lift(KS[i]) for i in rows_sel]
+    V = [lift(column(KJ, j)) for j in cols_sel]
+    W = [lift(column(KS, i)) for i in rows_sel]
     assert all(v is not None for v in V + W), "rational reconstruction failed"
     for v in V:                                            # exact: J^- v = 0
         assert all(sum(c * v[j] for j, c in r.items()) == 0 for r in rowsJ)
@@ -138,12 +170,24 @@ def main():
         at_p = [j for j in supp if pairs[j][0] in touch]
         print(f"  vector: support {len(supp)} pairs, {len(at_p)} touching p; "
               f"denominators {sorted({x.denominator for x in v if x})[:6]}", flush=True)
-    out = arg("--out", None)
+    if extra:
+        pairs0, vecs = extra
+        for i, v in enumerate(vecs):
+            vec = [0] * n
+            for j, c in enumerate(v):
+                if c:
+                    vec[pidx[pairs0[j]]] = int(c.numerator * pow(c.denominator, -1, MOD)) % MOD
+            hit = sum(1 for j in range(nS) if sum(int(KS[a, j]) * vec[a] for a in range(n) if vec[a]) % MOD)
+            print(f"  given vector {i + 1}: {'in the span of the relations' if hit == 0 else 'NOT in the span'}"
+                  f" (modulo {MOD})", flush=True)
     if out:
         Path(out).write_text(json.dumps({
             "curve": curve, "pairs": [list(pr) for pr in pairs],
             "vectors": [[str(x) for x in v] for v in V], "functionals": [[str(x) for x in w] for w in W],
             "pairing": [[str(x) for x in row] for row in pairing]}, indent=0))
+    active = {k for kind, _, c in rels if kind == "twenty-two" for k in c}
+    active_p = [j for j, (a, b) in enumerate(pairs) if a in touch and (a in active or b in active)]
+    return {"gap": g, "pairs": pairs, "vectors": V, "active_p": active_p}
 
 
 if __name__ == "__main__":
