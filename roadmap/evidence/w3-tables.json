@@ -81,6 +81,33 @@
    "seconds": 341,
    "section": "6.3"
   },
+  "w3deg2.py field 3 --maxdeg 3 --aux 4": {
+   "command": ".venv/bin/python -B roadmap/w3deg2.py field 3 --maxdeg 3 --aux 4",
+   "result": {
+    "aux_degree": 4,
+    "auxiliary_symbols": 4734,
+    "distinct_columns": 35371,
+    "family": "all 22-term instances",
+    "field": "F_3",
+    "gap_bound": 0,
+    "instances_22": 928023,
+    "kernel": 574,
+    "level": null,
+    "maxdeg": 3,
+    "primes": 14,
+    "rank_J": 518,
+    "rank_three_term": 364,
+    "rejected_22": 3430394,
+    "seconds": 3750,
+    "spanned_in_S": 574,
+    "symbols": 1092,
+    "three_term_columns": 364,
+    "triangles": 4358417,
+    "types": "all"
+   },
+   "seconds": 3750,
+   "section": "6.3"
+  },
   "w3deg2.py field 3 --maxdeg 3 --level 2": {
    "command": ".venv/bin/python -B roadmap/w3deg2.py field 3 --maxdeg 3 --level 2",
    "result": {
@@ -863,6 +890,21 @@
     "window": 0
    },
    "seconds": 0,
+   "section": "6.2"
+  },
+  "w3torus.py splitcentre 8 0 0": {
+   "command": ".venv/bin/python -B roadmap/w3torus.py splitcentre 8 0 0",
+   "result": {
+    "E_instances": 1680,
+    "gap": 60,
+    "group": "8",
+    "kernel": 480,
+    "rank_J": 240,
+    "relation_window": 0,
+    "symbols": 720,
+    "window": 0
+   },
+   "seconds": 2,
    "section": "6.2"
   }
  }
