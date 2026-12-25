@@ -75,3 +75,14 @@
   - Checks: exact identities and Bloch–Wigner in characteristic 0, including three degenerate strata; exhaustive gap 0 over F₃, F₅, F₇; engine certificates for F₃ and F₅ in the registry.
   - Bugs caught on the way: random test points collided (u = z1) and produced a division by zero, so test points are now drawn distinct.
   - See [roadmap/W2.md](roadmap/W2.md#degree-two-a-proof-by-five-term-relations).
+- **Weight 3 at t-degree ≤ 2 (Phase 3 started).**
+  - Over F₃ and F₅, the 22-term relations with all arguments of t-degree ≤ 2 close ker J, exhaustively. Over F₅ that is 267,417 instances.
+  - One family suffices: E(a,u,w) = R(a, b, u + w/b) with b = g(t) Möbius. It has 22 arguments of degree ≤ 2 and one quadratic. Certificates: w3-deg2-F3, w3-deg2-F5.
+  - Step A, proved: triangles with two irreducible vertices drop out of any kernel element.
+  - What remains at each irreducible P is a problem on the torus A = k_P^×/k^× alone. Its obstruction Z(A) is 0 for:
+    - Z/4 to Z/12, Z/2×Z/2, Z/2×Z/4 and Z/3×Z/3;
+    - windows of Z (boundary gaps vanish once relations may reach 4 steps further);
+    - Z×Z/2 and Z².
+  - Consequence, if Z(A) = 0 for all A and the split part closes: t-degree 2 cannot see K₄⁽²⁾(k_P), so the open case is decided by the degree reduction (Gen₂).
+  - A direct test over Q on truncated sets was inconclusive (gap 91 from truncation). That motivated the local model.
+  - See [roadmap/W3.md](roadmap/W3.md).

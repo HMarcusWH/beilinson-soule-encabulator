@@ -567,9 +567,20 @@ For $A=k[E\smallsetminus O]$ over a number field $k$, a nonzero class in $K_4^{(
 
 **Caveat.** The same argument in degree 2 gives rank-3 classes in $K_2(A)_{\mathbb Q}$, and these exist. So rank alone cannot force vanishing. Two lemmas reduce the rank-3 case to an explicit non-product piece of Wendt's $\mathrm{GL}_3$ spectral sequence: cell stabilizers contribute nothing, and central products vanish. See [roadmap/trackC.md](roadmap/trackC.md).
 
-### 25.4 What remains
+### 25.4 Weight 3 at t-degree ≤ 2
+
+One family of 22-term relations, $E(a,u,w)$, closes the formal weight-3 kernel on all symbols of t-degree ≤ 2 over $\mathbb F_3$ and $\mathbb F_5$; certificates `w3-deg2-F3` and `w3-deg2-F5`.
+
+Over any field, the problem reduces to two pieces:
+- a split part;
+- at each irreducible quadratic $P$, a local problem that depends only on the torus $k_P^\times/k^\times$ as an abstract group.
+
+The local problem closes on every group tested, including $\mathbb Z$, $\mathbb Z\times\mathbb Z/2$ and $\mathbb Z^2$. If this holds in general and the split part closes, t-degree 2 cannot see $K_4^{(2)}(k_P)$. The open case is then decided by the degree reduction from t-degree ≥ 3. See [roadmap/W3.md](roadmap/W3.md).
+
+### 25.5 What remains
 
 OB-9, that is (G3) for all $n$, is still the whole problem. The next rungs are in [the plan's ladder](roadmap/PLAN.md#5-the-ladder):
-- the weight-3 analogue of the pencil proof at t-degree ≤ 2: first over finite fields, then at a non-split genus-0 prime, then at a genus-one prime, which is OB-1;
+- at t-degree ≤ 2 in weight 3: a uniform proof that the local problem closes, and the split part in characteristic 0 (§25.4);
+- the degree reduction Gen₂ from t-degree 3 to 2, where the difference between genus 0 and genus 1 must first appear;
 - W2 at t-degree 3;
 - the non-product piece of Track C.

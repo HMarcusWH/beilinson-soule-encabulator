@@ -10,7 +10,10 @@
 - each route has an early test on a statement already known to be true, so a route that cannot work is dropped early;
 - the Encabulator certifies every finite claim, and the reasoning that no finite computation replaces is assigned explicitly.
 
-**Progress, 25 December 2026.** Rung S (KRS Remark 10.10) is proved for residue characteristic 0, computer-aided, with 98 Encabulator certificates: [specialization/README.md](specialization/README.md). Rung W2: the weight-2 encoder closes every list with gap 0, degree by degree. **At t-degree ≤ 2, (G2) now has a proof by four parametric families of five-term relations, over any field of characteristic ≠ 2, so gate G-W2 passes.** The proof is not refereed. It is checked exactly in characteristic 0 and exhaustively over F₃, F₅ and F₇: [W2.md](W2.md#degree-two-a-proof-by-five-term-relations). The Track C deduction is checked and holds. The same argument also applies to $K_2$, where rank-3 classes exist, so rank alone does not force vanishing. Two lemmas reduce the rank-3 case to an explicit non-product piece of Wendt's $\mathrm{GL}_3$ spectral sequence: [trackC.md](trackC.md).
+**Progress, 25 December 2026.** Rung S (KRS Remark 10.10) is proved for residue characteristic 0, computer-aided, with 98 Encabulator certificates: [specialization/README.md](specialization/README.md). Rung W2: the weight-2 encoder closes every list with gap 0, degree by degree. **At t-degree ≤ 2, (G2) now has a proof by four parametric families of five-term relations, over any field of characteristic ≠ 2, so gate G-W2 passes.** The proof is not refereed. It is checked exactly in characteristic 0 and exhaustively over F₃, F₅ and F₇: [W2.md](W2.md#degree-two-a-proof-by-five-term-relations). The Track C deduction is checked and holds. The same argument also applies to $K_2$, where rank-3 classes exist, so rank alone does not force vanishing. Two lemmas reduce the rank-3 case to an explicit non-product piece of Wendt's $\mathrm{GL}_3$ spectral sequence: [trackC.md](trackC.md). **Weight 3 at t-degree ≤ 2** ([W3.md](W3.md)):
+- One family $E$ of 22-term relations closes the kernel exhaustively over F₃ and F₅.
+- For any field, the problem reduces to a split part and a local problem at each irreducible quadratic $P$. The local problem depends only on the torus $k_P^\times/k^\times$ as an abstract group, and it closes on every group tested.
+- So, if two remaining steps hold, t-degree 2 cannot see $K_4^{(2)}(k_P)$, and the open case must be decided by the degree reduction from t-degree ≥ 3.
 
 Weight 2, degree 0 is not the whole conjecture. [§9](#9-beyond-weight-two-degree-zero) says what a success here would and would not give for the rest.
 
@@ -181,6 +184,16 @@ It is checked exactly in characteristic 0 and exhaustively over F₃, F₅ and F
 *Result (25 December 2026): passed.* Four parametric families cover all of t-degree ≤ 2 ([W2.md](W2.md#gate-g-w2-passed)).
 
 ### Phase 3 · Track A, rungs W3-split and W3-g0 (L, only after G-W2 passes)
+
+**Status (25 December 2026): started at t-degree ≤ 2; see [W3.md](W3.md).**
+- **Closed over finite fields.** The family $E(a,u,w)$ closes the kernel over F₃ and F₅, with certificates.
+- **Reduction.** Step A, a proof, reduces the problem to the split part and to a local problem $Z(A)$ on the torus.
+- **The local problem closes** on every group tested, including windows of ℤ, ℤ×ℤ/2 and ℤ².
+- **This changes the ladder.** At t-degree ≤ 2 the local problem cannot tell a genus-0 prime from a genus-1 prime, so W3-g0 and W3-g1 differ only from t-degree 3 on.
+- **Next.**
+  - A uniform proof of $Z(A)=0$.
+  - The split part in characteristic 0 (item 1 below).
+  - The degree reduction Gen₂ at t-degree 3.
 
 1. **Split quadratic.** Derive the Campaign 23 family $f=(1-a)(1-b)t/((t-a)(t-b))$ symbolically over $\mathbb Q(a,b)$, with its strata, using the W2 template. Then do split cubics with simple and repeated fibres.
 2. **Genus-zero nonsplit prime.** Over $\mathbb Q(y)(x)$ with $p=x^2-y$:

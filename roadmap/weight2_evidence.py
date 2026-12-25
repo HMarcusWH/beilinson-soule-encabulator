@@ -20,6 +20,7 @@ ROOT = HERE.parent
 OUT = HERE / "evidence"
 
 DEG2 = [("w2-deg2-F3", 3), ("w2-deg2-F5", 5)]
+W3DEG2 = [("w3-deg2-F3", 3), ("w3-deg2-F5", 5)]     # weight 3, family E of roadmap/W3.md
 CASES = [("w2-pilot-wide4", ["wide4"]), ("w2-control-d5", ["arm", "0", "5"]),
          ("w2-elliptic-d5", ["arm", "1", "5"]), ("w2-adapted-d5", ["arm", "2", "5"])]
 
@@ -70,6 +71,32 @@ def deg2_entries():
             "expect": {"gap": 0},
         })
         print(case, {"gap": 0}, flush=True)
+    for case, p in W3DEG2:
+        folder = OUT / case
+        command = ["roadmap/w3deg2.py", "field", str(p), "--family", "E", "--certify", f"roadmap/evidence/{case}"]
+        done = subprocess.run([sys.executable, "-B", *command], cwd=ROOT, check=True, capture_output=True, text=True)
+        line = json.loads(done.stdout.strip().splitlines()[-1])
+        reply, _ = replay(folder)
+        assert reply["checked"] and reply["replay"]["gap"] == line["gap_bound"] == 0
+        J = json.loads((folder / "J.json").read_text())
+        S = json.loads((folder / "S.json").read_text())
+        added.append({
+            "id": case,
+            "statement": (f"Weight 3 at t-degree <= 2 over F_{p}: on all {line['symbols']} inversion classes of "
+                          f"nonconstant symbols of t-degree <= 2 (rank J = {line['rank_J']}, kernel {line['kernel']}), "
+                          f"the three-term relations and the 22-term family E(a, u, w; g) of roadmap/W3.md "
+                          f"({line['instances_22']} instances, {line['distinct_columns']} distinct columns in all) "
+                          "span ker J modulo constants: dim ker J - rank S = 0."),
+            "scope": (f"every symbol of t-degree <= 2 over F_{p}; exhaustive for one field. Over a finite field the "
+                      "statement is true by KRS Thm 10.9; the content is that one bounded family suffices"),
+            "source": "roadmap/w3deg2.py",
+            "command": " ".join(["python", "-B", *command]),
+            "certificate": cite(folder, "gap.json", kind="gap", sha256_of_certificate_json=reply["certificate_sha256"]),
+            "inputs": [cite(folder, "J.json", rows=J["rows"], columns=J["columns"]),
+                       cite(folder, "S.json", rows=S["rows"], columns=S["columns"])],
+            "expect": {"gap": 0},
+        })
+        print(case, {"gap": 0}, flush=True)
     return added
 
 
@@ -78,9 +105,9 @@ def main():
     registry = json.loads(registry_path.read_text())
     deg2_only = "--deg2-only" in sys.argv
     if deg2_only:
-        kept = [e for e in registry["entries"] if not e["id"].startswith("w2-deg2-")]
+        kept = [e for e in registry["entries"] if not e["id"].startswith(("w2-deg2-", "w3-deg2-"))]
     else:
-        kept = [e for e in registry["entries"] if not e["id"].startswith("w2-")]
+        kept = [e for e in registry["entries"] if not e["id"].startswith(("w2-", "w3-deg2-"))]
     added = deg2_entries()
     for case, args in ([] if deg2_only else CASES):
         folder = OUT / case

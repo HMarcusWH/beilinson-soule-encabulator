@@ -711,6 +711,66 @@
    "expect": {
     "gap": 0
    }
+  },
+  {
+   "id": "w3-deg2-F3",
+   "statement": "Weight 3 at t-degree <= 2 over F_3: on all 120 inversion classes of nonconstant symbols of t-degree <= 2 (rank J = 53, kernel 67), the three-term relations and the 22-term family E(a, u, w; g) of roadmap/W3.md (144 instances, 88 distinct columns in all) span ker J modulo constants: dim ker J - rank S = 0.",
+   "scope": "every symbol of t-degree <= 2 over F_3; exhaustive for one field. Over a finite field the statement is true by KRS Thm 10.9; the content is that one bounded family suffices",
+   "source": "roadmap/w3deg2.py",
+   "command": "python -B roadmap/w3deg2.py field 3 --family E --certify roadmap/evidence/w3-deg2-F3",
+   "certificate": {
+    "file": "w3-deg2-F3/gap.json",
+    "sha256": "e39f80bb29059d29bb0a05fbe893fb9ba58f73780c197165d0b2c23e6144d273",
+    "kind": "gap",
+    "sha256_of_certificate_json": "4ce8c34b9e5330b9ba9e1347b825e59c6793914c420efee958d90f66ffce92af"
+   },
+   "inputs": [
+    {
+     "file": "w3-deg2-F3/J.json",
+     "sha256": "3cbe4129c66ba348ca9c3546627dff7eb2a010d253d43bcad6f9018b2f1276b3",
+     "rows": 87,
+     "columns": 120
+    },
+    {
+     "file": "w3-deg2-F3/S.json",
+     "sha256": "2f80feb15ab1f85a9f7aec55cc3533965256f720442c5435fb1bc3f9e6bfccc3",
+     "rows": 120,
+     "columns": 88
+    }
+   ],
+   "expect": {
+    "gap": 0
+   }
+  },
+  {
+   "id": "w3-deg2-F5",
+   "statement": "Weight 3 at t-degree <= 2 over F_5: on all 1560 inversion classes of nonconstant symbols of t-degree <= 2 (rank J = 640, kernel 920), the three-term relations and the 22-term family E(a, u, w; g) of roadmap/W3.md (7200 instances, 2260 distinct columns in all) span ker J modulo constants: dim ker J - rank S = 0.",
+   "scope": "every symbol of t-degree <= 2 over F_5; exhaustive for one field. Over a finite field the statement is true by KRS Thm 10.9; the content is that one bounded family suffices",
+   "source": "roadmap/w3deg2.py",
+   "command": "python -B roadmap/w3deg2.py field 5 --family E --certify roadmap/evidence/w3-deg2-F5",
+   "certificate": {
+    "file": "w3-deg2-F5/gap.json",
+    "sha256": "c89cac385a59529a34c1e3712be5cdb28a4712aefd5748c62e2cda656adff024",
+    "kind": "gap",
+    "sha256_of_certificate_json": "dc8eba932246b169dba7cb22e53d88459368c14c081252e667a7566d7e153903"
+   },
+   "inputs": [
+    {
+     "file": "w3-deg2-F5/J.json",
+     "sha256": "d437d0aee47480ef7366eff884d2340d36a432c9707ab6ee7ff729ac4bd25eb2",
+     "rows": 1245,
+     "columns": 1560
+    },
+    {
+     "file": "w3-deg2-F5/S.json",
+     "sha256": "52a5a2e51993ce644d11b046c0573b062b936adc5158343490b03a1fae7019e1",
+     "rows": 1560,
+     "columns": 2260
+    }
+   ],
+   "expect": {
+    "gap": 0
+   }
   }
  ]
 }
