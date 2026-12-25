@@ -10,12 +10,17 @@ KRS Thm 10.9(i) the statement is true: the new part of A(F_p(t)) is a sum of K_4
 fields, which is 0.  The question here is the one W2 asked at weight 2: do relations whose arguments
 all have t-degree <= 2 already close the kernel on the symbols of t-degree <= 2?
 
-    .venv/bin/python -B roadmap/w3deg2.py field P [--family E] [--aux D] [--types 011,111] [--certify DIR]
+    .venv/bin/python -B roadmap/w3deg2.py field P [--family E [--constant A]] [--aux D] [--types 011,111]
+                                                  [--maxdeg 3 [--level 2]] [--certify DIR]
+    .venv/bin/python -B roadmap/w3deg2.py split P     # the split part, with all-split instances of E only
+    .venv/bin/python -B roadmap/w3deg2.py stepA P     # Step A and the P-local dimensions of W3.md section 3
 
 Symbols are inversion classes {f, 1/f} of nonconstant f of t-degree <= 2; constants are dropped
 (they are V0).  A 22-term instance is used when a, b, c and U_1, U_2, U_3 have t-degree <= 2 and the
 other arguments have t-degree <= D (default 2).  With D > 2 the instance may introduce auxiliary
 symbols, and the gap is measured on the degree-<=2 kernel: dim ker J|_S - dim(span R  cap  V_S).
+--maxdeg 3 does the same for t-degree <= 3, and --level 2 keeps only the symbols whose f and 1 - f have
+no prime of degree above 2.
 Ranks are modular (prime ELL); since every column is checked to satisfy J = 0 exactly over Z,
 a modular gap of 0 is a proof that the rational gap is 0.
 """
@@ -119,7 +124,7 @@ def rel22(F, a, b, c):
     return out
 
 
-def family_E(F, p):
+def family_E(F, p, constant=None):
     """The one-variable family E(a, u, w; g): R(a, b, c) with a in F_p - {0, 1}, b = g(t) Mobius and
     c = u + w/b, w != 0.  All 22 arguments have t-degree <= 2 (roadmap/W3.md)."""
     mobius = {}
@@ -127,7 +132,7 @@ def family_E(F, p):
         if (al * de - be * ga) % p:
             g = F.norm(F.c(al) * F.t + F.c(be), F.c(ga) * F.t + F.c(de))
             mobius.setdefault(F.key(g), g)
-    for a in range(2, p):
+    for a in ([constant] if constant else range(2, p)):
         A = F.norm(F.c(a), F.one)
         for b in mobius.values():
             for u in range(p):
@@ -142,7 +147,7 @@ def max_prime_degree(W, f):
     return max([len(q) - 1 for q in list(W.D(f)) + list(W.D(g))] or [0])
 
 
-def field(p, aux=2, certify=None, log=print, types=None, family=None, maxdeg=2, level=None):
+def field(p, aux=2, certify=None, log=print, types=None, family=None, maxdeg=2, level=None, constant=None):
     t0 = time.time()
     W = W3(p)
     F = W.F
@@ -207,7 +212,7 @@ def field(p, aux=2, certify=None, log=print, types=None, family=None, maxdeg=2, 
     stats["three"] = len(cols)
     if family == "E":
         n_inst = 0
-        for terms in family_E(F, p):
+        for terms in family_E(F, p, constant):
             if terms is None:
                 continue
             c = column(terms)
@@ -279,7 +284,7 @@ def field(p, aux=2, certify=None, log=print, types=None, family=None, maxdeg=2, 
     spanned = rank_all - rank_aux
     three_only = rank_mod((dict(c) for c, kind in cols.items() if kind == "three"), M)
     out = {"field": f"F_{p}", "maxdeg": maxdeg, "level": level, "aux_degree": aux, "types": sorted(types) if types else "all",
-           "family": family or "all 22-term instances", "symbols": N, "primes": len(primes), "rank_J": rank_J,
+           "family": (family + (f" (a = {constant})" if constant else "")) if family else "all 22-term instances", "symbols": N, "primes": len(primes), "rank_J": rank_J,
            "kernel": kernel, "three_term_columns": stats["three"], "rank_three_term": three_only,
            "triangles": tried, "instances_22": stats["22 instances"], "rejected_22": stats["22 rejected"],
            "distinct_columns": len(cols), "auxiliary_symbols": len(aux_index),
@@ -352,9 +357,79 @@ def split_only(p):
             "split_E_columns": len(cols), "gap": len(names) - rank_J - rank}
 
 
+def step_a(p):
+    """Step A and the P-local dimensions of roadmap/W3.md section 3, computed directly over F_p.
+
+    Step A: the projection of ker J to the symbols with two or more irreducible vertices equals the
+    projection of the three-term relations there.  For the first irreducible P: the number of P-local
+    symbols, dim K_P modulo three-term relations, and the dimension of the projection of ker J to the
+    P-local symbols modulo three-term relations (equal to dim K_P when every element of K_P extends to
+    a kernel element)."""
+    from flint import nmod_mat
+    W = W3(p)
+    F = W.F
+    rep = {}
+    for f in functions(W, 2):
+        if not W.is_const(f):
+            rep.setdefault(W.ikey(f), f)
+    S = sorted(rep)
+    index = {k: i for i, k in enumerate(S)}
+    N = len(S)
+
+    def irreducible(q):
+        return len(q) == 3 and all((q[0] + q[1] * r + q[2] * r * r) % p for r in range(p))
+
+    def irr_vertices(f):
+        out = set()
+        for poly in (f[0], f[1], F.turn(f)[0]):
+            if poly.degree() == 2:
+                inv = pow(int(poly.coeffs()[-1]), -1, p)
+                q = tuple(int(c) * inv % p for c in poly.coeffs())
+                if irreducible(q):
+                    out.add(q)
+        return out
+
+    irr = [irr_vertices(rep[k]) for k in S]
+    Jrows = [W.J(rep[k]) for k in S]
+    targets = sorted({t for r in Jrows for t in r})
+    ti = {t: i for i, t in enumerate(targets)}
+    A = nmod_mat(len(targets), N, ELL)
+    for i, r in enumerate(Jrows):
+        for t, v in r.items():
+            A[ti[t], i] = v % ELL
+    X, nullity = A.nullspace()
+    ker = [{i: int(X[i, j]) for i in range(N) if int(X[i, j])} for j in range(nullity)]
+    three = []
+    for k in S:
+        f, c = rep[k], Counter()
+        for g in (f, F.turn(f), F.turn(F.inv(f))):
+            if not W.is_const(g):
+                c[index[W.ikey(g)]] += 1
+        three.append(dict(c))
+
+    def rank_on(rows, cols):
+        ci = {c: j for j, c in enumerate(cols)}
+        return rank_mod(({ci[i]: v for i, v in r.items() if i in ci} for r in rows), len(cols))
+
+    multi = [i for i in range(N) if len(irr[i]) >= 2]
+    P = min(q for s in irr for q in s)
+    loc = [i for i in range(N) if irr[i] == {P}]
+    comp = sorted({t for i in loc for t in Jrows[i] if P in t})
+    cj = {t: j for j, t in enumerate(comp)}
+    KP = len(loc) - rank_mod(({cj[t]: v for t, v in Jrows[i].items() if P in t} for i in loc), len(comp))
+    r3_loc = rank_on(three, loc)
+    out = {"field": f"F_{p}", "kernel": nullity,
+           "multi_irreducible_symbols": len(multi), "rank_kernel_on_multi": rank_on(ker, multi),
+           "rank_three_term_on_multi": rank_on(three, multi), "rank_both_on_multi": rank_on(ker + three, multi),
+           "P": list(P), "P_local_symbols": len(loc), "dim_K_P": KP, "dim_K_P_mod_three_term": KP - r3_loc,
+           "kernel_projection_mod_three_term": rank_on(ker + three, loc) - r3_loc}
+    out["step_A"] = out["rank_both_on_multi"] == out["rank_three_term_on_multi"]
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["field", "split"])
+    ap.add_argument("cmd", choices=["field", "split", "stepA"])
     ap.add_argument("p", type=int)
     ap.add_argument("--aux", type=int, default=2)
     ap.add_argument("--certify")
@@ -362,14 +437,19 @@ def main():
     ap.add_argument("--family", choices=["E"], help="use only the family E(a, u, w; g) of roadmap/W3.md")
     ap.add_argument("--maxdeg", type=int, default=2, help="largest t-degree of a symbol (default 2)")
     ap.add_argument("--level", type=int, help="only symbols whose f and 1 - f have primes of degree <= LEVEL")
+    ap.add_argument("--constant", type=int, help="with --family E: only the instances with this constant a")
     args = ap.parse_args()
     assert args.p % 2 == 1
     if args.cmd == "split":
         print(json.dumps(split_only(args.p)))
         return
+    if args.cmd == "stepA":
+        print(json.dumps(step_a(args.p)))
+        return
     types = set(args.types.split(",")) if args.types else None
     print(json.dumps(field(args.p, args.aux, args.certify, log=lambda s: print(s, file=sys.stderr, flush=True),
-                           types=types, family=args.family, maxdeg=args.maxdeg, level=args.level)))
+                           types=types, family=args.family, maxdeg=args.maxdeg, level=args.level,
+                           constant=args.constant)))
 
 
 if __name__ == "__main__":

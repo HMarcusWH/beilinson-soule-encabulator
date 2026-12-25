@@ -11,8 +11,11 @@ for three of the points P, {a, c/a}, {b, c/b} of one line.
   R_P  = three-term relations and the P-local parts of the family E(p_inf, p_0, p_1, q_5), whose ten
          P-symbols are listed in E_LOCAL below (derived in W3.md from the 22 arguments).
 
-The local obstruction is Z(A) = K_P / R_P.  This script computes dim K_P, rank R_P and the gap for
-A = Z/n (written additively), and for windows of A = Z.  Every relation is checked to lie in K_P.
+The local obstruction is Z(A) = K_P / R_P.  This script computes dim K_P, rank R_P and the gap for a
+finitely generated abelian group A, written additively: a product of factors Z/n and Z, with the Z
+factors truncated to a window.  For a window the gap is zero-extended: relations may use a wider window
+M, and only their combinations supported inside the window N count.  Every relation is checked to lie
+in K_P.  Needs python-flint only.
 
     .venv/bin/python -B roadmap/w3local.py cyclic N
     .venv/bin/python -B roadmap/w3local.py window N [M]      # A = Z: kernel on |a|, |c| <= N; relations from <= M
@@ -166,31 +169,30 @@ def rank_mod(rows, ncols, chunk=1200):
     return len(basis)
 
 
-def rank_fast(rows, ncols, seed=20261225):
-    """Rank over F_ELL of many sparse rows by a random projection: rank(R M) for a random R with
-    min(#rows, ncols) rows.  This can only underestimate the rank, so a gap of 0 stays a proof."""
+def rank_fast(rows, ncols, seed=20261225, spread=4):
+    """Rank over F_ELL of many sparse rows, by a random projection computed with FLINT alone.
+
+    Each row is added, with random coefficients, into `spread` random rows of a K x ncols accumulator,
+    K = min(#rows, ncols), and the accumulator's rank is returned.  This is rank(R M) for a sparse random
+    R, so it never exceeds the true rank: a gap computed as (kernel dimension) - (relation rank) can only
+    be overestimated, and a gap of 0 stays a proof.  Small cases use exact elimination."""
     rows = list(rows)
     if len(rows) <= 3000 or ncols <= 1500:
         return rank_mod(iter(rows), ncols)
-    import numpy as np
-    from scipy.sparse import csr_matrix
+    import random
+    rng = random.Random(seed)
     K = min(len(rows), ncols)
-    rng = np.random.default_rng(seed)
-    acc = np.zeros((ncols, K), dtype=np.int64)
-    step = 2000
-    for start in range(0, len(rows), step):
-        chunk = rows[start:start + step]
-        r_idx, c_idx, vals = [], [], []
-        for r, row in enumerate(chunk):
+    acc = [dict() for _ in range(K)]
+    for row in rows:
+        for i in rng.sample(range(K), spread) if K > spread else range(K):
+            a, target = rng.randrange(1, ELL), acc[i]
             for j, v in row.items():
-                r_idx.append(r)
-                c_idx.append(j)
-                vals.append(v)
-        Mt = csr_matrix((np.array(vals, dtype=np.int64), (np.array(c_idx), np.array(r_idx))),
-                        shape=(ncols, len(chunk)))
-        Rt = rng.integers(0, ELL, size=(len(chunk), K), dtype=np.int64)
-        acc = (acc + (Mt @ Rt) % ELL) % ELL
-    M = nmod_mat(acc.tolist(), ELL)
+                target[j] = (target.get(j, 0) + a * v) % ELL
+    M = nmod_mat(K, ncols, ELL)
+    for i, row in enumerate(acc):
+        for j, v in row.items():
+            if v:
+                M[i, j] = v
     return M.rank()
 
 

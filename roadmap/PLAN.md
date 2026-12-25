@@ -17,6 +17,17 @@
 
 Weight 2, degree 0 is not the whole conjecture. [§9](#9-beyond-weight-two-degree-zero) says what a success here would and would not give for the rest.
 
+**Where the plan's work is.** Every row's numbers are reproduced by the commands at the end of its write-up.
+
+| Track or rung | Write-up | Scripts | Stored evidence | Quick check |
+|---|---|---|---|---|
+| S: specialization at $t=0$ | [specialization/README.md](specialization/README.md) | `specialization/strata.py`, `analyze.py`, `rigour.py`, `certify.py`, `completeness.py` | `specialization/certificates/`, `strata.json`, `rigour.json` | `rigour.py` exits nonzero on a failed stratum |
+| W2: weight 2 | [W2.md](W2.md) | [`weight2.py`](weight2.py) (lists), [`w2deg2.py`](w2deg2.py) (t-degree ≤ 2 over $\mathbb F_p$), [`w2deg2_identities.py`](w2deg2_identities.py) (the four families, symbolically), [`weight2_evidence.py`](weight2_evidence.py) (registry) | registry entries `w2-*` | `tests/test_plan.py` |
+| W3: weight 3 at t-degree ≤ 2, and first t-degree 3 data | [W3.md](W3.md) | [`w3family.py`](w3family.py) (family $E$, symbolically), [`w3deg2.py`](w3deg2.py) (over $\mathbb F_p$), [`w3local.py`](w3local.py) (the local problem $Z(A)$), [`w3torus.py`](w3torus.py) (the torus model with the whole of $J$), [`w3tables.py`](w3tables.py) (all tables), [`w3deg2_q.py`](w3deg2_q.py) (a first, inconclusive test over $\mathbb Q$) | registry entries `w3-deg2-F3`, `w3-deg2-F5`, `w3-deg3-F3-level2`; [`evidence/w3-tables.json`](evidence/w3-tables.json) | `tests/test_plan.py` |
+| C: rank over $k[E\setminus O]$ | [trackC.md](trackC.md) | — | — | — |
+
+The registry is [`evidence/registry.json`](evidence/registry.json). `tests/audit_evidence.py` rechecks its certificates with the engine's checkers. The scripts need SymPy and python-flint, at the versions pinned in `.github/workflows/research.yml`.
+
 ## 1. What I checked on 25 December 2026
 
 | Source | What it gives this plan | How I read it |

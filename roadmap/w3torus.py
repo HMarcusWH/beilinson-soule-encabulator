@@ -18,6 +18,7 @@ field whose base-point-free lines contain irreducible points (number fields, fun
     .venv/bin/python -B roadmap/w3torus.py cyclic N
     .venv/bin/python -B roadmap/w3torus.py group MODS N [M]     # e.g. 0,2 4 6 for Z x Z/2
     .venv/bin/python -B roadmap/w3torus.py split MODS [N [M]]   # split triangles only, degree 1 free
+    .venv/bin/python -B roadmap/w3torus.py splitcentre MODS [N [M]]   # the model at a split centre t
 """
 from collections import Counter
 from itertools import combinations, product
@@ -176,14 +177,126 @@ def split_reach(G, Grel):
             "not_reached_per_line": {c: v for c, v in per_line.items() if v}}
 
 
+# The same model at a split centre: Q0 = t, with roots 0 and infinity, and t-values in Gamma u {0, inf}
+# for a window Gamma of a group (k^x, written additively).  Lines through Q0: L_c (c in Gamma) and the
+# degree-1 line L_inf, which now passes through Q0 (the form t).  The line L_0 = {t * l} has a base
+# point, so its triangles are not canonical (they repeat those of L_inf) and are left out.  Divisors:
+# e_x for x in Gamma, e_0 for t = 0, nothing for infinity.
+
+ZERO, INF = "0", "inf"
+
+
+def split_pair(x, y):
+    a, b = sorted((x, y), key=repr)
+    return ("pair", a, b)
+
+
+Q0 = split_pair(ZERO, INF)
+
+
+def split_div(v):
+    out = Counter()
+    for x in v[1:]:
+        if x != INF:
+            out[x] += 1
+    return out
+
+
+def split_J(key):
+    (z1, z2), z3 = key
+    Df = split_div(z1)
+    Df.subtract(split_div(z2))
+    Dg = split_div(z3)
+    Dg.subtract(split_div(z2))
+    out = Counter()
+    for a, m in Df.items():
+        for b, n in Dg.items():
+            if a == b or not m or not n:
+                continue
+            lo, hi, s = (a, b, 1) if repr(a) < repr(b) else (b, a, -1)
+            for c, r in Df.items():
+                if r:
+                    out[lo, hi, c] += s * m * n * r
+    return {k: v for k, v in out.items() if v}
+
+
+def split_symbols(G):
+    els = G.elements()
+    lines = [[Q0] + sorted({split_pair(a, G.sub(c, a)) for a in els if G.inside(G.sub(c, a))}, key=repr)
+             for c in els]
+    lines.append(sorted({split_pair(x, INF) for x in els + [ZERO, INF]}, key=repr))
+    out = {}
+    for pts in lines:
+        for x, y, z in combinations(pts, 3):
+            for key in (symbol_key(x, y, z), symbol_key(y, z, x), symbol_key(x, z, y)):
+                out.setdefault(key, None)
+    return sorted(out, key=repr)
+
+
+def split_e_column(pts):
+    col = Counter()
+
+    def vertex(r):
+        if r == "P":
+            return Q0
+        if isinstance(r, tuple):
+            return split_pair(pts[r[0]], pts[r[1]])
+        return split_pair(pts[r], INF)
+
+    for s, *roles in E_LOCAL + E_SPLIT + list(E_DEG1):
+        vs = [vertex(r) for r in roles]
+        if len({repr(v) for v in vs}) == 3:
+            col[symbol_key(*vs)] += s
+    return {k: n for k, n in col.items() if n}
+
+
+def split_centre(G, Grel):
+    """Gap of the full model at the split centre Q0, zero-extended from the window of G."""
+    inner = split_symbols(G)
+    iset = set(inner)
+    names = inner + [k for k in split_symbols(Grel) if k not in iset]
+    index = {k: i for i, k in enumerate(names)}
+    n_in, N = len(inner), len(names)
+    Jrows = [split_J(k) for k in inner]
+    targets = sorted({t for r in Jrows for t in r}, key=repr)
+    ti = {t: i for i, t in enumerate(targets)}
+    rank_J = rank_fast([{ti[t]: v for t, v in r.items()} for r in Jrows], len(targets))
+    rels = []
+    for k in names:
+        (x, y), z = k
+        rels.append({index[symbol_key(x, y, z)]: 1, index[symbol_key(y, z, x)]: 1, index[symbol_key(x, z, y)]: 1})
+    n_e = 0
+    for quad in product(Grel.elements(), repeat=4):
+        if not valid(Grel, *quad):
+            continue
+        pts = e_points(Grel, *quad)
+        if not Grel.inside(*pts.values()):
+            continue
+        col = split_e_column(pts)
+        if any(k not in index for k in col):
+            continue
+        tot = Counter()
+        for k, n in col.items():
+            for t, v in split_J(k).items():
+                tot[t] += n * v
+        assert not any(tot.values()), ("an instance of E at Q0 is not in ker J", quad)
+        n_e += 1
+        rels.append({index[k]: v for k, v in col.items()})
+    rank_R = rank_fast(rels, N)
+    rank_out = rank_fast([{i - n_in: v for i, v in r.items() if i >= n_in} for r in rels], N - n_in) if N > n_in else 0
+    return {"symbols": n_in, "rank_J": rank_J, "kernel": n_in - rank_J, "E_instances": n_e,
+            "gap": n_in - rank_J - (rank_R - rank_out)}
+
+
 def main():
     mode = sys.argv[1]
-    if mode == "split":
+    if mode in ("split", "splitcentre"):
         mods = [int(x) for x in sys.argv[2].split(",")]
         n = int(sys.argv[3]) if len(sys.argv) > 3 else 0
         m = int(sys.argv[4]) if len(sys.argv) > 4 else n
+        run_ = split_reach if mode == "split" else split_centre
         print(json.dumps({"group": sys.argv[2], "window": n, "relation_window": m,
-                          **split_reach(Group(mods, n), Group(mods, m))}))
+                          **run_(Group(mods, n), Group(mods, m))}))
         return
     if mode == "cyclic":
         n = int(sys.argv[2])

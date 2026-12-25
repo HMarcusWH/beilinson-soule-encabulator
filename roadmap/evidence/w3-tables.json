@@ -1,0 +1,869 @@
+{
+ "rows": {
+  "w3deg2.py field 3": {
+   "command": ".venv/bin/python -B roadmap/w3deg2.py field 3",
+   "result": {
+    "aux_degree": 2,
+    "auxiliary_symbols": 0,
+    "distinct_columns": 132,
+    "family": "all 22-term instances",
+    "field": "F_3",
+    "gap_bound": 0,
+    "instances_22": 3471,
+    "kernel": 67,
+    "level": null,
+    "maxdeg": 2,
+    "primes": 6,
+    "rank_J": 53,
+    "rank_three_term": 40,
+    "rejected_22": 16808,
+    "seconds": 6,
+    "spanned_in_S": 67,
+    "symbols": 120,
+    "three_term_columns": 40,
+    "triangles": 20279,
+    "types": "all"
+   },
+   "seconds": 6,
+   "section": "1"
+  },
+  "w3deg2.py field 3 --family E": {
+   "command": ".venv/bin/python -B roadmap/w3deg2.py field 3 --family E",
+   "result": {
+    "aux_degree": 2,
+    "auxiliary_symbols": 0,
+    "distinct_columns": 88,
+    "family": "E",
+    "field": "F_3",
+    "gap_bound": 0,
+    "instances_22": 144,
+    "kernel": 67,
+    "level": null,
+    "maxdeg": 2,
+    "primes": 6,
+    "rank_J": 53,
+    "rank_three_term": 40,
+    "rejected_22": 0,
+    "seconds": 0,
+    "spanned_in_S": 67,
+    "symbols": 120,
+    "three_term_columns": 40,
+    "triangles": 0,
+    "types": "all"
+   },
+   "seconds": 0,
+   "section": "1"
+  },
+  "w3deg2.py field 3 --maxdeg 3": {
+   "command": ".venv/bin/python -B roadmap/w3deg2.py field 3 --maxdeg 3",
+   "result": {
+    "aux_degree": 3,
+    "auxiliary_symbols": 0,
+    "distinct_columns": 1716,
+    "family": "all 22-term instances",
+    "field": "F_3",
+    "gap_bound": 32,
+    "instances_22": 75519,
+    "kernel": 574,
+    "level": null,
+    "maxdeg": 3,
+    "primes": 14,
+    "rank_J": 518,
+    "rank_three_term": 364,
+    "rejected_22": 801947,
+    "seconds": 341,
+    "spanned_in_S": 542,
+    "symbols": 1092,
+    "three_term_columns": 364,
+    "triangles": 877466,
+    "types": "all"
+   },
+   "seconds": 341,
+   "section": "6.3"
+  },
+  "w3deg2.py field 3 --maxdeg 3 --level 2": {
+   "command": ".venv/bin/python -B roadmap/w3deg2.py field 3 --maxdeg 3 --level 2",
+   "result": {
+    "aux_degree": 3,
+    "auxiliary_symbols": 0,
+    "distinct_columns": 1428,
+    "family": "all 22-term instances",
+    "field": "F_3",
+    "gap_bound": 0,
+    "instances_22": 73471,
+    "kernel": 254,
+    "level": 2,
+    "maxdeg": 3,
+    "primes": 6,
+    "rank_J": 70,
+    "rank_three_term": 108,
+    "rejected_22": 579931,
+    "seconds": 360,
+    "spanned_in_S": 254,
+    "symbols": 324,
+    "three_term_columns": 108,
+    "triangles": 653402,
+    "types": "all"
+   },
+   "seconds": 360,
+   "section": "6.3"
+  },
+  "w3deg2.py field 5": {
+   "command": ".venv/bin/python -B roadmap/w3deg2.py field 5",
+   "result": {
+    "aux_degree": 2,
+    "auxiliary_symbols": 0,
+    "distinct_columns": 5275,
+    "family": "all 22-term instances",
+    "field": "F_5",
+    "gap_bound": 0,
+    "instances_22": 267417,
+    "kernel": 920,
+    "level": null,
+    "maxdeg": 2,
+    "primes": 15,
+    "rank_J": 640,
+    "rank_three_term": 520,
+    "rejected_22": 1792380,
+    "seconds": 627,
+    "spanned_in_S": 920,
+    "symbols": 1560,
+    "three_term_columns": 520,
+    "triangles": 2059797,
+    "types": "all"
+   },
+   "seconds": 627,
+   "section": "1"
+  },
+  "w3deg2.py field 5 --family E": {
+   "command": ".venv/bin/python -B roadmap/w3deg2.py field 5 --family E",
+   "result": {
+    "aux_degree": 2,
+    "auxiliary_symbols": 0,
+    "distinct_columns": 2260,
+    "family": "E",
+    "field": "F_5",
+    "gap_bound": 0,
+    "instances_22": 7200,
+    "kernel": 920,
+    "level": null,
+    "maxdeg": 2,
+    "primes": 15,
+    "rank_J": 640,
+    "rank_three_term": 520,
+    "rejected_22": 0,
+    "seconds": 6,
+    "spanned_in_S": 920,
+    "symbols": 1560,
+    "three_term_columns": 520,
+    "triangles": 0,
+    "types": "all"
+   },
+   "seconds": 6,
+   "section": "1"
+  },
+  "w3deg2.py field 5 --family E --constant 2": {
+   "command": ".venv/bin/python -B roadmap/w3deg2.py field 5 --family E --constant 2",
+   "result": {
+    "aux_degree": 2,
+    "auxiliary_symbols": 0,
+    "distinct_columns": 1720,
+    "family": "E (a = 2)",
+    "field": "F_5",
+    "gap_bound": 0,
+    "instances_22": 2400,
+    "kernel": 920,
+    "level": null,
+    "maxdeg": 2,
+    "primes": 15,
+    "rank_J": 640,
+    "rank_three_term": 520,
+    "rejected_22": 0,
+    "seconds": 5,
+    "spanned_in_S": 920,
+    "symbols": 1560,
+    "three_term_columns": 520,
+    "triangles": 0,
+    "types": "all"
+   },
+   "seconds": 5,
+   "section": "1"
+  },
+  "w3deg2.py field 5 --family E --constant 3": {
+   "command": ".venv/bin/python -B roadmap/w3deg2.py field 5 --family E --constant 3",
+   "result": {
+    "aux_degree": 2,
+    "auxiliary_symbols": 0,
+    "distinct_columns": 1720,
+    "family": "E (a = 3)",
+    "field": "F_5",
+    "gap_bound": 0,
+    "instances_22": 2400,
+    "kernel": 920,
+    "level": null,
+    "maxdeg": 2,
+    "primes": 15,
+    "rank_J": 640,
+    "rank_three_term": 520,
+    "rejected_22": 0,
+    "seconds": 6,
+    "spanned_in_S": 920,
+    "symbols": 1560,
+    "three_term_columns": 520,
+    "triangles": 0,
+    "types": "all"
+   },
+   "seconds": 6,
+   "section": "1"
+  },
+  "w3deg2.py field 5 --family E --constant 4": {
+   "command": ".venv/bin/python -B roadmap/w3deg2.py field 5 --family E --constant 4",
+   "result": {
+    "aux_degree": 2,
+    "auxiliary_symbols": 0,
+    "distinct_columns": 1180,
+    "family": "E (a = 4)",
+    "field": "F_5",
+    "gap_bound": 20,
+    "instances_22": 2400,
+    "kernel": 920,
+    "level": null,
+    "maxdeg": 2,
+    "primes": 15,
+    "rank_J": 640,
+    "rank_three_term": 520,
+    "rejected_22": 0,
+    "seconds": 4,
+    "spanned_in_S": 900,
+    "symbols": 1560,
+    "three_term_columns": 520,
+    "triangles": 0,
+    "types": "all"
+   },
+   "seconds": 4,
+   "section": "1"
+  },
+  "w3deg2.py split 3": {
+   "command": ".venv/bin/python -B roadmap/w3deg2.py split 3",
+   "result": {
+    "field": "F_3",
+    "gap": 0,
+    "kernel": 22,
+    "rank_J": 8,
+    "split_E_columns": 24,
+    "split_symbols": 30
+   },
+   "seconds": 0,
+   "section": "6.2"
+  },
+  "w3deg2.py split 5": {
+   "command": ".venv/bin/python -B roadmap/w3deg2.py split 5",
+   "result": {
+    "field": "F_5",
+    "gap": 0,
+    "kernel": 230,
+    "rank_J": 40,
+    "split_E_columns": 780,
+    "split_symbols": 270
+   },
+   "seconds": 3,
+   "section": "6.2"
+  },
+  "w3deg2.py split 7": {
+   "command": ".venv/bin/python -B roadmap/w3deg2.py split 7",
+   "result": {
+    "field": "F_7",
+    "gap": 0,
+    "kernel": 1148,
+    "rank_J": 112,
+    "split_E_columns": 7392,
+    "split_symbols": 1260
+   },
+   "seconds": 39,
+   "section": "6.2"
+  },
+  "w3deg2.py stepA 3": {
+   "command": ".venv/bin/python -B roadmap/w3deg2.py stepA 3",
+   "result": {
+    "P": [
+     1,
+     0,
+     1
+    ],
+    "P_local_symbols": 24,
+    "dim_K_P": 13,
+    "dim_K_P_mod_three_term": 5,
+    "field": "F_3",
+    "kernel": 67,
+    "kernel_projection_mod_three_term": 5,
+    "multi_irreducible_symbols": 18,
+    "rank_both_on_multi": 6,
+    "rank_kernel_on_multi": 6,
+    "rank_three_term_on_multi": 6,
+    "step_A": true
+   },
+   "seconds": 0,
+   "section": "3"
+  },
+  "w3deg2.py stepA 5": {
+   "command": ".venv/bin/python -B roadmap/w3deg2.py stepA 5",
+   "result": {
+    "P": [
+     1,
+     1,
+     1
+    ],
+    "P_local_symbols": 81,
+    "dim_K_P": 53,
+    "dim_K_P_mod_three_term": 26,
+    "field": "F_5",
+    "kernel": 920,
+    "kernel_projection_mod_three_term": 26,
+    "multi_irreducible_symbols": 480,
+    "rank_both_on_multi": 160,
+    "rank_kernel_on_multi": 160,
+    "rank_three_term_on_multi": 160,
+    "step_A": true
+   },
+   "seconds": 2,
+   "section": "3"
+  },
+  "w3local.py cyclic 10": {
+   "command": ".venv/bin/python -B roadmap/w3local.py cyclic 10",
+   "result": {
+    "E_instances": 5040,
+    "E_outside_window": 0,
+    "E_rejected": 0,
+    "auxiliary_symbols": 0,
+    "dim_K_P": 289,
+    "gap": 0,
+    "group": "Z/10",
+    "rank_J_local": 86,
+    "spanned": 289,
+    "symbols": 375
+   },
+   "seconds": 2,
+   "section": "4"
+  },
+  "w3local.py cyclic 12": {
+   "command": ".venv/bin/python -B roadmap/w3local.py cyclic 12",
+   "result": {
+    "E_instances": 11880,
+    "E_outside_window": 0,
+    "E_rejected": 0,
+    "auxiliary_symbols": 0,
+    "dim_K_P": 521,
+    "gap": 0,
+    "group": "Z/12",
+    "rank_J_local": 127,
+    "spanned": 521,
+    "symbols": 648
+   },
+   "seconds": 7,
+   "section": "4"
+  },
+  "w3local.py cyclic 4": {
+   "command": ".venv/bin/python -B roadmap/w3local.py cyclic 4",
+   "result": {
+    "E_instances": 24,
+    "E_outside_window": 0,
+    "E_rejected": 0,
+    "auxiliary_symbols": 0,
+    "dim_K_P": 13,
+    "gap": 0,
+    "group": "Z/4",
+    "rank_J_local": 11,
+    "spanned": 13,
+    "symbols": 24
+   },
+   "seconds": 0,
+   "section": "4"
+  },
+  "w3local.py cyclic 6": {
+   "command": ".venv/bin/python -B roadmap/w3local.py cyclic 6",
+   "result": {
+    "E_instances": 360,
+    "E_outside_window": 0,
+    "E_rejected": 0,
+    "auxiliary_symbols": 0,
+    "dim_K_P": 53,
+    "gap": 0,
+    "group": "Z/6",
+    "rank_J_local": 28,
+    "spanned": 53,
+    "symbols": 81
+   },
+   "seconds": 0,
+   "section": "4"
+  },
+  "w3local.py cyclic 8": {
+   "command": ".venv/bin/python -B roadmap/w3local.py cyclic 8",
+   "result": {
+    "E_instances": 1680,
+    "E_outside_window": 0,
+    "E_rejected": 0,
+    "auxiliary_symbols": 0,
+    "dim_K_P": 139,
+    "gap": 0,
+    "group": "Z/8",
+    "rank_J_local": 53,
+    "spanned": 139,
+    "symbols": 192
+   },
+   "seconds": 1,
+   "section": "4"
+  },
+  "w3local.py group 0,0 1 2": {
+   "command": ".venv/bin/python -B roadmap/w3local.py group 0,0 1 2",
+   "result": {
+    "E_instances": 4008,
+    "E_outside_window": 12464,
+    "E_rejected": 0,
+    "auxiliary_symbols": 1848,
+    "dim_K_P": 34,
+    "gap": 0,
+    "group": "Z x Z",
+    "rank_J_local": 44,
+    "relation_window": 2,
+    "spanned": 34,
+    "symbols": 78,
+    "window": 1
+   },
+   "seconds": 13,
+   "section": "4"
+  },
+  "w3local.py group 0,2 2 4": {
+   "command": ".venv/bin/python -B roadmap/w3local.py group 0,2 2 4",
+   "result": {
+    "E_instances": 7296,
+    "E_outside_window": 8864,
+    "E_rejected": 0,
+    "auxiliary_symbols": 1002,
+    "dim_K_P": 128,
+    "gap": 0,
+    "group": "Z x Z/2",
+    "rank_J_local": 73,
+    "relation_window": 4,
+    "spanned": 128,
+    "symbols": 201,
+    "window": 2
+   },
+   "seconds": 17,
+   "section": "4"
+  },
+  "w3local.py group 2,2 0": {
+   "command": ".venv/bin/python -B roadmap/w3local.py group 2,2 0",
+   "result": {
+    "E_instances": 24,
+    "E_outside_window": 0,
+    "E_rejected": 0,
+    "auxiliary_symbols": 0,
+    "dim_K_P": 15,
+    "gap": 0,
+    "group": "Z/2 x Z/2",
+    "rank_J_local": 12,
+    "relation_window": 0,
+    "spanned": 15,
+    "symbols": 27,
+    "window": 0
+   },
+   "seconds": 0,
+   "section": "4"
+  },
+  "w3local.py group 2,4 0": {
+   "command": ".venv/bin/python -B roadmap/w3local.py group 2,4 0",
+   "result": {
+    "E_instances": 1680,
+    "E_outside_window": 0,
+    "E_rejected": 0,
+    "auxiliary_symbols": 0,
+    "dim_K_P": 144,
+    "gap": 0,
+    "group": "Z/2 x Z/4",
+    "rank_J_local": 54,
+    "relation_window": 0,
+    "spanned": 144,
+    "symbols": 198,
+    "window": 0
+   },
+   "seconds": 1,
+   "section": "4"
+  },
+  "w3local.py group 3,3 0": {
+   "command": ".venv/bin/python -B roadmap/w3local.py group 3,3 0",
+   "result": {
+    "E_instances": 3024,
+    "E_outside_window": 0,
+    "E_rejected": 0,
+    "auxiliary_symbols": 0,
+    "dim_K_P": 202,
+    "gap": 0,
+    "group": "Z/3 x Z/3",
+    "rank_J_local": 68,
+    "relation_window": 0,
+    "spanned": 202,
+    "symbols": 270,
+    "window": 0
+   },
+   "seconds": 1,
+   "section": "4"
+  },
+  "w3local.py window 10 14": {
+   "command": ".venv/bin/python -B roadmap/w3local.py window 10 14",
+   "result": {
+    "E_instances": 58276,
+    "E_outside_window": 76768,
+    "E_rejected": 0,
+    "auxiliary_symbols": 3198,
+    "dim_K_P": 1525,
+    "gap": 0,
+    "group": "Z",
+    "rank_J_local": 380,
+    "relation_window": 14,
+    "spanned": 1525,
+    "symbols": 1905,
+    "window": 10
+   },
+   "seconds": 83,
+   "section": "4"
+  },
+  "w3local.py window 4 6": {
+   "command": ".venv/bin/python -B roadmap/w3local.py window 4 6",
+   "result": {
+    "E_instances": 1460,
+    "E_outside_window": 1840,
+    "E_rejected": 0,
+    "auxiliary_symbols": 297,
+    "dim_K_P": 82,
+    "gap": 0,
+    "group": "Z",
+    "rank_J_local": 56,
+    "relation_window": 6,
+    "spanned": 82,
+    "symbols": 138,
+    "window": 4
+   },
+   "seconds": 1,
+   "section": "4"
+  },
+  "w3local.py window 6 8": {
+   "command": ".venv/bin/python -B roadmap/w3local.py window 6 8",
+   "result": {
+    "E_instances": 5288,
+    "E_outside_window": 6808,
+    "E_rejected": 0,
+    "auxiliary_symbols": 561,
+    "dim_K_P": 303,
+    "gap": 0,
+    "group": "Z",
+    "rank_J_local": 132,
+    "relation_window": 8,
+    "spanned": 303,
+    "symbols": 435,
+    "window": 6
+   },
+   "seconds": 8,
+   "section": "4"
+  },
+  "w3local.py window 8 12": {
+   "command": ".venv/bin/python -B roadmap/w3local.py window 8 12",
+   "result": {
+    "E_instances": 30384,
+    "E_outside_window": 39840,
+    "E_rejected": 0,
+    "auxiliary_symbols": 2250,
+    "dim_K_P": 756,
+    "gap": 0,
+    "group": "Z",
+    "rank_J_local": 240,
+    "relation_window": 12,
+    "spanned": 756,
+    "symbols": 996,
+    "window": 8
+   },
+   "seconds": 32,
+   "section": "4"
+  },
+  "w3torus.py cyclic 4": {
+   "command": ".venv/bin/python -B roadmap/w3torus.py cyclic 4",
+   "result": {
+    "E_instances": 24,
+    "E_outside_window": 0,
+    "auxiliary_symbols": 0,
+    "gap": 1,
+    "group": "Z/4",
+    "kernel": 23,
+    "rank_J": 19,
+    "spanned": 22,
+    "symbols": 42
+   },
+   "seconds": 0,
+   "section": "6.1"
+  },
+  "w3torus.py cyclic 6": {
+   "command": ".venv/bin/python -B roadmap/w3torus.py cyclic 6",
+   "result": {
+    "E_instances": 360,
+    "E_outside_window": 0,
+    "auxiliary_symbols": 0,
+    "gap": 3,
+    "group": "Z/6",
+    "kernel": 118,
+    "rank_J": 68,
+    "spanned": 115,
+    "symbols": 186
+   },
+   "seconds": 0,
+   "section": "6.1"
+  },
+  "w3torus.py cyclic 8": {
+   "command": ".venv/bin/python -B roadmap/w3torus.py cyclic 8",
+   "result": {
+    "E_instances": 1680,
+    "E_outside_window": 0,
+    "auxiliary_symbols": 0,
+    "gap": 7,
+    "group": "Z/8",
+    "kernel": 363,
+    "rank_J": 165,
+    "spanned": 356,
+    "symbols": 528
+   },
+   "seconds": 1,
+   "section": "6.1"
+  },
+  "w3torus.py group 0 2 4": {
+   "command": ".venv/bin/python -B roadmap/w3torus.py group 0 2 4",
+   "result": {
+    "E_instances": 216,
+    "E_outside_window": 248,
+    "auxiliary_symbols": 426,
+    "gap": 2,
+    "group": "Z",
+    "kernel": 22,
+    "rank_J": 32,
+    "relation_window": 4,
+    "spanned": 20,
+    "symbols": 54,
+    "window": 2
+   },
+   "seconds": 0,
+   "section": "6.1"
+  },
+  "w3torus.py split 0 2 4": {
+   "command": ".venv/bin/python -B roadmap/w3torus.py split 0 2 4",
+   "result": {
+    "group": "0",
+    "not_reached": 2,
+    "not_reached_per_line": {
+     "(0,)": 2
+    },
+    "relation_window": 4,
+    "split_symbols": 3,
+    "window": 2
+   },
+   "seconds": 0,
+   "section": "6.2"
+  },
+  "w3torus.py split 0 3 6": {
+   "command": ".venv/bin/python -B roadmap/w3torus.py split 0 3 6",
+   "result": {
+    "group": "0",
+    "not_reached": 4,
+    "not_reached_per_line": {
+     "(0,)": 4
+    },
+    "relation_window": 6,
+    "split_symbols": 24,
+    "window": 3
+   },
+   "seconds": 18,
+   "section": "6.2"
+  },
+  "w3torus.py split 0 3 9": {
+   "command": ".venv/bin/python -B roadmap/w3torus.py split 0 3 9",
+   "result": {
+    "group": "0",
+    "not_reached": 0,
+    "not_reached_per_line": {},
+    "relation_window": 9,
+    "split_symbols": 24,
+    "window": 3
+   },
+   "seconds": 35,
+   "section": "6.2"
+  },
+  "w3torus.py split 0 4 8": {
+   "command": ".venv/bin/python -B roadmap/w3torus.py split 0 4 8",
+   "result": {
+    "group": "0",
+    "not_reached": 6,
+    "not_reached_per_line": {
+     "(0,)": 6
+    },
+    "relation_window": 8,
+    "split_symbols": 90,
+    "window": 4
+   },
+   "seconds": 48,
+   "section": "6.2"
+  },
+  "w3torus.py split 0,0 1 2": {
+   "command": ".venv/bin/python -B roadmap/w3torus.py split 0,0 1 2",
+   "result": {
+    "group": "0,0",
+    "not_reached": 16,
+    "not_reached_per_line": {
+     "(0, 0)": 16
+    },
+    "relation_window": 2,
+    "split_symbols": 42,
+    "window": 1
+   },
+   "seconds": 315,
+   "section": "6.2"
+  },
+  "w3torus.py split 2,0 1 3": {
+   "command": ".venv/bin/python -B roadmap/w3torus.py split 2,0 1 3",
+   "result": {
+    "group": "2,0",
+    "not_reached": 0,
+    "not_reached_per_line": {},
+    "relation_window": 3,
+    "split_symbols": 15,
+    "window": 1
+   },
+   "seconds": 13,
+   "section": "6.2"
+  },
+  "w3torus.py split 2,0 1 4": {
+   "command": ".venv/bin/python -B roadmap/w3torus.py split 2,0 1 4",
+   "result": {
+    "group": "2,0",
+    "not_reached": 0,
+    "not_reached_per_line": {},
+    "relation_window": 4,
+    "split_symbols": 15,
+    "window": 1
+   },
+   "seconds": 20,
+   "section": "6.2"
+  },
+  "w3torus.py split 2,0 2 5": {
+   "command": ".venv/bin/python -B roadmap/w3torus.py split 2,0 2 5",
+   "result": {
+    "group": "2,0",
+    "not_reached": 0,
+    "not_reached_per_line": {},
+    "relation_window": 5,
+    "split_symbols": 168,
+    "window": 2
+   },
+   "seconds": 165,
+   "section": "6.2"
+  },
+  "w3torus.py split 4": {
+   "command": ".venv/bin/python -B roadmap/w3torus.py split 4",
+   "result": {
+    "group": "4",
+    "not_reached": 1,
+    "not_reached_per_line": {
+     "(0,)": 1,
+     "(2,)": 1
+    },
+    "relation_window": 0,
+    "split_symbols": 6,
+    "window": 0
+   },
+   "seconds": 0,
+   "section": "6.2"
+  },
+  "w3torus.py split 6": {
+   "command": ".venv/bin/python -B roadmap/w3torus.py split 6",
+   "result": {
+    "group": "6",
+    "not_reached": 3,
+    "not_reached_per_line": {
+     "(0,)": 3,
+     "(1,)": 1,
+     "(2,)": 3,
+     "(3,)": 1,
+     "(4,)": 3,
+     "(5,)": 1
+    },
+    "relation_window": 0,
+    "split_symbols": 45,
+    "window": 0
+   },
+   "seconds": 0,
+   "section": "6.2"
+  },
+  "w3torus.py split 8": {
+   "command": ".venv/bin/python -B roadmap/w3torus.py split 8",
+   "result": {
+    "group": "8",
+    "not_reached": 7,
+    "not_reached_per_line": {
+     "(0,)": 7,
+     "(1,)": 4,
+     "(2,)": 7,
+     "(3,)": 4,
+     "(4,)": 7,
+     "(5,)": 4,
+     "(6,)": 7,
+     "(7,)": 4
+    },
+    "relation_window": 0,
+    "split_symbols": 168,
+    "window": 0
+   },
+   "seconds": 2,
+   "section": "6.2"
+  },
+  "w3torus.py splitcentre 0 2 4": {
+   "command": ".venv/bin/python -B roadmap/w3torus.py splitcentre 0 2 4",
+   "result": {
+    "E_instances": 216,
+    "gap": 14,
+    "group": "0",
+    "kernel": 59,
+    "rank_J": 70,
+    "relation_window": 4,
+    "symbols": 129,
+    "window": 2
+   },
+   "seconds": 1,
+   "section": "6.2"
+  },
+  "w3torus.py splitcentre 4 0 0": {
+   "command": ".venv/bin/python -B roadmap/w3torus.py splitcentre 4 0 0",
+   "result": {
+    "E_instances": 24,
+    "gap": 12,
+    "group": "4",
+    "kernel": 50,
+    "rank_J": 40,
+    "relation_window": 0,
+    "symbols": 90,
+    "window": 0
+   },
+   "seconds": 0,
+   "section": "6.2"
+  },
+  "w3torus.py splitcentre 6 0 0": {
+   "command": ".venv/bin/python -B roadmap/w3torus.py splitcentre 6 0 0",
+   "result": {
+    "E_instances": 360,
+    "gap": 31,
+    "group": "6",
+    "kernel": 182,
+    "rank_J": 112,
+    "relation_window": 0,
+    "symbols": 294,
+    "window": 0
+   },
+   "seconds": 0,
+   "section": "6.2"
+  }
+ }
+}

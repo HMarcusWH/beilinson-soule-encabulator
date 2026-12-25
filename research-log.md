@@ -98,3 +98,9 @@
     - All symbols give gap 32 with relations of degree ≤ 3, and gap 0 with relations of degree ≤ 4 (928,023 instances, 53 minutes).
   - **The identity ℓaℓbℓc = P·ℓ(a+b+c) + R mod P = t² − D** shows the additive structure enters at t-degree 3, so the local model there is not a functor of the torus.
   - See [roadmap/W3.md §6](roadmap/W3.md#6-first-tests-of-the-split-part-and-of-t-degree-3).
+- **Weight 3: reproducibility pass.**
+  - Every table of [roadmap/W3.md](roadmap/W3.md) is now recomputed by one script, [w3tables.py](roadmap/w3tables.py), into [evidence/w3-tables.json](roadmap/evidence/w3-tables.json). Its quick rows run in CI through `tests/test_plan.py`.
+  - The random-projection rank now uses python-flint only, matching the pinned dependencies. It reproduces every earlier number.
+  - The checks that lived in scratch scripts are now subcommands: `w3deg2.py stepA` and `--constant`, and `w3torus.py splitcentre`.
+  - **One correction.** The earlier "which constant" figures (gap 60 for a = 1, 10 for a = −1 over F₅) came from a scratch search over a different subfamily. Within E over F₅, a = 2 or a = 3 alone gives gap 0, and a = −1 alone gives gap 20.
+  - The split-centre model is recorded as a negative result: gaps 12, 31, 60 on Z/4, Z/6, Z/8.

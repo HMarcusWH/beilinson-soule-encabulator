@@ -1,13 +1,17 @@
-"""Add the rung-W2 certificates (roadmap/weight2.py) to roadmap/evidence/registry.json.
+"""Add the rung-W2 and rung-W3 certificates to roadmap/evidence/registry.json.
 
-Only entries whose id starts with "w2-" are written or replaced; every other entry is kept as it is, so
+Only entries whose id starts with "w2-" or "w3-" are written or replaced; every other entry is kept as it is, so
 this does not need the full installation that roadmap/evidence.py needs. tests/audit_evidence.py replays
 the result like any other entry.
 
     ENCABULATOR_LINEAR=... .venv/bin/python -B roadmap/weight2_evidence.py [--deg2-only]
 
-The w2-deg2-* entries come from roadmap/w2deg2.py: exhaustive checks of Theorem W2_2 over F_p.
-With --deg2-only the list entries are kept as they are and only the w2-deg2-* entries are rebuilt.
+The w2-* list entries come from roadmap/weight2.py. The w2-deg2-* entries come from roadmap/w2deg2.py:
+exhaustive checks of Theorem W2_2 over F_p. The w3-* entries come from roadmap/w3deg2.py: the family E
+of roadmap/W3.md closes weight 3 at t-degree <= 2 over F_3 and F_5, and at t-degree <= 3 over F_3 the level-2
+symbols close with all 22-term instances among them.
+With --deg2-only the list entries are kept as they are and only the w2-deg2-* and w3-* entries (the
+finite-field certificates of roadmap/W2.md and roadmap/W3.md) are rebuilt.
 """
 import hashlib
 import json
@@ -20,7 +24,9 @@ ROOT = HERE.parent
 OUT = HERE / "evidence"
 
 DEG2 = [("w2-deg2-F3", 3), ("w2-deg2-F5", 5)]
-W3DEG2 = [("w3-deg2-F3", 3), ("w3-deg2-F5", 5)]     # weight 3, family E of roadmap/W3.md
+# weight 3 (roadmap/W3.md): family E at t-degree <= 2, and all instances at t-degree <= 3, level 2
+W3DEG2 = [("w3-deg2-F3", 3, ["--family", "E"]), ("w3-deg2-F5", 5, ["--family", "E"]),
+          ("w3-deg3-F3-level2", 3, ["--maxdeg", "3", "--level", "2"])]
 CASES = [("w2-pilot-wide4", ["wide4"]), ("w2-control-d5", ["arm", "0", "5"]),
          ("w2-elliptic-d5", ["arm", "1", "5"]), ("w2-adapted-d5", ["arm", "2", "5"])]
 
@@ -71,24 +77,37 @@ def deg2_entries():
             "expect": {"gap": 0},
         })
         print(case, {"gap": 0}, flush=True)
-    for case, p in W3DEG2:
+    for case, p, extra in W3DEG2:
         folder = OUT / case
-        command = ["roadmap/w3deg2.py", "field", str(p), "--family", "E", "--certify", f"roadmap/evidence/{case}"]
+        command = ["roadmap/w3deg2.py", "field", str(p), *extra, "--certify", f"roadmap/evidence/{case}"]
         done = subprocess.run([sys.executable, "-B", *command], cwd=ROOT, check=True, capture_output=True, text=True)
         line = json.loads(done.stdout.strip().splitlines()[-1])
         reply, _ = replay(folder)
         assert reply["checked"] and reply["replay"]["gap"] == line["gap_bound"] == 0
         J = json.loads((folder / "J.json").read_text())
         S = json.loads((folder / "S.json").read_text())
+        if "--family" in extra:
+            statement = (f"Weight 3 at t-degree <= 2 over F_{p}: on all {line['symbols']} inversion classes of "
+                         f"nonconstant symbols of t-degree <= 2 (rank J = {line['rank_J']}, kernel {line['kernel']}), "
+                         f"the three-term relations and the 22-term family E(a, u, w; g) of roadmap/W3.md "
+                         f"({line['instances_22']} instances, {line['distinct_columns']} distinct columns in all) "
+                         "span ker J modulo constants: dim ker J - rank S = 0.")
+            scope = (f"every symbol of t-degree <= 2 over F_{p}; exhaustive for one field. Over a finite field the "
+                     "statement is true by KRS Thm 10.9; the content is that one bounded family suffices")
+        else:
+            statement = (f"Weight 3 at t-degree <= 3, level 2, over F_{p}: on all {line['symbols']} inversion classes "
+                         f"of nonconstant symbols f of t-degree <= 3 such that f and 1 - f have no prime of degree "
+                         f"above 2 (rank J = {line['rank_J']}, kernel {line['kernel']}), the three-term relations "
+                         f"and all 22-term instances whose arguments are such symbols ({line['instances_22']} "
+                         f"instances, {line['distinct_columns']} distinct columns in all) span ker J modulo "
+                         "constants: dim ker J - rank S = 0.")
+            scope = (f"every level-2 symbol of t-degree <= 3 over F_{p}; exhaustive for one field. The finite-field "
+                     "shape of the degree reduction Gen_2 of roadmap/W3.md; true by KRS Thm 10.9, and the content "
+                     "is that no symbol of higher degree or with a cubic prime is needed")
         added.append({
             "id": case,
-            "statement": (f"Weight 3 at t-degree <= 2 over F_{p}: on all {line['symbols']} inversion classes of "
-                          f"nonconstant symbols of t-degree <= 2 (rank J = {line['rank_J']}, kernel {line['kernel']}), "
-                          f"the three-term relations and the 22-term family E(a, u, w; g) of roadmap/W3.md "
-                          f"({line['instances_22']} instances, {line['distinct_columns']} distinct columns in all) "
-                          "span ker J modulo constants: dim ker J - rank S = 0."),
-            "scope": (f"every symbol of t-degree <= 2 over F_{p}; exhaustive for one field. Over a finite field the "
-                      "statement is true by KRS Thm 10.9; the content is that one bounded family suffices"),
+            "statement": statement,
+            "scope": scope,
             "source": "roadmap/w3deg2.py",
             "command": " ".join(["python", "-B", *command]),
             "certificate": cite(folder, "gap.json", kind="gap", sha256_of_certificate_json=reply["certificate_sha256"]),
@@ -105,9 +124,9 @@ def main():
     registry = json.loads(registry_path.read_text())
     deg2_only = "--deg2-only" in sys.argv
     if deg2_only:
-        kept = [e for e in registry["entries"] if not e["id"].startswith(("w2-deg2-", "w3-deg2-"))]
+        kept = [e for e in registry["entries"] if not e["id"].startswith(("w2-deg2-", "w3-"))]
     else:
-        kept = [e for e in registry["entries"] if not e["id"].startswith(("w2-", "w3-deg2-"))]
+        kept = [e for e in registry["entries"] if not e["id"].startswith(("w2-", "w3-"))]
     added = deg2_entries()
     for case, args in ([] if deg2_only else CASES):
         folder = OUT / case
@@ -146,7 +165,7 @@ def main():
         print(case, expect, flush=True)
     registry["entries"] = kept + added
     registry_path.write_text(json.dumps(registry, indent=1, ensure_ascii=False) + "\n")
-    print(f"registry: {len(kept)} kept, {len(added)} w2 entries")
+    print(f"registry: {len(kept)} kept, {len(added)} w2 and w3 entries")
 
 
 if __name__ == "__main__":

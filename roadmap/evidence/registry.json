@@ -771,6 +771,36 @@
    "expect": {
     "gap": 0
    }
+  },
+  {
+   "id": "w3-deg3-F3-level2",
+   "statement": "Weight 3 at t-degree <= 3, level 2, over F_3: on all 324 inversion classes of nonconstant symbols f of t-degree <= 3 such that f and 1 - f have no prime of degree above 2 (rank J = 70, kernel 254), the three-term relations and all 22-term instances whose arguments are such symbols (73471 instances, 1428 distinct columns in all) span ker J modulo constants: dim ker J - rank S = 0.",
+   "scope": "every level-2 symbol of t-degree <= 3 over F_3; exhaustive for one field. The finite-field shape of the degree reduction Gen_2 of roadmap/W3.md; true by KRS Thm 10.9, and the content is that no symbol of higher degree or with a cubic prime is needed",
+   "source": "roadmap/w3deg2.py",
+   "command": "python -B roadmap/w3deg2.py field 3 --maxdeg 3 --level 2 --certify roadmap/evidence/w3-deg3-F3-level2",
+   "certificate": {
+    "file": "w3-deg3-F3-level2/gap.json",
+    "sha256": "f4614c960ac1f74ffac30f2b277ef01c53ea666876c3aaec4c69d54f3fc3014a",
+    "kind": "gap",
+    "sha256_of_certificate_json": "cb68bbaaf294d622a62569d9437ad1a45eae3d763f687ba93db252d75b4a0ffa"
+   },
+   "inputs": [
+    {
+     "file": "w3-deg3-F3-level2/J.json",
+     "sha256": "3f774a5fe4844a544c21770148b4401cd9f31a3c9aa9a5a9f472e282a8b20661",
+     "rows": 90,
+     "columns": 324
+    },
+    {
+     "file": "w3-deg3-F3-level2/S.json",
+     "sha256": "dac825cd4ba99c59bea99a9ffd78eb79bdf53c5a79d3dc863f250451d9e5fa1b",
+     "rows": 324,
+     "columns": 1428
+    }
+   ],
+   "expect": {
+    "gap": 0
+   }
   }
  ]
 }

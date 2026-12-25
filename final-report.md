@@ -16,6 +16,8 @@ This is the project's main research document. It records everything established 
 | Certified computation | Campaign 22 pilot; first 22-term relations at a genus-one prime, with gap 0 on every list tested | §23, §24.3 |
 | Computer-aided proof, not refereed | KRS Remark 10.10 (OB-10) for residue characteristic 0 | §25.1 |
 | Proof, not refereed | Formal weight-2 homotopy invariance at t-degree ≤ 2, from five-term relations only | §25.2 |
+| Certified computation | Formal weight-3 homotopy invariance at t-degree ≤ 2 over $\mathbb F_3$ and $\mathbb F_5$, from one family of 22-term relations | §25.4 |
+| Reduction proved; evidence, not a proof | Over Hilbertian fields of characteristic 0, weight 3 at t-degree ≤ 2 reduces to two statements about a torus model. Both hold in every case tested | §25.4 |
 
 **Bottom line.** The conjecture is **not** proved. Success levels S1 and S2 were not reached in an
 established way. The strongest defensible results are:
@@ -540,7 +542,7 @@ cd paper && pdflatex weight-two.tex && cd ..
 
 The full command list is in [roadmap §7](roadmap/README.md#7-reproduce).
 
-## 25. The December 2026 plan: Tracks S, C and rung W2
+## 25. The December 2026 plan: Tracks S, C and rungs W2 and W3
 
 The [plan](roadmap/PLAN.md) of 25 December 2026 orders the work into a ladder of statements, from known ones to open ones. Three steps are done. None is refereed.
 
