@@ -10,6 +10,8 @@
 - each route has an early test on a statement already known to be true, so a route that cannot work is dropped early;
 - the Encabulator certifies every finite claim, and the reasoning that no finite computation replaces is assigned explicitly.
 
+**Progress, 25 December 2026.** Rung S (KRS Remark 10.10) is proved for residue characteristic 0, computer-aided, with 98 Encabulator certificates: [specialization/README.md](specialization/README.md). Rung W2 has started. The weight-2 encoder closes every list with gap 0, degree by degree, and degree 1 is a simplicial cone: [W2.md](W2.md).
+
 Weight 2, degree 0 is not the whole conjecture. [§9](#9-beyond-weight-two-degree-zero) says what a success here would and would not give for the rest.
 
 ## 1. What I checked on 25 December 2026
@@ -104,7 +106,7 @@ Measured in this session:
 | Portable proofs; Lean kernel lane | proof-v1 policy 2 (linear rules, at most 1,024 variables); Lean kernel `--trust=0` | The kernel lane is pinned to Lean 4.33.0-rc2. The repository's Mathlib project uses 4.35.0 | Formal certificates for finite linear facts. The uniform Lean statements in §6 use Mathlib directly |
 | Patterns in families | `discover_quotient`, `discover_recurrence` | Only for a fixed linear model | Proposals only, for example graded dimensions across a family |
 | Homology of small finite complexes; integral homology | `domain_call` homology, `lattice_homology` | 24 generators; 12×12 | Track C checks on truncated equivariant spectral sequences |
-| Research-side builders | [`build.py`](build.py), [`curves.py`](curves.py), [`backward.py`](backward.py), [`mine.py`](mine.py), [evidence registry](evidence/registry.json) | The weight-2 encoder does not exist yet | Symbol lists, relation search, curve data, move mining |
+| Research-side builders | [`build.py`](build.py), [`curves.py`](curves.py), [`backward.py`](backward.py), [`mine.py`](mine.py), [evidence registry](evidence/registry.json) | The weight-2 encoder is [`weight2.py`](weight2.py) (rung W2) | Symbol lists, relation search, curve data, move mining |
 
 **The rule.** The engine checks finite statements and parametric identities. It never proves a statement about all symbols, all primes or all fields. A long run of gap-0 results is not evidence of a proof. Mathematics turns certified moves into a uniform argument; the engine checks every piece of that argument that can be finitely stated.
 
@@ -138,6 +140,8 @@ Sizes: S is one session, M a few sessions, L several weeks of sessions, XL open-
 
 ### Phase 1 · Track S: the specialization map (M–L, starts now)
 
+**Status (25 December 2026): done for residue characteristic 0.** All 217 boundary strata specialize to 0, one or two three-term relations, or the 22-term relation itself. See [specialization/README.md](specialization/README.md).
+
 **Statement.** For $F$ of characteristic 0, define $s_0[f]=[f(0)]$ if $f(0)\ne0,\infty$, and $0$ otherwise. Show that $s_0$ sends (39), (40) and (41) over $F(t)$ to $\mathcal R(F)$.
 
 1. **Strata.** Write $a=\alpha t^{i}(1+\dots)$, $b=\beta t^{j}(1+\dots)$ and $c=\gamma t^{k}(1+\dots)$. Each of the 22 arguments of $R_3(a,b,c)$ then has a valuation and a leading coefficient given by $(i,j,k)$ and polynomial conditions on $(\alpha,\beta,\gamma)$, such as $\gamma\alpha-\alpha+1=0$. Enumerate all strata: valuations in $\{<0,0,>0\}$, plus each cancellation among the six cyclic expressions $ca-a+1$, $ab-b+1$ and $bc-c+1$ and their products. Treat (40) at $f(0)=1$ separately, because of the $[1]$ term.
@@ -148,6 +152,8 @@ Sizes: S is one session, M a few sessions, L several weeks of sessions, XL open-
 *Exit.* Either a complete proof, or a stratum where no relation combination exists among all instances up to a stated height. Such a stratum is a concrete question for KRS.
 
 ### Phase 2 · Track A, rung W2: formal weight-2 homotopy invariance (L, the methodology gate)
+
+**Status (25 December 2026): steps 1 and 2 started.** The encoder is [`weight2.py`](weight2.py). Gaps are 0 on every list and close degree by degree. Degree 1 reduces to a simplicial cone. See [W2.md](W2.md).
 
 1. **Encoder.** Extend [`build.py`](build.py) with weight 2: $J_2[f]=D_tf\wedge D_t(1-f)$ on nonconstant symbols, with five-term columns. Reuse the Campaign 22 alphabets, the control and elliptic arms, and [`curves.py`](curves.py). Certify gap 0 on every list: W2 is true, so a gap that survives enlargement is an encoder bug.
 2. **Graded problem.** For a top prime $P$ of degree $d$, compute $\ker(\mathrm{gr}_dJ_2)$ against the image of five-term relations at degree $\le d$, allowing new arguments that cancel temporarily. Use Rudenko's description, $\mathrm{gr}_dB_2(k(t))$ as an extension of $\Lambda^2D_d$ by $\bigoplus_P B_P$ with $B_P=\ker(D_{<d}\to k_P^\times)$ (his Lemma 4.3), as a target, but prove it with five-term relations only.

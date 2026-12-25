@@ -1,0 +1,77 @@
+"""Add the rung-W2 certificates (roadmap/weight2.py) to roadmap/evidence/registry.json.
+
+Only entries whose id starts with "w2-" are written or replaced; every other entry is kept as it is, so
+this does not need the full installation that roadmap/evidence.py needs. tests/audit_evidence.py replays
+the result like any other entry.
+
+    ENCABULATOR_LINEAR=... .venv/bin/python -B roadmap/weight2_evidence.py
+"""
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import sys
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+OUT = HERE / "evidence"
+
+CASES = [("w2-pilot-wide4", ["wide4"]), ("w2-control-d5", ["arm", "0", "5"]),
+         ("w2-elliptic-d5", ["arm", "1", "5"]), ("w2-adapted-d5", ["arm", "2", "5"])]
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def cite(folder, name, **extra):
+    return {"file": f"{folder.name}/{name}", "sha256": digest(folder / name), **extra}
+
+
+def main():
+    registry_path = OUT / "registry.json"
+    registry = json.loads(registry_path.read_text())
+    kept = [e for e in registry["entries"] if not e["id"].startswith("w2-")]
+    added = []
+    for case, args in CASES:
+        folder = OUT / case
+        command = ["roadmap/weight2.py", *args, "--certify", f"roadmap/evidence/{case}"]
+        done = subprocess.run([sys.executable, "-B", *command], cwd=ROOT, check=True, capture_output=True, text=True)
+        line = json.loads(done.stdout.strip().splitlines()[-1])
+        certificate = json.loads((folder / "gap.json").read_text())
+        J = json.loads((folder / "J.json").read_text())
+        S = json.loads((folder / "S.json").read_text())
+        old = (folder / "old.json").is_file()
+        replay = subprocess.run([str(x) for x in [__import__("os").environ["ENCABULATOR_LINEAR"], "check",
+                                 folder / "gap.json", folder / "J.json", folder / "S.json",
+                                 *(["--old-columns", folder / "old.json"] if old else [])]],
+                                capture_output=True, text=True, check=True)
+        reply = json.loads(replay.stdout.strip().splitlines()[-1])
+        assert reply["checked"] and reply["replay"]["gap"] == line["gap"]
+        expect = {k: reply["replay"][k] for k in (("gap", "inherited", "new") if old else ("gap",))}
+        record = {
+            "id": case,
+            "statement": (f"Rung W2 (weight two), list {line['label']}: {line['symbols']} two-term orbits of symbols, "
+                          f"rank J2 = {line['rank_J2']}, and with S the {line['five_term']} distinct five-term columns and "
+                          f"the {line['base']} x-free symbols, dim ker J2 - rank S = {expect['gap']}"
+                          + (f" ({expect['inherited']} inherited, {expect['new']} new)." if old else ".")),
+            "scope": (f"the {line['symbols']} symbols of roadmap/weight2.py for this list; a finite calibration of a "
+                      "statement known to be true (Suslin), not a proof of it"),
+            "source": "roadmap/weight2.py",
+            "command": " ".join(["python", "-B", *command]),
+            "certificate": cite(folder, "gap.json", kind="gap", sha256_of_certificate_json=reply["certificate_sha256"]),
+            "inputs": [cite(folder, "J.json", rows=J["rows"], columns=J["columns"]),
+                       cite(folder, "S.json", rows=S["rows"], columns=S["columns"])],
+            "expect": expect,
+        }
+        if old:
+            record["old_columns"] = cite(folder, "old.json")
+        added.append(record)
+        print(case, expect, flush=True)
+    registry["entries"] = kept + added
+    registry_path.write_text(json.dumps(registry, indent=1, ensure_ascii=False) + "\n")
+    print(f"registry: {len(kept)} kept, {len(added)} w2 entries")
+
+
+if __name__ == "__main__":
+    main()

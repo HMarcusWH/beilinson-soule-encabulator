@@ -513,6 +513,144 @@
     "file": "encoder2-secant-d3/old.json",
     "sha256": "958eb27de8a0ca4bbb50f6b6f52fdd1e36ec87ee0af793f5fa495c25d7ed3b66"
    }
+  },
+  {
+   "id": "w2-pilot-wide4",
+   "statement": "Rung W2 (weight two), list wide4: 34 two-term orbits of symbols, rank J2 = 12, and with S the 60 distinct five-term columns and the 3 x-free symbols, dim ker J2 - rank S = 0.",
+   "scope": "the 34 symbols of roadmap/weight2.py for this list; a finite calibration of a statement known to be true (Suslin), not a proof of it",
+   "source": "roadmap/weight2.py",
+   "command": "python -B roadmap/weight2.py wide4 --certify roadmap/evidence/w2-pilot-wide4",
+   "certificate": {
+    "file": "w2-pilot-wide4/gap.json",
+    "sha256": "a38880840498a71a37f9d7108eabc2e98c28b6db9f067a0617488c3818831808",
+    "kind": "gap",
+    "sha256_of_certificate_json": "1f489f66cc3cadb2abfab5e2aa3815fb57ebaf9deda0aedf64856939d4f6d013"
+   },
+   "inputs": [
+    {
+     "file": "w2-pilot-wide4/J.json",
+     "sha256": "1241dc0d32b3cd33b64d9091433e5a0e5a6a9313e605ad7cda2dea64071c0ac8",
+     "rows": 13,
+     "columns": 34
+    },
+    {
+     "file": "w2-pilot-wide4/S.json",
+     "sha256": "d7b9dd94f058b685c2229f1602d4a8b66aa6c07b4c2b0a4fa515be3babca6097",
+     "rows": 34,
+     "columns": 63
+    }
+   ],
+   "expect": {
+    "gap": 0
+   }
+  },
+  {
+   "id": "w2-control-d5",
+   "statement": "Rung W2 (weight two), list control x^2-y d=5: 50 two-term orbits of symbols, rank J2 = 16, and with S the 108 distinct five-term columns and the 3 x-free symbols, dim ker J2 - rank S = 0 (0 inherited, 0 new).",
+   "scope": "the 50 symbols of roadmap/weight2.py for this list; a finite calibration of a statement known to be true (Suslin), not a proof of it",
+   "source": "roadmap/weight2.py",
+   "command": "python -B roadmap/weight2.py arm 0 5 --certify roadmap/evidence/w2-control-d5",
+   "certificate": {
+    "file": "w2-control-d5/gap.json",
+    "sha256": "0a8be0d66f4b946d23cc75724c1cd1825aabfeacc69cb2a4fcaf16ad43c86fdc",
+    "kind": "gap",
+    "sha256_of_certificate_json": "8666e239ece023d89f8b423a10b01c967c26ae1c63b4f8bf721ad91661dbd6c9"
+   },
+   "inputs": [
+    {
+     "file": "w2-control-d5/J.json",
+     "sha256": "f72cce4639ea78af4e6616821094770061496d8ac6dd2566603b383f0599dab8",
+     "rows": 19,
+     "columns": 50
+    },
+    {
+     "file": "w2-control-d5/S.json",
+     "sha256": "88a232dde597e08c43e088a462e167dd1a6d92ed9e49969d96bcd445f8040eb5",
+     "rows": 50,
+     "columns": 111
+    }
+   ],
+   "expect": {
+    "gap": 0,
+    "inherited": 0,
+    "new": 0
+   },
+   "old_columns": {
+    "file": "w2-control-d5/old.json",
+    "sha256": "e5cb79e442fbc5de1e5b91f71a423f5d5ee9674200a4ccff7e9a02dafa35c01c"
+   }
+  },
+  {
+   "id": "w2-elliptic-d5",
+   "statement": "Rung W2 (weight two), list elliptic x^2-(y^3-y) d=5: 55 two-term orbits of symbols, rank J2 = 15, and with S the 96 distinct five-term columns and the 18 x-free symbols, dim ker J2 - rank S = 0 (0 inherited, 0 new).",
+   "scope": "the 55 symbols of roadmap/weight2.py for this list; a finite calibration of a statement known to be true (Suslin), not a proof of it",
+   "source": "roadmap/weight2.py",
+   "command": "python -B roadmap/weight2.py arm 1 5 --certify roadmap/evidence/w2-elliptic-d5",
+   "certificate": {
+    "file": "w2-elliptic-d5/gap.json",
+    "sha256": "9754fdf67e394514786f5fd7a0a9c2126b52485575913def6b53f7aabf710962",
+    "kind": "gap",
+    "sha256_of_certificate_json": "62c67c8deadd017537b5ffcb24a9f7a5e20b6ba492c07900a8c72908d163de5d"
+   },
+   "inputs": [
+    {
+     "file": "w2-elliptic-d5/J.json",
+     "sha256": "20e39e23e8eb14eb167d7eb735aa3e7be91ceeff3cb7dc739d85adcebf142cba",
+     "rows": 18,
+     "columns": 55
+    },
+    {
+     "file": "w2-elliptic-d5/S.json",
+     "sha256": "52f83acf90d7138d4adc45f5f49bbd2291fed4ee1c397c2ab9d527d9360b2378",
+     "rows": 55,
+     "columns": 114
+    }
+   ],
+   "expect": {
+    "gap": 0,
+    "inherited": 0,
+    "new": 0
+   },
+   "old_columns": {
+    "file": "w2-elliptic-d5/old.json",
+    "sha256": "1a945174253b501b78402694b1a93d02f8ab1972dc23396959f51c49fc8c37f6"
+   }
+  },
+  {
+   "id": "w2-adapted-d5",
+   "statement": "Rung W2 (weight two), list elliptic, curve-adapted d=5: 67 two-term orbits of symbols, rank J2 = 18, and with S the 116 distinct five-term columns and the 24 x-free symbols, dim ker J2 - rank S = 0 (0 inherited, 0 new).",
+   "scope": "the 67 symbols of roadmap/weight2.py for this list; a finite calibration of a statement known to be true (Suslin), not a proof of it",
+   "source": "roadmap/weight2.py",
+   "command": "python -B roadmap/weight2.py arm 2 5 --certify roadmap/evidence/w2-adapted-d5",
+   "certificate": {
+    "file": "w2-adapted-d5/gap.json",
+    "sha256": "d1efbf1dd5d8af65aa8b5dc988489535394d9f227d341ddffa82f68faae5c554",
+    "kind": "gap",
+    "sha256_of_certificate_json": "029bee4e51c89a3f9acf72dcb033c2cd6a370c3459ec795291eb05e2ffd91602"
+   },
+   "inputs": [
+    {
+     "file": "w2-adapted-d5/J.json",
+     "sha256": "b572d0ebc9d697a3da7e0d63f1a94da796cf4d7338501cb68e9733f6b2fe738c",
+     "rows": 22,
+     "columns": 67
+    },
+    {
+     "file": "w2-adapted-d5/S.json",
+     "sha256": "6c70d62b2c363c0bac031f1751b78e9d77688f8cf3dc448c4ec75c4a35153b0b",
+     "rows": 67,
+     "columns": 140
+    }
+   ],
+   "expect": {
+    "gap": 0,
+    "inherited": 0,
+    "new": 0
+   },
+   "old_columns": {
+    "file": "w2-adapted-d5/old.json",
+    "sha256": "9179e09b23a82d489dc499aeadc839ddb7af1d8602251f00c109acd7cedd0d35"
+   }
   }
  ]
 }

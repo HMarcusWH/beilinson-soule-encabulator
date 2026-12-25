@@ -47,3 +47,18 @@
 - K2 lab: blind 0/13; lambda-guided 7/8 B and 3/5 C with verified certificates; stage-2 escalation did not resolve (3,3), (6,7), (2/3,5); symbolic Totaro formulas.
 - E lab: bare-parameter families inadmissible (face s=u=infinity); fractional-linear parametrisation admissible; single-coordinate parameters degenerate; E32 30+15 cycles, dd=0, ker D4 = 0.
 - Prop K and novelty audit (campaign3/literature-audit.md).
+
+## Plan rungs S and W2 (2026-12-25)
+
+- [roadmap/PLAN.md](roadmap/PLAN.md) written: three tracks, a ladder of rungs, Encabulator roles, gates.
+- **Rung S (KRS Remark 10.10), done for residue characteristic 0.**
+  - Method: computed the tropical variety of the 22-term relation's parameter space (gfan 0.6.2: 23 rays, 84 two-dimensional cones, 73 maximal cones), then refined it into 217 strata by the zero sets of the 22 arguments.
+  - Result: every stratum specializes to 0 (146), one T3 (54), two T3 (16), or R3 itself (1), modulo inversion.
+  - Checks: G1–G3 in SymPy; 98 identities certified by `encabulator-linear solve` and replayed by `check_linear.py`; a box check of completeness independent of gfan's traversal.
+  - Bugs found and fixed on the way: the first completeness run dropped monomial generators of initial ideals, so ideals with no torus points looked nonempty (502 of 729 points claimed). The fixed run gives 57 of 729.
+  - See [roadmap/specialization/README.md](roadmap/specialization/README.md).
+- **Rung W2 started.**
+  - Results: the weight-2 encoder (`roadmap/weight2.py`) gives gap 0 on every Campaign 22 list and non-split arm tried, and closes degree by degree. Four entries were added to the evidence registry (`w2-*`).
+  - Degree 1 reduces to a simplicial cone.
+  - Bug caught by the full-symbol check: the first five-term formula had the last two arguments inverted.
+  - See [roadmap/W2.md](roadmap/W2.md).
