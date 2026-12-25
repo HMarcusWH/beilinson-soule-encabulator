@@ -2,7 +2,10 @@
 
 > **Status (December 2026).** The conjecture is **not** proved. Weight-two Beilinson–Soulé is equivalent to Goncharov's weight-three homotopy-invariance conjecture ([KRS Cor. 10.13](https://arxiv.org/pdf/2606.23863#page=105)), and to (G3) below. What is new on this branch: a Lean-checked Step 2, the first 22-term relations at a genus-one prime, and two independent tests. All are written up in [`paper/weight-two.pdf`](../paper/weight-two.pdf).
 
-**Next:** [the plan to prove weight two](PLAN.md) (25 December 2026) orders the work from here, with Encabulator roles and decision gates.
+**Next:** [the plan to prove weight two](PLAN.md) (25 December 2026) orders the work from here, with Encabulator roles and decision gates. Its results so far:
+- [Track S](specialization/README.md): KRS Remark 10.10 proved for residue characteristic 0, computer-aided.
+- [Rung W2](W2.md#degree-two-a-proof-by-five-term-relations): formal weight-2 homotopy invariance proved at t-degree ≤ 2; gate G-W2 passed.
+- [Track C](trackC.md): the rank deduction checked, with a caveat from $K_2$.
 
 21 December 2026 · [Research baseline 488efb0](https://github.com/HMarcusWH/beilinson-soule-encabulator/tree/488efb0462aadce75ea2630cf14946a4929adb47) · [Encabulator 2 at 1c4ec7b](https://github.com/HMarcusWH/Riemann-Encabulator-2/tree/1c4ec7b720e4936a06e8395b42f477731c5dedce) (MCP 0.4.0, full install) · [Current plan](../campaign22/PLAN.md)
 

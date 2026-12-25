@@ -2,7 +2,7 @@
 
 [Overview](README.md) · [Campaign index](CAMPAIGNS.md) · [Latest experiment](campaign22/README.md) · [Plan for Campaigns 22–26](campaign22/PLAN.md) · [Roadmap](roadmap/README.md) · [Status paper](paper/weight-two.pdf)
 
-This is the project's main research document. It records everything established so far, what each result depends on, and what remains open. §24 covers the newest work: the roadmap, the Encabulator assessment, Phase 2 at a genus-one prime, and the Lean proof of Step 2.
+This is the project's main research document. It records everything established so far, what each result depends on, and what remains open. §24 covers the roadmap, the Encabulator assessment, Phase 2 at a genus-one prime, and the Lean proof of Step 2. §25 covers the newest work, the December 2026 plan.
 
 ### Status at a glance
 
@@ -14,6 +14,8 @@ This is the project's main research document. It records everything established 
 | Proved, pending novelty review | Theorem A (weight 2 for purely transcendental extensions), Theorem H (reduction to h¹ of curves), exclusion principles X1–X6 | §5 |
 | Proved modulo [KRS](https://arxiv.org/abs/2606.23863) | Weight-2 BS in characteristic 0 ⇔ the linear generation statement (G3) for all $n$ | §24.1 |
 | Certified computation | Campaign 22 pilot; first 22-term relations at a genus-one prime, with gap 0 on every list tested | §23, §24.3 |
+| Computer-aided proof, not refereed | KRS Remark 10.10 (OB-10) for residue characteristic 0 | §25.1 |
+| Proof, not refereed | Formal weight-2 homotopy invariance at t-degree ≤ 2, from five-term relations only | §25.2 |
 
 **Bottom line.** The conjecture is **not** proved. Success levels S1 and S2 were not reached in an
 established way. The strongest defensible results are:
@@ -109,7 +111,7 @@ listed per claim by `tests/audit_claims.py`.
 | — | Verification of the exact references for I-GY, I-HI, I-DEC, I-CAN and I-TR |
 | — | Expert novelty review of Theorems A and H |
 | OB-9 | (G3) for all $n$: a uniform, well-founded rewriting of closed combinations into $V_0+\mathcal R$. Equivalent to weight-2 BS in characteristic 0 given KRS (§24.1); the smallest instance is (G3) at one genus-one prime, i.e. OB-1 |
-| OB-10 | KRS Remark 10.10: the specialisation-at-zero map respects the 22-term relation. A finite case analysis; it would split $H^1\Gamma_3(F)\to H^1\Gamma_3(F(t))$ |
+| OB-10 | KRS Remark 10.10: the specialisation-at-zero map respects the 22-term relation. A finite case analysis; it would split $H^1\Gamma_3(F)\to H^1\Gamma_3(F(t))$. **Closed for residue characteristic 0 (§25.1), computer-aided and not refereed** |
 | — | Purity for symbols over $S$-integers, used to treat split primes as calibration (§24.1) |
 | — | Expert reading of KRS, an unrefereed preprint |
 
@@ -537,3 +539,37 @@ cd paper && pdflatex weight-two.tex && cd ..
 ~~~
 
 The full command list is in [roadmap §7](roadmap/README.md#7-reproduce).
+
+## 25. The December 2026 plan: Tracks S, C and rung W2
+
+The [plan](roadmap/PLAN.md) of 25 December 2026 orders the work into a ladder of statements, from known ones to open ones. Three steps are done. None is refereed.
+
+### 25.1 Track S: OB-10 in residue characteristic 0
+
+Specialization at a discrete valuation with residue field of characteristic 0 respects KRS relations (39)–(41), so it induces $B_3(K)_{\mathbb Q}\to B_3(F)_{\mathbb Q}$ (Theorem S). The proof reduces the 22-term relation to tropical data on a six-dimensional variety. It then checks every initial degeneration, with 98 Encabulator certificates. See [roadmap/specialization](roadmap/specialization/README.md). KRS say they intend to treat this remark themselves.
+
+### 25.2 Rung W2: formal weight 2 at t-degree ≤ 2
+
+The weight-2 analogue of (G3) is $\ker J_2=V_0+\mathcal R_2$, with $J_2[f]=D_tf\wedge D_t(1-f)$. It is true by Suslin's theorem (Rudenko, Cor. 4.2), and it tests whether a formal method can work.
+
+**Theorem W2₂.** Over any field of characteristic other than 2, the weight-2 statement holds for symbols of t-degree at most 2. Four parametric families of five-term relations prove it, with every argument of t-degree at most 2.
+
+- **Pencil picture.** A symbol of t-degree 2 is a triangle on a line in the plane of quadratic polynomials, and $J_2$ is a boundary map.
+- **Proof outline.** Coning each line from its point of degree ≤ 1 leaves three kinds of term. Pairs of irreducible quadratics drop out. Mixed terms satisfy Rudenko's cocycle relation, which one mixed five-term relation supplies; $\mathrm{Ext}^1(A,\mathbb Q)=0$ then finishes them. Split terms reduce to degree 1.
+- **Relation to the literature.** Rudenko remarks that he could not derive these generators from the five-term relation without K-theory. This proof does so at t-degree ≤ 2.
+- **Checks.** Exact identities and Bloch–Wigner numerics in characteristic 0. Exhaustive gap 0 over $\mathbb F_3$, $\mathbb F_5$ and $\mathbb F_7$. Registry certificates `w2-deg2-F3` and `w2-deg2-F5`.
+
+See [roadmap/W2.md](roadmap/W2.md#degree-two-a-proof-by-five-term-relations). Gate G-W2 passes, so Track A's uniform work continues.
+
+### 25.3 Track C: the rank deduction
+
+For $A=k[E\smallsetminus O]$ over a number field $k$, a nonzero class in $K_4^{(2)}(k(E))_{\mathbb Q}$ comes from $H_4(\mathrm{GL}_m(A),\mathbb Q)$ with $m\ge3$. This uses localization, Borel's theorem and Knudson's Thm 1.1.
+
+**Caveat.** The same argument in degree 2 gives rank-3 classes in $K_2(A)_{\mathbb Q}$, and these exist. So rank alone cannot force vanishing. Two lemmas reduce the rank-3 case to an explicit non-product piece of Wendt's $\mathrm{GL}_3$ spectral sequence: cell stabilizers contribute nothing, and central products vanish. See [roadmap/trackC.md](roadmap/trackC.md).
+
+### 25.4 What remains
+
+OB-9, that is (G3) for all $n$, is still the whole problem. The next rungs are in [the plan's ladder](roadmap/PLAN.md#5-the-ladder):
+- the weight-3 analogue of the pencil proof at t-degree ≤ 2: first over finite fields, then at a non-split genus-0 prime, then at a genus-one prime, which is OB-1;
+- W2 at t-degree 3;
+- the non-product piece of Track C.
