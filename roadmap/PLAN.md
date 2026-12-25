@@ -10,7 +10,7 @@
 - each route has an early test on a statement already known to be true, so a route that cannot work is dropped early;
 - the Encabulator certifies every finite claim, and the reasoning that no finite computation replaces is assigned explicitly.
 
-**Progress, 25 December 2026.** Rung S (KRS Remark 10.10) is proved for residue characteristic 0, computer-aided, with 98 Encabulator certificates: [specialization/README.md](specialization/README.md). Rung W2 has started. The weight-2 encoder closes every list with gap 0, degree by degree, and degree 1 is a simplicial cone: [W2.md](W2.md).
+**Progress, 25 December 2026.** Rung S (KRS Remark 10.10) is proved for residue characteristic 0, computer-aided, with 98 Encabulator certificates: [specialization/README.md](specialization/README.md). Rung W2 has started. The weight-2 encoder closes every list with gap 0, degree by degree, and degree 1 is a simplicial cone: [W2.md](W2.md). The Track C deduction is checked and holds. The same argument also applies to $K_2$, where rank-3 classes exist, so rank alone does not force vanishing. Two lemmas reduce the rank-3 case to an explicit non-product piece of Wendt's $\mathrm{GL}_3$ spectral sequence: [trackC.md](trackC.md).
 
 Weight 2, degree 0 is not the whole conjecture. [§9](#9-beyond-weight-two-degree-zero) says what a success here would and would not give for the rest.
 
@@ -23,8 +23,8 @@ Weight 2, degree 0 is not the whole conjecture. [§9](#9-beyond-weight-two-degre
 | KRS Example 10.8 | $K_4^{(2)}$ vanishing is closed under purely transcendental extension, by localization and Soulé's weight decomposition. | Read. **The repository's Theorem A is this standard argument.** Its novelty claim should be withdrawn (§6, step 0.3). |
 | D. Rudenko, [*The Strong Suslin Reciprocity Law*](https://arxiv.org/abs/1511.00520) (Compositio 2021) | Thm 1.2 gives homotopy invariance and localization for $H^{n-1}$ of polylogarithmic complexes, $n\ge3$. The proof filters by degree (Lemmas 3.3–3.4) and uses co-residue maps in the derived category. | §§1–4 read. **Its input is Suslin's K-theoretic theorem** (§4.2, Cor. 4.2): "the proofs use the connection with higher algebraic K-theory". |
 | V. Bolbachan, [arXiv 2404.06271](https://arxiv.org/abs/2404.06271) | Goncharov's conjecture in degree $m-1$, weight $m$, in characteristic 0, via cubical higher Chow cycles and reduction to algebraically closed fields. | Abstract and introduction, through a summary. Nothing in degree $m-2$, which is where our $H^1(\Gamma_3)$ sits. |
-| K. Knudson, [*On the K-theory of elliptic curves*](https://arxiv.org/abs/math/9809173) (1999) | Thm 1.1: for $A=k[E\setminus O]$ over an infinite field $k$, the image of $H_\bullet(\mathrm{GL}_2(A))$ in $H_\bullet(\mathrm{GL}_2(k(E)))$ equals the image of $H_\bullet(\mathrm{GL}_2(k))$. | §§1–3 read. The consequence for us is in §3, Track C. |
-| M. Wendt, [*Homology of GL₃ of function rings of elliptic curves*](https://arxiv.org/abs/1501.02613) (2015) | Builds the $\mathrm{GL}_3(k[C])$ equivariant spectral sequence on the building through Atiyah's classification of bundles. "At present, there is no explicit K-theoretic consequence." | Introduction and §5 read. |
+| K. Knudson, [*On the K-theory of elliptic curves*](https://arxiv.org/abs/math/9809173) (1999) | Thm 1.1: for $A=k[E\setminus O]$ over an infinite field $k$, the image of $H_\bullet(\mathrm{GL}_2(A))$ in $H_\bullet(\mathrm{GL}_2(k(E)))$ equals the image of $H_\bullet(\mathrm{GL}_2(k))$. | §§1–3 read. The consequence for us is in §3, Track C, checked in [trackC.md](trackC.md). |
+| M. Wendt, [*Homology of GL₃ of function rings of elliptic curves*](https://arxiv.org/abs/1501.02613) (2015) | Builds the $\mathrm{GL}_3(k[C])$ equivariant spectral sequence on the building through Atiyah's classification of bundles. "At present, there is no explicit K-theoretic consequence." | Read in full for the Track C check. The finite-field follow-up [arXiv 1609.08278](https://arxiv.org/abs/1609.08278) has not been read. |
 | Galatius, Kupers, Randal-Williams, [*E∞-cells and general linear groups of infinite fields*](https://arxiv.org/abs/2005.05620) | A vanishing line of slope 2 for $E_\infty$-homology. The Goncharov coalgebra sits on that line, and $K_4^{(2)}$ sits one step above it. | Abstract only. |
 | F. Déglise, [*Generic motives and motivic cohomology of fields*](https://arxiv.org/abs/2408.06233) | Background. Infinite-rank phenomena, and a question parallel to Beilinson–Soulé. | Abstract only. |
 | Literature search | No claimed proof of weight-2 Beilinson–Soulé. Goncharov–Levin's elliptic weight-2 complex predicts the same vanishing for $E$ but does not prove it. | Web search, December 2026. |
@@ -67,13 +67,19 @@ The cheapest test of whether such a reason exists is a statement already known t
 
 W2 is true: it is exactness at $B_2(k(t))$ in Rudenko's Cor. 4.2, which rests on Suslin's theorem. So every finite search for it must eventually succeed. As far as I found, no elementary proof is in the literature. A proof would be the first new theorem of this plan, and it supplies the template that weight 3 needs. If no formal proof of W2 can be found, a formal proof of (G3) is very unlikely, and Track A's uniform part stops.
 
-**Track C, arithmetic (new).** Let $k$ be a number field, $E/k$ an elliptic curve with $O\in E(k)$, $A=k[E\setminus O]$ and $F=k(E)$. The following is my deduction and needs checking.
+**Track C, arithmetic (new).** Let $k$ be a number field, $E/k$ an elliptic curve with $O\in E(k)$, $A=k[E\setminus O]$ and $F=k(E)$. The deduction below was checked on 25 December 2026 and holds: see [trackC.md](trackC.md).
 
-1. **$K_4^{(2)}(A)_{\mathbb Q}\cong K_4^{(2)}(F)_{\mathbb Q}$.** This follows from localization on the Dedekind domain $A$. The residue fields are number fields, and the weight-1 groups $K_4^{(1)}$ and $K_3^{(1)}$ of fields vanish.
+1. **$K_4^{(2)}(A)_{\mathbb Q}\cong K_4^{(2)}(F)_{\mathbb Q}$.** This follows from localization on the Dedekind domain $A$, because the weight-1 groups $K_4^{(1)}$ and $K_3^{(1)}$ of fields vanish. It holds over any base field.
 2. **$K_4(A)_{\mathbb Q}\to K_4(F)_{\mathbb Q}$ is injective,** because $K_4$ of a number field is torsion (Knudson §3).
 3. **$r_2K_4(A)_{\mathbb Q}=0$.** Knudson's Thm 1.1 sends $r_2K_4(A)_{\mathbb Q}$ into the image of $r_2K_4(k)_{\mathbb Q}\subseteq K_4(k)_{\mathbb Q}=0$. This is Knudson's Prop. 3.2 argument, run with $n=4$.
 
 So **a nonzero class in $K_4^{(2)}(k(E))_{\mathbb Q}$ would have rank at least 3 over $A$.** That is, it comes from $H_4(\mathrm{GL}_m(A),\mathbb Q)$ with $3\le m\le$ the stability bound. Over $F$ the same class has rank 2 in Rognes' sense, since it sits in column 2 of the rank spectral sequence (KRS §10.4). Comparing Rognes' spectrum-level filtration with Knudson's homology-level $r_m$ is part of step 5.1.
+
+**Caveat found in the check.** The same argument with $n=2$ is Knudson's own Prop. 3.2: $r_2K_2(A)_{\mathbb Q}=0$. Yet $K_2(E)_{\mathbb Q}\subseteq K_2(A)_{\mathbb Q}$ is nonzero for some curves. So weight-2 classes of rank 3 exist in degree 2, and "rank at least 3" cannot force vanishing on its own. What separates degree 4 from degree 2 is:
+- Borel's vanishing $K_{2i}(k)_{\mathbb Q}=0$, applied to the cell stabilizers (Lemma 1 of [trackC.md](trackC.md));
+- the product structure with the centre (Lemma 2 there).
+
+Any method for Track C must reproduce the rank-3 classes of $K_2(A)$.
 
 The groups $\mathrm{GL}_m(A)$ act on Bruhat–Tits buildings at $O$. Vertex stabilizers are automorphism groups of vector bundles on $E$, which Atiyah classifies. Their Levi factors are $\mathrm{GL}$ of number fields, where Borel's theorem supplies the arithmetic input that Track A lacks. The difficulties are real:
 
@@ -191,13 +197,16 @@ Use $E:x^2=y^3+17$ (rank 2) as the test bed, and add a rank-0 curve and a CM cur
 
 ### Phase 5 · Track C: rank analysis over $k[E\setminus O]$ (L–XL, starts in parallel at low intensity)
 
-1. **Check the deduction in §3.** Verify the weight compatibility of localization for $A$ and the injectivity of $K_4(A)_{\mathbb Q}\to K_4(F)_{\mathbb Q}$. Determine the stability bound for $H_4(\mathrm{GL}_m(A))\to H_4(\mathrm{GL}(A))$ for this Dedekind domain.
-2. **Rank 3.** Use Wendt's $\mathrm{GL}_3(k[C])$ spectral sequence over a number field:
-   - list the stabilizer types (automorphisms of rank-3 bundles in Atiyah's classification);
-   - kill the unipotent radicals rationally with central torus elements, as in Campaign 6 §4 for the affine group;
-   - reduce to the homology of $\mathrm{GL}$ of number fields;
-   - then decide whether $H_4(\mathrm{GL}_3(A),\mathbb Q)$ contributes anything new to $K_4(A)_{\mathbb Q}$ modulo $r_2$.
-   A weight argument is needed to separate $K_4^{(2)}$ from other weights. Rognes' rank filtration for the ring $A$ is the candidate.
+1. **Check the deduction in §3.** *Done 25 December 2026* ([trackC.md](trackC.md)). The deduction holds, and the stability bound is $N\le10$; the exact constant is to be read off van der Kallen's paper. The check added the $K_2$ calibration and two lemmas (sketches, to be refereed):
+   - Lemma 1: cell stabilizers contribute nothing to $K_{2i}$, for every rank.
+   - Lemma 2: central products vanish in $K_4$.
+2. **Rank 3.** Use Wendt's $\mathrm{GL}_3(k[C])$ spectral sequence over a number field. By Lemmas 1 and 2 of [trackC.md](trackC.md), the stabilizer classes and the central products drop out. The original plan was to kill unipotent radicals with central torus elements; that fails for some stabilizers, and Lemma 1 avoids it.
+
+   What remains:
+   - (a) the degree-3 loop classes of the Hecke graph of groups;
+   - (b) the Steinberg classes $q$ with $\partial q\ne0$ but $H_2(Z)\cdot\partial q=0$.
+
+   Decide whether these have weight-2 image in $K_4(A)_{\mathbb Q}$. Calibrate on degree 2 first, where the same pieces must produce the rank-3 classes of $K_2(A)$.
 3. **Ranks 4 and above, to the stability bound.** Do this only if rank 3 closes.
 4. **Engine.** `lattice_homology` and `domain_call` homology on truncated pieces of the equivariant spectral sequence; [`curves.py`](curves.py) for $E(k)$ and the cusp data.
 

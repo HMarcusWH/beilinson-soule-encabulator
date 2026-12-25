@@ -62,3 +62,9 @@
   - Degree 1 reduces to a simplicial cone.
   - Bug caught by the full-symbol check: the first five-term formula had the last two arguments inverted.
   - See [roadmap/W2.md](roadmap/W2.md).
+- **Track C, step 5.1 checked.**
+  - The rank deduction holds: a class in $K_4^{(2)}(k(E))_{\mathbb Q}$ has rank at least 3 over $k[E\setminus O]$. The localization step holds over any base field.
+  - Calibration: the same argument with $n=2$ is Knudson's Prop. 3.2, and $K_2(A)$ has weight-2 classes of rank 3. So rank alone cannot force vanishing.
+  - Two lemmas (sketches): cell stabilizers contribute nothing to $K_{2i}$ for every rank, and central products vanish in $K_4$.
+  - Bug caught in the first draft: killing the unipotent radicals of the stabilizers with torus elements fails, because $\mathrm{Aut}(E_L(2,0))$ has a central unipotent part. Lemma 1 goes through the parabolic over $F$ instead.
+  - See [roadmap/trackC.md](roadmap/trackC.md).
