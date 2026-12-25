@@ -513,6 +513,294 @@
     "file": "encoder2-secant-d3/old.json",
     "sha256": "958eb27de8a0ca4bbb50f6b6f52fdd1e36ec87ee0af793f5fa495c25d7ed3b66"
    }
+  },
+  {
+   "id": "w2-pilot-wide4",
+   "statement": "Rung W2 (weight two), list wide4: 34 two-term orbits of symbols, rank J2 = 12, and with S the 60 distinct five-term columns and the 3 x-free symbols, dim ker J2 - rank S = 0.",
+   "scope": "the 34 symbols of roadmap/weight2.py for this list; a finite calibration of a statement known to be true (Suslin), not a proof of it",
+   "source": "roadmap/weight2.py",
+   "command": "python -B roadmap/weight2.py wide4 --certify roadmap/evidence/w2-pilot-wide4",
+   "certificate": {
+    "file": "w2-pilot-wide4/gap.json",
+    "sha256": "a38880840498a71a37f9d7108eabc2e98c28b6db9f067a0617488c3818831808",
+    "kind": "gap",
+    "sha256_of_certificate_json": "1f489f66cc3cadb2abfab5e2aa3815fb57ebaf9deda0aedf64856939d4f6d013"
+   },
+   "inputs": [
+    {
+     "file": "w2-pilot-wide4/J.json",
+     "sha256": "1241dc0d32b3cd33b64d9091433e5a0e5a6a9313e605ad7cda2dea64071c0ac8",
+     "rows": 13,
+     "columns": 34
+    },
+    {
+     "file": "w2-pilot-wide4/S.json",
+     "sha256": "d7b9dd94f058b685c2229f1602d4a8b66aa6c07b4c2b0a4fa515be3babca6097",
+     "rows": 34,
+     "columns": 63
+    }
+   ],
+   "expect": {
+    "gap": 0
+   }
+  },
+  {
+   "id": "w2-control-d5",
+   "statement": "Rung W2 (weight two), list control x^2-y d=5: 50 two-term orbits of symbols, rank J2 = 16, and with S the 108 distinct five-term columns and the 3 x-free symbols, dim ker J2 - rank S = 0 (0 inherited, 0 new).",
+   "scope": "the 50 symbols of roadmap/weight2.py for this list; a finite calibration of a statement known to be true (Suslin), not a proof of it",
+   "source": "roadmap/weight2.py",
+   "command": "python -B roadmap/weight2.py arm 0 5 --certify roadmap/evidence/w2-control-d5",
+   "certificate": {
+    "file": "w2-control-d5/gap.json",
+    "sha256": "0a8be0d66f4b946d23cc75724c1cd1825aabfeacc69cb2a4fcaf16ad43c86fdc",
+    "kind": "gap",
+    "sha256_of_certificate_json": "8666e239ece023d89f8b423a10b01c967c26ae1c63b4f8bf721ad91661dbd6c9"
+   },
+   "inputs": [
+    {
+     "file": "w2-control-d5/J.json",
+     "sha256": "f72cce4639ea78af4e6616821094770061496d8ac6dd2566603b383f0599dab8",
+     "rows": 19,
+     "columns": 50
+    },
+    {
+     "file": "w2-control-d5/S.json",
+     "sha256": "88a232dde597e08c43e088a462e167dd1a6d92ed9e49969d96bcd445f8040eb5",
+     "rows": 50,
+     "columns": 111
+    }
+   ],
+   "expect": {
+    "gap": 0,
+    "inherited": 0,
+    "new": 0
+   },
+   "old_columns": {
+    "file": "w2-control-d5/old.json",
+    "sha256": "e5cb79e442fbc5de1e5b91f71a423f5d5ee9674200a4ccff7e9a02dafa35c01c"
+   }
+  },
+  {
+   "id": "w2-elliptic-d5",
+   "statement": "Rung W2 (weight two), list elliptic x^2-(y^3-y) d=5: 55 two-term orbits of symbols, rank J2 = 15, and with S the 96 distinct five-term columns and the 18 x-free symbols, dim ker J2 - rank S = 0 (0 inherited, 0 new).",
+   "scope": "the 55 symbols of roadmap/weight2.py for this list; a finite calibration of a statement known to be true (Suslin), not a proof of it",
+   "source": "roadmap/weight2.py",
+   "command": "python -B roadmap/weight2.py arm 1 5 --certify roadmap/evidence/w2-elliptic-d5",
+   "certificate": {
+    "file": "w2-elliptic-d5/gap.json",
+    "sha256": "9754fdf67e394514786f5fd7a0a9c2126b52485575913def6b53f7aabf710962",
+    "kind": "gap",
+    "sha256_of_certificate_json": "62c67c8deadd017537b5ffcb24a9f7a5e20b6ba492c07900a8c72908d163de5d"
+   },
+   "inputs": [
+    {
+     "file": "w2-elliptic-d5/J.json",
+     "sha256": "20e39e23e8eb14eb167d7eb735aa3e7be91ceeff3cb7dc739d85adcebf142cba",
+     "rows": 18,
+     "columns": 55
+    },
+    {
+     "file": "w2-elliptic-d5/S.json",
+     "sha256": "52f83acf90d7138d4adc45f5f49bbd2291fed4ee1c397c2ab9d527d9360b2378",
+     "rows": 55,
+     "columns": 114
+    }
+   ],
+   "expect": {
+    "gap": 0,
+    "inherited": 0,
+    "new": 0
+   },
+   "old_columns": {
+    "file": "w2-elliptic-d5/old.json",
+    "sha256": "1a945174253b501b78402694b1a93d02f8ab1972dc23396959f51c49fc8c37f6"
+   }
+  },
+  {
+   "id": "w2-adapted-d5",
+   "statement": "Rung W2 (weight two), list elliptic, curve-adapted d=5: 67 two-term orbits of symbols, rank J2 = 18, and with S the 116 distinct five-term columns and the 24 x-free symbols, dim ker J2 - rank S = 0 (0 inherited, 0 new).",
+   "scope": "the 67 symbols of roadmap/weight2.py for this list; a finite calibration of a statement known to be true (Suslin), not a proof of it",
+   "source": "roadmap/weight2.py",
+   "command": "python -B roadmap/weight2.py arm 2 5 --certify roadmap/evidence/w2-adapted-d5",
+   "certificate": {
+    "file": "w2-adapted-d5/gap.json",
+    "sha256": "d1efbf1dd5d8af65aa8b5dc988489535394d9f227d341ddffa82f68faae5c554",
+    "kind": "gap",
+    "sha256_of_certificate_json": "029bee4e51c89a3f9acf72dcb033c2cd6a370c3459ec795291eb05e2ffd91602"
+   },
+   "inputs": [
+    {
+     "file": "w2-adapted-d5/J.json",
+     "sha256": "b572d0ebc9d697a3da7e0d63f1a94da796cf4d7338501cb68e9733f6b2fe738c",
+     "rows": 22,
+     "columns": 67
+    },
+    {
+     "file": "w2-adapted-d5/S.json",
+     "sha256": "6c70d62b2c363c0bac031f1751b78e9d77688f8cf3dc448c4ec75c4a35153b0b",
+     "rows": 67,
+     "columns": 140
+    }
+   ],
+   "expect": {
+    "gap": 0,
+    "inherited": 0,
+    "new": 0
+   },
+   "old_columns": {
+    "file": "w2-adapted-d5/old.json",
+    "sha256": "9179e09b23a82d489dc499aeadc839ddb7af1d8602251f00c109acd7cedd0d35"
+   }
+  },
+  {
+   "id": "w2-deg2-F3",
+   "statement": "Theorem W2_2 over F_3: on all 41 two-term orbits of symbols of t-degree <= 2 (rank J2 = 15, kernel 26), the five-term families F0-F3 of roadmap/W2.md (1, 9, 12, 36 distinct columns) and the 1 constant symbols span the kernel: dim ker J2 - rank S = 0.",
+   "scope": "every symbol of t-degree <= 2 over F_3; an exhaustive check of the claim the proof makes, for one field",
+   "source": "roadmap/w2deg2.py",
+   "command": "python -B roadmap/w2deg2.py field 3 --certify roadmap/evidence/w2-deg2-F3",
+   "certificate": {
+    "file": "w2-deg2-F3/gap.json",
+    "sha256": "3e36228dde5ae0e19a5f9a49b073b3af014e8e23ea329baa9ec51778bf0534db",
+    "kind": "gap",
+    "sha256_of_certificate_json": "8e22cb1d2b7953245f3396dc5bfd45f438a2e5b7f18d68e90389a6437381a2e2"
+   },
+   "inputs": [
+    {
+     "file": "w2-deg2-F3/J.json",
+     "sha256": "98d646b7b2eade7034a38c1db6c96a351573ee996d026302ffae79a07293685b",
+     "rows": 15,
+     "columns": 41
+    },
+    {
+     "file": "w2-deg2-F3/S.json",
+     "sha256": "d42c1ee9b2578e8e53250bcdfec9db05cc8eb0e56ea3252bfe5103a9a80be284",
+     "rows": 41,
+     "columns": 59
+    }
+   ],
+   "expect": {
+    "gap": 0
+   }
+  },
+  {
+   "id": "w2-deg2-F5",
+   "statement": "Theorem W2_2 over F_5: on all 521 two-term orbits of symbols of t-degree <= 2 (rank J2 = 105, kernel 416), the five-term families F0-F3 of roadmap/W2.md (15, 381, 160, 800 distinct columns) and the 1 constant symbols span the kernel: dim ker J2 - rank S = 0.",
+   "scope": "every symbol of t-degree <= 2 over F_5; an exhaustive check of the claim the proof makes, for one field",
+   "source": "roadmap/w2deg2.py",
+   "command": "python -B roadmap/w2deg2.py field 5 --certify roadmap/evidence/w2-deg2-F5",
+   "certificate": {
+    "file": "w2-deg2-F5/gap.json",
+    "sha256": "dca42bfac0e6a02e18ee1b60cbc3d4e2abf387a47a20a6ea7b31bd807707c590",
+    "kind": "gap",
+    "sha256_of_certificate_json": "07447ac3bdab3c1e162bfc5fdad11088a82eeeddc76d60da02dd5f0192afd419"
+   },
+   "inputs": [
+    {
+     "file": "w2-deg2-F5/J.json",
+     "sha256": "e137766fe4e1b00a44db309a254ca3e75fe44040f651e8376f533cdd137a4f22",
+     "rows": 105,
+     "columns": 521
+    },
+    {
+     "file": "w2-deg2-F5/S.json",
+     "sha256": "e8430fcbb1e1f480c176e0ed814a0f721cf1f63d5bf3e6980fb2c616f0d900d4",
+     "rows": 521,
+     "columns": 1357
+    }
+   ],
+   "expect": {
+    "gap": 0
+   }
+  },
+  {
+   "id": "w3-deg2-F3",
+   "statement": "Weight 3 at t-degree <= 2 over F_3: on all 120 inversion classes of nonconstant symbols of t-degree <= 2 (rank J = 53, kernel 67), the three-term relations and the 22-term family E(a, u, w; g) of roadmap/W3.md (144 instances, 88 distinct columns in all) span ker J modulo constants: dim ker J - rank S = 0.",
+   "scope": "every symbol of t-degree <= 2 over F_3; exhaustive for one field. Over a finite field the statement is true by KRS Thm 10.9; the content is that one bounded family suffices",
+   "source": "roadmap/w3deg2.py",
+   "command": "python -B roadmap/w3deg2.py field 3 --family E --certify roadmap/evidence/w3-deg2-F3",
+   "certificate": {
+    "file": "w3-deg2-F3/gap.json",
+    "sha256": "e39f80bb29059d29bb0a05fbe893fb9ba58f73780c197165d0b2c23e6144d273",
+    "kind": "gap",
+    "sha256_of_certificate_json": "4ce8c34b9e5330b9ba9e1347b825e59c6793914c420efee958d90f66ffce92af"
+   },
+   "inputs": [
+    {
+     "file": "w3-deg2-F3/J.json",
+     "sha256": "3cbe4129c66ba348ca9c3546627dff7eb2a010d253d43bcad6f9018b2f1276b3",
+     "rows": 87,
+     "columns": 120
+    },
+    {
+     "file": "w3-deg2-F3/S.json",
+     "sha256": "2f80feb15ab1f85a9f7aec55cc3533965256f720442c5435fb1bc3f9e6bfccc3",
+     "rows": 120,
+     "columns": 88
+    }
+   ],
+   "expect": {
+    "gap": 0
+   }
+  },
+  {
+   "id": "w3-deg2-F5",
+   "statement": "Weight 3 at t-degree <= 2 over F_5: on all 1560 inversion classes of nonconstant symbols of t-degree <= 2 (rank J = 640, kernel 920), the three-term relations and the 22-term family E(a, u, w; g) of roadmap/W3.md (7200 instances, 2260 distinct columns in all) span ker J modulo constants: dim ker J - rank S = 0.",
+   "scope": "every symbol of t-degree <= 2 over F_5; exhaustive for one field. Over a finite field the statement is true by KRS Thm 10.9; the content is that one bounded family suffices",
+   "source": "roadmap/w3deg2.py",
+   "command": "python -B roadmap/w3deg2.py field 5 --family E --certify roadmap/evidence/w3-deg2-F5",
+   "certificate": {
+    "file": "w3-deg2-F5/gap.json",
+    "sha256": "c89cac385a59529a34c1e3712be5cdb28a4712aefd5748c62e2cda656adff024",
+    "kind": "gap",
+    "sha256_of_certificate_json": "dc8eba932246b169dba7cb22e53d88459368c14c081252e667a7566d7e153903"
+   },
+   "inputs": [
+    {
+     "file": "w3-deg2-F5/J.json",
+     "sha256": "d437d0aee47480ef7366eff884d2340d36a432c9707ab6ee7ff729ac4bd25eb2",
+     "rows": 1245,
+     "columns": 1560
+    },
+    {
+     "file": "w3-deg2-F5/S.json",
+     "sha256": "52a5a2e51993ce644d11b046c0573b062b936adc5158343490b03a1fae7019e1",
+     "rows": 1560,
+     "columns": 2260
+    }
+   ],
+   "expect": {
+    "gap": 0
+   }
+  },
+  {
+   "id": "w3-deg3-F3-level2",
+   "statement": "Weight 3 at t-degree <= 3, level 2, over F_3: on all 324 inversion classes of nonconstant symbols f of t-degree <= 3 such that f and 1 - f have no prime of degree above 2 (rank J = 70, kernel 254), the three-term relations and all 22-term instances whose arguments are such symbols (73471 instances, 1428 distinct columns in all) span ker J modulo constants: dim ker J - rank S = 0.",
+   "scope": "every level-2 symbol of t-degree <= 3 over F_3; exhaustive for one field. The finite-field shape of the degree reduction Gen_2 of roadmap/W3.md; true by KRS Thm 10.9, and the content is that no symbol of higher degree or with a cubic prime is needed",
+   "source": "roadmap/w3deg2.py",
+   "command": "python -B roadmap/w3deg2.py field 3 --maxdeg 3 --level 2 --certify roadmap/evidence/w3-deg3-F3-level2",
+   "certificate": {
+    "file": "w3-deg3-F3-level2/gap.json",
+    "sha256": "f4614c960ac1f74ffac30f2b277ef01c53ea666876c3aaec4c69d54f3fc3014a",
+    "kind": "gap",
+    "sha256_of_certificate_json": "cb68bbaaf294d622a62569d9437ad1a45eae3d763f687ba93db252d75b4a0ffa"
+   },
+   "inputs": [
+    {
+     "file": "w3-deg3-F3-level2/J.json",
+     "sha256": "3f774a5fe4844a544c21770148b4401cd9f31a3c9aa9a5a9f472e282a8b20661",
+     "rows": 90,
+     "columns": 324
+    },
+    {
+     "file": "w3-deg3-F3-level2/S.json",
+     "sha256": "dac825cd4ba99c59bea99a9ffd78eb79bdf53c5a79d3dc863f250451d9e5fa1b",
+     "rows": 324,
+     "columns": 1428
+    }
+   ],
+   "expect": {
+    "gap": 0
+   }
   }
  ]
 }

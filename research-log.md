@@ -47,3 +47,85 @@
 - K2 lab: blind 0/13; lambda-guided 7/8 B and 3/5 C with verified certificates; stage-2 escalation did not resolve (3,3), (6,7), (2/3,5); symbolic Totaro formulas.
 - E lab: bare-parameter families inadmissible (face s=u=infinity); fractional-linear parametrisation admissible; single-coordinate parameters degenerate; E32 30+15 cycles, dd=0, ker D4 = 0.
 - Prop K and novelty audit (campaign3/literature-audit.md).
+
+## Plan rungs S and W2 (2026-12-25)
+
+- [roadmap/PLAN.md](roadmap/PLAN.md) written: three tracks, a ladder of rungs, Encabulator roles, gates.
+- **Rung S (KRS Remark 10.10), done for residue characteristic 0.**
+  - Method: computed the tropical variety of the 22-term relation's parameter space (gfan 0.6.2: 23 rays, 84 two-dimensional cones, 73 maximal cones), then refined it into 217 strata by the zero sets of the 22 arguments.
+  - Result: every stratum specializes to 0 (146), one T3 (54), two T3 (16), or R3 itself (1), modulo inversion.
+  - Checks: G1–G3 in SymPy; 98 identities certified by `encabulator-linear solve` and replayed by `check_linear.py`; a box check of completeness independent of gfan's traversal.
+  - Bugs found and fixed on the way: the first completeness run dropped monomial generators of initial ideals, so ideals with no torus points looked nonempty (502 of 729 points claimed). The fixed run gives 57 of 729.
+  - See [roadmap/specialization/README.md](roadmap/specialization/README.md).
+- **Rung W2 started.**
+  - Results: the weight-2 encoder (`roadmap/weight2.py`) gives gap 0 on every Campaign 22 list and non-split arm tried, and closes degree by degree. Four entries were added to the evidence registry (`w2-*`).
+  - Degree 1 reduces to a simplicial cone.
+  - Bug caught by the full-symbol check: the first five-term formula had the last two arguments inverted.
+  - See [roadmap/W2.md](roadmap/W2.md).
+- **Track C, step 5.1 checked.**
+  - The rank deduction holds: a class in $K_4^{(2)}(k(E))_{\mathbb Q}$ has rank at least 3 over $k[E\setminus O]$. The localization step holds over any base field.
+  - Calibration: the same argument with $n=2$ is Knudson's Prop. 3.2, and $K_2(A)$ has weight-2 classes of rank 3. So rank alone cannot force vanishing.
+  - Two lemmas (sketches): cell stabilizers contribute nothing to $K_{2i}$ for every rank, and central products vanish in $K_4$.
+  - Bug caught in the first draft: killing the unipotent radicals of the stabilizers with torus elements fails, because $\mathrm{Aut}(E_L(2,0))$ has a central unipotent part. Lemma 1 goes through the parabolic over $F$ instead.
+  - See [roadmap/trackC.md](roadmap/trackC.md).
+- **Rung W2 at t-degree 2: proved; gate G-W2 passed.**
+  - Theorem W2₂: over any field of characteristic ≠ 2, (G2) holds on symbols of t-degree ≤ 2, using four parametric families of five-term relations whose arguments have t-degree ≤ 2.
+  - Key picture: a symbol of t-degree 2 is a triangle on a line of the plane of quadratic forms, and J2 is a boundary map.
+  - Key step: one mixed relation gives Rudenko's cocycle relation for the non-split part. Rudenko had said he could not derive his generators from the five-term relation without K-theory; this does it at t-degree ≤ 2.
+  - Checks: exact identities and Bloch–Wigner in characteristic 0, including three degenerate strata; exhaustive gap 0 over F₃, F₅, F₇; engine certificates for F₃ and F₅ in the registry.
+  - Bugs caught on the way: random test points collided (u = z1) and produced a division by zero, so test points are now drawn distinct.
+  - See [roadmap/W2.md](roadmap/W2.md#degree-two-a-proof-by-five-term-relations).
+- **Weight 3 at t-degree ≤ 2 (Phase 3 started).**
+  - Over F₃ and F₅, the 22-term relations with all arguments of t-degree ≤ 2 close ker J, exhaustively. Over F₅ that is 267,417 instances.
+  - One family suffices: E(a,u,w) = R(a, b, u + w/b) with b = g(t) Möbius. It has 22 arguments of degree ≤ 2 and one quadratic. Certificates: w3-deg2-F3, w3-deg2-F5.
+  - Step A, proved: triangles with two irreducible vertices drop out of any kernel element.
+  - What remains at each irreducible P is a problem on the torus A = k_P^×/k^× alone. Its obstruction Z(A) is 0 for:
+    - Z/4 to Z/12, Z/2×Z/2, Z/2×Z/4 and Z/3×Z/3;
+    - windows of Z (boundary gaps vanish once relations may reach 4 steps further);
+    - Z×Z/2 and Z².
+  - Consequence, if Z(A) = 0 for all A and the split part closes: t-degree 2 cannot see K₄⁽²⁾(k_P), so the open case is decided by the degree reduction (Gen₂).
+  - A direct test over Q on truncated sets was inconclusive (gap 91 from truncation). That motivated the local model.
+  - See [roadmap/W3.md](roadmap/W3.md).
+- **Weight 3: the split part and t-degree 3.**
+  - **Full-J torus model** ([w3torus.py](roadmap/w3torus.py)). All 22 arguments of every instance of E centred at P give J = 0, so the split and degree-1 arguments are confirmed too.
+  - **The split part reduces to that model** over Hilbertian fields: use one irreducible point with torsion Z/2 on each line. With the local closure (L), weight 3 at t-degree ≤ 2 for such fields becomes two statements about abelian groups.
+  - **Evidence for the split statement.** On Z (window 3, relations to 9) and on Z/2×Z (windows 1 and 2, relations to 5), the relations centred at P reach every split triangle.
+    - Smaller relation windows leave a remainder on the single line L_e.
+    - On Z/4, Z/6 and Z/8 a remainder survives: 1, 3 and 7 dimensions.
+  - **Over F₃, F₅ and F₇** the split part closes using only all-split instances of E.
+  - **t-degree 3 over F₃.**
+    - Level 2 (primes of degree ≤ 2) closes within degree 3.
+    - All symbols give gap 32 with relations of degree ≤ 3, and gap 0 with relations of degree ≤ 4 (928,023 instances, 53 minutes).
+  - **The identity ℓaℓbℓc = P·ℓ(a+b+c) + R mod P = t² − D** shows the additive structure enters at t-degree 3, so the local model there is not a functor of the torus.
+  - See [roadmap/W3.md §6](roadmap/W3.md#6-first-tests-of-the-split-part-and-of-t-degree-3).
+- **Weight 3: reproducibility pass.**
+  - Every table of [roadmap/W3.md](roadmap/W3.md) is now recomputed by one script, [w3tables.py](roadmap/w3tables.py), into [evidence/w3-tables.json](roadmap/evidence/w3-tables.json). Its quick rows run in CI through `tests/test_plan.py`.
+  - The random-projection rank now uses python-flint only, matching the pinned dependencies. It reproduces every earlier number.
+  - The checks that lived in scratch scripts are now subcommands: `w3deg2.py stepA` and `--constant`, and `w3torus.py splitcentre`.
+  - **One correction.** The earlier "which constant" figures (gap 60 for a = 1, 10 for a = −1 over F₅) came from a scratch search over a different subfamily. Within E over F₅, a = 2 or a = 3 alone gives gap 0, and a = −1 alone gives gap 20.
+  - The split-centre model is recorded as a negative result: gaps 12, 31, 60 on Z/4, Z/6, Z/8.
+- **Weight 3: the local problem (L), proved for ℤ.**
+  - **Edge model.** Modulo three-term relations, the P-local symbols are free on edges (X, Y). The kernel is ker ∂ with ∂(X, Y) = (1_Y − 1_X) ⊗ 1_X.
+  - **Invariant form.** Equivalently, the kernel is the space of functions f(u, v, c) on A³ that are invariant under u ↦ c − u and v ↦ c − v and have zero u- and c-marginals, that is (I_u I_c)^G. It is a module over Q[A³]^G and functorial in A.
+  - **Checks of the models.** [w3ring.py](roadmap/w3ring.py) checks that the three models agree on eleven finite groups.
+  - **(L) fails for Z/3.** There dim K = 1 and no instance is valid. This is harmless, because A_P always contains θ of order 2.
+  - **Theorem: (L) holds for A = ℤ.**
+    - K(ℤ) = Δ̃·Λ is free of rank one.
+    - Each basis element Δ̃·b(α, β)·dᵐ has a single edge of top type.
+    - Three families of instances, F(r, k), G(k) and J(s, j), have single top edges of every other type.
+    - The identity 2Δ̃ = −[ε(−1,1,0,1) + ε(−1,2,0,0) + ε(0,3,2,−1)] covers the last type.
+    - A top-type induction finishes the proof.
+    - [w3z.py](roadmap/w3z.py) checks the lemmas up to radius 60. It also reduces a kernel basis computed independently on |t| ≤ 11 (dimension 1,430) to instances of E.
+  - **Open.** (L) for ℤ×ℤ/2 (five Fourier pieces, each of rank one) and ℤ/2×ℤ^r (needs the structure conjecture K = Σ Λ·Δ(a, b), checked on eleven finite groups). The split statement (S_T) is not proved.
+  - See [roadmap/W3.md §7](roadmap/W3.md#7-the-local-problem-in-closed-form-and-a-proof-of-l-for-mathbb-z).
+- **Handover (25 December 2026).**
+  - [HANDOVER.md](HANDOVER.md) records:
+    - the status and what is established, with checks;
+    - the open problems in order, each with a first step;
+    - the decisions reserved for the owner;
+    - setup and every check;
+    - a map of the repository and the lessons that cost time.
+  - [AGENTS.md](AGENTS.md) (imported by CLAUDE.md) sets the conventions for coding agents.
+  - [tests/test_links.py](tests/test_links.py) now checks in CI every relative link and heading anchor in the Markdown files.
+  - `w3z.py` gains the search tools that found Lemmas C and D, `tops` and `lp`.
+  - The Fourier decomposition of $K(\mathbb Z\times\mathbb Z/2)$ in W3.md §7.4 is flagged as not yet checked by a script.

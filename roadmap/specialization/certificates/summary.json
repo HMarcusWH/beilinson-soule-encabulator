@@ -1,0 +1,1598 @@
+[
+ {
+  "index": 0,
+  "kind": "R3",
+  "symbols": 45,
+  "columns": 23,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 1,
+  "kind": "T3+T3",
+  "symbols": 19,
+  "columns": 17,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 2,
+  "kind": "T3+T3",
+  "symbols": 19,
+  "columns": 13,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 3,
+  "kind": "T3+T3",
+  "symbols": 19,
+  "columns": 14,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 4,
+  "kind": "T3",
+  "symbols": 7,
+  "columns": 6,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 5,
+  "kind": "T3",
+  "symbols": 7,
+  "columns": 6,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 6,
+  "kind": "zero",
+  "symbols": 5,
+  "columns": 3,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 7,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 8,
+  "kind": "T3+T3",
+  "symbols": 19,
+  "columns": 14,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 9,
+  "kind": "T3+T3",
+  "symbols": 19,
+  "columns": 15,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 10,
+  "kind": "T3+T3",
+  "symbols": 19,
+  "columns": 15,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 11,
+  "kind": "T3+T3",
+  "symbols": 19,
+  "columns": 13,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 12,
+  "kind": "T3+T3",
+  "symbols": 19,
+  "columns": 13,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 13,
+  "kind": "T3+T3",
+  "symbols": 19,
+  "columns": 14,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 14,
+  "kind": "T3+T3",
+  "symbols": 19,
+  "columns": 16,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 15,
+  "kind": "T3+T3",
+  "symbols": 19,
+  "columns": 16,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 16,
+  "kind": "T3+T3",
+  "symbols": 19,
+  "columns": 13,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 17,
+  "kind": "T3",
+  "symbols": 7,
+  "columns": 5,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 18,
+  "kind": "zero",
+  "symbols": 5,
+  "columns": 3,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 19,
+  "kind": "zero",
+  "symbols": 5,
+  "columns": 3,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 20,
+  "kind": "T3+T3",
+  "symbols": 19,
+  "columns": 14,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 21,
+  "kind": "T3+T3",
+  "symbols": 19,
+  "columns": 18,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 22,
+  "kind": "T3+T3",
+  "symbols": 19,
+  "columns": 16,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 23,
+  "kind": "T3+T3",
+  "symbols": 19,
+  "columns": 13,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 24,
+  "kind": "T3",
+  "symbols": 7,
+  "columns": 7,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 25,
+  "kind": "T3",
+  "symbols": 7,
+  "columns": 6,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 26,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 27,
+  "kind": "T3",
+  "symbols": 7,
+  "columns": 5,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 28,
+  "kind": "T3",
+  "symbols": 7,
+  "columns": 6,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 29,
+  "kind": "T3",
+  "symbols": 7,
+  "columns": 6,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 30,
+  "kind": "T3",
+  "symbols": 7,
+  "columns": 6,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 31,
+  "kind": "T3",
+  "symbols": 7,
+  "columns": 7,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 32,
+  "kind": "zero",
+  "symbols": 3,
+  "columns": 2,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 33,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 34,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 35,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 36,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 37,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 38,
+  "kind": "T3",
+  "symbols": 7,
+  "columns": 5,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 39,
+  "kind": "zero",
+  "symbols": 5,
+  "columns": 4,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 40,
+  "kind": "zero",
+  "symbols": 3,
+  "columns": 2,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 41,
+  "kind": "T3",
+  "symbols": 7,
+  "columns": 6,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 42,
+  "kind": "T3",
+  "symbols": 7,
+  "columns": 6,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 43,
+  "kind": "T3",
+  "symbols": 7,
+  "columns": 6,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 44,
+  "kind": "T3",
+  "symbols": 7,
+  "columns": 5,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 45,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 46,
+  "kind": "T3",
+  "symbols": 7,
+  "columns": 5,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 47,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 48,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 49,
+  "kind": "T3",
+  "symbols": 7,
+  "columns": 5,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 50,
+  "kind": "T3",
+  "symbols": 7,
+  "columns": 5,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 51,
+  "kind": "T3",
+  "symbols": 7,
+  "columns": 6,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 52,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 53,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 54,
+  "kind": "T3",
+  "symbols": 7,
+  "columns": 6,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 55,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 56,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 57,
+  "kind": "zero",
+  "symbols": 3,
+  "columns": 2,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 58,
+  "kind": "T3",
+  "symbols": 7,
+  "columns": 6,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 59,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 60,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 61,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 62,
+  "kind": "T3",
+  "symbols": 7,
+  "columns": 5,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 63,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 64,
+  "kind": "zero",
+  "symbols": 5,
+  "columns": 4,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 65,
+  "kind": "zero",
+  "symbols": 3,
+  "columns": 2,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 66,
+  "kind": "T3",
+  "symbols": 7,
+  "columns": 7,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 67,
+  "kind": "zero",
+  "symbols": 5,
+  "columns": 4,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 68,
+  "kind": "zero",
+  "symbols": 3,
+  "columns": 2,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 69,
+  "kind": "T3",
+  "symbols": 7,
+  "columns": 5,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 70,
+  "kind": "zero",
+  "symbols": 5,
+  "columns": 4,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 71,
+  "kind": "zero",
+  "symbols": 3,
+  "columns": 2,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 72,
+  "kind": "T3",
+  "symbols": 7,
+  "columns": 6,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 73,
+  "kind": "T3",
+  "symbols": 7,
+  "columns": 5,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 74,
+  "kind": "T3",
+  "symbols": 7,
+  "columns": 6,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 75,
+  "kind": "T3",
+  "symbols": 7,
+  "columns": 5,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 76,
+  "kind": "T3",
+  "symbols": 7,
+  "columns": 6,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 77,
+  "kind": "T3",
+  "symbols": 7,
+  "columns": 6,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 78,
+  "kind": "T3",
+  "symbols": 7,
+  "columns": 5,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 79,
+  "kind": "T3",
+  "symbols": 7,
+  "columns": 5,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 80,
+  "kind": "T3",
+  "symbols": 7,
+  "columns": 5,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 81,
+  "kind": "T3",
+  "symbols": 7,
+  "columns": 5,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 82,
+  "kind": "T3",
+  "symbols": 7,
+  "columns": 6,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 83,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 84,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 85,
+  "kind": "T3",
+  "symbols": 7,
+  "columns": 5,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 86,
+  "kind": "zero",
+  "symbols": 3,
+  "columns": 2,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 87,
+  "kind": "T3",
+  "symbols": 7,
+  "columns": 5,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 88,
+  "kind": "T3",
+  "symbols": 7,
+  "columns": 5,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 89,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 90,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 91,
+  "kind": "zero",
+  "symbols": 3,
+  "columns": 2,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 92,
+  "kind": "zero",
+  "symbols": 3,
+  "columns": 2,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 93,
+  "kind": "T3",
+  "symbols": 7,
+  "columns": 7,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 94,
+  "kind": "zero",
+  "symbols": 3,
+  "columns": 2,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 95,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 96,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 97,
+  "kind": "T3",
+  "symbols": 7,
+  "columns": 6,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 98,
+  "kind": "T3",
+  "symbols": 7,
+  "columns": 6,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 99,
+  "kind": "T3",
+  "symbols": 7,
+  "columns": 6,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 100,
+  "kind": "T3",
+  "symbols": 7,
+  "columns": 5,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 101,
+  "kind": "zero",
+  "symbols": 5,
+  "columns": 4,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 102,
+  "kind": "zero",
+  "symbols": 3,
+  "columns": 2,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 103,
+  "kind": "zero",
+  "symbols": 5,
+  "columns": 4,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 104,
+  "kind": "zero",
+  "symbols": 3,
+  "columns": 2,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 105,
+  "kind": "T3",
+  "symbols": 7,
+  "columns": 7,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 106,
+  "kind": "T3",
+  "symbols": 7,
+  "columns": 7,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 107,
+  "kind": "T3",
+  "symbols": 7,
+  "columns": 5,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 108,
+  "kind": "T3",
+  "symbols": 7,
+  "columns": 6,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 109,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 110,
+  "kind": "T3",
+  "symbols": 7,
+  "columns": 6,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 111,
+  "kind": "T3",
+  "symbols": 7,
+  "columns": 5,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 112,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 113,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 114,
+  "kind": "T3",
+  "symbols": 7,
+  "columns": 5,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 115,
+  "kind": "T3",
+  "symbols": 7,
+  "columns": 6,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 116,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 117,
+  "kind": "T3",
+  "symbols": 7,
+  "columns": 5,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 118,
+  "kind": "T3",
+  "symbols": 7,
+  "columns": 6,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 119,
+  "kind": "T3",
+  "symbols": 7,
+  "columns": 5,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 120,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 121,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 122,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 123,
+  "kind": "zero",
+  "symbols": 3,
+  "columns": 2,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 124,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 125,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 126,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 127,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 128,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 129,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 130,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 131,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 132,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 133,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 134,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 135,
+  "kind": "zero",
+  "symbols": 3,
+  "columns": 2,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 136,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 137,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 138,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 139,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 140,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 141,
+  "kind": "zero",
+  "symbols": 3,
+  "columns": 2,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 142,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 143,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 144,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 145,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 146,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 147,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 148,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 149,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 150,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 151,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 152,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 153,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 154,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 155,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 156,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 157,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 158,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 159,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 160,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 161,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 162,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 163,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 164,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 165,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 166,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 167,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 168,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 169,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 170,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 171,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 172,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 173,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 174,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 175,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 176,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 177,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 178,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 179,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 180,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 181,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 182,
+  "kind": "zero",
+  "symbols": 3,
+  "columns": 2,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 183,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 184,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 185,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 186,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 187,
+  "kind": "zero",
+  "symbols": 3,
+  "columns": 2,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 188,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 189,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 190,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 191,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 192,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 193,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 194,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 195,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 196,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 197,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 198,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 199,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 200,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 201,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 202,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 203,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 204,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 205,
+  "kind": "zero",
+  "symbols": 3,
+  "columns": 2,
+  "reply": {
+   "checked": true
+  }
+ },
+ {
+  "index": 206,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 207,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 208,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 209,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 210,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 211,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 212,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 213,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 214,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 215,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ },
+ {
+  "index": 216,
+  "kind": "zero",
+  "target": "zero after collecting symbols",
+  "consistent": true
+ }
+]

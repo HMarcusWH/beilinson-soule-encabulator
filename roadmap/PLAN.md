@@ -1,0 +1,293 @@
+# A plan to prove weight-two Beilinson–Soulé
+
+25 December 2026 · Research repository at [c376e84](https://github.com/HMarcusWH/beilinson-soule-encabulator/tree/c376e84) · [Encabulator 2 at d82dd20](https://github.com/HMarcusWH/Riemann-Encabulator-2/tree/d82dd20609d5e47e27e48c5f14e6cf6b3fd72994) (MCP 0.5.0) · [Roadmap](README.md) · [Campaign 22–26 plan](../campaign22/PLAN.md) · [Main research document](../final-report.md) · [Handover](../HANDOVER.md)
+
+**Goal.** Prove the Beilinson–Soulé vanishing conjecture. This plan targets its first open case: rational coefficients, weight 2, degree 0, characteristic 0, that is $K_4^{(2)}(F)_{\mathbb Q}=0$ for every field $F$ of characteristic zero. The smallest open instance is a single elliptic curve: $K_4^{(2)}(\mathbb Q(E))_{\mathbb Q}=0$ for $E/\mathbb Q$ (OB-1).
+
+**Be clear about the odds.** The conjecture has been open since the 1980s. Every known case comes from the homology of arithmetic groups (Borel for number fields, Harder for curves over finite fields) or from localization. No plan can promise a proof. This plan is built so that:
+
+- each stage yields either a theorem or a precisely stated obstruction;
+- each route has an early test on a statement already known to be true, so a route that cannot work is dropped early;
+- the Encabulator certifies every finite claim, and the reasoning that no finite computation replaces is assigned explicitly.
+
+**Progress, 25 December 2026.** Rung S (KRS Remark 10.10) is proved for residue characteristic 0, computer-aided, with 98 Encabulator certificates: [specialization/README.md](specialization/README.md). Rung W2: the weight-2 encoder closes every list with gap 0, degree by degree. **At t-degree ≤ 2, (G2) now has a proof by four parametric families of five-term relations, over any field of characteristic ≠ 2, so gate G-W2 passes.** The proof is not refereed. It is checked exactly in characteristic 0 and exhaustively over F₃, F₅ and F₇: [W2.md](W2.md#degree-two-a-proof-by-five-term-relations). The Track C deduction is checked and holds. The same argument also applies to $K_2$, where rank-3 classes exist, so rank alone does not force vanishing. Two lemmas reduce the rank-3 case to an explicit non-product piece of Wendt's $\mathrm{GL}_3$ spectral sequence: [trackC.md](trackC.md). **Weight 3 at t-degree ≤ 2** ([W3.md](W3.md)):
+- One family $E$ of 22-term relations closes the kernel exhaustively over F₃ and F₅.
+- For any field, the problem reduces to a split part and a local problem at each irreducible quadratic $P$. The local problem depends only on the torus $k_P^\times/k^\times$ as an abstract group, and it closes on every group tested.
+- So, if two remaining steps hold, t-degree 2 cannot see $K_4^{(2)}(k_P)$, and the open case must be decided by the degree reduction from t-degree ≥ 3.
+
+Weight 2, degree 0 is not the whole conjecture. [§9](#9-beyond-weight-two-degree-zero) says what a success here would and would not give for the rest.
+
+**Where the plan's work is.** Every row's numbers are reproduced by the commands at the end of its write-up.
+
+| Track or rung | Write-up | Scripts | Stored evidence | Quick check |
+|---|---|---|---|---|
+| S: specialization at $t=0$ | [specialization/README.md](specialization/README.md) | `specialization/strata.py`, `analyze.py`, `rigour.py`, `certify.py`, `completeness.py` | `specialization/certificates/`, `strata.json`, `rigour.json` | `rigour.py` exits nonzero on a failed stratum |
+| W2: weight 2 | [W2.md](W2.md) | [`weight2.py`](weight2.py) (lists), [`w2deg2.py`](w2deg2.py) (t-degree ≤ 2 over $\mathbb F_p$), [`w2deg2_identities.py`](w2deg2_identities.py) (the four families, symbolically), [`weight2_evidence.py`](weight2_evidence.py) (registry) | registry entries `w2-*` | `tests/test_plan.py` |
+| W3: weight 3 at t-degree ≤ 2, and first t-degree 3 data | [W3.md](W3.md) | [`w3family.py`](w3family.py) (family $E$, symbolically), [`w3deg2.py`](w3deg2.py) (over $\mathbb F_p$), [`w3local.py`](w3local.py) (the local problem $Z(A)$), [`w3torus.py`](w3torus.py) (the torus model with the whole of $J$), [`w3ring.py`](w3ring.py) (the edge model and invariant form of $Z(A)$), [`w3z.py`](w3z.py) (the proof of (L) for ℤ), [`w3tables.py`](w3tables.py) (all tables), [`w3deg2_q.py`](w3deg2_q.py) (a first, inconclusive test over $\mathbb Q$) | registry entries `w3-deg2-F3`, `w3-deg2-F5`, `w3-deg3-F3-level2`; [`evidence/w3-tables.json`](evidence/w3-tables.json) | `tests/test_plan.py` |
+| C: rank over $k[E\setminus O]$ | [trackC.md](trackC.md) | — | — | — |
+
+The registry is [`evidence/registry.json`](evidence/registry.json). `tests/audit_evidence.py` rechecks its certificates with the engine's checkers. The scripts need SymPy and python-flint, at the versions pinned in `.github/workflows/research.yml`.
+
+## 1. What I checked on 25 December 2026
+
+| Source | What it gives this plan | How I read it |
+|---|---|---|
+| Kupers, Rudenko, Sierra, [*The Goncharov Lie coalgebra of a field*](https://arxiv.org/abs/2606.23863), v1, 22 June 2026, 129 pp. (KRS) | Three equivalent forms of the target (§2). Def. 7.20 (p. 80) gives the presentation of $B_3$. Prop. 10.5(v) (p. 102), Thm 10.9 (pp. 103–104), Remark 10.10 (p. 104), Cor. 10.11–10.14 (pp. 104–105) and Prop. 10.15 (p. 105). | §10 and Def. 7.20 read in the PDF. Unrefereed preprint. |
+| KRS Remark 10.10 | The specialization-at-zero map is open. The authors "strongly believe" it exists, call the check "possibly computer-aided", and **intend to treat it in future work**. | Read in full. A duplication risk for Track S (§5). |
+| KRS Example 10.8 | $K_4^{(2)}$ vanishing is closed under purely transcendental extension, by localization and Soulé's weight decomposition. | Read. **The repository's Theorem A is this standard argument.** Its novelty claim should be withdrawn (§6, step 0.3). |
+| D. Rudenko, [*The Strong Suslin Reciprocity Law*](https://arxiv.org/abs/1511.00520) (Compositio 2021) | Thm 1.2 gives homotopy invariance and localization for $H^{n-1}$ of polylogarithmic complexes, $n\ge3$. The proof filters by degree (Lemmas 3.3–3.4) and uses co-residue maps in the derived category. | §§1–4 read. **Its input is Suslin's K-theoretic theorem** (§4.2, Cor. 4.2): "the proofs use the connection with higher algebraic K-theory". |
+| V. Bolbachan, [arXiv 2404.06271](https://arxiv.org/abs/2404.06271) | Goncharov's conjecture in degree $m-1$, weight $m$, in characteristic 0, via cubical higher Chow cycles and reduction to algebraically closed fields. | Abstract and introduction, through a summary. Nothing in degree $m-2$, which is where our $H^1(\Gamma_3)$ sits. |
+| K. Knudson, [*On the K-theory of elliptic curves*](https://arxiv.org/abs/math/9809173) (1999) | Thm 1.1: for $A=k[E\setminus O]$ over an infinite field $k$, the image of $H_\bullet(\mathrm{GL}_2(A))$ in $H_\bullet(\mathrm{GL}_2(k(E)))$ equals the image of $H_\bullet(\mathrm{GL}_2(k))$. | §§1–3 read. The consequence for us is in §3, Track C, checked in [trackC.md](trackC.md). |
+| M. Wendt, [*Homology of GL₃ of function rings of elliptic curves*](https://arxiv.org/abs/1501.02613) (2015) | Builds the $\mathrm{GL}_3(k[C])$ equivariant spectral sequence on the building through Atiyah's classification of bundles. "At present, there is no explicit K-theoretic consequence." | Read in full for the Track C check. The finite-field follow-up [arXiv 1609.08278](https://arxiv.org/abs/1609.08278) has not been read. |
+| Galatius, Kupers, Randal-Williams, [*E∞-cells and general linear groups of infinite fields*](https://arxiv.org/abs/2005.05620) | A vanishing line of slope 2 for $E_\infty$-homology. The Goncharov coalgebra sits on that line, and $K_4^{(2)}$ sits one step above it. | Abstract only. |
+| F. Déglise, [*Generic motives and motivic cohomology of fields*](https://arxiv.org/abs/2408.06233) | Background. Infinite-rank phenomena, and a question parallel to Beilinson–Soulé. | Abstract only. |
+| Literature search | No claimed proof of weight-2 Beilinson–Soulé. Goncharov–Levin's elliptic weight-2 complex predicts the same vanishing for $E$ but does not prove it. | Web search, December 2026. |
+
+**Why the problem resists the usual tools.**
+
+- No realization sees $K_4^{(2)}$: the regulator target is zero (Lemma R and X6 in the [report](../final-report.md#7b-stacked-engine-campaign-round-7-proofsp5-stack)).
+- Finite coefficients do not see it either (X1): $H^0(F,\mathbb Z(2))$ is uniquely divisible.
+- The proofs for number fields and for curves over finite fields compute the homology of arithmetic groups. For a curve over a number field no such structure is available. Track C below is an attempt to supply a substitute.
+
+## 2. Three equivalent forms of the target
+
+For every field $F$ of characteristic zero, with $M=\ker(\mathbb Q[\mathbb P^1(F)]\to\mathbb Q)$ and $A(F)=H^1(\Gamma_3(F))$:
+
+| Form | Statement equivalent to weight-2, degree-0 Beilinson–Soulé | Source | What the repository has |
+|---|---|---|---|
+| **Configurations** | $D(F)=\ker(P_5\to P_4)/dP_6\cong H_2(\mathrm{PGL}_2(F);\Lambda^2M)=0$, with $P_j$ the coinvariant configurations of $j$ points on $\mathbb P^1(F)$ | KRS Prop. 10.5(v); [Campaign 6](../campaign6/Comparison.md) | Campaigns 4–21: classifications up to five exceptional classes and parts of six |
+| **Homotopy invariance** | $A(F)\to A(F(t))$ is an isomorphism for every $F$. On rational bases this is (G3): $\ker J=V_0+\mathcal R$ | KRS Thm 10.9, Cor. 10.13; [plan §3](../campaign22/PLAN.md#3-a-proposed-exact-matrix-test) | Campaign 22, Phase 2, the Lean proof of Step 2, and the evidence registry |
+| **Products** | The product $K_4^{(2)}(F)\otimes F^\times\to K_5^{(3)}(F)$ is injective for every $F$; equivalently $K_5^{(3)}(F)\to A(F)$ is an isomorphism | KRS Thm 10.6, Cor. 10.14, Prop. 10.15 | Nothing |
+
+KRS Thm 10.9 also shows why the formal route is all-or-nothing over a fixed base. Over $F=\mathbb Q(y)$,
+
+$$
+A(\mathbb Q(y)(x))/A(\mathbb Q(y))\;\cong\;\bigoplus_{p} K_4^{(2)}\big(\mathbb Q(y)[x]/p\big),
+$$
+
+and every function field of a curve over a number field occurs on the right. So (G3) for $n=1$ is Beilinson–Soulé for all such curves at once. One curve can be isolated only with purity and a moving lemma ([roadmap, Phase 2](README.md#phase-2--the-first-open-prime-milestone-m1)).
+
+## 3. Three routes, and why each one needs a new idea
+
+**Track A, formal (main line).** Prove (G3) by a Milnor-style induction on degree in $t$, as Rudenko did one degree higher.
+
+- Rudenko's proof of $H^{n-1}$ homotopy invariance imports Suslin's theorem for the anatomy of $B_2(k(t))$.
+- The weight-3, degree-1 analogue would need the anatomy of $B_3(k(t))$ over $B_3(k)$, and by KRS that is equivalent to the target.
+- So a formal proof must find its own reason, from the 22-term relation, that the graded pieces vanish.
+
+The cheapest test of whether such a reason exists is a statement already known to be true:
+
+> **Formal weight 2 (W2).** For every field $k$, an element of $B_2(k(t))$ whose image under $\delta$ lies in $\Lambda^2k^\times_{\mathbb Q}$ comes from $B_2(k)$. Equivalently, $\ker J_2=V_0+\mathcal R_2$, with $J_2[f]=D_tf\wedge D_t(1-f)$ and $\mathcal R_2$ the five-term relations. The proof may use only the five-term relation and the degree filtration, and no K-theory.
+
+W2 is true: it is exactness at $B_2(k(t))$ in Rudenko's Cor. 4.2, which rests on Suslin's theorem. So every finite search for it must eventually succeed. As far as I found, no elementary proof is in the literature. A proof would be the first new theorem of this plan, and it supplies the template that weight 3 needs. If no formal proof of W2 can be found, a formal proof of (G3) is very unlikely, and Track A's uniform part stops.
+
+**Track C, arithmetic (new).** Let $k$ be a number field, $E/k$ an elliptic curve with $O\in E(k)$, $A=k[E\setminus O]$ and $F=k(E)$. The deduction below was checked on 25 December 2026 and holds: see [trackC.md](trackC.md).
+
+1. **$K_4^{(2)}(A)_{\mathbb Q}\cong K_4^{(2)}(F)_{\mathbb Q}$.** This follows from localization on the Dedekind domain $A$, because the weight-1 groups $K_4^{(1)}$ and $K_3^{(1)}$ of fields vanish. It holds over any base field.
+2. **$K_4(A)_{\mathbb Q}\to K_4(F)_{\mathbb Q}$ is injective,** because $K_4$ of a number field is torsion (Knudson §3).
+3. **$r_2K_4(A)_{\mathbb Q}=0$.** Knudson's Thm 1.1 sends $r_2K_4(A)_{\mathbb Q}$ into the image of $r_2K_4(k)_{\mathbb Q}\subseteq K_4(k)_{\mathbb Q}=0$. This is Knudson's Prop. 3.2 argument, run with $n=4$.
+
+So **a nonzero class in $K_4^{(2)}(k(E))_{\mathbb Q}$ would have rank at least 3 over $A$.** That is, it comes from $H_4(\mathrm{GL}_m(A),\mathbb Q)$ with $3\le m\le$ the stability bound. Over $F$ the same class has rank 2 in Rognes' sense, since it sits in column 2 of the rank spectral sequence (KRS §10.4). Comparing Rognes' spectrum-level filtration with Knudson's homology-level $r_m$ is part of step 5.1.
+
+**Caveat found in the check.** The same argument with $n=2$ is Knudson's own Prop. 3.2: $r_2K_2(A)_{\mathbb Q}=0$. Yet $K_2(E)_{\mathbb Q}\subseteq K_2(A)_{\mathbb Q}$ is nonzero for some curves. So weight-2 classes of rank 3 exist in degree 2, and "rank at least 3" cannot force vanishing on its own. What separates degree 4 from degree 2 is:
+- Borel's vanishing $K_{2i}(k)_{\mathbb Q}=0$, applied to the cell stabilizers (Lemma 1 of [trackC.md](trackC.md));
+- the product structure with the centre (Lemma 2 there).
+
+Any method for Track C must reproduce the rank-3 classes of $K_2(A)$.
+
+The groups $\mathrm{GL}_m(A)$ act on Bruhat–Tits buildings at $O$. Vertex stabilizers are automorphism groups of vector bundles on $E$, which Atiyah classifies. Their Levi factors are $\mathrm{GL}$ of number fields, where Borel's theorem supplies the arithmetic input that Track A lacks. The difficulties are real:
+
+- the buildings are not locally finite;
+- the quotients have pieces indexed by points of moduli spaces of bundles, which are infinite over a number field. In rank 2 these are the points of $(E/\pm1)(k)\cong\mathbb P^1(k)$ (Wendt §1);
+- the unstable rational homology of $\mathrm{GL}_m$ of a number field is only partly known;
+- weights are not visible in group homology.
+
+Still, this is the only route found in this review that brings Borel's theorem to bear on the target.
+
+**Track B, configurations.** It is kept as an independent check and source of test cases, with the 105 incidence patterns of [Campaign 21](../campaign21/SixFields.md). It is not a main line: a case-by-case classification cannot reach unbounded support.
+
+**Track S, specialization (side line).** KRS Remark 10.10, also called OB-10. It is finite, likely true and useful whatever happens elsewhere. If the map exists, it splits $A(F)\to A(F(t))$, so the new part of $A(F(t))$ becomes an explicit kernel instead of a quotient.
+
+## 4. What Encabulator 2 can and cannot do here
+
+Measured in this session:
+
+- `encabulator-linear` built from source in 15 s.
+- On the registered degree-5 elliptic matrices it reproduced gap 1 (1 inherited, 0 new) in 0.12 s. Its checker replayed the certificate in 0.04 s, and the certificate digest equals the one in [the registry](evidence/registry.json).
+- `tests/audit_evidence.py` rechecked all 24 stored certificates with the engine's standard-library checkers.
+
+| Capability | Tool | Limits | Use in this plan |
+|---|---|---|---|
+| Exact rank, kernel, solution, gap with inherited and new parts, Smith form, LLL | `encabulator-linear`, `linear_*` | Dense elimination modulo primes, with CRT and rational reconstruction. 963 columns took about 3.5 min; a union of about 4,000 symbols did not finish. MCP calls take at most 40,000 entries | Every finite claim in Tracks A and S, with a certificate replayed by `verification/check_linear.py` |
+| Modular rank over $\mathbb F_p$, $p<2^{63}$ | `linear_rank` with a modulus | When $JS=0$ is checked exactly, a modular gap can only overstate, so a modular gap 0 is exact | Gap-0 certificates on lists too large for exact elimination |
+| Minimum supports with exhaustion certificates; exact linear programs up to 1,024 columns | `linear_support`, `linear_program` | Exhaustion grows combinatorially | Smallest relation combinations, which suggest moves |
+| Factorization, gcd, resultants, and $Ax=b$ over $\mathbb Q(\text{params})$ with exceptional strata | `polynomial_*`, `parametric_solve` | 12 variables; a 24×24 parametric system. Irreducibility is sometimes `unchecked` | **The one place the engine certifies something uniform:** an identity over $\mathbb Q(a,b,c)$ together with its strata. Moves, Track S strata, and the Campaign 23 quadratic family |
+| Gröbner bases and ideal membership | `domain_call` (`ideal`) | Small systems | Parameter identities and stratum conditions |
+| Portable proofs; Lean kernel lane | proof-v1 policy 2 (linear rules, at most 1,024 variables); Lean kernel `--trust=0` | The kernel lane is pinned to Lean 4.33.0-rc2. The repository's Mathlib project uses 4.35.0 | Formal certificates for finite linear facts. The uniform Lean statements in §6 use Mathlib directly |
+| Patterns in families | `discover_quotient`, `discover_recurrence` | Only for a fixed linear model | Proposals only, for example graded dimensions across a family |
+| Homology of small finite complexes; integral homology | `domain_call` homology, `lattice_homology` | 24 generators; 12×12 | Track C checks on truncated equivariant spectral sequences |
+| Research-side builders | [`build.py`](build.py), [`curves.py`](curves.py), [`backward.py`](backward.py), [`mine.py`](mine.py), [evidence registry](evidence/registry.json) | The weight-2 encoder is [`weight2.py`](weight2.py) (rung W2) | Symbol lists, relation search, curve data, move mining |
+
+**The rule.** The engine checks finite statements and parametric identities. It never proves a statement about all symbols, all primes or all fields. A long run of gap-0 results is not evidence of a proof. Mathematics turns certified moves into a uniform argument; the engine checks every piece of that argument that can be finitely stated.
+
+## 5. The ladder
+
+Work climbs from statements known to be true to open ones. Each rung is a test of the method on the next.
+
+| Rung | Statement | Truth | Track | What success yields |
+|---|---|---|---|---|
+| S | KRS Remark 10.10: specialization at zero kills (39)–(41) | Expected | S | A theorem KRS ask for; splits $A(F)\to A(F(t))$ |
+| W2 | Formal weight-2 homotopy invariance (§3) | **Known**; formal proof new as far as found | A | The template, and likely a new elementary proof of Suslin's homotopy invariance |
+| W3-split | (G3) at split primes, starting with the quadratic family of [Campaign 23](../campaign22/PLAN.md#23--derive-a-formal-split-fibre-rule) | Known, given purity | A | A library of named, symbolic, degree-decreasing moves |
+| W3-g0 | (G3) at a nonsplit genus-0 prime: $x^2-y$, and a pointless conic | Known, given purity | A | The first nonsplit uniform rule |
+| C-rank | $K_4^{(2)}(A)_{\mathbb Q}\cap r_3K_4(A)_{\mathbb Q}=0$ for one $E/\mathbb Q$ | Open | C | OB-1 for that curve if ranks above 3 are also handled; a new theorem in any case |
+| W3-g1 | M1: (G3) at one genus-one prime $p_E$ | Open; equivalent to OB-1 given purity and a moving lemma | A | **OB-1 for $E$**, the first new case of the conjecture |
+| G3 | (G3) for every $R_n$ and every prime | Open; equivalent to the target | A | Weight-2, degree-0 Beilinson–Soulé in characteristic 0 |
+
+## 6. Work packages
+
+Sizes: S is one session, M a few sessions, L several weeks of sessions, XL open-ended.
+
+### Phase 0 · Foundations (S, now)
+
+0.1. Record KRS Prop. 10.5(v), Thm 10.6, Ex. 10.8, Thm 10.9, Rem. 10.10 and Cor. 10.11–10.14 in `claims.json`, with page numbers, as dependencies of the (G3) reduction. Add purity, and the converse moving lemma of M1, as open dependencies.
+
+0.2. Pin the engine. Add a setup step that builds `encabulator-linear` at a fixed engine commit, so `roadmap/encabulator.py` finds it through `ENCABULATOR_LINEAR`. CI already checks out a fixed engine commit for the evidence audit. Use one commit for both.
+
+0.3. Correct the record. Theorem A is the localization argument in KRS Ex. 10.8. Mark its novelty claim as withdrawn in the report and in `claims.json`, and keep the proof as a reproduced result.
+
+0.4. **Your decision.** Contact KRS before starting Track S, since they plan to address Remark 10.10 themselves. Consider asking Knudson or Wendt about Track C. See [§8](#8-what-i-need-from-you).
+
+### Phase 1 · Track S: the specialization map (M–L, starts now)
+
+**Status (25 December 2026): done for residue characteristic 0.** All 217 boundary strata specialize to 0, one or two three-term relations, or the 22-term relation itself. See [specialization/README.md](specialization/README.md).
+
+**Statement.** For $F$ of characteristic 0, define $s_0[f]=[f(0)]$ if $f(0)\ne0,\infty$, and $0$ otherwise. Show that $s_0$ sends (39), (40) and (41) over $F(t)$ to $\mathcal R(F)$.
+
+1. **Strata.** Write $a=\alpha t^{i}(1+\dots)$, $b=\beta t^{j}(1+\dots)$ and $c=\gamma t^{k}(1+\dots)$. Each of the 22 arguments of $R_3(a,b,c)$ then has a valuation and a leading coefficient given by $(i,j,k)$ and polynomial conditions on $(\alpha,\beta,\gamma)$, such as $\gamma\alpha-\alpha+1=0$. Enumerate all strata: valuations in $\{<0,0,>0\}$, plus each cancellation among the six cyclic expressions $ca-a+1$, $ab-b+1$ and $bc-c+1$ and their products. Treat (40) at $f(0)=1$ separately, because of the $[1]$ term.
+2. **Each stratum gives one parametric identity.** The specialized sum is a combination of symbols in $\alpha,\beta,\gamma$ over the stratum's variety. Find a combination of (39)–(41) instances over $F$ that equals it: a backward search as in [`backward.py`](backward.py), then `linear_solve` on specializations, then `parametric_solve` to make it symbolic. The sub-strata where a pivot vanishes need their own identity.
+3. **Certificates.** `ideal` membership for each stratum condition, `polynomial_*` for every identity, and one evidence-registry entry per stratum.
+4. **Write-up.** A case table with an identity per stratum. A Lean statement covers the combinatorial core: every stratum is listed and every listed identity expands to zero.
+
+*Exit.* Either a complete proof, or a stratum where no relation combination exists among all instances up to a stated height. Such a stratum is a concrete question for KRS.
+
+### Phase 2 · Track A, rung W2: formal weight-2 homotopy invariance (L, the methodology gate)
+
+**Status (25 December 2026): degree 2 done; gate G-W2 passed.** The encoder is [`weight2.py`](weight2.py). Gaps are 0 on every list and close degree by degree. Theorem W2₂ proves (G2) for every symbol of t-degree ≤ 2 with four parametric families:
+- pencil tetrahedra;
+- a split reduction;
+- a mixed relation that gives Rudenko's cocycle relation;
+- the degree-1 cone.
+
+It is checked exactly in characteristic 0 and exhaustively over F₃, F₅ and F₇, with engine certificates for F₃ and F₅ in the registry. See [W2.md](W2.md#degree-two-a-proof-by-five-term-relations). Next: t-degree 3, and weight 3 on the same pencils over F_p.
+
+1. **Encoder.** Extend [`build.py`](build.py) with weight 2: $J_2[f]=D_tf\wedge D_t(1-f)$ on nonconstant symbols, with five-term columns. Reuse the Campaign 22 alphabets, the control and elliptic arms, and [`curves.py`](curves.py). Certify gap 0 on every list: W2 is true, so a gap that survives enlargement is an encoder bug.
+2. **Graded problem.** For a top prime $P$ of degree $d$, compute $\ker(\mathrm{gr}_dJ_2)$ against the image of five-term relations at degree $\le d$, allowing new arguments that cancel temporarily. Use Rudenko's description, $\mathrm{gr}_dB_2(k(t))$ as an extension of $\Lambda^2D_d$ by $\bigoplus_P B_P$ with $B_P=\ker(D_{<d}\to k_P^\times)$ (his Lemma 4.3), as a target, but prove it with five-term relations only.
+3. **Moves.** For each generator of the graded kernel:
+   - find a minimum-support relation combination that lowers the degree (`linear_support`);
+   - mine recurring shapes ([`mine.py`](mine.py));
+   - make each shape a parametric identity over $\mathbb Q(\text{params})$ with its strata (`parametric_solve`).
+   Each move records its input pattern, output pattern and the change in the measure.
+4. **Proof.** Write a well-founded rewriting argument: the moves lower the measure and cover the graded kernel. Formalize its linear core in Lean with Mathlib.
+
+*Gate G-W2.* If after Phase 2 the graded kernel at degree 2 can be covered only by moves whose number grows with the alphabet, with no parametric family, stop Track A's uniform work. Keep Track S. Move effort to Track C.
+
+*Result (25 December 2026): passed.* Four parametric families cover all of t-degree ≤ 2 ([W2.md](W2.md#gate-g-w2-passed)).
+
+### Phase 3 · Track A, rungs W3-split and W3-g0 (L, only after G-W2 passes)
+
+**Status (25 December 2026): started at t-degree ≤ 2; see [W3.md](W3.md).**
+- **Closed over finite fields.** The family $E(a,u,w)$ closes the kernel over F₃ and F₅, with certificates.
+- **Reduction.** Step A, a proof, reduces the problem to the split part and to a local problem $Z(A)$ on the torus.
+- **The local problem closes** on every group tested, including windows of ℤ, ℤ×ℤ/2 and ℤ². The only exception is ℤ/3, which has no valid instance and never occurs as $A_P$.
+- **(L) is proved for ℤ** ([W3.md §7](W3.md#7-the-local-problem-in-closed-form-and-a-proof-of-l-for-mathbb-z)). The local problem becomes an invariant ring: $K(\mathbb Z)$ is free of rank one, and a top-edge induction with three families of instances and one three-term identity reduces every kernel element to instances of $E$.
+- **This changes the ladder.** At t-degree ≤ 2 the local problem cannot tell a genus-0 prime from a genus-1 prime, so W3-g0 and W3-g1 differ only from t-degree 3 on.
+- **The split part reduces to the same model** over Hilbertian fields, through one irreducible point on each line ([W3.md §6](W3.md#6-first-tests-of-the-split-part-and-of-t-degree-3)). On ℤ and ℤ/2×ℤ the relations centred there reach every split triangle tested.
+- **t-degree 3 over F₃ closes.** At level 2 it closes within degree 3. With irreducible cubics it needs relations of t-degree 4.
+- **Next.**
+  - (L) for ℤ×ℤ/2 and then ℤ/2×ℤ^r: the five Fourier pieces, and the structure conjecture $K=\sum\Lambda\,\Delta(a,b)$ ([W3.md §7.4](W3.md#74-what-remains-for-l)).
+  - The split part in characteristic 0 (item 1 below).
+  - The degree reduction Gen₂ at t-degree 3.
+
+1. **Split quadratic.** Derive the Campaign 23 family $f=(1-a)(1-b)t/((t-a)(t-b))$ symbolically over $\mathbb Q(a,b)$, with its strata, using the W2 template. Then do split cubics with simple and repeated fibres.
+2. **Genus-zero nonsplit prime.** Over $\mathbb Q(y)(x)$ with $p=x^2-y$:
+   - compute $\ker(\mathrm{gr}_dJ)$ against the relations, degree by degree;
+   - contract with $\mathrm{ord}_p$ to get the weight-2 equation $\sum n_f\,\mathrm{ord}_p(f)\,f\wedge(1-f)=0$;
+   - resolve it with the W2 machinery;
+   - lift the resolution back to weight 3.
+   This is the "graded problem at $p$" of [roadmap Phase 2](README.md#phase-2--the-first-open-prime-milestone-m1), item 3, done first where the answer is known.
+3. **Scale.** Lists will pass 10,000 symbols. Use modular gap certificates, and file the sparse-elimination request in [§7](#7-engine-requests).
+
+*Exit.* A uniform rule at genus-zero primes with a coverage proof. Otherwise, the first degree where coverage fails, with its search domain.
+
+### Phase 4 · Track A, rung W3-g1: one genus-one prime (XL)
+
+Use $E:x^2=y^3+17$ (rank 2) as the test bed, and add a rank-0 curve and a CM curve as held-out cases.
+
+- Apply the Phase 3 rule.
+- Where it fails, test the data's hypothesis: every closed direction at $p_E$ can be completed by 22-term instances whose auxiliary primes have genus 0. This is what happened in all 18 and 46 Phase 2 completions.
+- The obstruction seen so far, a $1+abc$ factor of genus 1 to 3, becomes a target: find parameter families where $1+abc$ splits or has genus 0 by construction. Use [`prescribed.py`](prescribed.py), extended with conic letters.
+
+*Exit.* Either a uniform rule at $p_E$, which gives M1 and with purity and the moving lemma gives OB-1 for $E$, or a smallest obstruction. The obstruction is meaningful only with an invariant that vanishes on all relations and base symbols ([plan §25](../campaign22/PLAN.md#25--challenge-the-induction-and-keep-a-second-route-alive)).
+
+### Phase 5 · Track C: rank analysis over $k[E\setminus O]$ (L–XL, starts in parallel at low intensity)
+
+1. **Check the deduction in §3.** *Done 25 December 2026* ([trackC.md](trackC.md)). The deduction holds, and the stability bound is $N\le10$; the exact constant is to be read off van der Kallen's paper. The check added the $K_2$ calibration and two lemmas (sketches, to be refereed):
+   - Lemma 1: cell stabilizers contribute nothing to $K_{2i}$, for every rank.
+   - Lemma 2: central products vanish in $K_4$.
+2. **Rank 3.** Use Wendt's $\mathrm{GL}_3(k[C])$ spectral sequence over a number field. By Lemmas 1 and 2 of [trackC.md](trackC.md), the stabilizer classes and the central products drop out. The original plan was to kill unipotent radicals with central torus elements; that fails for some stabilizers, and Lemma 1 avoids it.
+
+   What remains:
+   - (a) the degree-3 loop classes of the Hecke graph of groups;
+   - (b) the Steinberg classes $q$ with $\partial q\ne0$ but $H_2(Z)\cdot\partial q=0$.
+
+   Decide whether these have weight-2 image in $K_4(A)_{\mathbb Q}$. Calibrate on degree 2 first, where the same pieces must produce the rank-3 classes of $K_2(A)$.
+3. **Ranks 4 and above, to the stability bound.** Do this only if rank 3 closes.
+4. **Engine.** `lattice_homology` and `domain_call` homology on truncated pieces of the equivariant spectral sequence; [`curves.py`](curves.py) for $E(k)$ and the cusp data.
+
+*Exit.* A proof that ranks 3 and above contribute nothing to $K_4^{(2)}(A)_{\mathbb Q}$, which is OB-1 for $E$, or the first rank and the first stabilizer type where the computation needs unknown homology of $\mathrm{GL}_m$ over a number field. Name that homology precisely.
+
+### Phase 6 · Assemble and audit (Campaign 26)
+
+As in the [plan, Campaign 26](../campaign22/PLAN.md#26--close-the-implication-and-audit-the-result).
+
+- Return through $D(F)$ to literal six-chains.
+- Replay independently.
+- Formalize the linear and induction lemmas.
+- Seek an expert reading of KRS §10, of the Track C deductions, and of purity.
+
+## 7. Engine requests
+
+These extend [issue 48](https://github.com/HMarcusWH/Riemann-Encabulator-2/issues/48). They should be filed when the phase that needs them starts.
+
+| Request | Why | Phase |
+|---|---|---|
+| Sparse elimination modulo $p$ (structured Gaussian elimination, then dense) with a checkable rank certificate at $10^4$–$10^5$ columns | Graded kernels at genus 0 and 1 outgrow dense elimination | 3–4 |
+| Relation membership over $\mathbb Q(\text{params})$ beyond 24×24: is a parametric symbol combination in the span of instances, and on which strata? | Track S strata and parametric moves | 1–3 |
+| Lean export of parametric identities: polynomial identities and stratum conditions as Mathlib goals | Uniform statements need formal checks, not only finite replay | 1–2 |
+| A weight-2 symbol domain beside the weight-3 builder (research side) | Rung W2 | 2 |
+| Equivariant homology helpers for finite graphs of groups and truncated building quotients | Track C bookkeeping | 5 |
+
+## 8. What I need from you
+
+- **Contacts.** Whether to write to Kupers, Rudenko and Sierra about Remark 10.10 before Track S starts, and to Knudson or Wendt about Track C. I can draft the messages. Sending them is your call.
+- **Priority.** My recommendation is to run Track S and rung W2 first and in parallel, with Track C reading at low intensity. Track S is the most likely publishable result. W2 decides whether the formal route deserves the next few months.
+- **Corrections to the record** in step 0.3, which change a novelty claim in the report.
+
+## 9. Beyond weight two, degree zero
+
+- **Weight 2, degrees below zero** ($K_{4+j}^{(2)}$, $j\ge1$). The rank spectral sequence puts these in column 2 as well (KRS Fig. 6–7). The configuration form plausibly extends to higher homology of $\mathrm{PGL}_2(F)$ with coefficients in $\Lambda^2M$. KRS only control rows $q\le5$, so this is unverified.
+- **Weights 3 and above.** These need KRS Conjecture A and its analogues, and the formal route would need $B_4$ and beyond. Nothing here reaches them.
+- **Characteristic $p$** is OB-5. A formal proof of (G3) would be characteristic-free in form, but the reductions in §2 use characteristic 0 (finite generation over $\mathbb Q$).
+
+A proof of rung G3, or of OB-1 for a single curve through Track C, would be a major result. It would still not be the full conjecture. This plan treats it as the first goal and says so.
+
+## 10. References
+
+- A. Kupers, D. Rudenko, I. Sierra, [The Goncharov Lie coalgebra of a field](https://arxiv.org/abs/2606.23863), arXiv 2606.23863 (2026).
+- D. Rudenko, [The Strong Suslin Reciprocity Law](https://arxiv.org/abs/1511.00520), Compositio Math. 157 (2021).
+- V. Bolbachan, [On Goncharov's conjecture in next to Milnor degree](https://arxiv.org/abs/2404.06271), arXiv 2404.06271.
+- K. Knudson, [On the K-theory of elliptic curves](https://arxiv.org/abs/math/9809173), arXiv math/9809173.
+- M. Wendt, [Homology of GL₃ of function rings of elliptic curves](https://arxiv.org/abs/1501.02613), arXiv 1501.02613.
+- S. Galatius, A. Kupers, O. Randal-Williams, [E∞-cells and general linear groups of infinite fields](https://arxiv.org/abs/2005.05620), arXiv 2005.05620.
+- F. Déglise, [Generic motives and motivic cohomology of fields](https://arxiv.org/abs/2408.06233), arXiv 2408.06233.

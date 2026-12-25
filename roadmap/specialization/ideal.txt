@@ -1,0 +1,2 @@
+Q[a,b,c,u,v,w,h]
+{u*h-c*a+a*h-h^2, v*h-a*b+b*h-h^2, w*h-b*c+c*h-h^2}

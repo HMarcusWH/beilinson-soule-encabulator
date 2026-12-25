@@ -2,7 +2,7 @@
 
 [Overview](README.md) · [Campaign index](CAMPAIGNS.md) · [Latest experiment](campaign22/README.md) · [Plan for Campaigns 22–26](campaign22/PLAN.md) · [Roadmap](roadmap/README.md) · [Status paper](paper/weight-two.pdf)
 
-This is the project's main research document. It records everything established so far, what each result depends on, and what remains open. §24 covers the newest work: the roadmap, the Encabulator assessment, Phase 2 at a genus-one prime, and the Lean proof of Step 2.
+This is the project's main research document. It records everything established so far, what each result depends on, and what remains open. §24 covers the roadmap, the Encabulator assessment, Phase 2 at a genus-one prime, and the Lean proof of Step 2. §25 covers the newest work, the December 2026 plan.
 
 ### Status at a glance
 
@@ -14,6 +14,10 @@ This is the project's main research document. It records everything established 
 | Proved, pending novelty review | Theorem A (weight 2 for purely transcendental extensions), Theorem H (reduction to h¹ of curves), exclusion principles X1–X6 | §5 |
 | Proved modulo [KRS](https://arxiv.org/abs/2606.23863) | Weight-2 BS in characteristic 0 ⇔ the linear generation statement (G3) for all $n$ | §24.1 |
 | Certified computation | Campaign 22 pilot; first 22-term relations at a genus-one prime, with gap 0 on every list tested | §23, §24.3 |
+| Computer-aided proof, not refereed | KRS Remark 10.10 (OB-10) for residue characteristic 0 | §25.1 |
+| Proof, not refereed | Formal weight-2 homotopy invariance at t-degree ≤ 2, from five-term relations only | §25.2 |
+| Certified computation | Formal weight-3 homotopy invariance at t-degree ≤ 2 over $\mathbb F_3$ and $\mathbb F_5$, from one family of 22-term relations | §25.4 |
+| Reduction proved; evidence, not a proof | Over Hilbertian fields of characteristic 0, weight 3 at t-degree ≤ 2 reduces to two statements about a torus model. Both hold in every case tested | §25.4 |
 
 **Bottom line.** The conjecture is **not** proved. Success levels S1 and S2 were not reached in an
 established way. The strongest defensible results are:
@@ -109,7 +113,7 @@ listed per claim by `tests/audit_claims.py`.
 | — | Verification of the exact references for I-GY, I-HI, I-DEC, I-CAN and I-TR |
 | — | Expert novelty review of Theorems A and H |
 | OB-9 | (G3) for all $n$: a uniform, well-founded rewriting of closed combinations into $V_0+\mathcal R$. Equivalent to weight-2 BS in characteristic 0 given KRS (§24.1); the smallest instance is (G3) at one genus-one prime, i.e. OB-1 |
-| OB-10 | KRS Remark 10.10: the specialisation-at-zero map respects the 22-term relation. A finite case analysis; it would split $H^1\Gamma_3(F)\to H^1\Gamma_3(F(t))$ |
+| OB-10 | KRS Remark 10.10: the specialisation-at-zero map respects the 22-term relation. A finite case analysis; it would split $H^1\Gamma_3(F)\to H^1\Gamma_3(F(t))$. **Closed for residue characteristic 0 (§25.1), computer-aided and not refereed** |
 | — | Purity for symbols over $S$-integers, used to treat split primes as calibration (§24.1) |
 | — | Expert reading of KRS, an unrefereed preprint |
 
@@ -537,3 +541,57 @@ cd paper && pdflatex weight-two.tex && cd ..
 ~~~
 
 The full command list is in [roadmap §7](roadmap/README.md#7-reproduce).
+
+## 25. The December 2026 plan: Tracks S, C and rungs W2 and W3
+
+The [plan](roadmap/PLAN.md) of 25 December 2026 orders the work into a ladder of statements, from known ones to open ones. Three steps are done. None is refereed.
+
+### 25.1 Track S: OB-10 in residue characteristic 0
+
+Specialization at a discrete valuation with residue field of characteristic 0 respects KRS relations (39)–(41), so it induces $B_3(K)_{\mathbb Q}\to B_3(F)_{\mathbb Q}$ (Theorem S). The proof reduces the 22-term relation to tropical data on a six-dimensional variety. It then checks every initial degeneration, with 98 Encabulator certificates. See [roadmap/specialization](roadmap/specialization/README.md). KRS say they intend to treat this remark themselves.
+
+### 25.2 Rung W2: formal weight 2 at t-degree ≤ 2
+
+The weight-2 analogue of (G3) is $\ker J_2=V_0+\mathcal R_2$, with $J_2[f]=D_tf\wedge D_t(1-f)$. It is true by Suslin's theorem (Rudenko, Cor. 4.2), and it tests whether a formal method can work.
+
+**Theorem W2₂.** Over any field of characteristic other than 2, the weight-2 statement holds for symbols of t-degree at most 2. Four parametric families of five-term relations prove it, with every argument of t-degree at most 2.
+
+- **Pencil picture.** A symbol of t-degree 2 is a triangle on a line in the plane of quadratic polynomials, and $J_2$ is a boundary map.
+- **Proof outline.** Coning each line from its point of degree ≤ 1 leaves three kinds of term. Pairs of irreducible quadratics drop out. Mixed terms satisfy Rudenko's cocycle relation, which one mixed five-term relation supplies; $\mathrm{Ext}^1(A,\mathbb Q)=0$ then finishes them. Split terms reduce to degree 1.
+- **Relation to the literature.** Rudenko remarks that he could not derive these generators from the five-term relation without K-theory. This proof does so at t-degree ≤ 2.
+- **Checks.** Exact identities and Bloch–Wigner numerics in characteristic 0. Exhaustive gap 0 over $\mathbb F_3$, $\mathbb F_5$ and $\mathbb F_7$. Registry certificates `w2-deg2-F3` and `w2-deg2-F5`.
+
+See [roadmap/W2.md](roadmap/W2.md#degree-two-a-proof-by-five-term-relations). Gate G-W2 passes, so Track A's uniform work continues.
+
+### 25.3 Track C: the rank deduction
+
+For $A=k[E\smallsetminus O]$ over a number field $k$, a nonzero class in $K_4^{(2)}(k(E))_{\mathbb Q}$ comes from $H_4(\mathrm{GL}_m(A),\mathbb Q)$ with $m\ge3$. This uses localization, Borel's theorem and Knudson's Thm 1.1.
+
+**Caveat.** The same argument in degree 2 gives rank-3 classes in $K_2(A)_{\mathbb Q}$, and these exist. So rank alone cannot force vanishing. Two lemmas reduce the rank-3 case to an explicit non-product piece of Wendt's $\mathrm{GL}_3$ spectral sequence: cell stabilizers contribute nothing, and central products vanish. See [roadmap/trackC.md](roadmap/trackC.md).
+
+### 25.4 Weight 3 at t-degree ≤ 2
+
+One family of 22-term relations, $E(a,u,w)$, closes the formal weight-3 kernel on all symbols of t-degree ≤ 2 over $\mathbb F_3$ and $\mathbb F_5$; certificates `w3-deg2-F3` and `w3-deg2-F5`.
+
+Over any field, the problem reduces to two pieces:
+- a split part;
+- at each irreducible quadratic $P$, a local problem that depends only on the torus $k_P^\times/k^\times$ as an abstract group.
+
+The local problem closes on every group tested, including $\mathbb Z$, $\mathbb Z\times\mathbb Z/2$ and $\mathbb Z^2$. If this holds in general and the split part closes, t-degree 2 cannot see $K_4^{(2)}(k_P)$. The open case is then decided by the degree reduction from t-degree ≥ 3. See [roadmap/W3.md](roadmap/W3.md).
+
+**The local problem for $\mathbb Z$ is now proved** ([W3.md §7](roadmap/W3.md#7-the-local-problem-in-closed-form-and-a-proof-of-l-for-mathbb-z)).
+- **Reformulation.** Modulo three-term relations, the local kernel is the space of functions $f(u,v,c)$ on $A^3$ that are invariant under $u\mapsto c-u$ and $v\mapsto c-v$ and have vanishing $u$- and $c$-marginals.
+- **Rank one.** For $A=\mathbb Z$ this space is free of rank one over the invariant ring, generated by $\tilde\Delta=yz^2(x-1)^2(z-1)(xz-1)(yz-1)(xyz-1)$.
+- **The induction.** Each basis element has a single edge of top type. Three explicit families of instances of $E$ have single top edges of every type but one. The last type is covered by the identity $2\tilde\Delta=-[\varepsilon(-1,1,0,1)+\varepsilon(-1,2,0,0)+\varepsilon(0,3,2,-1)]$.
+- **Checks.** [`roadmap/w3z.py`](roadmap/w3z.py) checks every lemma, and reduces a kernel basis computed independently on a window to instances of $E$.
+- **What remains.** The groups that the reduction needs are $\mathbb Z/2\times\mathbb Z^r$, and for them the statement is still open. As a statement about every abelian group it is false: it fails for $\mathbb Z/3$, which has no valid instance.
+
+Over Hilbertian fields such as $\mathbb Q(y)$, the split part reduces to the same torus model through one irreducible point on each line. The relations centred there reach every split triangle tested on $\mathbb Z$ and $\mathbb Z/2\times\mathbb Z$. Over $\mathbb F_3$, t-degree 3 closes: within degree 3 when only primes of degree ≤ 2 occur, and with relations of degree 4 otherwise ([W3.md §6](roadmap/W3.md#6-first-tests-of-the-split-part-and-of-t-degree-3)).
+
+### 25.5 What remains
+
+OB-9, that is (G3) for all $n$, is still the whole problem. The next rungs are in [the plan's ladder](roadmap/PLAN.md#5-the-ladder):
+- at t-degree ≤ 2 in weight 3: the local problem for $\mathbb Z/2\times\mathbb Z^r$ (proved for $\mathbb Z$), and the split part in characteristic 0 (§25.4);
+- the degree reduction Gen₂ from t-degree 3 to 2, where the difference between genus 0 and genus 1 must first appear;
+- W2 at t-degree 3;
+- the non-product piece of Track C.
