@@ -2,7 +2,7 @@
 
 **Open problem** · Rational coefficients · Characteristic zero · Weight two, degree zero
 
-[Latest result](campaign22/README.md) · [Research plan](campaign22/PLAN.md) · [Encabulator runs](ENCABULATOR.md) · [All campaigns](CAMPAIGNS.md) · [**Main research document**](final-report.md) · [Roadmap](roadmap/README.md) · [Status paper](paper/weight-two.pdf)
+[Latest result](campaign22/README.md) · [**Plan to prove weight two**](roadmap/PLAN.md) · [Research plan](campaign22/PLAN.md) · [Encabulator runs](ENCABULATOR.md) · [All campaigns](CAMPAIGNS.md) · [**Main research document**](final-report.md) · [Roadmap](roadmap/README.md) · [Status paper](paper/weight-two.pdf)
 
 Can every closed configuration of points in this problem be filled by finitely many larger configurations over the **same field**?
 

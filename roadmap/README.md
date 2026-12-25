@@ -2,6 +2,8 @@
 
 > **Status (December 2026).** The conjecture is **not** proved. Weight-two Beilinson–Soulé is equivalent to Goncharov's weight-three homotopy-invariance conjecture ([KRS Cor. 10.13](https://arxiv.org/pdf/2606.23863#page=105)), and to (G3) below. What is new on this branch: a Lean-checked Step 2, the first 22-term relations at a genus-one prime, and two independent tests. All are written up in [`paper/weight-two.pdf`](../paper/weight-two.pdf).
 
+**Next:** [the plan to prove weight two](PLAN.md) (25 December 2026) orders the work from here, with Encabulator roles and decision gates.
+
 21 December 2026 · [Research baseline 488efb0](https://github.com/HMarcusWH/beilinson-soule-encabulator/tree/488efb0462aadce75ea2630cf14946a4929adb47) · [Encabulator 2 at 1c4ec7b](https://github.com/HMarcusWH/Riemann-Encabulator-2/tree/1c4ec7b720e4936a06e8395b42f477731c5dedce) (MCP 0.4.0, full install) · [Current plan](../campaign22/PLAN.md)
 
 **Bottom line.** Beilinson–Soulé remains open, and no finite computation will settle it. Encabulator 2 checks exact finite claims. A proof needs a **uniform** theorem: (G3) from the [plan](../campaign22/PLAN.md#3-a-proposed-exact-matrix-test) for every rational base and every prime. The engine's job is to make every finite step checkable, find reusable moves and reject bad ideas cheaply. This page reviews the current route, records what was checked on 21 December, and lays out the order of work, the tool for each step and the exit criterion.
