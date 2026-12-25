@@ -1,17 +1,23 @@
 """Quick checks of the December 2026 plan's scripts (roadmap/PLAN.md). Run: .venv/bin/python -B tests/test_plan.py
 
 Needs SymPy and python-flint, as pinned in .github/workflows/research.yml. Covers rung W2 at t-degree <= 2
-(roadmap/W2.md), the proof of (L) for Z and the models of W3.md section 7, and the quick rows of
+(roadmap/W2.md), the proofs of (L) for Z and Z x C2, the models of W3.md section 7, and the quick rows of
 roadmap/evidence/w3-tables.json (roadmap/W3.md), which are recomputed and compared field by field.
 The long rows are recomputed by roadmap/w3tables.py without --quick; the finite-field certificates
 are checked by tests/audit_evidence.py.
 """
+from fractions import Fraction
 import json
 import pathlib
 import subprocess
 import sys
 
+from flint import fmpz_mat
+
 ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "roadmap"))
+import w3_z_c2 as zc  # noqa: E402
+import w3ring  # noqa: E402
 
 
 def script(name, *args):
@@ -39,6 +45,95 @@ def test_w3_local_closure_over_Z():
     assert out.strip().endswith("ok") and "lemma D" in out, out
     out = script("w3z.py", "window", "7")
     assert "every basis vector reduced" in out, out
+
+
+def test_w3_z_c2_reducers():
+    out = script("w3_z_c2.py", "check", "12", "--repo", ".")
+    assert "widths 1..12 passed" in out and "repository=True" in out, out
+    out = script("w3_z_c2.py", "window", "6", "--repo", ".")
+    assert "edges=414 kernel=257 basis vectors reduced=257" in out and "repository=True" in out, out
+
+
+def test_w3_z_c2_mixed_point():
+    # Both bits occur once at the centre, unlike a square with multiplicity two.
+    mixed = ((0, 0), (0, 1))
+    target = ((-1, 0), (1, 1))
+    edge = mixed, target
+    d = zc.boundary({edge: 1})
+    assert len(d) == 8 and d == w3ring.boundary(edge)
+    assert all(d[u, v] == -1 for u in mixed for v in mixed)
+    try:
+        zc.reduce_closed({edge: 1})
+    except ValueError as exc:
+        assert "input is not closed" in str(exc)
+    else:
+        raise AssertionError("accepted a non-closed edge")
+
+    # Subtract two valid columns so the only span-two sources are mixed.
+    group = w3ring.Group([0, 2])
+    cycle = {}
+    for sign in (-1, 1):
+        q = ((0, 0), (sign, 0), (sign, 1), (-sign, 0))
+        zc.axpy(cycle, w3ring.eps(group, q), Fraction(-sign, 3))
+    assert cycle[edge] == Fraction(2, 3)
+    witness = zc.reduce_closed(cycle, interval=(-1, 1))
+    assert zc.expand(witness) == cycle
+    assert all(-1 <= i <= 1 for q in witness for i, _ in zc.points(q))
+
+
+def test_w3_z_c2_independent_kernel():
+    # Compute the kernel of w3ring's boundary matrix in FLINT, then replay each witness
+    # through w3ring's symbolic E expansion, independently of the reducer.
+    edges = zc.all_edges(4)
+    cols = [w3ring.boundary(e) for e in edges]
+    rows = sorted(set().union(*cols))
+    matrix = fmpz_mat([[col.get(r, 0) for col in cols] for r in rows])
+    basis, dim = matrix.nullspace()
+    assert (len(edges), dim) == (146, 73)
+    group = w3ring.Group([0, 2])
+    for j in range(dim):
+        cycle = {e: int(basis[i, j]) for i, e in enumerate(edges) if basis[i, j]}
+        witness = zc.reduce_closed(cycle, interval=(0, 4))
+        replay = {}
+        for q, c in witness.items():
+            assert w3ring.valid(group, *q) and c.denominator <= 2
+            zc.axpy(replay, w3ring.eps(group, q), c)
+        assert replay == cycle, j
+
+
+def test_w3_z_c2_certificates_match_edges():
+    """Reconstruct every stored matrix from the original torus model before rank replay."""
+    from itertools import combinations_with_replacement, product
+    from collections import defaultdict
+
+    def matrix(rows, columns):
+        index = {x: i for i, x in enumerate(rows)}
+        entries = sorted([index[k], j, str(v)] for j, col in enumerate(columns)
+                         for k, v in col.items() if v)
+        return dict(format="encabulator/sparse-matrix-v1", rows=len(rows), columns=len(columns), entries=entries)
+
+    evidence = ROOT / "roadmap" / "evidence"
+    registry = json.loads((evidence / "registry.json").read_text())
+    registered = {entry["id"]: entry for entry in registry["entries"]}
+    group = w3ring.Group([0, 2])
+    for width in (2, 3, 4, 6, 8, 10):
+        entry = registered[f"local-z-c2-w{width}"]
+        labels = json.loads((evidence / entry["labels"]["file"]).read_text())
+        lines = defaultdict(list)
+        for X in combinations_with_replacement(product(range(width+1), (0, 1)), 2):
+            lines[group.add(*X)].append(X)
+        edges = sorted((X, Y) for pts in lines.values() for X, Y in product(pts, repeat=2) if X != Y)
+        assert labels["edges"] == json.loads(json.dumps(edges)), width
+        qs = [tuple(map(tuple, q)) for q in labels["instances"]]
+        assert len(qs) == len(set(qs))
+        for q in qs:
+            assert w3ring.valid(group, *q), q
+            assert all(type(i) is int and 0 <= i <= width and type(a) is int and a in (0, 1)
+                       for i, a in w3ring.e_points(group, *q).values()), q
+        D = [w3ring.boundary(e) for e in edges]
+        J, S = [json.loads((evidence / item["file"]).read_text()) for item in entry["inputs"]]
+        assert J == matrix(sorted(set().union(*D)), D), width
+        assert S == matrix(edges, [w3ring.eps(group, q) for q in qs]), width
 
 
 def test_w3_edge_and_invariant_models():

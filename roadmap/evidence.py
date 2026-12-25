@@ -91,6 +91,9 @@ def main():
             lambda m: (f"the {m['built']['symbols']} symbols of the degree-{m['degree']} list; says nothing "
                        f"about K4^(2) of the function field"),
             ["gap", "inherited", "new"]))
+    # Other producers register W2, W3 and local edge certificates in the same file.
+    owned = {entry["id"] for entry in entries}
+    entries.extend(entry for key, entry in old.items() if key not in owned)
     registry = {"format": "beilinson-soule/evidence-v1",
                 "about": "Certified gaps of the roadmap. Replay with tests/audit_evidence.py.",
                 "engine": {"repository": "HMarcusWH/Riemann-Encabulator-2",

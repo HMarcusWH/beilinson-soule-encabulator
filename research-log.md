@@ -129,3 +129,21 @@
   - [tests/test_links.py](tests/test_links.py) now checks in CI every relative link and heading anchor in the Markdown files.
   - `w3z.py` gains the search tools that found Lemmas C and D, `tops` and `lp`.
   - The Fourier decomposition of $K(\mathbb Z\times\mathbb Z/2)$ in W3.md §7.4 is flagged as not yet checked by a script.
+
+## Local closure for $\mathbb Z\times\mathbb Z/2$ (26 December 2026)
+
+- **Proved.** Every finitely supported rational cycle in the local edge model for $\mathbb Z\times\mathbb Z/2$ is a linear combination of local parts of valid instances of $E$. See [L-Z-C2.md](roadmap/L-Z-C2.md).
+- **Method.** The [reducer](roadmap/w3_z_c2.py) orders edges first by span, then by point widths, interval and bits. At the two largest separations the boundary gives the equalities needed to remove the leading edges. Explicit identities handle the smallest spans. This avoids reliance on the Fourier proposal recorded on 25 December.
+- **Scope correction.** The split step allows a choice of centre, whereas (L) applies at a prescribed centre. The torsion can then be larger. For instance, $1+i$ has order four modulo $\mathbb Q^\times$ in $\mathbb Q(i)^\times$. See [W3.md §6.1](roadmap/W3.md#61-the-torus-model-with-the-whole-of-j).
+- **Checks.** Through width 60 the comparison against the repository model checked 14,048 instances, counting repeats. On $[0,10]\times\mathbb Z/2$ there are 1,662 edges. The reducer reconstructed all 1,241 independently computed kernel basis vectors using 1,259 distinct valid instances. Encabulator found gap zero and the independent checker replayed its certificate.
+- **Reproduction.** Run the first two commands in the [repository environment](HANDOVER.md#5-set-up-and-check-everything). The last command also requires a full Encabulator installation at the indicated path.
+
+~~~sh
+.venv/bin/python -B roadmap/w3_z_c2.py check 60 --repo .
+.venv/bin/python -B roadmap/w3_z_c2.py window 10 --repo .
+.venv/bin/python -B roadmap/w3_z_c2.py window 10 --repo . --engine ../Riemann-Encabulator-2
+~~~
+
+**Open.** Higher free rank, other local torsion, (S$_T$) and the higher degree reductions remain. The [full plan](roadmap/VANISHING.md) places the weight-two work in the wider vanishing problem.
+- **Stored evidence.** Six new `local-z-c2-w*` entries in [the registry](roadmap/evidence/registry.json) record the actual edge and instance lists, exact matrices and gap certificates. [Tests](tests/test_plan.py) reconstruct the matrices from the original symbolic model. The pilot generator now preserves entries owned by other producers. The earlier evidence and claims are unchanged.
+- **Plan.** [VANISHING.md](roadmap/VANISHING.md) reduces the rational field target to a translation problem in genuine motivic degree one at every weight at least three. This is an open problem. A proposed split search first normalizes one label to zero and works with at most three free directions.

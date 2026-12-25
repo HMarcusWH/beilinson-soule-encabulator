@@ -2,7 +2,7 @@
 
 **Open problem** · Rational coefficients · Characteristic zero · Weight two, degree zero
 
-[Latest result](campaign22/README.md) · [**Plan to prove weight two**](roadmap/PLAN.md) · [**Handover: status and next steps**](HANDOVER.md) · [Research plan](campaign22/PLAN.md) · [Encabulator runs](ENCABULATOR.md) · [All campaigns](CAMPAIGNS.md) · [**Main research document**](final-report.md) · [Roadmap](roadmap/README.md) · [Status paper](paper/weight-two.pdf)
+[Latest result](roadmap/L-Z-C2.md) · [Plan for the full conjecture](roadmap/VANISHING.md) · [**Plan to prove weight two**](roadmap/PLAN.md) · [**Handover: status and next steps**](HANDOVER.md) · [Research plan](campaign22/PLAN.md) · [Encabulator runs](ENCABULATOR.md) · [All campaigns](CAMPAIGNS.md) · [**Main research document**](final-report.md) · [Roadmap](roadmap/README.md) · [Status paper](paper/weight-two.pdf)
 
 Can every closed configuration of points in this problem be filled by finitely many larger configurations over the **same field**?
 
@@ -14,7 +14,13 @@ $$
 
 The [full Beilinson–Soulé conjecture](target.md) covers more degrees, weights and fields. **Universal correction and the full conjecture remain open.**
 
-## The latest experiment
+## Local closure for $\mathbb Z\times\mathbb Z/2$
+
+**Proved on 26 December 2026.** In the [local edge model](roadmap/W3.md#71-the-edge-model), every finite rational cycle for $A=\mathbb Z\times\mathbb Z/2$ is a rational linear combination of local parts of valid instances of the 22-term relation $E$. The [proof of (L)](roadmap/L-Z-C2.md) uses the boundary to identify which coefficients can occur at maximum edge span. The [algorithm](roadmap/w3_z_c2.py) removes them in a fixed order and returns a witness that reconstructs the input.
+
+This resolves the local step for this group. Higher rank, additional torsion and the split step (S$_T$) remain open. The [full plan](roadmap/VANISHING.md) explains how the weight-two question fits into the conjecture.
+
+## The Campaign 22 experiment
 
 Start with nine polynomial factors and form a list of rational functions. Their tensor equations have 49 independent solutions. The formal identities confined to that list explain only 48. A change of sign in one variable suggests adding a single factor, $xy+1$.
 
@@ -28,6 +34,17 @@ Start with nine polynomial factors and form a list of rational functions. Their 
 The example explains why a fixed search can fail even when a finite identity exists. The open question is how to choose extra symbols and prove that the process always terminates.
 
 ## Verify it locally
+
+The local reduction runs with the Python standard library. To compare it with the original edge model, follow the [environment setup](HANDOVER.md#5-set-up-and-check-everything) and run these commands from the repository root.
+
+~~~sh
+.venv/bin/python -B roadmap/w3_z_c2.py check 60 --repo .
+.venv/bin/python -B roadmap/w3_z_c2.py window 10 --repo .
+~~~
+
+The second command independently computes the boundary kernel on $[0,10]\times\mathbb Z/2$ and reduces all 1,241 basis vectors. The [proof](roadmap/L-Z-C2.md) covers arbitrary finite support.
+
+### Campaign 22 pilot
 
 From the repository root with Python 3.12, run
 
@@ -46,7 +63,8 @@ This checks the archived manifests, rebuilds both critical matrices, verifies th
 | What exactly must vanish? | A projective homology group measures the obstruction to a finite correction. | [Triangle reduction](campaign5/Reduction.md) · [Comparison](campaign6/Comparison.md) |
 | How far does the direct approach go? | The arguments cover up to five exceptional classes and several cases at six, under stated field inputs. General six-class configurations remain open. | [Reduction](campaign16/Reduction.md) · [Five classes](campaign17/FiveExceptions.md) · [Six classes](campaign21/README.md) |
 | Can we avoid counting classes one at a time? | The new route uses formal trilogarithm identities over rational function fields. The proposed reduction and degree-one argument are ready for review. | [Mathematical plan](campaign22/PLAN.md) · [Next experiments](ENCABULATOR.md#execution-queue) |
-| What has the [December 2026 plan](roadmap/PLAN.md) added? | Four results, none refereed. **Specialization** (KRS Remark 10.10): the map at a discrete valuation respects the 22-term relation, a computer-aided proof for residue characteristic 0. **Formal weight 2 at t-degree ≤ 2**: four families of five-term relations prove the weight-2 analogue of (G3) for every symbol of t-degree ≤ 2, without K-theory. **Track C**: a nonzero class in $K_4^{(2)}(\mathbb Q(E))_{\mathbb Q}$ would have rank ≥ 3; rank alone cannot finish, because $K_2$ has rank-3 classes. **Weight 3 at t-degree ≤ 2**: one family of 22-term relations closes it over F₃ and F₅, with certificates. Over Hilbertian fields such as $\mathbb Q(y)$ it reduces to two statements about a torus model, which hold in every case tested. Even if both are proved, the open case must be decided at t-degree ≥ 3. | [Specialization](roadmap/specialization/README.md) · [W2](roadmap/W2.md#degree-two-a-proof-by-five-term-relations) · [Track C](roadmap/trackC.md) · [W3](roadmap/W3.md) · [Main research document §25](final-report.md#25-the-december-2026-plan-tracks-s-c-and-rungs-w2-and-w3) |
+| What has the [December 2026 plan](roadmap/PLAN.md) added? | The plan proves KRS Remark 10.10 in residue characteristic zero and treats formal weight two at t-degree ≤ 2 in characteristic other than two. Track C gives rank ≥ 3 for a nonzero class in $K_4^{(2)}(\mathbb Q(E))_{\mathbb Q}$. Rank alone cannot finish the argument. | [Specialization](roadmap/specialization/README.md) · [W2](roadmap/W2.md#degree-two-a-proof-by-five-term-relations) · [Track C](roadmap/trackC.md) |
+| What is proved at weight 3, t-degree ≤ 2? | One family of 22-term relations suffices over F₃ and F₅. In the torus model, (L) is proved for $\mathbb Z$ and $\mathbb Z\times\mathbb Z/2$. The general reduction still needs local closure at the other groups and the split statement. These results are unrefereed. | [W3](roadmap/W3.md) · [Local proof](roadmap/L-Z-C2.md) · [Main research document §25](final-report.md#25-the-december-2026-plan-tracks-s-c-and-rungs-w2-and-w3) |
 | What does the linear route still need? | Given KRS, the weight-2 case is equivalent to one generation statement (G3). Step 2 of its reduction is now machine-checked in Lean with Mathlib. At a genus-one prime, the first 22-term relations close every direction tested, but no uniform rule is known. | [Main research document §24](final-report.md#24-roadmap-and-phase-2--the-first-open-prime-branch-claudedetermined-bardeen-nrol2a) · [Roadmap](roadmap/README.md) · [Paper](paper/weight-two.pdf) |
 
 ## For reviewers
@@ -57,5 +75,7 @@ This checks the archived manifests, rebuilds both critical matrices, verifies th
 - **Continue the research** from the [handover](HANDOVER.md). It lists what is proved, what is open and the next steps. Coding agents should also read [AGENTS.md](AGENTS.md).
 
 The next proof targets are in the [plan's ladder](roadmap/PLAN.md#5-the-ladder) and [W3.md §8](roadmap/W3.md#8-next-steps).
-- **Two statements about a torus model.** W3.md §6 reduces weight 3 at t-degree ≤ 2, over Hilbertian fields such as $\mathbb Q(y)$, to these two statements. The first, the local closure (L), is now proved for the torus group ℤ ([W3.md §7](roadmap/W3.md#7-the-local-problem-in-closed-form-and-a-proof-of-l-for-mathbb-z)). The groups the reduction needs are ℤ/2×ℤ^r, and for them (L) is still open. The second, the split part, is also open.
-- **The degree reduction from t-degree 3**, where the open case must be decided.
+
+- **Local closure.** Extend (L) to higher free rank and account for additional torsion in the local groups.
+- **Split triangles.** Establish (S$_T$) under the hypotheses of [W3.md §6.1](roadmap/W3.md#61-the-torus-model-with-the-whole-of-j).
+- **Degree reduction.** Find a reduction from t-degree 3 to 2, then address higher degrees.

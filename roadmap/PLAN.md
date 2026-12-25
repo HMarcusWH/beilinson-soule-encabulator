@@ -10,9 +10,11 @@
 - each route has an early test on a statement already known to be true, so a route that cannot work is dropped early;
 - the Encabulator certifies every finite claim, and the reasoning that no finite computation replaces is assigned explicitly.
 
+**Progress, 26 December 2026.** [Local closure for $\mathbb Z\times C_2$](L-Z-C2.md) now has a written proof with explicit finite witnesses. The rank-one proof is independent of the earlier Fourier proposal. The [full vanishing plan](VANISHING.md) separates the remaining degree-two steps from the proof obligations for arbitrary degree, weight and characteristic.
+
 **Progress, 25 December 2026.** Rung S (KRS Remark 10.10) is proved for residue characteristic 0, computer-aided, with 98 Encabulator certificates: [specialization/README.md](specialization/README.md). Rung W2: the weight-2 encoder closes every list with gap 0, degree by degree. **At t-degree ≤ 2, (G2) now has a proof by four parametric families of five-term relations, over any field of characteristic ≠ 2, so gate G-W2 passes.** The proof is not refereed. It is checked exactly in characteristic 0 and exhaustively over F₃, F₅ and F₇: [W2.md](W2.md#degree-two-a-proof-by-five-term-relations). The Track C deduction is checked and holds. The same argument also applies to $K_2$, where rank-3 classes exist, so rank alone does not force vanishing. Two lemmas reduce the rank-3 case to an explicit non-product piece of Wendt's $\mathrm{GL}_3$ spectral sequence: [trackC.md](trackC.md). **Weight 3 at t-degree ≤ 2** ([W3.md](W3.md)):
 - One family $E$ of 22-term relations closes the kernel exhaustively over F₃ and F₅.
-- For any field, the problem reduces to a split part and a local problem at each irreducible quadratic $P$. The local problem depends only on the torus $k_P^\times/k^\times$ as an abstract group, and it closes on every group tested.
+- For any field, the problem reduces to a split part and a local problem at each irreducible quadratic $P$. The local problem depends only on the torus $k_P^\times/k^\times$ as an abstract group, and it closes in the cases reported there, subject to the $\mathbb Z/3$ counterexample in [W3 §7.4](W3.md#74-what-remains-for-l).
 - So, if two remaining steps hold, t-degree 2 cannot see $K_4^{(2)}(k_P)$, and the open case must be decided by the degree reduction from t-degree ≥ 3.
 
 Weight 2, degree 0 is not the whole conjecture. [§9](#9-beyond-weight-two-degree-zero) says what a success here would and would not give for the rest.
@@ -24,6 +26,7 @@ Weight 2, degree 0 is not the whole conjecture. [§9](#9-beyond-weight-two-degre
 | S: specialization at $t=0$ | [specialization/README.md](specialization/README.md) | `specialization/strata.py`, `analyze.py`, `rigour.py`, `certify.py`, `completeness.py` | `specialization/certificates/`, `strata.json`, `rigour.json` | `rigour.py` exits nonzero on a failed stratum |
 | W2: weight 2 | [W2.md](W2.md) | [`weight2.py`](weight2.py) (lists), [`w2deg2.py`](w2deg2.py) (t-degree ≤ 2 over $\mathbb F_p$), [`w2deg2_identities.py`](w2deg2_identities.py) (the four families, symbolically), [`weight2_evidence.py`](weight2_evidence.py) (registry) | registry entries `w2-*` | `tests/test_plan.py` |
 | W3: weight 3 at t-degree ≤ 2, and first t-degree 3 data | [W3.md](W3.md) | [`w3family.py`](w3family.py) (family $E$, symbolically), [`w3deg2.py`](w3deg2.py) (over $\mathbb F_p$), [`w3local.py`](w3local.py) (the local problem $Z(A)$), [`w3torus.py`](w3torus.py) (the torus model with the whole of $J$), [`w3ring.py`](w3ring.py) (the edge model and invariant form of $Z(A)$), [`w3z.py`](w3z.py) (the proof of (L) for ℤ), [`w3tables.py`](w3tables.py) (all tables), [`w3deg2_q.py`](w3deg2_q.py) (a first, inconclusive test over $\mathbb Q$) | registry entries `w3-deg2-F3`, `w3-deg2-F5`, `w3-deg3-F3-level2`; [`evidence/w3-tables.json`](evidence/w3-tables.json) | `tests/test_plan.py` |
+| W3 local closure for $\mathbb Z\times C_2$ | [L-Z-C2.md](L-Z-C2.md) | [`w3_z_c2.py`](w3_z_c2.py) | registry entries `local-z-c2-w*` | [tests](../tests/test_plan.py) |
 | C: rank over $k[E\setminus O]$ | [trackC.md](trackC.md) | — | — | — |
 
 The registry is [`evidence/registry.json`](evidence/registry.json). `tests/audit_evidence.py` rechecks its certificates with the engine's checkers. The scripts need SymPy and python-flint, at the versions pinned in `.github/workflows/research.yml`.
@@ -136,7 +139,7 @@ Work climbs from statements known to be true to open ones. Each rung is a test o
 
 | Rung | Statement | Truth | Track | What success yields |
 |---|---|---|---|---|
-| S | KRS Remark 10.10: specialization at zero kills (39)–(41) | Expected | S | A theorem KRS ask for; splits $A(F)\to A(F(t))$ |
+| S | KRS Remark 10.10: specialization at zero kills (39)–(41) | Proved in residue characteristic zero | S | A theorem KRS ask for; splits $A(F)\to A(F(t))$ |
 | W2 | Formal weight-2 homotopy invariance (§3) | **Known**; formal proof new as far as found | A | The template, and likely a new elementary proof of Suslin's homotopy invariance |
 | W3-split | (G3) at split primes, starting with the quadratic family of [Campaign 23](../campaign22/PLAN.md#23--derive-a-formal-split-fibre-rule) | Known, given purity | A | A library of named, symbolic, degree-decreasing moves |
 | W3-g0 | (G3) at a nonsplit genus-0 prime: $x^2-y$, and a pointless conic | Known, given purity | A | The first nonsplit uniform rule |
@@ -196,16 +199,16 @@ It is checked exactly in characteristic 0 and exhaustively over F₃, F₅ and F
 
 ### Phase 3 · Track A, rungs W3-split and W3-g0 (L, only after G-W2 passes)
 
-**Status (25 December 2026): started at t-degree ≤ 2; see [W3.md](W3.md).**
+**Status on 26 December 2026.** [W3](W3.md) at t-degree ≤ 2 remains open in characteristic zero. The [two-colour local theorem](L-Z-C2.md) covers every finite input at free rank one with torsion of order two.
 - **Closed over finite fields.** The family $E(a,u,w)$ closes the kernel over F₃ and F₅, with certificates.
 - **Reduction.** Step A, a proof, reduces the problem to the split part and to a local problem $Z(A)$ on the torus.
-- **The local problem closes** on every group tested, including windows of ℤ, ℤ×ℤ/2 and ℤ². The only exception is ℤ/3, which has no valid instance and never occurs as $A_P$.
+- **The local problem closes** on every group tested, including windows of ℤ, ℤ×ℤ/2 and ℤ². The only exception is ℤ/3, which has no valid instance and lacks the required involution in characteristic zero.
 - **(L) is proved for ℤ** ([W3.md §7](W3.md#7-the-local-problem-in-closed-form-and-a-proof-of-l-for-mathbb-z)). The local problem becomes an invariant ring: $K(\mathbb Z)$ is free of rank one, and a top-edge induction with three families of instances and one three-term identity reduces every kernel element to instances of $E$.
 - **This changes the ladder.** At t-degree ≤ 2 the local problem cannot tell a genus-0 prime from a genus-1 prime, so W3-g0 and W3-g1 differ only from t-degree 3 on.
-- **The split part reduces to the same model** over Hilbertian fields, through one irreducible point on each line ([W3.md §6](W3.md#6-first-tests-of-the-split-part-and-of-t-degree-3)). On ℤ and ℤ/2×ℤ the relations centred there reach every split triangle tested.
+- **The split part reduces to the same model** when an irreducible centre with torsion exactly $C_2$ can be chosen on each base-point-free line ([W3.md §6](W3.md#6-first-tests-of-the-split-part-and-of-t-degree-3)). On ℤ and ℤ/2×ℤ the relations centred there reach every split triangle tested.
 - **t-degree 3 over F₃ closes.** At level 2 it closes within degree 3. With irreducible cubics it needs relations of t-degree 4.
 - **Next.**
-  - (L) for ℤ×ℤ/2 and then ℤ/2×ℤ^r: the five Fourier pieces, and the structure conjecture $K=\sum\Lambda\,\Delta(a,b)$ ([W3.md §7.4](W3.md#74-what-remains-for-l)).
+  - (L) at higher free rank and prescribed primes with extra torsion. One possible approach is the structure conjecture $K=\sum\Lambda\,\Delta(a,b)$ ([W3.md §7.4](W3.md#74-what-remains-for-l)).
   - The split part in characteristic 0 (item 1 below).
   - The degree reduction Gen₂ at t-degree 3.
 
@@ -271,16 +274,14 @@ These extend [issue 48](https://github.com/HMarcusWH/Riemann-Encabulator-2/issue
 ## 8. What I need from you
 
 - **Contacts.** Whether to write to Kupers, Rudenko and Sierra about Remark 10.10 before Track S starts, and to Knudson or Wendt about Track C. I can draft the messages. Sending them is your call.
-- **Priority.** My recommendation is to run Track S and rung W2 first and in parallel, with Track C reading at low intensity. Track S is the most likely publishable result. W2 decides whether the formal route deserves the next few months.
+- **Priority.** The initial S and W2 checks are complete in their stated scopes. Start the split and rank-two tests alongside the translation test in [the full plan](VANISHING.md).
 - **Corrections to the record** in step 0.3, which change a novelty claim in the report.
 
 ## 9. Beyond weight two, degree zero
 
-- **Weight 2, degrees below zero** ($K_{4+j}^{(2)}$, $j\ge1$). The rank spectral sequence puts these in column 2 as well (KRS Fig. 6–7). The configuration form plausibly extends to higher homology of $\mathrm{PGL}_2(F)$ with coefficients in $\Lambda^2M$. KRS only control rows $q\le5$, so this is unverified.
-- **Weights 3 and above.** These need KRS Conjecture A and its analogues, and the formal route would need $B_4$ and beyond. Nothing here reaches them.
-- **Characteristic $p$** is OB-5. A formal proof of (G3) would be characteristic-free in form, but the reductions in §2 use characteristic 0 (finite generation over $\mathbb Q$).
+The [all-weight plan](VANISHING.md) uses actual motivic $H^1$ over rational bases. A uniform translation identity would force vanishing in degree zero by localization. Repeated residues then recover all negative degrees. This route does not require an unproved higher polylogarithmic comparison. The translation identity itself remains open.
 
-A proof of rung G3, or of OB-1 for a single curve through Track C, would be a major result. It would still not be the full conjecture. This plan treats it as the first goal and says so.
+The formal G3 work targets weight two in degree zero, initially in characteristic zero. At higher weights or in characteristic $p$, verify each comparison separately or work directly with higher Chow cycles. In particular, Conjecture A.b of KRS concerns positive cohomological degrees and does not by itself state vanishing in degree zero.
 
 ## 10. References
 
