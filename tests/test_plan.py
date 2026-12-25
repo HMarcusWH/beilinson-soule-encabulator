@@ -36,7 +36,7 @@ def test_w3_family_E():
 
 def test_w3_local_closure_over_Z():
     out = script("w3z.py", "check", "30")
-    assert out.strip().endswith("ok") and "lemma 4" in out, out
+    assert out.strip().endswith("ok") and "lemma D" in out, out
     out = script("w3z.py", "window", "7")
     assert "every basis vector reduced" in out, out
 

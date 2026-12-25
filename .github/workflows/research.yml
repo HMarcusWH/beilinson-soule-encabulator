@@ -24,6 +24,7 @@ jobs:
           python -IB tests/audit_claims.py
           python -IB tests/test_workspace.py
           python -IB tests/test_roadmap.py
+          python -IB tests/test_links.py
       - name: Install exact arithmetic dependencies
         run: >-
           python -m pip install --only-binary=:all: sympy==1.14.0 mpmath==1.3.0 python-flint==0.9.0

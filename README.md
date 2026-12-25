@@ -2,7 +2,7 @@
 
 **Open problem** · Rational coefficients · Characteristic zero · Weight two, degree zero
 
-[Latest result](campaign22/README.md) · [**Plan to prove weight two**](roadmap/PLAN.md) · [Research plan](campaign22/PLAN.md) · [Encabulator runs](ENCABULATOR.md) · [All campaigns](CAMPAIGNS.md) · [**Main research document**](final-report.md) · [Roadmap](roadmap/README.md) · [Status paper](paper/weight-two.pdf)
+[Latest result](campaign22/README.md) · [**Plan to prove weight two**](roadmap/PLAN.md) · [**Handover: status and next steps**](HANDOVER.md) · [Research plan](campaign22/PLAN.md) · [Encabulator runs](ENCABULATOR.md) · [All campaigns](CAMPAIGNS.md) · [**Main research document**](final-report.md) · [Roadmap](roadmap/README.md) · [Status paper](paper/weight-two.pdf)
 
 Can every closed configuration of points in this problem be filled by finitely many larger configurations over the **same field**?
 
@@ -54,6 +54,7 @@ This checks the archived manifests, rebuilds both critical matrices, verifies th
 - **Check the mathematics** in the [mixed-tensor argument](campaign22/PLAN.md#3-a-proposed-exact-matrix-test) and the [field assumptions](campaign13/Endpoints.md#4-field-input-and-audit-boundary).
 - **Check a computation** with the [independent SymPy verifier](campaign22/pilot/check_lift.py) or inspect the [Encabulator 2](https://github.com/HMarcusWH/Riemann-Encabulator-2) [search certificates](campaign22/search.json).
 - **Trace the history** through the [campaign index](CAMPAIGNS.md), including corrected claims, formalization scope and reproduction commands. [Review guidance](CONTRIBUTING.md) explains how to report a gap or supply a witness.
+- **Continue the research** from the [handover](HANDOVER.md). It lists what is proved, what is open and the next steps. Coding agents should also read [AGENTS.md](AGENTS.md).
 
 The next proof targets are in the [plan's ladder](roadmap/PLAN.md#5-the-ladder) and [W3.md §8](roadmap/W3.md#8-next-steps).
 - **Two statements about a torus model.** W3.md §6 reduces weight 3 at t-degree ≤ 2, over Hilbertian fields such as $\mathbb Q(y)$, to these two statements. The first, the local closure (L), is now proved for the torus group ℤ ([W3.md §7](roadmap/W3.md#7-the-local-problem-in-closed-form-and-a-proof-of-l-for-mathbb-z)). The groups the reduction needs are ℤ/2×ℤ^r, and for them (L) is still open. The second, the split part, is also open.

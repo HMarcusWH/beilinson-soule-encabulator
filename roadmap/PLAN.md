@@ -1,6 +1,6 @@
 # A plan to prove weight-two Beilinson–Soulé
 
-25 December 2026 · Research repository at [c376e84](https://github.com/HMarcusWH/beilinson-soule-encabulator/tree/c376e84) · [Encabulator 2 at d82dd20](https://github.com/HMarcusWH/Riemann-Encabulator-2/tree/d82dd20609d5e47e27e48c5f14e6cf6b3fd72994) (MCP 0.5.0) · [Roadmap](README.md) · [Campaign 22–26 plan](../campaign22/PLAN.md) · [Main research document](../final-report.md)
+25 December 2026 · Research repository at [c376e84](https://github.com/HMarcusWH/beilinson-soule-encabulator/tree/c376e84) · [Encabulator 2 at d82dd20](https://github.com/HMarcusWH/Riemann-Encabulator-2/tree/d82dd20609d5e47e27e48c5f14e6cf6b3fd72994) (MCP 0.5.0) · [Roadmap](README.md) · [Campaign 22–26 plan](../campaign22/PLAN.md) · [Main research document](../final-report.md) · [Handover](../HANDOVER.md)
 
 **Goal.** Prove the Beilinson–Soulé vanishing conjecture. This plan targets its first open case: rational coefficients, weight 2, degree 0, characteristic 0, that is $K_4^{(2)}(F)_{\mathbb Q}=0$ for every field $F$ of characteristic zero. The smallest open instance is a single elliptic curve: $K_4^{(2)}(\mathbb Q(E))_{\mathbb Q}=0$ for $E/\mathbb Q$ (OB-1).
 

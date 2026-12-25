@@ -11,20 +11,28 @@ The type of an edge is (max(rX, rY), rX, rY), ordered lexicographically. These t
 
 Theorem. K = R.
 
-The proof reduces the top type of any element of K, using four lemmas that this script checks.
-1. K = Delta~ * Lambda_Z (the rank-one theorem). Here Lambda_Z has the basis b(alpha, beta) d^m.
-2. The basis element Delta~ b(alpha, beta) has exactly one edge of top type, namely
+The proof reduces the top type of any element of K, using four lemmas (W3.md section 7.3) that this
+script checks.
+A. K = Delta~ * Lambda_Z (the rank-one theorem). Here Lambda_Z has the basis b(alpha, beta) d^m.
+B. The basis element Delta~ b(alpha, beta) has exactly one edge of top type, namely
    - (beta, alpha + 4) when alpha >= beta;
    - (beta + 2, alpha + 2) when alpha < beta.
    These types make up T = {rY >= rX + 4} u {rX >= rY + 2 >= 4}.
-3. Every type in T other than (0, 4) is the unique top type of a single valid instance of E:
+C. Every type in T other than (0, 4) is the unique top type of a single valid instance of E:
    - F(r, k) = (0, -(r+k+1), -(r+k), k) gives (r, r+2k+2), for r, k >= 1;
    - G(k) = (0, -k, 1, -k) gives (0, 2k+2), for k >= 2;
    - J(s, j) = (0, -(s+j), -s, -(j+1)) gives (s+2j+1, s+1), for s, j >= 1.
-4. 2 Delta~ = -[eps(-1,1,0,1) + eps(-1,2,0,0) + eps(0,3,2,-1)], which covers the type (0, 4).
+D. 2 Delta~ = -[eps(-1,1,0,1) + eps(-1,2,0,0) + eps(0,3,2,-1)], which covers the type (0, 4).
 
-    .venv/bin/python -B roadmap/w3z.py check [N]   # lemmas 2-4 up to N, then reduce random kernel elements
+    .venv/bin/python -B roadmap/w3z.py check [N]   # lemmas B-D up to N, then reduce random kernel elements
     .venv/bin/python -B roadmap/w3z.py window N    # reduce a basis of ker d on the window |t| <= N to E-instances
+
+How the lemmas were found (search tools, for extending the method to other groups):
+
+    .venv/bin/python -B roadmap/w3z.py tops M      # instances (0,u,v,w), |u|,|v|,|w| <= M, with a single top edge
+    .venv/bin/python -B roadmap/w3z.py lp LO HI    # l1-minimal expression of 2 Delta~ by instances in [LO,HI]^4
+
+`lp` needs SciPy (not pinned in CI). With LO, HI = -3, 5 it returns the three instances of lemma D.
 """
 from collections import Counter
 from fractions import Fraction
@@ -310,15 +318,80 @@ def window_kernel(N):
     return edges, basis
 
 
+# ----------------------------------------------------------------------------------------------
+# Search tools: how lemmas C and D were found
+
+
+def search_tops(M, show=12):
+    """For each type of T, the instances (0, u, v, w) with a single edge of top type of that type."""
+    from itertools import product
+    found = {}
+    for u, v, w in product(range(-M, M + 1), repeat=3):
+        q = (0, u, v, w)
+        if not valid(q):
+            continue
+        f = eps(q)
+        if f:
+            t, es = top(f)
+            if len(es) == 1:
+                found.setdefault(t[1:], []).append(q)
+    for rX, rY in sorted(((a, b) for a in range(show + 1) for b in range(show + 1) if in_T(a, b)),
+                         key=lambda t: (max(t), t)):
+        qs = found.get((rX, rY), [])
+        print(f"type ({rX}, {rY}): {len(qs)} instances", qs[:4], " family:", family(rX, rY))
+    outside = sorted(t for t in found if not in_T(*t) and max(t) <= show)
+    print("single top types outside T (should be none):", outside)
+
+
+def search_lp(lo, hi):
+    """An l1-minimal combination of instances in [lo, hi]^4 equal to 2 Delta~, solved exactly on its support."""
+    from itertools import product
+    import numpy as np
+    from scipy.optimize import linprog
+    from scipy.sparse import csr_matrix, hstack
+    target = {e: 2 * n for e, n in fn_to_edges(DELTA_FN).items()}
+    cols = {}
+    for q in product(range(lo, hi + 1), repeat=4):
+        if valid(q):
+            f = eps(q)
+            if f:
+                cols.setdefault(tuple(sorted(f.items())), q)
+    qs = list(cols.values())
+    fs = [dict(k) for k in cols]
+    es = sorted({e for f in fs for e in f} | set(target))
+    ei = {e: i for i, e in enumerate(es)}
+    rows, cs, vals = [], [], []
+    for j, f in enumerate(fs):
+        for e, n in f.items():
+            rows.append(ei[e]); cs.append(j); vals.append(n)
+    A = csr_matrix((vals, (rows, cs)), shape=(len(es), len(fs)))
+    b = np.zeros(len(es))
+    for e, n in target.items():
+        b[ei[e]] = float(n)
+    res = linprog(np.ones(2 * len(fs)), A_eq=hstack([A, -A]), b_eq=b, bounds=(0, None), method="highs")
+    if res.status != 0:
+        print("no combination in this box:", res.message)
+        return
+    x = res.x[:len(fs)] - res.x[len(fs):]
+    comb = [(Fraction(round(x[j] * 720), 720), qs[j]) for j in range(len(fs)) if abs(x[j]) > 1e-9]
+    g = {}
+    for c, q in comb:
+        add_into(g, eps(q), c)
+    exact = clean(g) == clean(target)
+    print(f"{len(fs)} distinct instances; l1-minimal support {len(comb)}; exact: {exact}")
+    for c, q in comb:
+        print(f"  {c} * eps{q}")
+
+
 def main(argv):
     cmd = argv[1] if len(argv) > 1 else "check"
     if cmd == "check":
         N = int(argv[2]) if len(argv) > 2 else 24
         check_lemma2(N)
-        print(f"lemma 2: top edges of Delta~ b(alpha, beta) as predicted, alpha, beta <= {N}")
-        print(f"lemma 3: {check_lemma3(N)} types of T with rX, rY <= {N} have a single-instance reducer")
+        print(f"lemma B: top edges of Delta~ b(alpha, beta) as predicted, alpha, beta <= {N}")
+        print(f"lemma C: {check_lemma3(N)} types of T with rX, rY <= {N} have a single-instance reducer")
         check_lemma4()
-        print("lemma 4: 2 Delta~ = -[eps(-1,1,0,1) + eps(-1,2,0,0) + eps(0,3,2,-1)]")
+        print("lemma D: 2 Delta~ = -[eps(-1,1,0,1) + eps(-1,2,0,0) + eps(0,3,2,-1)]")
         check_random(40, 8)
         print("reduction: 40 random elements of Delta~ Lambda_Z written as combinations of instances of E")
         print("ok")
@@ -332,6 +405,10 @@ def main(argv):
         print(f"window |t| <= {N}: {len(edges)} edges, dim ker d = {len(basis)}; every basis vector "
               f"reduced to instances of E ({total} instances in all)")
         print("ok")
+    elif cmd == "tops":
+        search_tops(int(argv[2]) if len(argv) > 2 else 8)
+    elif cmd == "lp":
+        search_lp(int(argv[2]), int(argv[3]))
     else:
         sys.exit(__doc__)
 

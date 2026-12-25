@@ -118,3 +118,14 @@
     - [w3z.py](roadmap/w3z.py) checks the lemmas up to radius 60. It also reduces a kernel basis computed independently on |t| ≤ 11 (dimension 1,430) to instances of E.
   - **Open.** (L) for ℤ×ℤ/2 (five Fourier pieces, each of rank one) and ℤ/2×ℤ^r (needs the structure conjecture K = Σ Λ·Δ(a, b), checked on eleven finite groups). The split statement (S_T) is not proved.
   - See [roadmap/W3.md §7](roadmap/W3.md#7-the-local-problem-in-closed-form-and-a-proof-of-l-for-mathbb-z).
+- **Handover (25 December 2026).**
+  - [HANDOVER.md](HANDOVER.md) records:
+    - the status and what is established, with checks;
+    - the open problems in order, each with a first step;
+    - the decisions reserved for the owner;
+    - setup and every check;
+    - a map of the repository and the lessons that cost time.
+  - [AGENTS.md](AGENTS.md) (imported by CLAUDE.md) sets the conventions for coding agents.
+  - [tests/test_links.py](tests/test_links.py) now checks in CI every relative link and heading anchor in the Markdown files.
+  - `w3z.py` gains the search tools that found Lemmas C and D, `tops` and `lp`.
+  - The Fourier decomposition of $K(\mathbb Z\times\mathbb Z/2)$ in W3.md §7.4 is flagged as not yet checked by a script.
