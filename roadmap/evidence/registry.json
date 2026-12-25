@@ -651,6 +651,66 @@
     "file": "w2-adapted-d5/old.json",
     "sha256": "9179e09b23a82d489dc499aeadc839ddb7af1d8602251f00c109acd7cedd0d35"
    }
+  },
+  {
+   "id": "w2-deg2-F3",
+   "statement": "Theorem W2_2 over F_3: on all 41 two-term orbits of symbols of t-degree <= 2 (rank J2 = 15, kernel 26), the five-term families F0-F3 of roadmap/W2.md (1, 9, 12, 36 distinct columns) and the 1 constant symbols span the kernel: dim ker J2 - rank S = 0.",
+   "scope": "every symbol of t-degree <= 2 over F_3; an exhaustive check of the claim the proof makes, for one field",
+   "source": "roadmap/w2deg2.py",
+   "command": "python -B roadmap/w2deg2.py field 3 --certify roadmap/evidence/w2-deg2-F3",
+   "certificate": {
+    "file": "w2-deg2-F3/gap.json",
+    "sha256": "3e36228dde5ae0e19a5f9a49b073b3af014e8e23ea329baa9ec51778bf0534db",
+    "kind": "gap",
+    "sha256_of_certificate_json": "8e22cb1d2b7953245f3396dc5bfd45f438a2e5b7f18d68e90389a6437381a2e2"
+   },
+   "inputs": [
+    {
+     "file": "w2-deg2-F3/J.json",
+     "sha256": "98d646b7b2eade7034a38c1db6c96a351573ee996d026302ffae79a07293685b",
+     "rows": 15,
+     "columns": 41
+    },
+    {
+     "file": "w2-deg2-F3/S.json",
+     "sha256": "d42c1ee9b2578e8e53250bcdfec9db05cc8eb0e56ea3252bfe5103a9a80be284",
+     "rows": 41,
+     "columns": 59
+    }
+   ],
+   "expect": {
+    "gap": 0
+   }
+  },
+  {
+   "id": "w2-deg2-F5",
+   "statement": "Theorem W2_2 over F_5: on all 521 two-term orbits of symbols of t-degree <= 2 (rank J2 = 105, kernel 416), the five-term families F0-F3 of roadmap/W2.md (15, 381, 160, 800 distinct columns) and the 1 constant symbols span the kernel: dim ker J2 - rank S = 0.",
+   "scope": "every symbol of t-degree <= 2 over F_5; an exhaustive check of the claim the proof makes, for one field",
+   "source": "roadmap/w2deg2.py",
+   "command": "python -B roadmap/w2deg2.py field 5 --certify roadmap/evidence/w2-deg2-F5",
+   "certificate": {
+    "file": "w2-deg2-F5/gap.json",
+    "sha256": "dca42bfac0e6a02e18ee1b60cbc3d4e2abf387a47a20a6ea7b31bd807707c590",
+    "kind": "gap",
+    "sha256_of_certificate_json": "07447ac3bdab3c1e162bfc5fdad11088a82eeeddc76d60da02dd5f0192afd419"
+   },
+   "inputs": [
+    {
+     "file": "w2-deg2-F5/J.json",
+     "sha256": "e137766fe4e1b00a44db309a254ca3e75fe44040f651e8376f533cdd137a4f22",
+     "rows": 105,
+     "columns": 521
+    },
+    {
+     "file": "w2-deg2-F5/S.json",
+     "sha256": "e8430fcbb1e1f480c176e0ed814a0f721cf1f63d5bf3e6980fb2c616f0d900d4",
+     "rows": 521,
+     "columns": 1357
+    }
+   ],
+   "expect": {
+    "gap": 0
+   }
   }
  ]
 }

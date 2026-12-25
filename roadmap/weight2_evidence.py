@@ -4,7 +4,10 @@ Only entries whose id starts with "w2-" are written or replaced; every other ent
 this does not need the full installation that roadmap/evidence.py needs. tests/audit_evidence.py replays
 the result like any other entry.
 
-    ENCABULATOR_LINEAR=... .venv/bin/python -B roadmap/weight2_evidence.py
+    ENCABULATOR_LINEAR=... .venv/bin/python -B roadmap/weight2_evidence.py [--deg2-only]
+
+The w2-deg2-* entries come from roadmap/w2deg2.py: exhaustive checks of Theorem W2_2 over F_p.
+With --deg2-only the list entries are kept as they are and only the w2-deg2-* entries are rebuilt.
 """
 import hashlib
 import json
@@ -16,6 +19,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 OUT = HERE / "evidence"
 
+DEG2 = [("w2-deg2-F3", 3), ("w2-deg2-F5", 5)]
 CASES = [("w2-pilot-wide4", ["wide4"]), ("w2-control-d5", ["arm", "0", "5"]),
          ("w2-elliptic-d5", ["arm", "1", "5"]), ("w2-adapted-d5", ["arm", "2", "5"])]
 
@@ -28,12 +32,57 @@ def cite(folder, name, **extra):
     return {"file": f"{folder.name}/{name}", "sha256": digest(folder / name), **extra}
 
 
+def replay(folder):
+    engine = __import__("os").environ["ENCABULATOR_LINEAR"]
+    old = (folder / "old.json").is_file()
+    done = subprocess.run([str(x) for x in [engine, "check", folder / "gap.json", folder / "J.json", folder / "S.json",
+                           *(["--old-columns", folder / "old.json"] if old else [])]],
+                          capture_output=True, text=True, check=True)
+    return json.loads(done.stdout.strip().splitlines()[-1]), old
+
+
+def deg2_entries():
+    added = []
+    for case, p in DEG2:
+        folder = OUT / case
+        command = ["roadmap/w2deg2.py", "field", str(p), "--certify", f"roadmap/evidence/{case}"]
+        done = subprocess.run([sys.executable, "-B", *command], cwd=ROOT, check=True, capture_output=True, text=True)
+        line = json.loads(done.stdout.strip().splitlines()[-1])
+        reply, _ = replay(folder)
+        assert reply["checked"] and reply["replay"]["gap"] == line["gap_bound"] == 0
+        J = json.loads((folder / "J.json").read_text())
+        S = json.loads((folder / "S.json").read_text())
+        fam = line["families"]
+        added.append({
+            "id": case,
+            "statement": (f"Theorem W2_2 over F_{p}: on all {line['symbols']} two-term orbits of symbols of t-degree <= 2 "
+                          f"(rank J2 = {line['rank_J2']}, kernel {line['kernel']}), the five-term families F0-F3 of "
+                          f"roadmap/W2.md ({', '.join(str(fam[k]['distinct_columns']) for k in ('F0', 'F1', 'F2', 'F3'))} "
+                          f"distinct columns) and the {line['constants']} constant symbols span the kernel: "
+                          "dim ker J2 - rank S = 0."),
+            "scope": (f"every symbol of t-degree <= 2 over F_{p}; an exhaustive check of the claim the proof makes, "
+                      "for one field"),
+            "source": "roadmap/w2deg2.py",
+            "command": " ".join(["python", "-B", *command]),
+            "certificate": cite(folder, "gap.json", kind="gap", sha256_of_certificate_json=reply["certificate_sha256"]),
+            "inputs": [cite(folder, "J.json", rows=J["rows"], columns=J["columns"]),
+                       cite(folder, "S.json", rows=S["rows"], columns=S["columns"])],
+            "expect": {"gap": 0},
+        })
+        print(case, {"gap": 0}, flush=True)
+    return added
+
+
 def main():
     registry_path = OUT / "registry.json"
     registry = json.loads(registry_path.read_text())
-    kept = [e for e in registry["entries"] if not e["id"].startswith("w2-")]
-    added = []
-    for case, args in CASES:
+    deg2_only = "--deg2-only" in sys.argv
+    if deg2_only:
+        kept = [e for e in registry["entries"] if not e["id"].startswith("w2-deg2-")]
+    else:
+        kept = [e for e in registry["entries"] if not e["id"].startswith("w2-")]
+    added = deg2_entries()
+    for case, args in ([] if deg2_only else CASES):
         folder = OUT / case
         command = ["roadmap/weight2.py", *args, "--certify", f"roadmap/evidence/{case}"]
         done = subprocess.run([sys.executable, "-B", *command], cwd=ROOT, check=True, capture_output=True, text=True)

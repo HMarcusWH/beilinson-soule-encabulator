@@ -68,3 +68,10 @@
   - Two lemmas (sketches): cell stabilizers contribute nothing to $K_{2i}$ for every rank, and central products vanish in $K_4$.
   - Bug caught in the first draft: killing the unipotent radicals of the stabilizers with torus elements fails, because $\mathrm{Aut}(E_L(2,0))$ has a central unipotent part. Lemma 1 goes through the parabolic over $F$ instead.
   - See [roadmap/trackC.md](roadmap/trackC.md).
+- **Rung W2 at t-degree 2: proved; gate G-W2 passed.**
+  - Theorem W2₂: over any field of characteristic ≠ 2, (G2) holds on symbols of t-degree ≤ 2, using four parametric families of five-term relations whose arguments have t-degree ≤ 2.
+  - Key picture: a symbol of t-degree 2 is a triangle on a line of the plane of quadratic forms, and J2 is a boundary map.
+  - Key step: one mixed relation gives Rudenko's cocycle relation for the non-split part. Rudenko had said he could not derive his generators from the five-term relation without K-theory; this does it at t-degree ≤ 2.
+  - Checks: exact identities and Bloch–Wigner in characteristic 0, including three degenerate strata; exhaustive gap 0 over F₃, F₅, F₇; engine certificates for F₃ and F₅ in the registry.
+  - Bugs caught on the way: random test points collided (u = z1) and produced a division by zero, so test points are now drawn distinct.
+  - See [roadmap/W2.md](roadmap/W2.md#degree-two-a-proof-by-five-term-relations).

@@ -10,7 +10,7 @@
 - each route has an early test on a statement already known to be true, so a route that cannot work is dropped early;
 - the Encabulator certifies every finite claim, and the reasoning that no finite computation replaces is assigned explicitly.
 
-**Progress, 25 December 2026.** Rung S (KRS Remark 10.10) is proved for residue characteristic 0, computer-aided, with 98 Encabulator certificates: [specialization/README.md](specialization/README.md). Rung W2 has started. The weight-2 encoder closes every list with gap 0, degree by degree, and degree 1 is a simplicial cone: [W2.md](W2.md). The Track C deduction is checked and holds. The same argument also applies to $K_2$, where rank-3 classes exist, so rank alone does not force vanishing. Two lemmas reduce the rank-3 case to an explicit non-product piece of Wendt's $\mathrm{GL}_3$ spectral sequence: [trackC.md](trackC.md).
+**Progress, 25 December 2026.** Rung S (KRS Remark 10.10) is proved for residue characteristic 0, computer-aided, with 98 Encabulator certificates: [specialization/README.md](specialization/README.md). Rung W2: the weight-2 encoder closes every list with gap 0, degree by degree. **At t-degree ≤ 2, (G2) now has a proof by four parametric families of five-term relations, over any field of characteristic ≠ 2, so gate G-W2 passes.** The proof is not refereed. It is checked exactly in characteristic 0 and exhaustively over F₃, F₅ and F₇: [W2.md](W2.md#degree-two-a-proof-by-five-term-relations). The Track C deduction is checked and holds. The same argument also applies to $K_2$, where rank-3 classes exist, so rank alone does not force vanishing. Two lemmas reduce the rank-3 case to an explicit non-product piece of Wendt's $\mathrm{GL}_3$ spectral sequence: [trackC.md](trackC.md).
 
 Weight 2, degree 0 is not the whole conjecture. [§9](#9-beyond-weight-two-degree-zero) says what a success here would and would not give for the rest.
 
@@ -159,7 +159,13 @@ Sizes: S is one session, M a few sessions, L several weeks of sessions, XL open-
 
 ### Phase 2 · Track A, rung W2: formal weight-2 homotopy invariance (L, the methodology gate)
 
-**Status (25 December 2026): steps 1 and 2 started.** The encoder is [`weight2.py`](weight2.py). Gaps are 0 on every list and close degree by degree. Degree 1 reduces to a simplicial cone. See [W2.md](W2.md).
+**Status (25 December 2026): degree 2 done; gate G-W2 passed.** The encoder is [`weight2.py`](weight2.py). Gaps are 0 on every list and close degree by degree. Theorem W2₂ proves (G2) for every symbol of t-degree ≤ 2 with four parametric families:
+- pencil tetrahedra;
+- a split reduction;
+- a mixed relation that gives Rudenko's cocycle relation;
+- the degree-1 cone.
+
+It is checked exactly in characteristic 0 and exhaustively over F₃, F₅ and F₇, with engine certificates for F₃ and F₅ in the registry. See [W2.md](W2.md#degree-two-a-proof-by-five-term-relations). Next: t-degree 3, and weight 3 on the same pencils over F_p.
 
 1. **Encoder.** Extend [`build.py`](build.py) with weight 2: $J_2[f]=D_tf\wedge D_t(1-f)$ on nonconstant symbols, with five-term columns. Reuse the Campaign 22 alphabets, the control and elliptic arms, and [`curves.py`](curves.py). Certify gap 0 on every list: W2 is true, so a gap that survives enlargement is an encoder bug.
 2. **Graded problem.** For a top prime $P$ of degree $d$, compute $\ker(\mathrm{gr}_dJ_2)$ against the image of five-term relations at degree $\le d$, allowing new arguments that cancel temporarily. Use Rudenko's description, $\mathrm{gr}_dB_2(k(t))$ as an extension of $\Lambda^2D_d$ by $\bigoplus_P B_P$ with $B_P=\ker(D_{<d}\to k_P^\times)$ (his Lemma 4.3), as a target, but prove it with five-term relations only.
@@ -171,6 +177,8 @@ Sizes: S is one session, M a few sessions, L several weeks of sessions, XL open-
 4. **Proof.** Write a well-founded rewriting argument: the moves lower the measure and cover the graded kernel. Formalize its linear core in Lean with Mathlib.
 
 *Gate G-W2.* If after Phase 2 the graded kernel at degree 2 can be covered only by moves whose number grows with the alphabet, with no parametric family, stop Track A's uniform work. Keep Track S. Move effort to Track C.
+
+*Result (25 December 2026): passed.* Four parametric families cover all of t-degree ≤ 2 ([W2.md](W2.md#gate-g-w2-passed)).
 
 ### Phase 3 · Track A, rungs W3-split and W3-g0 (L, only after G-W2 passes)
 
