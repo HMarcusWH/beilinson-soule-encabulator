@@ -169,8 +169,10 @@ def split_reach(G, Grel):
     lines = {}
     for k in split:
         lines.setdefault(Grel.add(k[0][0][1], k[0][0][2]), []).append(k)
-    per_line = {str(c): rank_fast(rels + [{index[k]: 1} for k in ks], N) - r0 for c, ks in sorted(lines.items())}
-    return {"split_symbols": len(split), "not_reached": rank_fast(rels + [{index[k]: 1} for k in split], N) - r0,
+    total = rank_fast(rels + [{index[k]: 1} for k in split], N) - r0
+    per_line = {str(c): rank_fast(rels + [{index[k]: 1} for k in ks], N) - r0
+                for c, ks in sorted(lines.items())} if total else {}
+    return {"split_symbols": len(split), "not_reached": total,
             "not_reached_per_line": {c: v for c, v in per_line.items() if v}}
 
 
