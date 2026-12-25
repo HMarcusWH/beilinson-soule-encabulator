@@ -86,3 +86,15 @@
   - Consequence, if Z(A) = 0 for all A and the split part closes: t-degree 2 cannot see K₄⁽²⁾(k_P), so the open case is decided by the degree reduction (Gen₂).
   - A direct test over Q on truncated sets was inconclusive (gap 91 from truncation). That motivated the local model.
   - See [roadmap/W3.md](roadmap/W3.md).
+- **Weight 3: the split part and t-degree 3.**
+  - **Full-J torus model** ([w3torus.py](roadmap/w3torus.py)). All 22 arguments of every instance of E centred at P give J = 0, so the split and degree-1 arguments are confirmed too.
+  - **The split part reduces to that model** over Hilbertian fields: use one irreducible point with torsion Z/2 on each line. With the local closure (L), weight 3 at t-degree ≤ 2 for such fields becomes two statements about abelian groups.
+  - **Evidence for the split statement.** On Z (window 3, relations to 9) and on Z/2×Z (window 1), the relations centred at P reach every split triangle.
+    - Smaller relation windows leave a remainder on the single line L_e.
+    - On Z/4, Z/6 and Z/8 a remainder survives: 1, 3 and 7 dimensions.
+  - **Over F₃, F₅ and F₇** the split part closes using only all-split instances of E.
+  - **t-degree 3 over F₃.**
+    - Level 2 (primes of degree ≤ 2) closes within degree 3.
+    - All symbols give gap 32 with relations of degree ≤ 3, and gap 0 with relations of degree ≤ 4 (928,023 instances, 53 minutes).
+  - **The identity ℓaℓbℓc = P·ℓ(a+b+c) + R mod P = t² − D** shows the additive structure enters at t-degree 3, so the local model there is not a functor of the torus.
+  - See [roadmap/W3.md §6](roadmap/W3.md#6-first-tests-of-the-split-part-and-of-t-degree-3).

@@ -136,11 +136,20 @@ def family_E(F, p):
                     yield rel22(F, A, b, c)
 
 
-def field(p, aux=2, certify=None, log=print, types=None, family=None):
+def max_prime_degree(W, f):
+    """Largest degree of an irreducible factor of f or of 1 - f."""
+    g = W.F.turn(f)
+    return max([len(q) - 1 for q in list(W.D(f)) + list(W.D(g))] or [0])
+
+
+def field(p, aux=2, certify=None, log=print, types=None, family=None, maxdeg=2, level=None):
     t0 = time.time()
     W = W3(p)
     F = W.F
-    base = functions(W, 2)
+    base = functions(W, maxdeg)
+    if level:
+        base = [f for f in base if W.is_const(f) or max_prime_degree(W, f) <= level]
+    aux = max(aux, maxdeg)
     E = [f for f in base if not W.is_const(f)]
     consts = [f for f in base if W.is_const(f)]
     # symbols S: inversion classes of nonconstant degree <= 2 functions
@@ -168,7 +177,7 @@ def field(p, aux=2, certify=None, log=print, types=None, family=None):
                 return None
             if W.is_const(f):
                 continue
-            if F.degree(f) > aux:
+            if F.degree(f) > aux or (level and max_prime_degree(W, f) > level):
                 return None
             k = W.ikey(f)
             if k in index:
@@ -219,7 +228,7 @@ def field(p, aux=2, certify=None, log=print, types=None, family=None):
     for i, x in enumerate(A):
         for j, y in enumerate(A):
             u = other(F, x, y)
-            if u is None or F.degree(u) > 2:
+            if u is None or F.degree(u) > maxdeg:
                 continue
             uc = F.div(u, x)
             if F.degree(uc) <= aux and F.degree(F.div(uc, y)) <= aux:
@@ -269,7 +278,7 @@ def field(p, aux=2, certify=None, log=print, types=None, family=None):
         rank_aux = 0
     spanned = rank_all - rank_aux
     three_only = rank_mod((dict(c) for c, kind in cols.items() if kind == "three"), M)
-    out = {"field": f"F_{p}", "aux_degree": aux, "types": sorted(types) if types else "all",
+    out = {"field": f"F_{p}", "maxdeg": maxdeg, "level": level, "aux_degree": aux, "types": sorted(types) if types else "all",
            "family": family or "all 22-term instances", "symbols": N, "primes": len(primes), "rank_J": rank_J,
            "kernel": kernel, "three_term_columns": stats["three"], "rank_three_term": three_only,
            "triangles": tried, "instances_22": stats["22 instances"], "rejected_22": stats["22 rejected"],
@@ -295,19 +304,72 @@ def certify_gap(W, S_names, rep, Jrows, targets, allcols, folder):
     return {k: v for k, v in reply.items() if k in ("gap", "rank_J", "rank_S", "kernel_dimension", "checked")}
 
 
+def split_only(p):
+    """The split part over F_p: symbols of t-degree <= 2 whose f and 1 - f split into linear factors, and
+    the instances of E all of whose 22 arguments are split (constants dropped).  Gap = dim ker J - rank."""
+    W = W3(p)
+    F = W.F
+
+    def split(f):
+        return all(len(q) == 2 for q in list(W.D(f)) + list(W.D(F.turn(f))))
+
+    syms = {}
+    for f in functions(W, 2):
+        if not W.is_const(f) and split(f):
+            syms.setdefault(W.ikey(f), f)
+    names = sorted(syms)
+    index = {k: i for i, k in enumerate(names)}
+    Jrows = [W.J(syms[k]) for k in names]
+    targets = sorted({t for r in Jrows for t in r})
+    ti = {t: i for i, t in enumerate(targets)}
+    rank_J = rank_mod(({ti[t]: v for t, v in r.items()} for r in Jrows), len(targets))
+    rows = []
+    for k in names:
+        row = Counter()
+        f = syms[k]
+        for x in (f, F.turn(f), F.turn(F.inv(f))):
+            if not W.is_const(x):
+                row[index[W.ikey(x)]] += 1
+        rows.append(dict(row))
+    cols = set()
+    for inst in family_E(F, p):
+        if inst is None:
+            continue
+        col = Counter()
+        for s, f in inst:
+            if not W.is_const(f):
+                col[W.ikey(f)] += s
+        if all(k in index for k in col):
+            cols.add(tuple(sorted((index[k], v) for k, v in col.items() if v)))
+    for c in cols:
+        tot = Counter()
+        for i, v in c:
+            for t, n in W.J(syms[names[i]]).items():
+                tot[t] += v * n
+        assert not any(tot.values())
+    rank = rank_mod(iter(rows + [dict(c) for c in cols]), len(names))
+    return {"field": f"F_{p}", "split_symbols": len(names), "rank_J": rank_J, "kernel": len(names) - rank_J,
+            "split_E_columns": len(cols), "gap": len(names) - rank_J - rank}
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["field"])
+    ap.add_argument("cmd", choices=["field", "split"])
     ap.add_argument("p", type=int)
     ap.add_argument("--aux", type=int, default=2)
     ap.add_argument("--certify")
     ap.add_argument("--types", help="comma-separated sorted degree profiles of (a, b, c), e.g. 011,111")
     ap.add_argument("--family", choices=["E"], help="use only the family E(a, u, w; g) of roadmap/W3.md")
+    ap.add_argument("--maxdeg", type=int, default=2, help="largest t-degree of a symbol (default 2)")
+    ap.add_argument("--level", type=int, help="only symbols whose f and 1 - f have primes of degree <= LEVEL")
     args = ap.parse_args()
     assert args.p % 2 == 1
+    if args.cmd == "split":
+        print(json.dumps(split_only(args.p)))
+        return
     types = set(args.types.split(",")) if args.types else None
     print(json.dumps(field(args.p, args.aux, args.certify, log=lambda s: print(s, file=sys.stderr, flush=True),
-                           types=types, family=args.family)))
+                           types=types, family=args.family, maxdeg=args.maxdeg, level=args.level)))
 
 
 if __name__ == "__main__":

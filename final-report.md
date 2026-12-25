@@ -577,6 +577,8 @@ Over any field, the problem reduces to two pieces:
 
 The local problem closes on every group tested, including $\mathbb Z$, $\mathbb Z\times\mathbb Z/2$ and $\mathbb Z^2$. If this holds in general and the split part closes, t-degree 2 cannot see $K_4^{(2)}(k_P)$. The open case is then decided by the degree reduction from t-degree ≥ 3. See [roadmap/W3.md](roadmap/W3.md).
 
+Over Hilbertian fields such as $\mathbb Q(y)$, the split part reduces to the same torus model through one irreducible point on each line. The relations centred there reach every split triangle tested on $\mathbb Z$ and $\mathbb Z/2\times\mathbb Z$. Over $\mathbb F_3$, t-degree 3 closes: within degree 3 when only primes of degree ≤ 2 occur, and with relations of degree 4 otherwise ([W3.md §6](roadmap/W3.md#6-first-tests-of-the-split-part-and-of-t-degree-3)).
+
 ### 25.5 What remains
 
 OB-9, that is (G3) for all $n$, is still the whole problem. The next rungs are in [the plan's ladder](roadmap/PLAN.md#5-the-ladder):

@@ -190,6 +190,8 @@ It is checked exactly in characteristic 0 and exhaustively over F₃, F₅ and F
 - **Reduction.** Step A, a proof, reduces the problem to the split part and to a local problem $Z(A)$ on the torus.
 - **The local problem closes** on every group tested, including windows of ℤ, ℤ×ℤ/2 and ℤ².
 - **This changes the ladder.** At t-degree ≤ 2 the local problem cannot tell a genus-0 prime from a genus-1 prime, so W3-g0 and W3-g1 differ only from t-degree 3 on.
+- **The split part reduces to the same model** over Hilbertian fields, through one irreducible point on each line ([W3.md §6](W3.md#6-first-tests-of-the-split-part-and-of-t-degree-3)). On ℤ and ℤ/2×ℤ the relations centred there reach every split triangle tested.
+- **t-degree 3 over F₃ closes.** At level 2 it closes within degree 3. With irreducible cubics it needs relations of t-degree 4.
 - **Next.**
   - A uniform proof of $Z(A)=0$.
   - The split part in characteristic 0 (item 1 below).
