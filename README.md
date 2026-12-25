@@ -55,4 +55,6 @@ This checks the archived manifests, rebuilds both critical matrices, verifies th
 - **Check a computation** with the [independent SymPy verifier](campaign22/pilot/check_lift.py) or inspect the [Encabulator 2](https://github.com/HMarcusWH/Riemann-Encabulator-2) [search certificates](campaign22/search.json).
 - **Trace the history** through the [campaign index](CAMPAIGNS.md), including corrected claims, formalization scope and reproduction commands. [Review guidance](CONTRIBUTING.md) explains how to report a gap or supply a witness.
 
-The next proof targets are in the [plan's ladder](roadmap/PLAN.md#5-the-ladder) and [W3.md §7](roadmap/W3.md#7-next-steps): uniform proofs of two statements about a torus model, to which W3.md §6 reduces weight 3 at t-degree ≤ 2 over Hilbertian fields such as $\mathbb Q(y)$, and the degree reduction from t-degree 3, where the open case must be decided.
+The next proof targets are in the [plan's ladder](roadmap/PLAN.md#5-the-ladder) and [W3.md §8](roadmap/W3.md#8-next-steps).
+- **Two statements about a torus model.** W3.md §6 reduces weight 3 at t-degree ≤ 2, over Hilbertian fields such as $\mathbb Q(y)$, to these two statements. The first, the local closure (L), is now proved for the torus group ℤ ([W3.md §7](roadmap/W3.md#7-the-local-problem-in-closed-form-and-a-proof-of-l-for-mathbb-z)). The groups the reduction needs are ℤ/2×ℤ^r, and for them (L) is still open. The second, the split part, is also open.
+- **The degree reduction from t-degree 3**, where the open case must be decided.

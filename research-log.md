@@ -104,3 +104,17 @@
   - The checks that lived in scratch scripts are now subcommands: `w3deg2.py stepA` and `--constant`, and `w3torus.py splitcentre`.
   - **One correction.** The earlier "which constant" figures (gap 60 for a = 1, 10 for a = −1 over F₅) came from a scratch search over a different subfamily. Within E over F₅, a = 2 or a = 3 alone gives gap 0, and a = −1 alone gives gap 20.
   - The split-centre model is recorded as a negative result: gaps 12, 31, 60 on Z/4, Z/6, Z/8.
+- **Weight 3: the local problem (L), proved for ℤ.**
+  - **Edge model.** Modulo three-term relations, the P-local symbols are free on edges (X, Y). The kernel is ker ∂ with ∂(X, Y) = (1_Y − 1_X) ⊗ 1_X.
+  - **Invariant form.** Equivalently, the kernel is the space of functions f(u, v, c) on A³ that are invariant under u ↦ c − u and v ↦ c − v and have zero u- and c-marginals, that is (I_u I_c)^G. It is a module over Q[A³]^G and functorial in A.
+  - **Checks of the models.** [w3ring.py](roadmap/w3ring.py) checks that the three models agree on eleven finite groups.
+  - **(L) fails for Z/3.** There dim K = 1 and no instance is valid. This is harmless, because A_P always contains θ of order 2.
+  - **Theorem: (L) holds for A = ℤ.**
+    - K(ℤ) = Δ̃·Λ is free of rank one.
+    - Each basis element Δ̃·b(α, β)·dᵐ has a single edge of top type.
+    - Three families of instances, F(r, k), G(k) and J(s, j), have single top edges of every other type.
+    - The identity 2Δ̃ = −[ε(−1,1,0,1) + ε(−1,2,0,0) + ε(0,3,2,−1)] covers the last type.
+    - A top-type induction finishes the proof.
+    - [w3z.py](roadmap/w3z.py) checks the lemmas up to radius 60. It also reduces a kernel basis computed independently on |t| ≤ 11 (dimension 1,430) to instances of E.
+  - **Open.** (L) for ℤ×ℤ/2 (five Fourier pieces, each of rank one) and ℤ/2×ℤ^r (needs the structure conjecture K = Σ Λ·Δ(a, b), checked on eleven finite groups). The split statement (S_T) is not proved.
+  - See [roadmap/W3.md §7](roadmap/W3.md#7-the-local-problem-in-closed-form-and-a-proof-of-l-for-mathbb-z).

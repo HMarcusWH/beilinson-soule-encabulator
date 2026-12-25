@@ -23,7 +23,7 @@ Weight 2, degree 0 is not the whole conjecture. [§9](#9-beyond-weight-two-degre
 |---|---|---|---|---|
 | S: specialization at $t=0$ | [specialization/README.md](specialization/README.md) | `specialization/strata.py`, `analyze.py`, `rigour.py`, `certify.py`, `completeness.py` | `specialization/certificates/`, `strata.json`, `rigour.json` | `rigour.py` exits nonzero on a failed stratum |
 | W2: weight 2 | [W2.md](W2.md) | [`weight2.py`](weight2.py) (lists), [`w2deg2.py`](w2deg2.py) (t-degree ≤ 2 over $\mathbb F_p$), [`w2deg2_identities.py`](w2deg2_identities.py) (the four families, symbolically), [`weight2_evidence.py`](weight2_evidence.py) (registry) | registry entries `w2-*` | `tests/test_plan.py` |
-| W3: weight 3 at t-degree ≤ 2, and first t-degree 3 data | [W3.md](W3.md) | [`w3family.py`](w3family.py) (family $E$, symbolically), [`w3deg2.py`](w3deg2.py) (over $\mathbb F_p$), [`w3local.py`](w3local.py) (the local problem $Z(A)$), [`w3torus.py`](w3torus.py) (the torus model with the whole of $J$), [`w3tables.py`](w3tables.py) (all tables), [`w3deg2_q.py`](w3deg2_q.py) (a first, inconclusive test over $\mathbb Q$) | registry entries `w3-deg2-F3`, `w3-deg2-F5`, `w3-deg3-F3-level2`; [`evidence/w3-tables.json`](evidence/w3-tables.json) | `tests/test_plan.py` |
+| W3: weight 3 at t-degree ≤ 2, and first t-degree 3 data | [W3.md](W3.md) | [`w3family.py`](w3family.py) (family $E$, symbolically), [`w3deg2.py`](w3deg2.py) (over $\mathbb F_p$), [`w3local.py`](w3local.py) (the local problem $Z(A)$), [`w3torus.py`](w3torus.py) (the torus model with the whole of $J$), [`w3ring.py`](w3ring.py) (the edge model and invariant form of $Z(A)$), [`w3z.py`](w3z.py) (the proof of (L) for ℤ), [`w3tables.py`](w3tables.py) (all tables), [`w3deg2_q.py`](w3deg2_q.py) (a first, inconclusive test over $\mathbb Q$) | registry entries `w3-deg2-F3`, `w3-deg2-F5`, `w3-deg3-F3-level2`; [`evidence/w3-tables.json`](evidence/w3-tables.json) | `tests/test_plan.py` |
 | C: rank over $k[E\setminus O]$ | [trackC.md](trackC.md) | — | — | — |
 
 The registry is [`evidence/registry.json`](evidence/registry.json). `tests/audit_evidence.py` rechecks its certificates with the engine's checkers. The scripts need SymPy and python-flint, at the versions pinned in `.github/workflows/research.yml`.
@@ -199,12 +199,13 @@ It is checked exactly in characteristic 0 and exhaustively over F₃, F₅ and F
 **Status (25 December 2026): started at t-degree ≤ 2; see [W3.md](W3.md).**
 - **Closed over finite fields.** The family $E(a,u,w)$ closes the kernel over F₃ and F₅, with certificates.
 - **Reduction.** Step A, a proof, reduces the problem to the split part and to a local problem $Z(A)$ on the torus.
-- **The local problem closes** on every group tested, including windows of ℤ, ℤ×ℤ/2 and ℤ².
+- **The local problem closes** on every group tested, including windows of ℤ, ℤ×ℤ/2 and ℤ². The only exception is ℤ/3, which has no valid instance and never occurs as $A_P$.
+- **(L) is proved for ℤ** ([W3.md §7](W3.md#7-the-local-problem-in-closed-form-and-a-proof-of-l-for-mathbb-z)). The local problem becomes an invariant ring: $K(\mathbb Z)$ is free of rank one, and a top-edge induction with three families of instances and one three-term identity reduces every kernel element to instances of $E$.
 - **This changes the ladder.** At t-degree ≤ 2 the local problem cannot tell a genus-0 prime from a genus-1 prime, so W3-g0 and W3-g1 differ only from t-degree 3 on.
 - **The split part reduces to the same model** over Hilbertian fields, through one irreducible point on each line ([W3.md §6](W3.md#6-first-tests-of-the-split-part-and-of-t-degree-3)). On ℤ and ℤ/2×ℤ the relations centred there reach every split triangle tested.
 - **t-degree 3 over F₃ closes.** At level 2 it closes within degree 3. With irreducible cubics it needs relations of t-degree 4.
 - **Next.**
-  - A uniform proof of $Z(A)=0$.
+  - (L) for ℤ×ℤ/2 and then ℤ/2×ℤ^r: the five Fourier pieces, and the structure conjecture $K=\sum\Lambda\,\Delta(a,b)$ ([W3.md §7.4](W3.md#74-what-remains-for-l)).
   - The split part in characteristic 0 (item 1 below).
   - The degree reduction Gen₂ at t-degree 3.
 

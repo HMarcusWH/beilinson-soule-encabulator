@@ -1,9 +1,10 @@
 """Quick checks of the December 2026 plan's scripts (roadmap/PLAN.md). Run: .venv/bin/python -B tests/test_plan.py
 
 Needs SymPy and python-flint, as pinned in .github/workflows/research.yml. Covers rung W2 at t-degree <= 2
-(roadmap/W2.md) and the quick rows of roadmap/evidence/w3-tables.json (roadmap/W3.md), which are
-recomputed and compared field by field. The long rows are recomputed by roadmap/w3tables.py without
---quick; the finite-field certificates are checked by tests/audit_evidence.py.
+(roadmap/W2.md), the proof of (L) for Z and the models of W3.md section 7, and the quick rows of
+roadmap/evidence/w3-tables.json (roadmap/W3.md), which are recomputed and compared field by field.
+The long rows are recomputed by roadmap/w3tables.py without --quick; the finite-field certificates
+are checked by tests/audit_evidence.py.
 """
 import json
 import pathlib
@@ -31,6 +32,19 @@ def test_w2_identities():
 
 def test_w3_family_E():
     assert "OK: 22 arguments of degree <= 2" in script("w3family.py")
+
+
+def test_w3_local_closure_over_Z():
+    out = script("w3z.py", "check", "30")
+    assert out.strip().endswith("ok") and "lemma 4" in out, out
+    out = script("w3z.py", "window", "7")
+    assert "every basis vector reduced" in out, out
+
+
+def test_w3_edge_and_invariant_models():
+    rows = [json.loads(x) for x in script("w3ring.py", "3", "4", "6", "2,2").splitlines()]
+    got = {r["group"]: (r["dim_K"], r["gap"], r["rank_Lambda_Delta"]) for r in rows}
+    assert got == {"Z/3": (1, 1, 1), "Z/4": (5, 0, 5), "Z/6": (26, 0, 26), "Z/2 x Z/2": (6, 0, 6)}, got
 
 
 def test_w3_tables_quick_rows():
