@@ -361,6 +361,10 @@ Reproduce the projective-line calculation with the exact engine. The four signed
 
 ## 26 December 2026 · Exterior maps, bounded width and opposite panels
 
+**Additive flags, 26 December 2026.** The [universal test](roadmap/ADDITIVE-FLAGS.md) needs only indecomposable chamber columns and two sets of rows in consecutive ranks. On the elliptic input [graph cycles](roadmap/ACTIVE-CUBES.md) give an additive rank-six bound of $O_z(q_v^4)$ for a fixed representative. The ordinary rank-six cost and the [required upper estimates](roadmap/EXECUTION.md) remain open.
+
+The two block sizes have disjoint ordinary type sets. We therefore checked the generic primitive comparison again after imposing direct sums. The [replay](roadmap/active_cubes.py) checks the retraction, cyclic step rule, B9 relative image and B10 joint cancellation with failure controls. No archived evidence changed.
+
 **Puncture transfer, 26 December 2026.** A [bounded chain map](roadmap/PUNCTURE-TRANSFER.md) takes a product of buildings to one building. For each projected elliptic input a finite comparison fixes $m$ punctures. Its stabilized orbit in rank $4m+1$ bounds over geometric reductions at cost $O_z(q_v^4)$. This uses [absolute tree cycles](roadmap/PUNCTURE-TRANSFER.md#4-an-absolute-bound-on-the-trees) and the rank-two comparison. The bound is still polynomial. A uniform bound, or $o(\log\log p)$ along a subsequence, remains open.
 
 The [subdivision replay](roadmap/puncture_transfer.py) checks every face on four shapes, the local shear identities, missing-column and wrong-sign controls. The new estimate uses a larger fixed rank. No quantitative return to rank six is assumed. The CI job replays the finite checks. No archived evidence changed.

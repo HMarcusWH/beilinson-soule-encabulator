@@ -657,6 +657,11 @@ def test_puncture_transfer():
     assert puncture_transfer.check() == ((96, 144), (480, 768), (3840, 3840), (640, 1152))
 
 
+def test_active_cubes():
+    import active_cubes
+    assert active_cubes.check() == ((84, 12), 636, (120, 240, 240))
+
+
 def test_four_marks():
     import four_marks
     four_marks.check()

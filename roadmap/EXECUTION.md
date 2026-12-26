@@ -1,0 +1,35 @@
+# Closure plan and current proof obligations
+
+26 December 2026 · [Exact target](../target.md) · [Research log](../research-log.md) · [Source checks](CLOSURE.md#checking-both-bounds-on-the-same-input)
+
+The target is $K_n^{(q)}(F)_{\mathbb Q}=0$ for every field $F$, positive weight $q$ and $n\ge2q$. A single explicit nonzero class with a proof of nonvanishing would instead refute it. The elliptic test concerns only one family in $(q,n)=(2,4)$.
+
+## 1. Fix the witness before searching
+
+For a putative failure fix the characteristic, least failing weight, a failing $n$ and least transcendence degree for this pair. Pass to $F=k(C)$ as in [FIRST-ORBIT §4](FIRST-ORBIT.md#4-a-universal-test). Record the pointed curve, group lift, stabilized primitive, orbit cycle and the affine type of each surviving chamber. The [additive comparison](ADDITIVE-FLAGS.md) shows that the universal problem now asks for finite rational solutions of two sets of rows, with ranks $n+2$ and $n+1$.
+
+| Part | Test for completion | Present result |
+|---|---|---|
+| Detection | A solution kills this primitive modulo constants | [Proof for review](ADDITIVE-FLAGS.md#2-why-a-boundary-still-detects-the-primitive) under lower-weight vanishing, automatic at a first failure |
+| Necessity | A genuine ordinary filling projects to the prescribed rows | [Two-row proof](ADDITIVE-FLAGS.md#4-the-matrix) |
+| Elliptic comparison | Preserve the same primitive through the change of rank and of complex | [Ordinary transfer](PUNCTURE-TRANSFER.md) and [additive transfer](ACTIVE-CUBES.md) |
+| Elliptic upper bound | Uniformly bounded support, or $o(\log\log p)$ on infinitely many good primes for the fixed additive target | **Open**. The bound proved is $O_z(q_v^4)$ |
+| Universal upper bound | Give a finite solution for every first-failure input or beat the corresponding cofinal bound | **Open** in general |
+
+## 2. Attack the elliptic upper bound
+
+1. **Fix one comparison.** Use a fixed set of punctures, absolute tree cycle, auxiliary heights and number field before reducing. Direct cross-cancellation between the two block sizes fails by vertex types. In actual additive flags the identical blocks combine exactly. The new target $b$ represents $a_5 z$ in the full additive complex. A solution for $b$ suffices. For a test in both directions use the original two-row target from $z$.
+2. **Generate columns.** In each horizontal four-face take loops in the graph at $O$ modulo the face stabilizer. Apply the transfer with an edge at $O$. Each such loop satisfies all rank-six rows. Record the signed rank-five terms at all eight horizontal faces, with module labels. Also allow unrestricted indecomposable rank-six chambers with both sets of rows. The larger matrix can find solutions missed by loops alone.
+3. **Check the equations together.** For a finite proposed list, compare flags by simultaneous isomorphism, retain every outside row and solve over $\mathbb Q$. Check a candidate by multiplying the columns back into the full rows. Repeat with one sign changed and a required column removed in controlled examples. The [replay](ACTIVE-CUBES.md#5-replay) implements these controls for a unit box. A gap on a finite submatrix rules out only that list.
+4. **Prove termination.** Seek a rule replacing each unsolved horizontal boundary by whole columns with strictly decreasing total complexity. Include the terms on other faces before measuring. Alternatively bound the number of columns in the resulting expression on infinitely many reductions by the target order in §1. A fixed bound on loop length alone leaves the number of loops uncontrolled.
+5. **Lift.** Apply [the two-row small-solution estimate](ACTIVE-CUBES.md#4-counting-only-the-two-sets-of-rows) to the same $b$ and same cost. A rational solution in characteristic zero eliminates the elliptic primitive. Recheck the inversion projection and the comparison to [the one-point obstruction](FIRST-ORBIT.md#5-what-the-elliptic-prisms-must-carry). Do not infer a quantitative bound on ordinary rank-six fillings from this test.
+
+## 3. Cover all fields independently
+
+For each universal input the free-module matrix retains only indecomposable chambers. A sufficient construction would group columns into relative cycles on the indecomposable rank-$(n+2)$ panels and express the target as a sum of their rank-$(n+1)$ outputs. Keep the lower affine modules even when the input is free. Either construct this sum directly or use [the cofinal sequence](COFINAL-FILLINGS.md#5-selecting-a-single-sequence-without-exceptional-primes) with the two-row cost. For the latter, first fix a spread of the boundary, then select specializations escaping all the small-solution exceptional polynomials. Prove an upper bound $o(\log M)$ on those same specializations, where $M$ is the complexity parameter there.
+
+As a second route, for an additive evaluation on a simple abelian variety, [one curve and one dilation equation](PRIMITIVE-LAWS.md#5-one-curve-and-one-equation-per-class) suffice per law. [The finite witness](ADDITIVE-FLAGS.md#5-all-weights-and-the-dilation-equation) links this to the two-row problem in degree zero under lower-weight vanishing. Using this link alone requires a separate treatment of lower weights and strictly negative degrees. The all-degree matrix test includes them directly. Neither argument uses a rank-two comparison at higher weights.
+
+## 4. Audit before claiming closure
+
+Apply the [four Zeta source checks](CLOSURE.md#checking-both-bounds-on-the-same-input). Pin the dependency versions. Compare upper and lower bounds on the identical target and coefficient field. Select any cofinal witness after fixing the threshold. Trace each upper estimate backwards to exclude the desired vanishing from its assumptions. Verify rational restriction, constants, both characteristics, weight one and every $n\ge2q$. Keep the KRS input of the elliptic comparison separate from the universal criterion. The repository checks verify finite computations and their integrity. They cannot certify the two open existence assertions of §1.

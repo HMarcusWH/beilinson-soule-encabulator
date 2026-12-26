@@ -54,3 +54,4 @@ jobs:
           python -IB roadmap/double_boundaries.py --engine engine
           python -IB roadmap/anchor_pairs.py --engine engine
           python -IB roadmap/puncture_transfer.py --engine engine
+          python -IB roadmap/active_cubes.py --engine engine
