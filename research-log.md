@@ -242,3 +242,16 @@ Reproduce the finite result and independently replay its certificate.
     .venv/bin/python -B roadmap/elliptic_triangle.py
     .venv/bin/python -B tests/test_plan.py
     python3 -IB tests/audit_evidence.py --engine ../Riemann-Encabulator-2 --python-only --require-recheck
+
+## 26 December 2026 · Switching cubic pencils
+
+- The [signed graph](roadmap/SWITCHES.md) now records both the marked three-cell and the complete fibre triple. Ignoring either end changes the problem. On the formal graph the even calculation leaves 36 directions. The odd ranks are 174 and 906 in 1,080 coordinates. The [registered gap](roadmap/evidence/pencil-switch/gap.json) uses the 906 selected columns. The reconstruction checks all 1,620 projected square columns, the projector on fibre triples and both stored inputs. The older evidence is unchanged.
+- [Every odd relative cycle lifts modulo translation](roadmap/LOWER-LIFT.md). The one-root equations and the pair-difference condition both follow from closedness. The proof of the centered wedge identity uses division by two in the group. The tests include small odd groups, the signed volume on a free basis and rejection of an incomplete square.
+- The [detection](roadmap/COINVARIANTS.md), [family](roadmap/FAMILY-QUOTIENT.md) and [volume](roadmap/VOLUME.md) arguments are research drafts. The vanishing claim for absolute classes with zero complete-fibre deletion depends on these comparisons.
+- The [quartic relation](roadmap/QUARTIC-SWITCH.md) supplies full boundaries on the remaining four-fibre symbols. A direct cone of a switch leaves three additional terms. The [quotient by higher boundaries](roadmap/CLOSURE.md#2-what-would-close-the-elliptic-case) and the all-weight upper bound remain open.
+
+    dest=$(mktemp -d)/pencil-switch
+    .venv/bin/python -B roadmap/elliptic_switch.py --both --generate "$dest"
+    diff -r roadmap/evidence/pencil-switch "$dest"
+    python3 -IB ../Riemann-Encabulator-2/verification/check_linear.py "$dest"/{gap,J,S}.json
+    .venv/bin/python -B tests/test_plan.py

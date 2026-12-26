@@ -715,6 +715,10 @@ For inputs of [defect at most two](roadmap/DEFECT.md) the [eight-sum theorem](ro
     python3 -IB roadmap/replay_pencils.py
     .venv/bin/python -B roadmap/elliptic_triangle.py
 
+**Across pencils, 26 December 2026.** The [formal switch graph](roadmap/SWITCHES.md) has 1,080 odd incidences modulo translation. The [certificate](roadmap/evidence/pencil-switch/gap.json) gives ranks 174 and 906, leaving zero gap when both vertex conditions hold. The even calculation leaves 36. A specialization argument covers repeated points in fibres. Every relative cycle [lifts in this quotient](roadmap/LOWER-LIFT.md) by vanishing of the odd third homology at defect at most two. The [volume argument](roadmap/VOLUME.md) for absolute classes depends on [detection](roadmap/COINVARIANTS.md) and [family specialization](roadmap/FAMILY-QUOTIENT.md). The [quartic boundary](roadmap/QUARTIC-SWITCH.md) gives a five-term relation on four distinct fibres. Its span has yet to be determined.
+
+    .venv/bin/python -B roadmap/elliptic_switch.py --both --engine
+
 **Beyond these solves.** The [triangle argument](roadmap/CYCLIC.md) treats arbitrary infinite cyclic support via translations. The [variation argument](roadmap/VARIATION.md) treats all defect-at-most-two inputs, including torsion, by specialization, alternating multilinearity and an augmentation-ideal calculation. These are draft arguments subject to the geometric comparisons. [Descent](roadmap/DESCENT.md) removes defect four one term at a time. A [common reflection](roadmap/SINGLETON.md) treats lifts of three-plus-one sums under the stated hypotheses. General defect-three cycles and the [all-weight bound](roadmap/CLOSURE.md#3-a-rank-test-that-reaches-every-weight) remain open.
 
     .venv/bin/python -B tests/test_plan.py
