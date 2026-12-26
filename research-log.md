@@ -344,3 +344,17 @@ In characteristic $p$, [partial Frobenius](roadmap/FROBENIUS-PRODUCTS.md) gives 
 **Elliptic restrictions.** The odd prism map factors through [simultaneous top cycles](roadmap/FIRST-ORBIT.md#5-what-the-elliptic-prisms-must-carry), killing contributions from virtually isotropic-subspace-preserving groups. [Private points and shared faces](roadmap/PRIVATE-POINTS.md) give further sufficient cases of the simple-list test. The general odd primitive image and mixed-sign cancellations remain open.
 
 These are written arguments for review. The stored finite evidence and claim registry are unchanged. The four Zeta source comparisons enter through [the choice of a common witness](roadmap/CLOSURE.md#checking-both-bounds-on-the-same-input). No analytic estimate is imported.
+
+## 26 December 2026 · Uniform moving, chamber graphs and generation
+
+**Fixed boundaries.** The [projective-line relation](roadmap/FOUR-MARKS.md) removes both the four-mark and three-mark obstructions. For each fixed finite set $T$, restricting every cube to at most two marks in $T$ induces an isomorphism on fourth homology. The proof transports one torus relation and varies a single parameter to recover the constant units. The [four-column replay](roadmap/four_marks.py) checks the finite example. There is no assertion of vanishing of the restricted homology.
+
+**Moving marks, 26 December 2026.** The [semilocal calculation](roadmap/MOVE-MARKS.md) reduces a four-cycle to at most one mark per cube in any prescribed finite set. With the rank-two comparison the [Jacobian construction](roadmap/MOVE-MARKS.md#6-moving-all-marks-at-once-through-the-jacobian) avoids the whole set at a cost bounded independently of it. The comparison chain has the difference of two cycles as boundary. Vanishing would require a filling of one cycle. The [chamber graph](roadmap/DISCRIMINANT.md) tests the other elliptic approach. A forest contributes zero, and a nonzero edge requires infinite-dimensional orbit span under each indicated additive subgroup.
+
+**Generation in weight two.** The [interpolation identity](roadmap/GENERATION.md#5-the-interpolation-identity-with-the-curve-term-retained) keeps the curve correction and yields generation over arbitrary fields by transfers of classes from curves and simply connected varieties with ample canonical bundle. The higher-weight extension assumes the stated lower-weight vanishings. The source groups remain to be treated.
+
+The [fixed-boundary calculation](roadmap/MOVE-MARKS.md#7-preserving-a-fixed-boundary-in-degree-five) distinguishes the two remaining vertical terms for a five-chain. These are written arguments for review. The claim registry and stored evidence are unchanged.
+
+Reproduce the projective-line calculation with the exact engine. The four signed columns have a single relation. Reversing any one coefficient fails the boundary test.
+
+    .venv/bin/python -B roadmap/four_marks.py --engine
