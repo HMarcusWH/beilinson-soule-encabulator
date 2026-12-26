@@ -50,7 +50,7 @@ The relations preserve $J$ as in [Campaign 22, §3](../campaign22/PLAN.md#3-a-pr
 
 For an individual map, let $P$ contain the three fibres and infinity. Subtract the canonical expansion $N_P(f)$ of that lemma from the output of §2. The difference is closed and of degree at most one. Apply the lemma to the union of all points involved. This proves $[f]-N_P(f)\in V_0+\mathcal R$ with no assumption that intermediate labels stay in $P$.
 
-**Implication.** For the unrestricted degree-two problem, [Step A](W3.md#3-reduction-to-a-local-problem-at-each-irreducible-quadratic) removes triangles with multiple irreducible vertices. For each remaining quadratic centre where (L) is available, subtract the **full** relations lifting its local witness. Their other terms are split. Once all centres have been removed, (S) finishes the reduction. In particular this works when every local input lies in a subgroup covered by the [rank-one proof](L-Z-C2.md) or [the proof for $\mathbb Z$](W3.md#73-theorem-l-holds-for-amathbb-z). It leaves general (L), the stricter $E$-only generation question and degree three and above open.
+**Implication.** For the unrestricted degree-two problem, [Step A](W3.md#3-reduction-to-a-local-problem-at-each-irreducible-quadratic) removes triangles with multiple irreducible vertices. For each remaining quadratic centre where (L) is available, subtract the **full** relations lifting its local witness. Their other terms are split. Once all centres have been removed, (S) finishes the reduction. The [complete proof](DEGREE-TWO.md) now covers all fields, including a separate calculation for $\mathbb F_2$. The stricter $E$-only generation question remains open.
 
 ## 4. Replay
 

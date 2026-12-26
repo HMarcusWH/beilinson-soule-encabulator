@@ -1005,6 +1005,108 @@
    "expect": {
     "gap": 0
    }
+  },
+  {
+   "id": "local-c4",
+   "statement": "Local (L) on C4. All 24 valid E instances span the 5-dimensional rational boundary kernel on 16 edges.",
+   "scope": "Entire finite group C4. Base of the rank induction in LOCAL.md.",
+   "source": "roadmap/w3_unit.py",
+   "command": ".venv/bin/python -B roadmap/w3_unit.py --engine --save roadmap/evidence",
+   "certificate": {
+    "file": "local-c4/gap.json",
+    "sha256": "9cab4dd4606ecd80b9cd73ce981676a0c98d58a6631bdd88723c9b3ef2e9d2d7",
+    "kind": "gap",
+    "sha256_of_certificate_json": "213101edeb1da913bf82f40d3502c1d610464fae09dcd2a938f74d2e0718b523"
+   },
+   "inputs": [
+    {
+     "file": "local-c4/J.json",
+     "sha256": "dadff689675dbe0de53dea2f66c24452bc767e025d6c0420773fc61734a41884",
+     "rows": 16,
+     "columns": 16
+    },
+    {
+     "file": "local-c4/S.json",
+     "sha256": "f25c1250eaf78eb94447ac9b7630a83305f8bfa03d9bfd8615c8f7db2c2b2f1c",
+     "rows": 16,
+     "columns": 24
+    }
+   ],
+   "labels": {
+    "file": "local-c4/labels.json",
+    "sha256": "c6b3c2bc09b08583b0e0b8680efec40e2db1657ad14a5c0b9dbc339c4acced52"
+   },
+   "expect": {
+    "gap": 0
+   }
+  },
+  {
+   "id": "local-c6",
+   "statement": "Local (L) on C6. All 360 valid E instances span the 26-dimensional rational boundary kernel on 54 edges.",
+   "scope": "Entire finite group C6. Base of the rank induction in LOCAL.md.",
+   "source": "roadmap/w3_unit.py",
+   "command": ".venv/bin/python -B roadmap/w3_unit.py --engine --save roadmap/evidence",
+   "certificate": {
+    "file": "local-c6/gap.json",
+    "sha256": "82955e6bff8a90a53213318cccee13fc2b0467c062f178a794d8650100dddaf5",
+    "kind": "gap",
+    "sha256_of_certificate_json": "33e34bb4a071630c8a5da7c34b88fe2c87ff97bb62251e649c4cb2515285a87f"
+   },
+   "inputs": [
+    {
+     "file": "local-c6/J.json",
+     "sha256": "39773aa847ea6af65545f15ca949f29ad5cd32f269ede9269380d6eee8e3a9a3",
+     "rows": 36,
+     "columns": 54
+    },
+    {
+     "file": "local-c6/S.json",
+     "sha256": "8b32693e9513a0705ae3c2766dd07bbed8ded9e3eedcfc77721732cddfbb82ec",
+     "rows": 54,
+     "columns": 360
+    }
+   ],
+   "labels": {
+    "file": "local-c6/labels.json",
+    "sha256": "b6898220f6e11acc22655ef5f9712014f9f185a6a1e6d10d7a9fb6f90196a660"
+   },
+   "expect": {
+    "gap": 0
+   }
+  },
+  {
+   "id": "w3-deg2-F2",
+   "statement": "Weight 3 over F2 at t-degree ≤2. The 9 relation columns span the 8-dimensional kernel of J on 15 inversion classes.",
+   "scope": "All degree at most two symbols. Unrestricted 22-term and three-term relations modulo constants and inversion.",
+   "source": "roadmap/w3deg2.py",
+   "command": ".venv/bin/python -B roadmap/w3deg2.py field 2 --certify roadmap/evidence/w3-deg2-F2",
+   "certificate": {
+    "file": "w3-deg2-F2/gap.json",
+    "sha256": "3d33aa657ab857e26e448fb37e09faa976b23a3ad03eb79529e30e2205e04239",
+    "kind": "gap",
+    "sha256_of_certificate_json": "84e63d7fec94c4cb18be66b1f30a0a1bc7c430b444a0bd7f47fa87c9c0a11893"
+   },
+   "inputs": [
+    {
+     "file": "w3-deg2-F2/J.json",
+     "sha256": "05c98fc4c9d6c57ba1c918a27e19d2287bce7f32c5951924acd62640fc8f4213",
+     "rows": 9,
+     "columns": 15
+    },
+    {
+     "file": "w3-deg2-F2/S.json",
+     "sha256": "850ae53960a84710f45798301a75588a1df07e4422260851fdee34139815ea8b",
+     "rows": 15,
+     "columns": 9
+    }
+   ],
+   "labels": {
+    "file": "w3-deg2-F2/symbols.json",
+    "sha256": "598e5e9453e8015e0f6993dc8e566760faa509269a443887f676d2740bb67177"
+   },
+   "expect": {
+    "gap": 0
+   }
   }
  ]
 }

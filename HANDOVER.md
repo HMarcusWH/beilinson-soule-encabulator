@@ -9,15 +9,15 @@
   - one side result, KRS Remark 10.10 in residue characteristic 0;
   - a formal proof of weight 2 at t-degree ≤ 2;
   - a reduction of weight 3 at t-degree ≤ 2 to the local problem (L) and the split problem (S) over the field.
-- **Where it stands.** (L) is proved for $\mathbb Z$ and [$\mathbb Z\times\mathbb Z/2$](roadmap/L-Z-C2.md). The [split reduction (S)](roadmap/SPLIT.md) is proved over every field using unrestricted 22-term relations. The [single-centre proposal (S$_T$)](roadmap/SPLIT-OBSTRUCTION.md) is proved false. Higher free rank and other local torsion are the next obstacles at t-degree two. Conjecture W3₂ with only translates of $E$ remains open.
-- **Full conjecture.** [VANISHING.md](roadmap/VANISHING.md) puts this work in the wider plan, including how negative degrees lead to degree zero in higher weights.
-- **Not refereed.** None of these results has been refereed. All rest on [KRS](https://arxiv.org/abs/2606.23863), an unrefereed preprint.
+- **Where it stands.** The [new degree-two proof](roadmap/DEGREE-TWO.md) gives unrestricted (G3) through t-degree two over every field. It combines [Step A](roadmap/W3.md#3-reduction-to-a-local-problem-at-each-irreducible-quadratic), (L) for all abelian groups except $C_3$ and [unrestricted (S)](roadmap/SPLIT.md), with a direct calculation for $\mathbb F_2$. [Split cubic descent](roadmap/CUBIC.md) also works over every field.
+- **Full conjecture.** [VANISHING.md](roadmap/VANISHING.md) explains how negative degrees lead to degree zero in higher weights. [HORNER.md](roadmap/HORNER.md) gives an equivalent dimension bound over prime fields. Proving it remains open.
+- **Review status.** These are unrefereed research proofs. The reformulation of the weight-two problem uses [KRS](https://arxiv.org/abs/2606.23863), an unrefereed preprint. The higher Chow criterion has separate inputs.
 
 ## 1. Read these first, in order
 
 1. [README.md](README.md): the question, local verification and the proof status table.
 2. [roadmap/PLAN.md](roadmap/PLAN.md): the plan. Read the progress note, the table "Where the plan's work is", §3 (the three routes) and §5 (the ladder).
-3. [roadmap/W3.md](roadmap/W3.md) gives the reduction (§3), the torus model (§6.1) and the edge model (§7). Follow it with the [induction on edge span for $\mathbb Z\times\mathbb Z/2$](roadmap/L-Z-C2.md), the [split reduction](roadmap/SPLIT.md) and the [single-centre counterexample](roadmap/SPLIT-OBSTRUCTION.md).
+3. [roadmap/W3.md](roadmap/W3.md) gives the reduction (§3), the torus model (§6.1) and the edge model (§7). Follow the [rank-one induction](roadmap/L-Z-C2.md) with the [arbitrary-rank](roadmap/LOCAL.md), [finite group](roadmap/FINITE.md) and [field](roadmap/DEGREE-TWO.md) arguments. Then read the unrestricted [quadratic](roadmap/SPLIT.md) and [cubic](roadmap/CUBIC.md) reductions.
 4. [roadmap/W2.md](roadmap/W2.md#degree-two-a-proof-by-five-term-relations): the weight-2 proof. It is the template for the weight-3 method.
 5. [final-report.md §25](final-report.md#25-the-december-2026-plan-tracks-s-c-and-rungs-w2-and-w3): the same results in the main research document. Earlier sections hold the history (Campaigns 1–22).
 6. [research-log.md](research-log.md): a dated log. Read it when you need to know why something was done.
@@ -37,36 +37,40 @@
 | (L) for $A=\mathbb Z$ | **Proved** (Theorem 7.3) | [W3.md §7.3](roadmap/W3.md#73-theorem-l-holds-for-amathbb-z) | `w3z.py check 60`, `w3z.py window 11` |
 | (L) for $A=\mathbb Z\times\mathbb Z/2$ | **Proved** by a terminating reduction on finite rational edge cycles | [L-Z-C2.md](roadmap/L-Z-C2.md) | [w3_z_c2.py](roadmap/w3_z_c2.py) with the commands in §5 below |
 | Edge model and invariant form of the local kernel $K(A)$ | Proved (Lemma 7.1, Prop. 7.2). The models are checked to agree on 11 finite groups | [W3.md §7.1–7.2](roadmap/W3.md#71-the-edge-model) | `w3ring.py` |
-| (L) on finite groups and on windows of $\mathbb Z^2$ | Evidence. Fails for $\mathbb Z/3$, which lacks the required involution | [W3.md §4](roadmap/W3.md#4-the-local-obstruction-vanishes-on-every-group-tested), [§7.4](roadmap/W3.md#74-what-remains-for-l) | `w3tables.py`, `w3ring.py` |
+| Earlier tests on finite groups and windows of $\mathbb Z^2$ | Evidence. (L) fails for $\mathbb Z/3$, which lacks the required involution. The argument below supersedes the rank-two tests. | [W3.md §4](roadmap/W3.md#4-the-local-obstruction-vanishes-on-every-group-tested) | `w3tables.py`, `w3ring.py` |
+| (L) for all abelian groups except $C_3$ | Research proof by finite groups, induction on free rank, a separate $C_3$ slice lift and finite support | [FINITE.md](roadmap/FINITE.md) · [LOCAL.md](roadmap/LOCAL.md) · [DEGREE-TWO.md](roadmap/DEGREE-TWO.md) | Finite checks in §5 |
+| Unrestricted (G3) for inputs of t-degree at most two over every field | Research proof using Step A and the local lift, with a direct check over $\mathbb F_2$. Gen₂ remains open. | [DEGREE-TWO.md](roadmap/DEGREE-TWO.md) · [Step A](roadmap/W3.md#3-reduction-to-a-local-problem-at-each-irreducible-quadratic) | [Certificate](roadmap/evidence/w3-deg2-F2/gap.json), command in §5 |
 | Field-level split reduction (S) at t-degree ≤ 2 | **Proved** over every field with unrestricted KRS relation (41) and even inversion | [SPLIT.md](roadmap/SPLIT.md) | [w3_split.py](roadmap/w3_split.py), command in §5 |
 | Single-centre (S$_T$) for $\mathbb Z$ and $\mathbb Z^r\times\mathbb Z/2$, $r\ge1$ | **Proved false** by an integer functional on $\mathbb Z/4$ | [SPLIT-OBSTRUCTION.md](roadmap/SPLIT-OBSTRUCTION.md) | [w3_obstruction.py](roadmap/w3_obstruction.py), command in §5 |
+| Split cubics over any field | Research proof by at most three unrestricted 22-term relations and even inversion, followed by (S) | [CUBIC.md](roadmap/CUBIC.md) | [w3_cubic.py](roadmap/w3_cubic.py) |
+| Mixed cubics with only linear and quadratic factors | Research proof of reduction to at most one pair per cubic for closed inputs. The general last step is open. | [Two pairs](roadmap/TWO-PAIRS.md) · [One pair](roadmap/ONE-PAIR.md) | [Cocycle](roadmap/w3_pairs.py) · [Odd moments](roadmap/w3_one.py) |
+| All weights and all fields | Research proof of equivalence to a dimension bound. The bound is open. | [HORNER.md](roadmap/HORNER.md) | [horner.py](roadmap/horner.py) checks substitutions and arithmetic only |
 | t-degree 3 over $\mathbb F_3$ | Evidence. The modular test reaches gap zero with t-degree 4 relations when irreducible cubics occur | [W3.md §6.3](roadmap/W3.md#63-t-degree-3-over-mathbb-f_3) | registry `w3-deg3-F3-level2` |
 
 ## 3. Open work, in order
 
-The rank-two and t-degree-three tests can run in parallel with the [translation test in the full plan](roadmap/VANISHING.md).
+### 3.1 Review the local proof and its field consequence
 
-### 3.1 (L) in higher free rank
+- **Finite groups.** Check [the Fourier argument](roadmap/FINITE.md) and its treatment of invalid instances. For a $C_3$ slice in $\mathbb Z\oplus C_3$, check the [five-column lift](roadmap/DEGREE-TWO.md). The exception applies to the whole group $C_3$.
+- **Induction.** Read [LOCAL.md](roadmap/LOCAL.md) in order. Check that the [large-span moves](roadmap/RANK.md) and [span-two moves](roadmap/SKEW.md) retain every term. In adjacent slices check the localization argument, the computation of the quotient by the augmentation ideal and the use of [one alternating witness](roadmap/WEDGE.md) across multiple intervals.
+- **Termination.** The spanning proof gives a finite witness for every input. Hence rational elimination on growing boxes terminates. Keep all exterior coordinates. A practical width bound in general rank would improve the construction. The [rank-one algorithm](roadmap/L-Z-C2.md) already controls the width for $\mathbb Z\times C_2$.
+- **Prescribed primes.** The torus $k_P^\times/k^\times$ is in bijection with $\mathbb P^1(k)$ for each irreducible quadratic $P$. It has order three precisely over $\mathbb F_2$. Check that case directly. Extra torsion at prescribed primes, such as the order-four class of $1+i$ over $\mathbb Q$, is covered by the general theorem.
+- **Field lift.** Check [Step A](roadmap/W3.md#3-reduction-to-a-local-problem-at-each-irreducible-quadratic), lift the local witnesses to whole instances of $E$, and keep all split and lower-degree terms. Apply the [quadratic identity](roadmap/SPLIT.md) and [degree-one lemma](campaign22/PLAN.md#a-solved-base-case-and-a-canonical-target-for-split-maps) to the closed remainder. The input bound is on the degree of each rational map.
 
-- **Statement.** Prove $K(A)=\mathcal R(A)$ for $A=\mathbb Z/2\times\mathbb Z^r$, starting with $r=2$. Use the [edge model](roadmap/W3.md#71-the-edge-model).
-- **Starting point.** The [rank-one proof with torsion](roadmap/L-Z-C2.md) uses the boundary at the two largest separations to constrain the leading edges. Explicit valid instances of $E$ then remove them. This avoids the earlier proposal to decompose the kernel by Fourier characters.
-- **First test.** Project onto one free coordinate and keep the remaining labels on each endpoint. Determine which leading coefficients the boundary allows. A reduction in that coordinate needs a bound on the other coordinates, or a separate proof of termination.
-- **Another route.** [Conjecture 7.4](roadmap/W3.md#74-what-remains-for-l) asks whether $K(A)=\sum_{a,b}\Lambda_A\,\Delta(a,b)$. The finite checks support it. The $c$-direction remains open. A generating set would still need reducers by valid instances.
-- **Success criterion.** A terminating construction for arbitrary finite cycles, with exact replay on independently computed window bases.
+### 3.2 Extend degree descent
 
-### 3.2 Which local groups are needed
+For a closed input of degree at most three whose fibre factors all have degree at most two, the [three-pair](roadmap/MIXED.md) and [two-pair](roadmap/TWO-PAIRS.md) reductions leave at most one irreducible pair per cubic. The remaining [one-pair problem](roadmap/ONE-PAIR.md) has finite checks over five prime fields. Use [reflection](roadmap/TRANSLATION.md) when the quadratic is purely inseparable. General one-pair descent and irreducible cubic fibres remain open.
 
-- **Local centres.** (L) must handle each irreducible quadratic $P$ that occurs. In $A_P=k_P^\times/k^\times$, even a subgroup containing the distinguished involution can have more torsion than $\mathbb Z/2$. For example, the class of $1+i$ in $\mathbb Q(i)^\times/\mathbb Q^\times$ has order four.
-- **Split centres.** [W3.md §6.1](roadmap/W3.md#61-the-torus-model-with-the-whole-of-j) discusses when a centre can be chosen on a split line. The [unrestricted proof of (S)](roadmap/SPLIT.md) needs no such choice.
-- **Next step.** For purely transcendental bases over $\mathbb Q$, start with the two exceptional constant extensions from [W3.md §6.1](roadmap/W3.md#61-the-torus-model-with-the-whole-of-j). Test (L) for $\mathbb Z\times\mathbb Z/4$ and $\mathbb Z\times\mathbb Z/6$, then seek a proof for arbitrary free rank.
-
-### 3.3 From split quadratics to split cubics
-
-- **Starting point.** The [quadratic identity](roadmap/SPLIT.md) answers the quadratic part of [Campaign 23](campaign22/PLAN.md#23--derive-a-formal-split-fibre-rule). After normalizing one point in each of the zero, pole and one fibres, $R_3(x,d,e)$ has exactly one quadratic argument. The remaining arguments have degree at most one.
-- **Next test.** Look for a reduction of a split cubic to t-degree at most two. Check both simple and repeated fibres. Record any new irreducible factors in the other arguments and show how to remove them before repeating the rule.
-- **Separate question.** Conjecture W3₂ restricts the 22-term relations to translates of $E$. The unrestricted quadratic identity settles (S) for the full presentation. It leaves this restriction open.
+- **Cubics.** [Campaign 23](campaign22/PLAN.md#23--derive-a-formal-split-fibre-rule) now has a [split cubic rule](roadmap/CUBIC.md) including repeated fibres. Seek a reduction when the three fibres do not all split. Distinguish maps with a cubic prime in a fibre from those involving only linear and quadratic factors.
+- **Quartics.** The cubic note treats split compositions with a quadratic outer map. The general split quartic move can leave two other quartics and one new irreducible quadratic factor. Remove these before claiming descent.
+- **Separate question.** Conjecture W3₂ in characteristic other than two restricts the 22-term relations to translates of $E$. The unrestricted quadratic identity settles (S) for the full presentation. It leaves this restriction open.
 - **Ruled out.** The [single-centre counterexample](roadmap/SPLIT-OBSTRUCTION.md) rules out (S$_T$) even with no window bound. The functional vanishes on expansions of all quadruples in $\mathbb Z/4$, including images of valid quadruples that become invalid under projection.
 - **Correction.** The earlier split test dropped non-degree-one terms when their line sums lay outside the relation window. For $\mathbb Z\times\mathbb Z/2$ with input radius one and relation radius three, the corrected exact gap is five. The commands in §5 reproduce the [corrected calculation](roadmap/W3.md#62-evidence-for-s_t).
+
+### 3.3 Full conjecture in parallel
+
+- **Alternating classes.** [HORNER.md](roadmap/HORNER.md) §8 asks for an upper bound of one over $\mathbb Q$ for even $q$ and zero otherwise. Seek an argument on the smooth open independent of vanishing on the original hypersurface. Deletion alone retains its full contribution.
+- **Translation.** The cycle homotopy in [VANISHING.md](roadmap/VANISHING.md) remains another route.
 
 ### 3.4 After t-degree 2
 
@@ -144,12 +148,28 @@ Run the local reduction checks from the repository root. The first compares the 
 .venv/bin/python -B roadmap/w3_z_c2.py window 10 --repo .
 ~~~
 
-See [L-Z-C2.md](roadmap/L-Z-C2.md) for the optional Encabulator certificate check. To check the split identity, the obstruction to (S$_T$) and the corrected window calculation, run
+Check the finite groups, [unit identities](roadmap/UNIT.md), [three-direction witness](roadmap/WEDGE.md) and the exceptional field $\mathbb F_2$. The general arguments require mathematical review.
+
+~~~sh
+.venv/bin/python -B roadmap/w3_finite.py
+.venv/bin/python -B roadmap/w3_unit.py
+.venv/bin/python -B roadmap/w3_wedge.py
+.venv/bin/python -B roadmap/w3deg2.py field 2
+~~~
+
+See [L-Z-C2.md](roadmap/L-Z-C2.md) for the optional Encabulator certificate check. To check the split identities, the obstruction to (S$_T$) and the corrected window calculation, run
 
 ~~~sh
 .venv/bin/python -B roadmap/w3_split.py
+.venv/bin/python -B roadmap/w3_cubic.py
 .venv/bin/python -B roadmap/w3_obstruction.py
 .venv/bin/python -B roadmap/w3torus.py split 2,0 1 3
+~~~
+
+Check the change of variables and the binomial identity in the [higher Chow criterion](roadmap/HORNER.md) separately.
+
+~~~sh
+.venv/bin/python -B roadmap/horner.py
 ~~~
 
 Longer checks that are not in CI:

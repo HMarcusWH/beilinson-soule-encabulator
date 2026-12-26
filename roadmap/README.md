@@ -4,7 +4,7 @@
 
 **To pick up the work,** read [the handover](../HANDOVER.md) first.
 
-**Full target.** The [vanishing plan](VANISHING.md) covers every weight and characteristic. The [two-colour theorem](L-Z-C2.md) closes (L) for $\mathbb Z\times C_2$ only.
+**Update, 26 December 2026.** The [complete local theorem](DEGREE-TWO.md) proves (L) except on $C_3$ and unrestricted (G3) through degree two over every field. [Split cubics](CUBIC.md) and [some nonsplit cases](MIXED.md) descend. For the full target see the [vanishing plan](VANISHING.md) and [alternating higher Chow criterion](HORNER.md#8-a-bound-of-at-most-one-by-alternating-the-coordinates). Its upper bound remains open.
 
 **Next:** [the plan to prove weight two](PLAN.md) (25 December 2026) orders the work from here, with Encabulator roles and decision gates. Its results so far:
 - [Track S](specialization/README.md): KRS Remark 10.10 proved for residue characteristic 0, computer-aided.

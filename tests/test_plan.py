@@ -1,7 +1,7 @@
 """Quick checks of the December 2026 plan's scripts (roadmap/PLAN.md). Run: .venv/bin/python -B tests/test_plan.py
 
 Needs SymPy and python-flint, as pinned in .github/workflows/research.yml. Covers rung W2 at t-degree <= 2
-(roadmap/W2.md), the proofs of (L) for Z and Z x C2, the models of W3.md section 7, and the quick rows of
+(roadmap/W2.md), the local induction, cubic moves, torus change of variables, the models of W3.md section 7, and the quick rows of
 roadmap/evidence/w3-tables.json (roadmap/W3.md), which are recomputed and compared field by field.
 The long rows are recomputed by roadmap/w3tables.py without --quick; the finite-field certificates
 are checked by tests/audit_evidence.py.
@@ -136,6 +136,56 @@ def test_w3_z_c2_certificates_match_edges():
         J, S = [json.loads((evidence / item["file"]).read_text()) for item in entry["inputs"]]
         assert J == matrix(sorted(set().union(*D)), D), width
         assert S == matrix(edges, [w3ring.eps(group, q) for q in qs]), width
+
+
+def test_all_rank_local_and_finite_bases():
+    from w3_unit import base_matrices
+    import encabulator
+    for name, result in (
+        ("w3_rank.py", "remaining"),
+        ("w3_two.py", "composed"),
+        ("w3_skew.py", "Six-column identity checked"),
+        ("w3_wedge.py", "alternating unit moments {2:"),
+        ("w3_finite.py", "OK: formal rows"),
+        ("w3_unit.py", "OK: displacement lifts"),
+    ):
+        assert result in script(name), name
+    for m in (4, 6):
+        folder = ROOT / "roadmap" / "evidence" / f"local-c{m}"
+        es, qs, J, S = base_matrices(m)
+        assert json.loads((folder/"labels.json").read_text()) == json.loads(
+            json.dumps(dict(edges=es, instances=qs)))
+        for key, matrix in (("J", J), ("S", S)):
+            assert json.loads((folder/f"{key}.json").read_text()) == json.loads(encabulator.sparse(matrix, len(matrix[0]))[0])
+
+
+def test_weight_three_degree_two_F2():
+    import w3deg2
+    from unittest.mock import patch
+    import encabulator
+    folder = ROOT / "roadmap" / "evidence" / "w3-deg2-F2"
+    def compare(W, keys, reps, Jrows, targets, columns, path):
+        assert len(keys) == 15 and len(columns) == 9
+        assert json.loads((folder/"symbols.json").read_text()) == json.loads(json.dumps(keys))
+        J = [[row.get(t, 0) for row in Jrows] for t in targets]
+        S = [[col.get(i, 0) for col in columns] for i in range(len(keys))]
+        for key, matrix in (("J", J), ("S", S)):
+            assert json.loads((folder/f"{key}.json").read_text()) == json.loads(encabulator.sparse(matrix, len(matrix[0]))[0])
+        assert fmpz_mat(J).rank() == 7 and fmpz_mat(S).rank() == 8
+        assert (fmpz_mat(J)*fmpz_mat(S)).is_zero()
+        return True
+    with patch.object(w3deg2, "certify_gap", compare):
+        result = w3deg2.field(2, certify="check", log=lambda msg: None)
+    assert result["certificate"] and result["gap_bound"] == 0
+
+
+def test_higher_degree_and_weight():
+    out = script("w3_cubic.py")
+    assert "nonsplit one-pair 7" in out and "OK: split cubic move" in out
+    assert "OK: quartic relation" in script("w3_quartic.py")
+    assert "OK: two-pair relations" in script("w3_pairs.py")
+    assert "p 7 symbols 328 relations 6588 odd rank 3 gap 0" in script("w3_one.py")
+    assert "OK: polynomial identities" in script("horner.py")
 
 
 def test_w3_edge_and_invariant_models():
