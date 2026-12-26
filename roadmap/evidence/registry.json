@@ -1196,6 +1196,68 @@
    "expect": {
     "gap": 1
    }
+  },
+  {
+   "id": "pencil-solve",
+   "statement": "Five of 38 degree-three pencils give the corrected cycle in block totals with all auxiliary orbits included.",
+   "scope": "PENCILS.md, the nine-sum cycle in the rational elliptic cube model. No unrestricted vanishing claim.",
+   "source": "roadmap/elliptic_fill.py",
+   "command": ".venv/bin/python -B roadmap/elliptic_fill.py --generate \"$(mktemp -d)/pencil-solve\"",
+   "certificate": {
+    "file": "pencil-solve/solve.json",
+    "sha256": "a2ccc9409c3f9a7ee78221284b8d9ea284c397784992dbeaa326adb0be8a4d08",
+    "kind": "solve",
+    "sha256_of_certificate_json": "81e9637e6d8ef9a17a70d5ec2c0d9223958dbe44eb86d0acdf84409a69e34d65"
+   },
+   "inputs": [
+    {
+     "file": "pencil-solve/matrix.json",
+     "sha256": "7b37e5b361a1e90bcfc3f56389e20e2b0b7d4c5e728e7917be4485ef9f5e46d2",
+     "rows": 128,
+     "columns": 38
+    },
+    {
+     "file": "pencil-solve/target.json",
+     "sha256": "b72184e733f5bbc52e12918ce7bac63dd5a9b777c7cb6e6d212b321dfcc3b399",
+     "length": 128
+    }
+   ],
+   "expect": {
+    "verdict": "solution"
+   }
+  },
+  {
+   "id": "pencil-solve-full",
+   "statement": "The signed boundary of the listed 557 five-cubes equals the corrected 324-term cycle on all 1796 rows.",
+   "scope": "PENCILS.md, the nine-sum cycle in the rational elliptic cube model. No unrestricted vanishing claim.",
+   "source": "roadmap/elliptic_fill.py",
+   "command": ".venv/bin/python -B roadmap/elliptic_fill.py --generate \"$(mktemp -d)/pencil-solve\"",
+   "certificate": {
+    "file": "pencil-solve/full/solve.json",
+    "sha256": "9a090daa12e5ba0a6d0495c703702726614d789f52e984669ba9ab0fe6b2908f",
+    "kind": "solve",
+    "sha256_of_certificate_json": "e43754cfaddb9d1433363bbef05e9f6fb25903eac3ea2a423853069ddc8c01b6"
+   },
+   "inputs": [
+    {
+     "file": "pencil-solve/full/matrix.json",
+     "sha256": "d04216b5f7273767bc23e187d49f4f1a19c56ef92a8778fbccc0fb84fec1aa90",
+     "rows": 1796,
+     "columns": 557
+    },
+    {
+     "file": "pencil-solve/full/target.json",
+     "sha256": "f866b04dee6656fcf916165c797ee729a63b92eafa86be041d0da2e123e65e96",
+     "length": 1796
+    }
+   ],
+   "expect": {
+    "verdict": "solution"
+   },
+   "labels": {
+    "file": "pencil-solve/full/chain.json",
+    "sha256": "c66c46ee45ac27d44badad45dbe4600fe87f21e460ff22e7fbb50d0dec77c434"
+   }
   }
  ]
 }

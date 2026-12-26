@@ -228,3 +228,17 @@ Reproduce the finite result and independently replay its certificate.
     python3 -IB tests/audit_evidence.py --engine ../Riemann-Encabulator-2 --python-only --require-recheck
     python3 -IB tests/test_evidence.py ../Riemann-Encabulator-2
     python3 -IB ../Riemann-Encabulator-2/verification/check_linear.py roadmap/evidence/odd-sums/{gap,J,S}.json
+
+## 26 December 2026 · A complete filling of the corrected elliptic cycle
+
+- The [reduced pencil construction](roadmap/PENCILS.md) gives a rational five-chain of 557 listed terms. The Encabulator chose five of 38 pencils on the projected system. A second solve on all 1,796 rows returned the same lifted coefficients, with exactly 324 nonzero boundary terms. Registered both new solves and the chain. The earlier odd-sums gap refers to its original columns and remains unchanged.
+- The [separate replay](roadmap/replay_pencils.py) rebuilds the input by Vandermonde factorization and derives every signed face. Added missing-face and changed-sign controls. The all-sums interval test fills all 120 directions at radius eight, using exact ranks on the union of rows and on the outside rows.
+- [Cyclic support](roadmap/CYCLIC.md) uses the triangle formula, checked on free labels in every order. [Variation](roadmap/VARIATION.md) addresses the image of all defect-at-most-two inputs by specialization. These arguments depend on the indicated comparisons. Neither gives a uniform filling size.
+- [Defect four reduces to three](roadmap/DESCENT.md). The [connecting calculation](roadmap/SINGLETON.md) gives a common reflection for lifts of arbitrary three-plus-one sums subject to the comparisons. Cancellation across pencils, the general elliptic case and [full vanishing](roadmap/CLOSURE.md) remain open.
+
+    .venv/bin/python -B roadmap/elliptic_fill.py --windows
+    .venv/bin/python -B roadmap/elliptic_fill.py --generate "$(mktemp -d)/pencil-solve"
+    python3 -IB roadmap/replay_pencils.py
+    .venv/bin/python -B roadmap/elliptic_triangle.py
+    .venv/bin/python -B tests/test_plan.py
+    python3 -IB tests/audit_evidence.py --engine ../Riemann-Encabulator-2 --python-only --require-recheck
