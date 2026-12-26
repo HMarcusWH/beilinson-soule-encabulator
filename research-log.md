@@ -255,3 +255,23 @@ Reproduce the finite result and independently replay its certificate.
     diff -r roadmap/evidence/pencil-switch "$dest"
     python3 -IB ../Riemann-Encabulator-2/verification/check_linear.py "$dest"/{gap,J,S}.json
     .venv/bin/python -B tests/test_plan.py
+
+## 26 December 2026 · Quartic generation on complete torsion triples
+
+- **Scope.** The [support theorem](roadmap/QUARTIC-FOUR.md) treats each complete triple contained in a translate of three- or four-torsion. On three-torsion both formal ranks are 20. The four-torsion calculation uses exact polynomial determinants. Norms alone admitted spurious common roots from opposite choices of the imaginary unit. Testing the mixed minor as well leaves just $j=0,237276/625,1728$ for supported quartets.
+- **Failed restriction.** Keeping only the admissible supported quartets with supported fifth pair gives ranks 0 and 1 where two are needed on each of the first two curves. Keep all auxiliary rows and take combinations cancelling them. The [four lifted columns](roadmap/evidence/quartic-four/lifts.json) use ten signed terms in total. The [registered gap](roadmap/evidence/quartic-four/gap.json) is zero in 166 coordinates. Existing certificates are unchanged. The replay rejects a missing term and a reversed sign.
+- **Unrestricted inputs.** [The plane construction](roadmap/QUINTIC.md) identifies the five pencils and proves exactness for marked lists retaining the total. [Each distinguished pair](roadmap/PAIR-LINK.md) admits odd link fillings for a lift closed on the marked-pair rows. Finitely many prescribed classes can be eliminated, with new classes allowed. Global compatibility and general quartic generation remain open.
+- **Comparisons.** Subject to the comparisons the [lower image calculation](roadmap/LOW-IMAGE.md) covers the extra translation terms. Thus the quotient by all higher boundaries is exactly the absolute group. Equating that image of boundaries with the quartic span would need a further argument. Neither general elliptic vanishing nor the [all-weight upper bound](roadmap/CLOSURE.md#3-a-rank-test-that-reaches-every-weight) follows from the supported calculation.
+
+    .venv/bin/python -B roadmap/elliptic_three.py --engine
+    dest=$(mktemp -d)/quartic-four
+    .venv/bin/python -B roadmap/elliptic_quartic.py --generate "$dest"
+    diff -r roadmap/evidence/quartic-four "$dest"
+    python3 -IB ../Riemann-Encabulator-2/verification/check_linear.py "$dest"/{gap,J,S}.json
+    .venv/bin/python -B tests/test_plan.py
+
+## 26 December 2026 · Uniform pair weights fail
+
+The attempt to force marked-pair cancellation by choosing uniform pair weights independently at each complete triple leaves only zero switch output in the odd quotient. [The reconstruction formula](roadmap/QUARTIC-SWITCH.md#7-why-uniform-markings-cannot-work) separates the two eigenvalues. On the formal graph the ranks of the two output parts are 15 and 24. The stacked centred sums have rank 496 on 540 oriented switch coordinates with reversal signs. The check uses integer matrix identities and independent rational ranks. It leaves the global lift problem open.
+
+    .venv/bin/python -B roadmap/elliptic_moments.py --engine

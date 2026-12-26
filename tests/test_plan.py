@@ -283,7 +283,9 @@ def test_optimized_replays_fail_before_work():
         rejected(*generate, optimize="1")
         for path in ("roadmap/w3_one.py", "roadmap/rank_six.py",
                      "roadmap/elliptic_fill.py", "roadmap/replay_pencils.py",
-                     "roadmap/elliptic_switch.py"):
+                     "roadmap/elliptic_switch.py", "roadmap/elliptic_three.py",
+                     "roadmap/elliptic_moments.py",
+                     "roadmap/elliptic_quartic.py"):
             rejected("-O", path)
         # Never recursively invoke the suite, even if its guard regresses.
         rejected("-O", "-c", "import runpy; runpy.run_path('tests/test_plan.py')")
@@ -433,6 +435,42 @@ def test_pencil_switch():
         pass
     else:
         raise AssertionError("a three-cornered switch passed")
+
+
+def test_marking_moments():
+    import elliptic_moments
+    assert elliptic_moments.run() == (39, 15, 24, 220, 400, 496)
+
+
+def test_quartic_four():
+    from copy import deepcopy
+    import elliptic_three
+    import elliptic_quartic as quartic
+
+    assert elliptic_three.run() == (20, 20)
+    cases, S, labels = quartic.run()
+    assert [len(g["lifts"]) for g in labels] == [2, 2, 0]
+
+    def rejected(bad, expected):
+        try:
+            quartic.replay(cases, bad, S)
+        except AssertionError as error:
+            assert str(error) == expected
+        else:
+            raise AssertionError("corrupted quartic witness passed")
+
+    bad = deepcopy(labels)
+    bad[0]["lifts"][0].pop()
+    rejected(bad, "uncancelled outside triple")
+    bad = deepcopy(labels)
+    bad[1]["lifts"][0][0][0] *= -1
+    rejected(bad, "incorrect lift")
+    try:
+        quartic.run(quartic.STORED)
+    except FileExistsError:
+        pass
+    else:
+        raise AssertionError("did not refuse existing evidence directory")
 
 
 def test_elliptic_volume():

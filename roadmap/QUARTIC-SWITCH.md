@@ -190,3 +190,41 @@ $$
              s(Y)+s(Z)-m_i=M-p_j-p_k .
 $$
 This is independent of the order of $j,k$. The term from $H_i$ omitting $k$ before $j$ has the opposite sign, so these cancel in $C$ itself. This proves $\rho h=0$ for the indicated lift. Linearity gives the assertion for the entire span. Neither a nonzero example of (7) nor sufficiency of this test for generation is asserted.
+
+**Further results.** [Marked lists with the total retained](QUINTIC.md) give an exact compatibility criterion. Under the vanishing of (7), the [link argument](PAIR-LINK.md) fills at a chosen pair and permits moving away from a finite list. [Three- and four-torsion](QUARTIC-FOUR.md) admit direct quartic generation, with auxiliary fibres and full cancellation of the outside entries.
+
+## 7. Why uniform markings cannot work
+
+**Result.** In the odd translation quotient a switch lift with uniform two-row marginals at **each triple separately** has $\delta h=0$. Thus this method of forcing the pair cancellation in §6 cannot represent any nonzero input. There are [actual nonzero inputs](QUARTIC-FOUR.md#5-ranks-and-short-lifts) admitting nonuniform lifts. Here uniform means equal weight on the nine slot choices for each two rows, counting repeated slots. We give an exact reconstruction from the deviations.
+
+First work on the [formal orbit](SWITCHES.md#3-exactness-at-the-incidence-space). Use the 40 signed odd representatives of complete triples $Q$. A flag $(Q,x)$ singles out one slot in each row. Group flags into switches by replacing the three selected points as in §4 and identifying the two orientations with opposite sign. Each switch has two ends, with the usual signs for row permutations and inversion. The [enumeration](elliptic_moments.py) checks that the 2,160 flags split into 540 sets of four, including inversion. Write $h_Q(x)$ for the signed weight at a flag. A switch of weight one contributes $+1$ at the chosen end and $-1$ at its replacement before sorting and odd projection.
+
+Define $D$ by $(Dh)_Q=\sum_x h_Q(x)$. This is $\delta$ in these coordinates. For a slot $a$ of row $i$ put $l_{ia}(x)=3\,\mathbf 1_{x_i=a}-1$. Use two more matrices
+$$
+ (Lh)_{Q,i,a}=\sum_x l_{ia}(x) h_Q(x),\qquad
+ (Ch)_{Q,i,a,j,b}=\sum_x l_{ia}(x)l_{jb}(x) h_Q(x),\quad i<j .
+$$
+For each fixed pair of rows the weight with choices $a,b$ is the sum of $(Dh)_Q$, the two indicated entries of $Lh$ and the entry of $Ch$, divided by nine. This follows by expanding $(1+l_{ia})(1+l_{jb})$. Uniformity is equivalent to $Lh=Ch=0$.
+
+Let $T$ be the 27-replacement matrix $\mathcal T$ of §5 and put $D_\pm=(T\pm 3)D$. Transposes in the following identities use the formal signed bases. The generator constructs each column by the formulas above and verifies the integer identities
+$$
+ \begin{aligned}
+ (T-3)D_+ &= 0,\\
+ D_+L^{\mathsf t}L&=54D_+,& D_-L^{\mathsf t}&=0,\\
+ D_-C^{\mathsf t}C&=162D_-,& D_+C^{\mathsf t}&=0 .
+ \end{aligned}
+$$
+In particular
+$$
+        Dh=\frac{D_+L^{\mathsf t}}{324}\,Lh
+                -\frac{D_-C^{\mathsf t}}{972}\,Ch .                 \tag{8}
+$$
+Indeed $D_+-D_-=6D$. Thus the one-row deviations recover the $+3$ part and the centred two-row correlations recover the $-3$ part. Over the rationals the ranks of $D,D_+,D_-,L,C$ and the stack of $L,C$ are respectively 39, 15, 24, 220, 400 and 496. These ranks describe the formal orbit only.
+
+**Specialization.** Use the ordered-array torsor and right stabilizer of [SWITCHES §3](SWITCHES.md#3-exactness-at-the-incidence-space). The replacement is an operation on ordered arrays modulo translation, expressible by a chart change, slot permutations, row permutation and inversion as in [SWITCHES §4](SWITCHES.md#4-the-remaining-group). Hence a flag with its opposite end specializes along with the array. All the above spaces are formed by forgetting order or retaining specified slots with the row and inversion signs. The right stabilizer commutes with these operations and acts by signed permutations on the formal bases. All displayed maps are equivariant, including the transposes because signed permutations are orthogonal. Consequently (8) descends to stabilizer coinvariants. Descend the displayed maps themselves before applying them. Taking plain transposes after identifications can give different factors.
+
+Concretely, the outputs for slots with the same point are added. In $L,C$ this replaces each $l_{ia}$ by $3\,\mathbf 1_{x_i=a}-n_i(a)$ for a point $a$ of multiplicity $n_i(a)$. The uniform pair weights in these coordinates are $n_i(a)n_j(b)(Dh)_Q/9$. This interpretation also works at triples with extra symmetries by signed averaging. A trivial switch contributes zero. The result holds on every orbit and hence on arbitrary finite sums.
+
+**What cancellation requires.** Given $Dh=b$ with $\partial b=0$, the uniform contributions to $\rho h$ already cancel by deletion. Indeed they depend only on the two retained rows and their point multiplicities. The other contributions must cancel **after adding across triples**. One may search in the image of the stack of $L,C$, require (8) to recover $b$ and test those remaining signed sums on the pairs. This is equivalent to the lift test in §6. The kernel of the stack contributes to neither map. The identity gives no reason for the required cancellations to hold automatically.
+
+    .venv/bin/python -B roadmap/elliptic_moments.py --engine

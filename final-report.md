@@ -715,7 +715,18 @@ For inputs of [defect at most two](roadmap/DEFECT.md) the [eight-sum theorem](ro
     python3 -IB roadmap/replay_pencils.py
     .venv/bin/python -B roadmap/elliptic_triangle.py
 
-**Across pencils, 26 December 2026.** The [formal switch graph](roadmap/SWITCHES.md) has 1,080 odd incidences modulo translation. The [certificate](roadmap/evidence/pencil-switch/gap.json) gives ranks 174 and 906, leaving zero gap when both vertex conditions hold. The even calculation leaves 36. A specialization argument covers repeated points in fibres. Every relative cycle [lifts in this quotient](roadmap/LOWER-LIFT.md) by vanishing of the odd third homology at defect at most two. The [volume argument](roadmap/VOLUME.md) for absolute classes depends on [detection](roadmap/COINVARIANTS.md) and [family specialization](roadmap/FAMILY-QUOTIENT.md). The [quartic boundary](roadmap/QUARTIC-SWITCH.md) gives a five-term relation on four distinct fibres. Its span has yet to be determined.
+**Uniform markings, 26 December 2026.** [An integer identity](roadmap/QUARTIC-SWITCH.md#7-why-uniform-markings-cannot-work) reconstructs the $+3$ and $-3$ switch components from centred one- and two-row sums. Imposing uniformity at each triple kills every nonzero input. Require cancellation across triples instead.
+
+    .venv/bin/python -B roadmap/elliptic_moments.py --engine
+
+**Quartic generation, 26 December 2026.** For every elliptic curve over the algebraic numbers the [five-term construction](roadmap/QUARTIC-FOUR.md) suffices when each complete triple is contained in a translate of $E[3]$ or $E[4]$. The three-torsion kernel is zero. On four-torsion only $j=0,237276/625,1728$ have supported quartets. The kernel dimensions are respectively 2, 2 and 0. [Four geometric lifts](roadmap/evidence/quartic-four/lifts.json) cancel every auxiliary row. The [certificate](roadmap/evidence/quartic-four/gap.json) gives combined ranks 162 and 4 in dimension 166.
+
+    .venv/bin/python -B roadmap/elliptic_three.py --engine
+    .venv/bin/python -B roadmap/elliptic_quartic.py --engine
+
+[Five singularities of a plane quintic](roadmap/QUINTIC.md) give the five pencils. Generation is equivalent to a simultaneous marked cancellation. [Link fillings](roadmap/PAIR-LINK.md) allow any finite list of pair classes to be excluded from a lift satisfying the marked-pair equations. Existence of such a lift and global compatibility are open in general. The [lower image proof](roadmap/LOW-IMAGE.md) identifies the quotient by **all** higher boundaries with the absolute group subject to the geometric comparisons.
+
+**Across pencils, 26 December 2026.** The [formal switch graph](roadmap/SWITCHES.md) has 1,080 odd incidences modulo translation. The [certificate](roadmap/evidence/pencil-switch/gap.json) gives ranks 174 and 906, leaving zero gap when both vertex conditions hold. The even calculation leaves 36. A specialization argument covers repeated points in fibres. Every relative cycle [lifts in this quotient](roadmap/LOWER-LIFT.md) by vanishing of the odd third homology at defect at most two. The [volume argument](roadmap/VOLUME.md) for absolute classes depends on [detection](roadmap/COINVARIANTS.md) and [family specialization](roadmap/FAMILY-QUOTIENT.md). The [quartic boundary](roadmap/QUARTIC-SWITCH.md) gives a five-term relation on four distinct fibres. Its unrestricted span has yet to be determined.
 
     .venv/bin/python -B roadmap/elliptic_switch.py --both --engine
 
