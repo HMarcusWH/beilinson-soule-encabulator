@@ -15,6 +15,9 @@ from itertools import permutations
 
 from pathlib import Path
 
+if not __debug__:
+    raise RuntimeError("Assertions must be enabled. Remove -O/-OO and unset PYTHONOPTIMIZE.")
+
 import encabulator
 
 
@@ -74,7 +77,8 @@ def check(n, engine, folder=None):
     assert not any(boundary(edges, sign))
     x = [i*s for i, s in enumerate(sign)]
     y = boundary(edges, x)
-    assert all(y) and sparsest(edges, size, y) == x
+    solution = sparsest(edges, size, y)
+    assert all(y) and solution == x
     # Exercise ties, repeated values and a corrupted panel.
     repeated = [(i % 3)*s for i, s in enumerate(sign)]
     sol = sparsest(edges, size, boundary(edges, repeated))
@@ -82,7 +86,8 @@ def check(n, engine, folder=None):
     for i in (0, len(y)//2, len(y)-1):
         bad = y.copy()
         bad[i] += 1
-        assert sparsest(edges, size, bad) is None
+        if sparsest(edges, size, bad) is not None:
+            raise ValueError(f"Accepted corrupted panel {i}")
     if engine or n == 6:
         J = [[0]*size for _ in edges]
         for row, (i, j, s) in zip(J, edges, strict=True):

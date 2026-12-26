@@ -1,11 +1,16 @@
 """Rebuild SUMS.md. The gap is only modulo explicit fixed-sum five-cube fillings.
 
 Use --engine to certify ranks, --generate PATH to store a new odd replay.
+Run with assertions enabled, as in .venv/bin/python -B roadmap/elliptic_sums.py.
 """
 import argparse
 from collections import Counter
 from itertools import combinations, product
 from pathlib import Path
+from tempfile import TemporaryDirectory
+
+if not __debug__:
+    raise RuntimeError("Assertions must be enabled. Remove -O/-OO and unset PYTHONOPTIMIZE.")
 
 from flint import fmpz_mat
 
@@ -159,7 +164,7 @@ def graph_check():
     print("graph: 32 separating labels")
 
 
-def nine_sum_vector():
+def nine_sum_vector(odd=True):
     """Expand SUMS (4) independently as a Laurent polynomial in T,X1,X2,X3."""
     from itertools import permutations
     poly = Counter()
@@ -183,10 +188,70 @@ def nine_sum_vector():
         for t, coeff in exterior(triple).items():
             for perm in permutations(t):
                 expanded[s, *perm] += parity(perm)*value*coeff
-        if s <= 0:
+        if not odd or s <= 0:
             vector.extend((value, 0, 0))
     assert clean(expanded) == poly
     return vector
+
+
+def f_boundary(chain):
+    """DEFECT §2. The differential on F is negative alternating deletion."""
+    out = Counter()
+    for (t, marks), v in chain.items():
+        for i in range(len(marks)):
+            out[t, marks[:i]+marks[i+1:]] -= (-1)**i*v
+    return clean(out)
+
+
+def nine_sum_cycle():
+    """Return the full first-slot C chain and its odd F correction (DEFECT §3)."""
+    vector = nine_sum_vector(odd=False)
+    blocks = templates(range(-5, 6), range(-4, 5), int)
+    chain = Counter()
+    for (_, triple), v in zip(blocks, vector[::3], strict=True):
+        for (a, b, x, y), w in component(triple).items():
+            # The last pair already has x < y. Sort the two roots separately.
+            chain[min(a, b), max(a, b), x, y] += parity((a, b))*w*v
+    chain = clean(chain)
+    top, low = boundary(chain, int)
+    assert not top and low and not f_boundary(low)
+    # Cone at the inversion-fixed mark 0. Prepending it twice gives zero.
+    correction = {(t, tuple(sorted((0,)+s))): parity((0,)+s)*v
+                  for (t, s), v in low.items() if 0 not in s}
+    assert f_boundary(correction) == {k: -v for k, v in low.items()}
+    # Under inversion both C pairs reverse, as does the four-mark list in F.
+    assert all(chain[-b, -a, -y, -x] == -v for (a, b, x, y), v in chain.items())
+    assert all(correction[-t, tuple(-i for i in reversed(s))] == -v
+               for (t, s), v in correction.items())
+    return chain, correction
+
+
+def certify(J, S, ranks, folder):
+    """Replay the actual files before publishing a new directory."""
+    def compare(result):
+        if not result["checked"] or (result["rank_J"], result["rank_S"], result["gap"]) != ranks:
+            raise ValueError(f"Encabulator disagrees with FLINT, expected {ranks}")
+
+    if folder is None:
+        compare(encabulator.gap(J, S, len(J[0])))
+        return
+    if folder.exists():
+        raise FileExistsError(folder)
+    folder.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=folder.parent) as tmp:
+        j, s, gap = (Path(tmp, name + ".json") for name in ("J", "S", "gap"))
+        compare(encabulator.gap(J, S, len(J[0]), folder=tmp, out=gap))
+        for path, matrix in ((j, J), (s, S)):
+            if path.read_bytes() != encabulator.sparse(matrix, len(matrix[0]))[0] + b"\n":
+                raise ValueError(f"Generated {path.name} differs from the computed matrix")
+        if not gap.is_file() or not gap.stat().st_size:
+            raise ValueError("Missing or empty gap.json")
+        replay = encabulator.check(gap, j, s)
+        if not replay["checked"] or replay["kind"] != "gap" or replay["replay"]["gap"] != ranks[2]:
+            raise ValueError("Generated gap.json failed replay")
+        folder.mkdir(exist_ok=False)
+        for path in (j, s, gap):
+            path.rename(folder / path.name)
 
 
 def run(points, centres, mod, title, engine=False, folder=None, odd=False):
@@ -197,16 +262,14 @@ def run(points, centres, mod, title, engine=False, folder=None, odd=False):
     gap = j.ncols()-rank_j-rank_s
     assert rank_s == s.ncols()
     if odd:
+        if gap != 1:
+            raise ValueError(f"Expected Z9-odd gap 1, got {gap}")
+        nine_sum_cycle()
         witness = fmpz_mat([[v] for v in nine_sum_vector()])
         assert j*witness == fmpz_mat(j.nrows(), 1)
         assert fmpz_mat([a+b for a, b in zip(S, witness.tolist(), strict=True)]).rank() == rank_s+1
-    if folder is not None:
-        folder.mkdir(parents=True, exist_ok=False)
-    if engine or folder:
-        options = dict(folder=folder, out=folder/"gap.json") if folder else {}
-        res = encabulator.gap(J, S, j.ncols(), **options)
-        assert res["checked"] and (res["rank_J"], res["rank_S"], res["gap"]) == (
-            rank_j, rank_s, gap)
+    if engine or folder is not None:
+        certify(J, S, (rank_j, rank_s, gap), folder)
     if odd and folder is None:
         stored = Path(__file__).parent / "evidence" / "odd-sums"
         for name, a in (("J", J), ("S", S)):
@@ -215,16 +278,19 @@ def run(points, centres, mod, title, engine=False, folder=None, odd=False):
     return gap
 
 
-if __name__ == "__main__":
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--engine", action="store_true")
     parser.add_argument("--generate", type=Path)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     graph_check()
     for n in (6, 7, 8, 9):
         run(range(n), range(n), lambda a: a % n, f"C{n}", args.engine)
     for r in (3, 4):
         gap = run(range(-5, 6), range(-r, r+1), int, f"Z{2*r+1}", args.engine)
         assert gap == r-3
-    assert run(range(-5, 6), range(-4, 5), int, "Z9-odd", args.engine,
-               args.generate, odd=True) == 1
+    run(range(-5, 6), range(-4, 5), int, "Z9-odd", args.engine, args.generate, odd=True)
+
+
+if __name__ == "__main__":
+    main()

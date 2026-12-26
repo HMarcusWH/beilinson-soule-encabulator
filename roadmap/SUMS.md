@@ -76,3 +76,33 @@ For the last row, take each pair of exchanged blocks only once, subtracting its 
     python3 -IB ../Riemann-Encabulator-2/verification/check_linear.py roadmap/evidence/odd-sums/{gap,J,S}.json
 
 The rank test confirms that (4) spans the one remaining direction in this window. It tests linear identities after the geometric identifications in the proof. Other five-cubes are absent from $S$, so a nonzero gap gives no nonvanishing assertion in motivic cohomology.
+
+## 5. From the certificate to the full cycle
+
+**Replay correction, 26 December 2026.** In [PR #9](https://github.com/HMarcusWH/beilinson-soule-encabulator/pull/9) Python optimization removed the call that ran the odd calculation. It also disabled the checks on the graph, signed faces, polynomial and ranks. A successful optimized command could leave the requested directory absent or old files untouched. Discard such run reports. The registered files reproduce byte for byte with assertions enabled and pass the separate certificate checker. The table in §4 is unchanged.
+
+The script now refuses optimization. It executes the odd run outside an assertion, checks its gap before writing and replays the generated certificate against both generated matrices before placing the files in a new directory. For a fresh native run from the repository root use
+
+~~~sh
+set -eu
+dest="$(mktemp -d)/odd-sums"
+.venv/bin/python -B roadmap/elliptic_sums.py --engine --generate "$dest"
+diff -r roadmap/evidence/odd-sums "$dest"
+python3 -IB ../Riemann-Encabulator-2/verification/check_linear.py "$dest"/gap.json "$dest"/J.json "$dest"/S.json
+.venv/bin/python -B tests/test_plan.py
+~~~
+
+**Exact slot cost.** In either nine-sum system let $B_0$ sum the three slots in each block. Let $W_0$ keep one exterior column per block, with inversion already applied in the odd system. By §1, $J=W_0 B_0$ and $\ker B_0=\operatorname{im}S$. The two columns per block span its zero-sum plane. The computed ranks give $\dim\ker W_0=1$ in each case. Thus any representative of a nonzero class modulo these columns has block totals proportional, with nonzero scalar, to those of (4). It needs at least one slot per nonzero total. Placing the totals in the first slots realizes equality.
+
+| Coordinates | Blocks | Nonzero totals | Minimum occupied slots |
+|---|---:|---:|---:|
+| Full | 48 | 35 | 35 of 144 |
+| Odd | 29 | 20 | 20 of 87 |
+
+[The regression](../tests/test_plan.py) checks the factorization, ranks, support and every single-sum deletion in the full system. All nine deletions give zero gap. In the archived ordering the odd vector is three times the registered representative. The registered separating functional evaluates to three on this vector. Slots count coordinates of a representative. Neither column of the table bounds the number of five-cubes in a filling.
+
+**The actual input to a filling search.** Expand the full first-slot vector as a chain $c$ of the $C$ generators in [DEFECT §3](DEFECT.md#3-quadruple-normal-form), ordering the root pair and the last pair separately with their signs. It has 140 terms. Its $T$ part vanishes under the differential, but $R(c)$ has **280 nonzero** $F$ rows. Thus $dY=c$ is impossible. The $F$ part is itself closed. Prepend the mark $0$ to its lists, treating a repeated mark as zero. For ordinary deletion this is exterior multiplication by $[0]$ and $\partial h+h\partial=1$, including lists already containing $0$. The $F$ differential is $-\partial$, so
+$$
+ z=c+hR(c),\qquad d(hR(c))=-R(c),\qquad dz=0.
+$$
+This choice commutes with inversion and adds 184 terms. The function `nine_sum_cycle()` in [the checker](elliptic_sums.py) returns both parts in sorted coordinates and checks oddness and cancellation. This verifies the cycle within the stated chain model. Finding $Y$ with $dY=z$ is [the next problem](CLOSURE.md#1-fill-the-corrected-elliptic-cycle).
