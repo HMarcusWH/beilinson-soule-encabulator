@@ -1107,6 +1107,35 @@
    "expect": {
     "gap": 0
    }
+  },
+  {
+   "id": "w3-cube",
+   "statement": "The second-difference tensor on the eight subset sums lies in the span of the equal-sum quadratic columns.",
+   "scope": "Free labels a,b,c. The proof of specialization and the passage to symbols are in CUBE.md.",
+   "source": "roadmap/w3_cube.py",
+   "command": ".venv/bin/python -B roadmap/w3_cube.py --generate roadmap/evidence/w3-cube",
+   "certificate": {
+    "file": "w3-cube/solve.json",
+    "sha256": "f57f5fe02e0c9176e4f1010732367e5b4ad01e304dc93aab255be2cd5f6ff44f",
+    "kind": "solve",
+    "sha256_of_certificate_json": "52db18c71bb7a431b4273d3cb60eabfadf18487a34179cd13daf0efb56bf5ee7"
+   },
+   "inputs": [
+    {
+     "file": "w3-cube/matrix.json",
+     "sha256": "e8fb63898a96bee856a245d7a475ebb0580993b77e81b48008e1a76ce1806c03",
+     "rows": 64,
+     "columns": 24
+    },
+    {
+     "file": "w3-cube/target.json",
+     "sha256": "1454c4cd3e24e4553268f427fe624fd4c1065bba18b3b2b5e7c2d8b5c614d306",
+     "length": 64
+    }
+   ],
+   "expect": {
+    "verdict": "solution"
+   }
   }
  ]
 }
