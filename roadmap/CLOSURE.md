@@ -175,6 +175,8 @@ Take $k=\overline{k_0(c,u_1,u_2,\ldots)}$, $U=\overline{k(t)}$ and a lift $\sigm
 
 ### Exterior powers on the same input
 
+**Moving the line, 26 December 2026.** A [single twist](GENERIC-LINE.md) removes every stabilized flag through the stable elliptic source vertex. In rank six a general suspension leaves exactly five distinct simple panels per flag in the bundle quotient. Varying the general insertion direction alone cannot eliminate them. The [replay](panel_orbits.py) tests two apartments with split bottom bundles. Filling the residual cycle remains open.
+
 **Exterior powers, 26 December 2026.** The [projectors](EXTERIOR-MAPS.md) test every group cycle without a primitive witness. The [lattice intervals](LATTICE-INTERVALS.md) give explicit chain maps and bounded-width replacement below top dimension. On a pointed double cover over $\overline{\mathbb Q}$ ramified at the puncture, the degree-four test uses just the two signs. In the elliptic case [one stable vertex](OPPOSITE-PANELS.md) cancels the prescribed part of the stabilized chain at sharp local cost. The other panels remain.
 
 For degree four on the elliptic curve, the exterior square gives $+3$ times the ordinary inclusion after projection. The proposed opposite sign would give vanishing. Treat it as open. For other weights one may count simplices on [the projected chain](EXTERIOR-MAPS.md#2-a-test-on-all-inputs) itself at its larger rank. Do not compare minima for different ranks without a proved transport.
