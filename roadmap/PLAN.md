@@ -10,6 +10,8 @@
 - each route has an early test on a statement already known to be true, so a route that cannot work is dropped early;
 - the Encabulator certifies every finite claim, and the reasoning that no finite computation replaces is assigned explicitly.
 
+**Nonuniform markings, 26 December 2026.** [One-row triangles](MARKED-PAIRS.md) generate changes of lift. The [exact sequence](PAIR-COMPLEX.md#4-the-quotient-relevant-to-generation) separates marked cancellation from quartic generation. A [height descent](BALANCED.md) removes regular terms at the highest level, with two bounded linear conditions left. Arbitrary support remains open.
+
 **Marking test, 26 December 2026.** [The two centred sums](QUARTIC-SWITCH.md#7-why-uniform-markings-cannot-work) recover every odd switch output. Uniform pair weights at each triple cannot represent a nonzero input.
 
 **Quartic generation, 26 December 2026.** [The support theorem](QUARTIC-FOUR.md) covers complete triples on translates of $E[3]$ or $E[4]$, with at most six quartic relations per curve. The draft [lower image calculation](LOW-IMAGE.md) identifies $K/R$ with the absolute group conditional on comparisons. For general support the [marked compatibility](QUINTIC.md) is open. The [pair argument](PAIR-LINK.md) removes finitely many prescribed classes from a lift satisfying the marked-pair equations.
@@ -48,6 +50,7 @@ Weight 2, degree 0 is not the whole conjecture. [§9](#9-beyond-weight-two-degre
 | W3 local closure for $\mathbb Z\times C_2$ | [L-Z-C2.md](L-Z-C2.md) | [`w3_z_c2.py`](w3_z_c2.py) | registry entries `local-z-c2-w*` | [tests](../tests/test_plan.py) |
 | Local induction and finite bases | [Local theorem](DEGREE-TWO.md) · [Second unit proof](UNIT.md) | [Reducer](w3_unit.py) · [Finite groups](w3_finite.py) · [Alternation](w3_wedge.py) | local-c4, local-c6, w3-deg2-F2 | [tests](../tests/test_plan.py) |
 | Higher degree | [Cubics](CUBIC.md) · [Mixed fibres](MIXED.md) | [Cubic](w3_cubic.py) · [Quartic](w3_quartic.py) | Recomputed | [tests](../tests/test_plan.py) |
+| Nonuniform markings | [Companions](MARKED-PAIRS.md) · [Height](BALANCED.md) | [Triangles](elliptic_marked.py) · [Ties](elliptic_balance.py) | [Certificate](evidence/marked-pairs/gap.json) | [tests](../tests/test_plan.py) |
 | Four-fibre quotient | [Three- and four-torsion](QUARTIC-FOUR.md) | [Three](elliptic_three.py) · [Four](elliptic_quartic.py) | [Certificate](evidence/quartic-four/gap.json) · [Lifts](evidence/quartic-four/lifts.json) | [Tests](../tests/test_plan.py) |
 | All weights | [Criterion](HORNER.md) | [Coordinate change](horner.py) | Recomputed identities | [tests](../tests/test_plan.py) |
 | C: rank over $k[E\setminus O]$ | [trackC.md](trackC.md) | — | — | — |
@@ -266,6 +269,8 @@ Use $E:x^2=y^3+17$ (rank 2) as the test bed, and add a rank-0 curve and a CM cur
 *Exit.* Vanishing of the specified stable primitive image. No statement about all top cycles of the rank-five orbit space is required.
 
 **Phase 5 additions, 26 December 2026.** Work in the [simple cubical complex](TREES.md) or on [graph periods](PERIODS.md). In the former, use [the new five-chains](PENCILS.md) and test [the remaining complete-fibre relations](SWITCHES.md#4-the-remaining-group) in defect three. Use [the recovery formula](QUARTIC-SWITCH.md#7-why-uniform-markings-cannot-work) to retain the necessary correlations. Beyond [the support theorem](QUARTIC-FOUR.md), start with [the marked lift](QUINTIC.md#5-a-criterion-for-generation-by-the-quartic-boundaries). Prove simultaneous cancellation or supply other boundaries. [Moving the lift](PAIR-LINK.md#7-eliminating-a-finite-list-of-pair-classes) off any fixed list can introduce new pairs. Retain the full lower correction. The current [upper estimate](TREE-BOUNDS.md) is polynomial in the residue field size. In the latter, use the [faithful order-six projection](PARITY.md#6-the-order-six-symmetry-on-the-example) on the example and determine the image of its remaining periods. Neither test assumes the quadratic correction map is onto.
+
+**Phase 5, simultaneous cancellation, 26 December 2026.** Resolve the [companion differences](MARKED-PAIRS.md#6-the-resulting-test) for actual errors. Then normalize [volume](PAIR-COMPLEX.md#5-a-nonzero-obstruction-for-a-fixed-choice-of-switch-lift) and seek further descent on [the exceptional terms](BALANCED.md#6-the-surviving-cases), allowing more changes of lift. The [six directions](FRESH-LABELS.md) control every other face under the stated separation bound. The [defect-five graph](FIFTH-DEFECT.md) gives another source of relations. These results leave Phase 5 open.
 
 **Phase 5 replay, 26 December 2026.** The odd calculation now rejects optimized execution and verifies generated output. The [corrected chain](SUMS.md#5-from-the-certificate-to-the-full-cycle) now has a [verified filling](PENCILS.md#5-reproduction) using the [reduced shapes](CLOSURE.md#which-defect-three-columns-to-try). Review [specialization](VARIATION.md#3-affine-variation) and the [remaining defect-three inputs](DESCENT.md).
 

@@ -715,6 +715,11 @@ For inputs of [defect at most two](roadmap/DEFECT.md) the [eight-sum theorem](ro
     python3 -IB roadmap/replay_pencils.py
     .venv/bin/python -B roadmap/elliptic_triangle.py
 
+**Nonuniform markings, 26 December 2026.** The [formal switch kernel](roadmap/MARKED-PAIRS.md#3-the-span-of-all-changes-of-lift) has 501 independent one-row triangles in 540 coordinates, with incidence rank 39. The [certificate](roadmap/evidence/marked-pairs/gap.json) covers the rank calculation. For actual inputs one must still express a particular sum of stars by companion differences. [A simultaneous filling of every fixed lift is false](roadmap/PAIR-COMPLEX.md#5-a-nonzero-obstruction-for-a-fixed-choice-of-switch-lift). The volume can be cancelled without changing the output. For a lift closed on marked pairs the [height reduction](roadmap/BALANCED.md) uses at most three quartics per regular top term after averaging and [six prisms](roadmap/FRESH-LABELS.md) per isolated exceptional term under the separation hypothesis. The other exceptional terms and the contribution of [higher boundaries](roadmap/FIFTH-DEFECT.md) are unresolved.
+
+    .venv/bin/python -B roadmap/elliptic_marked.py --engine
+    .venv/bin/python -B roadmap/elliptic_balance.py --engine
+
 **Uniform markings, 26 December 2026.** [An integer identity](roadmap/QUARTIC-SWITCH.md#7-why-uniform-markings-cannot-work) reconstructs the $+3$ and $-3$ switch components from centred one- and two-row sums. Imposing uniformity at each triple kills every nonzero input. Require cancellation across triples instead.
 
     .venv/bin/python -B roadmap/elliptic_moments.py --engine
