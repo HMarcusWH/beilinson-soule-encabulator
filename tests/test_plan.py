@@ -13,11 +13,13 @@ import subprocess
 import sys
 
 from flint import fmpz_mat
+from itertools import product
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "roadmap"))
 import w3_z_c2 as zc  # noqa: E402
 import w3ring  # noqa: E402
+import w3torus  # noqa: E402
 
 
 def script(name, *args):
@@ -140,6 +142,43 @@ def test_w3_edge_and_invariant_models():
     rows = [json.loads(x) for x in script("w3ring.py", "3", "4", "6", "2,2").splitlines()]
     got = {r["group"]: (r["dim_K"], r["gap"], r["rank_Lambda_Delta"]) for r in rows}
     assert got == {"Z/3": (1, 1, 1), "Z/4": (5, 0, 5), "Z/6": (26, 0, 26), "Z/2 x Z/2": (6, 0, 6)}, got
+
+
+def test_w3_split():
+    assert "OK: split quadratics, full R3 including constants" in script("w3_split.py")
+    assert "OK: 64 normalized cases, 256 C4 tuples, witness = 8" in script("w3_obstruction.py")
+
+
+def test_w3_exterior_terms():
+    # Compare against a literal matrix. Retain every original vertex, including
+    # pair sums outside the window. Project away only degree-one symbols.
+    T = w3torus
+    g, h = T.Group([0, 2], 1), T.Group([0, 2], 2)
+    inner = [k for k in T.symbols(g) if T.P not in (*k[0], k[1]) and not T.is_degree_one(g, k)]
+    names = set(inner)
+    cols = []
+    for q in product(h.elements(), repeat=4):
+        if not T.valid(h, *q):
+            continue
+        pts = T.e_points(h, *q)
+        if not h.inside(*pts.values()):
+            continue
+        col = {k: v for k, v in T.e_column(h, pts).items() if not T.is_degree_one(h, k)}
+        names.update(col)
+        cols.append(col)
+    assert names.difference(T.symbols(h)), "test has no exterior rows"
+    triples = {tuple(sorted((*k[0], k[1]), key=repr)) for k in names}
+    for x, y, z in sorted(triples, key=repr):
+        col = {T.symbol_key(x, y, z): 1, T.symbol_key(y, z, x): 1, T.symbol_key(z, x, y): 1}
+        cols.append(col)
+        names.update(col)
+    rows = sorted(names, key=repr)
+
+    def rank(data):
+        return fmpz_mat([[v.get(k, 0) for k in rows] for v in data]).rank()
+
+    actual = T.split_reach(g, h)
+    assert actual["not_reached"] == rank(cols + [{k: 1} for k in inner]) - rank(cols) > 0
 
 
 def test_w3_tables_quick_rows():

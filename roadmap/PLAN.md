@@ -10,7 +10,7 @@
 - each route has an early test on a statement already known to be true, so a route that cannot work is dropped early;
 - the Encabulator certifies every finite claim, and the reasoning that no finite computation replaces is assigned explicitly.
 
-**Progress, 26 December 2026.** [Local closure for $\mathbb Z\times C_2$](L-Z-C2.md) now has a written proof with explicit finite witnesses. The rank-one proof is independent of the earlier Fourier proposal. The [full vanishing plan](VANISHING.md) separates the remaining degree-two steps from the proof obligations for arbitrary degree, weight and characteristic.
+**Progress, 26 December 2026.** [Local closure for $\mathbb Z\times C_2$](L-Z-C2.md) now has a written proof with explicit finite witnesses. The [unrestricted split reduction](SPLIT.md) is proved for every field. The [fixed-centre version](SPLIT-OBSTRUCTION.md) fails. The earlier split-window computations are corrected in [W3 §6.2](W3.md#62-evidence-for-s_t). The [full vanishing plan](VANISHING.md) separates the remaining degree-two steps from the proof obligations for arbitrary degree, weight and characteristic.
 
 **Progress, 25 December 2026.** Rung S (KRS Remark 10.10) is proved for residue characteristic 0, computer-aided, with 98 Encabulator certificates: [specialization/README.md](specialization/README.md). Rung W2: the weight-2 encoder closes every list with gap 0, degree by degree. **At t-degree ≤ 2, (G2) now has a proof by four parametric families of five-term relations, over any field of characteristic ≠ 2, so gate G-W2 passes.** The proof is not refereed. It is checked exactly in characteristic 0 and exhaustively over F₃, F₅ and F₇: [W2.md](W2.md#degree-two-a-proof-by-five-term-relations). The Track C deduction is checked and holds. The same argument also applies to $K_2$, where rank-3 classes exist, so rank alone does not force vanishing. Two lemmas reduce the rank-3 case to an explicit non-product piece of Wendt's $\mathrm{GL}_3$ spectral sequence: [trackC.md](trackC.md). **Weight 3 at t-degree ≤ 2** ([W3.md](W3.md)):
 - One family $E$ of 22-term relations closes the kernel exhaustively over F₃ and F₅.
@@ -26,6 +26,7 @@ Weight 2, degree 0 is not the whole conjecture. [§9](#9-beyond-weight-two-degre
 | S: specialization at $t=0$ | [specialization/README.md](specialization/README.md) | `specialization/strata.py`, `analyze.py`, `rigour.py`, `certify.py`, `completeness.py` | `specialization/certificates/`, `strata.json`, `rigour.json` | `rigour.py` exits nonzero on a failed stratum |
 | W2: weight 2 | [W2.md](W2.md) | [`weight2.py`](weight2.py) (lists), [`w2deg2.py`](w2deg2.py) (t-degree ≤ 2 over $\mathbb F_p$), [`w2deg2_identities.py`](w2deg2_identities.py) (the four families, symbolically), [`weight2_evidence.py`](weight2_evidence.py) (registry) | registry entries `w2-*` | `tests/test_plan.py` |
 | W3: weight 3 at t-degree ≤ 2, and first t-degree 3 data | [W3.md](W3.md) | [`w3family.py`](w3family.py) (family $E$, symbolically), [`w3deg2.py`](w3deg2.py) (over $\mathbb F_p$), [`w3local.py`](w3local.py) (the local problem $Z(A)$), [`w3torus.py`](w3torus.py) (the torus model with the whole of $J$), [`w3ring.py`](w3ring.py) (the edge model and invariant form of $Z(A)$), [`w3z.py`](w3z.py) (the proof of (L) for ℤ), [`w3tables.py`](w3tables.py) (all tables), [`w3deg2_q.py`](w3deg2_q.py) (a first, inconclusive test over $\mathbb Q$) | registry entries `w3-deg2-F3`, `w3-deg2-F5`, `w3-deg3-F3-level2`; [`evidence/w3-tables.json`](evidence/w3-tables.json) | `tests/test_plan.py` |
+| Split quadratics and the failure at one centre | [Proof](SPLIT.md) · [Obstruction](SPLIT-OBSTRUCTION.md) | [Equation (41)](w3_split.py) · [Four labels](w3_obstruction.py) | [Corrected §6.2](W3.md#62-evidence-for-s_t) | [Tests](../tests/test_plan.py) |
 | W3 local closure for $\mathbb Z\times C_2$ | [L-Z-C2.md](L-Z-C2.md) | [`w3_z_c2.py`](w3_z_c2.py) | registry entries `local-z-c2-w*` | [tests](../tests/test_plan.py) |
 | C: rank over $k[E\setminus O]$ | [trackC.md](trackC.md) | — | — | — |
 
@@ -122,7 +123,7 @@ Measured in this session:
 | Capability | Tool | Limits | Use in this plan |
 |---|---|---|---|
 | Exact rank, kernel, solution, gap with inherited and new parts, Smith form, LLL | `encabulator-linear`, `linear_*` | Dense elimination modulo primes, with CRT and rational reconstruction. 963 columns took about 3.5 min; a union of about 4,000 symbols did not finish. MCP calls take at most 40,000 entries | Every finite claim in Tracks A and S, with a certificate replayed by `verification/check_linear.py` |
-| Modular rank over $\mathbb F_p$, $p<2^{63}$ | `linear_rank` with a modulus | When $JS=0$ is checked exactly, a modular gap can only overstate, so a modular gap 0 is exact | Gap-0 certificates on lists too large for exact elimination |
+| Modular rank over $\mathbb F_p$, $p<2^{63}$ | `linear_rank` with a modulus | For $n-\operatorname{rank}J-\operatorname{rank}S$ with exact $JS=0$, a modular gap of zero is conclusive. Differences of ranks with exterior rows need separate checks | Gap-0 certificates on lists too large for exact elimination |
 | Minimum supports with exhaustion certificates; exact linear programs up to 1,024 columns | `linear_support`, `linear_program` | Exhaustion grows combinatorially | Smallest relation combinations, which suggest moves |
 | Factorization, gcd, resultants, and $Ax=b$ over $\mathbb Q(\text{params})$ with exceptional strata | `polynomial_*`, `parametric_solve` | 12 variables; a 24×24 parametric system. Irreducibility is sometimes `unchecked` | **The one place the engine certifies something uniform:** an identity over $\mathbb Q(a,b,c)$ together with its strata. Moves, Track S strata, and the Campaign 23 quadratic family |
 | Gröbner bases and ideal membership | `domain_call` (`ideal`) | Small systems | Parameter identities and stratum conditions |
@@ -205,14 +206,14 @@ It is checked exactly in characteristic 0 and exhaustively over F₃, F₅ and F
 - **The local problem closes** on every group tested, including windows of ℤ, ℤ×ℤ/2 and ℤ². The only exception is ℤ/3, which has no valid instance and lacks the required involution in characteristic zero.
 - **(L) is proved for ℤ** ([W3.md §7](W3.md#7-the-local-problem-in-closed-form-and-a-proof-of-l-for-mathbb-z)). The local problem becomes an invariant ring: $K(\mathbb Z)$ is free of rank one, and a top-edge induction with three families of instances and one three-term identity reduces every kernel element to instances of $E$.
 - **This changes the ladder.** At t-degree ≤ 2 the local problem cannot tell a genus-0 prime from a genus-1 prime, so W3-g0 and W3-g1 differ only from t-degree 3 on.
-- **The split part reduces to the same model** when an irreducible centre with torsion exactly $C_2$ can be chosen on each base-point-free line ([W3.md §6](W3.md#6-first-tests-of-the-split-part-and-of-t-degree-3)). On ℤ and ℤ/2×ℤ the relations centred there reach every split triangle tested.
-- **t-degree 3 over F₃ closes.** At level 2 it closes within degree 3. With irreducible cubics it needs relations of t-degree 4.
+- **Split part (S), proved.** Over any field, a [single unrestricted 22-term relation](SPLIT.md) lowers any split quadratic, including repeated fibres. The [fixed-centre variant](SPLIT-OBSTRUCTION.md) is false. The earlier calculation discarded exterior terms. Retaining them gives gap five at radii $1/3$ for $\mathbb Z\times C_2$ ([corrected data](W3.md#62-evidence-for-s_t)).
+- **t-degree 3 over F₃.** At level 2 it closes within degree 3. With irreducible cubics the auxiliary degree-four test gives a modular gap of zero, pending exact verification.
 - **Next.**
   - (L) at higher free rank and prescribed primes with extra torsion. One possible approach is the structure conjecture $K=\sum\Lambda\,\Delta(a,b)$ ([W3.md §7.4](W3.md#74-what-remains-for-l)).
-  - The split part in characteristic 0 (item 1 below).
+  - Higher degrees starting with split cubics. The degree-two split argument uses unrestricted relations.
   - The degree reduction Gen₂ at t-degree 3.
 
-1. **Split quadratic.** Derive the Campaign 23 family $f=(1-a)(1-b)t/((t-a)(t-b))$ symbolically over $\mathbb Q(a,b)$, with its strata, using the W2 template. Then do split cubics with simple and repeated fibres.
+1. **Split cubics.** Use the [quadratic theorem for Campaign 23](SPLIT.md) to close lower terms. Track all new factors in the other arguments. Include both simple and repeated fibres.
 2. **Genus-zero nonsplit prime.** Over $\mathbb Q(y)(x)$ with $p=x^2-y$:
    - compute $\ker(\mathrm{gr}_dJ)$ against the relations, degree by degree;
    - contract with $\mathrm{ord}_p$ to get the weight-2 equation $\sum n_f\,\mathrm{ord}_p(f)\,f\wedge(1-f)=0$;
@@ -274,7 +275,7 @@ These extend [issue 48](https://github.com/HMarcusWH/Riemann-Encabulator-2/issue
 ## 8. What I need from you
 
 - **Contacts.** Whether to write to Kupers, Rudenko and Sierra about Remark 10.10 before Track S starts, and to Knudson or Wendt about Track C. I can draft the messages. Sending them is your call.
-- **Priority.** The initial S and W2 checks are complete in their stated scopes. Start the split and rank-two tests alongside the translation test in [the full plan](VANISHING.md).
+- **Priority.** The initial S and W2 checks are complete in their stated scopes. Start the cubic and rank-two tests alongside the translation test in [the full plan](VANISHING.md).
 - **Corrections to the record** in step 0.3, which change a novelty claim in the report.
 
 ## 9. Beyond weight two, degree zero

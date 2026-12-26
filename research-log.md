@@ -89,7 +89,7 @@
 - **Weight 3: the split part and t-degree 3.**
   - **Full-J torus model** ([w3torus.py](roadmap/w3torus.py)). All 22 arguments of every instance of E centred at P give J = 0, so the split and degree-1 arguments are confirmed too.
   - **The split part reduces to that model** over Hilbertian fields: use one irreducible point with torsion Z/2 on each line. With the local closure (L), weight 3 at t-degree ≤ 2 for such fields becomes two statements about abelian groups.
-  - **Evidence for the split statement.** On Z (window 3, relations to 9) and on Z/2×Z (windows 1 and 2, relations to 5), the relations centred at P reach every split triangle.
+  - **Withdrawn on 26 December 2026.** See the [corrected table](roadmap/W3.md#62-evidence-for-s_t). The original report follows. On Z (window 3, relations to 9) and on Z/2×Z (windows 1 and 2, relations to 5), the relations centred at P reach every split triangle.
     - Smaller relation windows leave a remainder on the single line L_e.
     - On Z/4, Z/6 and Z/8 a remainder survives: 1, 3 and 7 dimensions.
   - **Over F₃, F₅ and F₇** the split part closes using only all-split instances of E.
@@ -144,6 +144,19 @@
 .venv/bin/python -B roadmap/w3_z_c2.py window 10 --repo . --engine ../Riemann-Encabulator-2
 ~~~
 
-**Open.** Higher free rank, other local torsion, (S$_T$) and the higher degree reductions remain. The [full plan](roadmap/VANISHING.md) places the weight-two work in the wider vanishing problem.
+**Open at this stage.** Higher free rank, other local torsion, (S$_T$) and the higher degree reductions. The split question is updated below. The [full plan](roadmap/VANISHING.md) places the weight-two work in the wider vanishing problem.
 - **Stored evidence.** Six new `local-z-c2-w*` entries in [the registry](roadmap/evidence/registry.json) record the actual edge and instance lists, exact matrices and gap certificates. [Tests](tests/test_plan.py) reconstruct the matrices from the original symbolic model. The pilot generator now preserves entries owned by other producers. The earlier evidence and claims are unchanged.
 - **Plan.** [VANISHING.md](roadmap/VANISHING.md) reduces the rational field target to a translation problem in genuine motivic degree one at every weight at least three. This is an open problem. A proposed split search first normalizes one label to zero and works with at most three free directions.
+
+### 26 December 2026 · Correcting the split calculation and proving (S)
+
+- **Error.** Lifting the rank-one local witnesses left split terms that disagreed with the old window results. The old `split_reach` silently erased exterior coordinates on lines with sums outside the relation window. Even at fixed labels this changes the span. That invalidates the earlier inference about $L_e$ and wider windows.
+- **Correction.** [The revised script](roadmap/w3torus.py) includes every exterior term, eliminates three-term sums and works exactly over the rationals. All eleven `w3torus.py split` rows were rerun. [The data](roadmap/evidence/w3-tables.json) retain the finite cyclic entries and update the eight window entries, including timings. [W3 §6.2](roadmap/W3.md#62-evidence-for-s_t) keeps the old and new results side by side. At radii one and three on $C_2\times\mathbb Z$ the corrected gap is five. The tests independently construct a full matrix for a smaller window. Modular rank differences elsewhere are now explicitly identified as evidence.
+- **Fixed-centre method ruled out.** The [functional on four labels](roadmap/SPLIT-OBSTRUCTION.md) detects a split triangle while killing all fixed-centre instances. It includes a witness over $\mathbb Q$ with $P=t^2-2$. This ends the proposed one-centre search even in rank one.
+- **Split part proved.** The same witness reduces by the distribution identity. Keeping the last two parameters constant in the general relation gives [one substitution for every split quadratic](roadmap/SPLIT.md), including repeated fibres. This proves (S) over every field with unrestricted KRS relations. The stronger generation statement with $E$ alone remains open. [The full plan](roadmap/VANISHING.md) now prioritizes general (L), cubic descent and an independent route for all weights.
+
+~~~sh
+.venv/bin/python -B roadmap/w3_obstruction.py
+.venv/bin/python -B roadmap/w3_split.py
+.venv/bin/python -B roadmap/w3torus.py split 2,0 1 3
+~~~

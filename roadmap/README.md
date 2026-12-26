@@ -126,6 +126,8 @@ Phases run in order, but Phase 1 can run alongside Phase 2. Each phase lists the
 
 ### Phase 1 · Split calibration and a library of moves (Campaign 23, re-scoped)
 
+**Update, 26 December 2026.** The [quadratic step](SPLIT.md) is proved by a single unrestricted relation. The [single-centre shortcut](SPLIT-OBSTRUCTION.md) fails. Continue with split cubics. The original search plan follows.
+
 The quadratic family $f=(1-a)(1-b)t/((t-a)(t-b))$ is expected to be decomposable. The goal is the **derivation**, because its moves are what Phase 2 reuses. Proceed as in the [plan](../campaign22/PLAN.md#23--derive-a-formal-split-fibre-rule). Compute $N_P(f)$, search backwards and solve $B_SHv=b$. Then make it symbolic over $\mathbb Q(a,b)$ and list the exceptional strata.
 
 *Encabulator:* minimum-support certificates as in [search.py](../campaign22/search.py). Use `lattice_smith` for parity and content. The homology domain gives gap bases on reduced complexes of at most 24 generators: `constructRationalHomologyBasis`, `verifyRationalHomologyBasis`, and `classifyRationalCycle` ("boundary" means decomposable). Use `multivariate_residue` and `multivariate_roots` to prescreen strata modulo primes, and recompute over $\mathbb Q$.

@@ -174,8 +174,9 @@ def rank_fast(rows, ncols, seed=20261225, spread=4):
 
     Each row is added, with random coefficients, into `spread` random rows of a K x ncols accumulator,
     K = min(#rows, ncols), and the accumulator's rank is returned.  This is rank(R M) for a sparse random
-    R, so it never exceeds the true rank: a gap computed as (kernel dimension) - (relation rank) can only
-    be overestimated, and a gap of 0 stays a proof.  Small cases use exact elimination."""
+    R, so it never exceeds the true rank: this certifies a zero gap for a full complex
+    with exact JS=0. A difference of two lower bounds, such as rank_R - rank_out in
+    window mode, does not have this guarantee. Small cases use modular elimination."""
     rows = list(rows)
     if len(rows) <= 3000 or ncols <= 1500:
         return rank_mod(iter(rows), ncols)

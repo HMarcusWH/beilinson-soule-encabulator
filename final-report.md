@@ -577,7 +577,7 @@ Over any field, the problem reduces to two pieces:
 - a split part;
 - at each irreducible quadratic $P$, a local problem that depends only on the torus $k_P^\times/k^\times$ as an abstract group.
 
-The distinction between the two pieces matters. The local argument must treat every irreducible point that occurs. In the split argument one can choose an irreducible centre on the line under the hypotheses of [W3.md §6.1](roadmap/W3.md#61-the-torus-model-with-the-whole-of-j). The corresponding local groups need not all have the same torsion.
+The local argument must treat every irreducible point that occurs. The corresponding groups need not all have the same torsion ([W3.md §6.1](roadmap/W3.md#61-the-torus-model-with-the-whole-of-j)). The unrestricted split reduction below works over the field without choosing an irreducible centre.
 
 **The local problem for $\mathbb Z$ is now proved** ([W3.md §7](roadmap/W3.md#7-the-local-problem-in-closed-form-and-a-proof-of-l-for-mathbb-z)).
 - **Reformulation.** Modulo three-term relations, the local kernel is the space of functions $f(u,v,c)$ on $A^3$ that are invariant under $u\mapsto c-u$ and $v\mapsto c-v$ and have vanishing $u$- and $c$-marginals.
@@ -601,15 +601,44 @@ using only valid $q$.
 .venv/bin/python -B roadmap/w3_z_c2.py window 10 --repo .
 ~~~
 
-**Scope.** The window results for $\mathbb Z^2$ remain evidence. The unrestricted statement for all abelian groups fails for $\mathbb Z/3$, which has no valid instance. The split statement (S$_T$) remains open even for $\mathbb Z\times\mathbb Z/2$. Over $\mathbb F_3$, t-degree 3 closes within degree 3 when only primes of degree ≤ 2 occur, and with relations of degree 4 otherwise ([W3.md §6](roadmap/W3.md#6-first-tests-of-the-split-part-and-of-t-degree-3)).
+**Scope of (L).** The window results for $\mathbb Z^2$ remain evidence. The unrestricted statement for all abelian groups fails for $\mathbb Z/3$, which has no valid instance.
+
+**Single-centre split reduction (S$_T$) is false** (26 December 2026). This proposal asks to reduce every split triangle to degree one using three-term relations and instances of $E$ at one fixed centre. The [obstruction](roadmap/SPLIT-OBSTRUCTION.md) applies to $\mathbb Z$ and to $\mathbb Z^r\times\mathbb Z/2$ for all $r\ge1$.
+
+- **Functional.** On $\mathbb Z/4$, an integer functional kills the three-term relations, degree-one symbols and the expansions of all 256 quadruples. The last check includes invalid quadruples because a valid instance can become invalid under projection.
+- **Pullback.** Send $(i_1,\ldots,i_r,b)$ to $i_1+2b\bmod4$. For the first free generator $x$ and the involution $\theta$, take $X=\{0,0\}$, $Y=\{\theta,\theta\}$ and $Z=\{-x,x\}$. The functional takes value $8$ on $\langle\{X,Y\};Z\rangle$. For $\mathbb Z$ reduce modulo four and use $x=1$ and $Y=\{-2,2\}$. This obstruction survives arbitrarily large relation windows.
+- **Window correction.** The original split calculation dropped terms whose line sums lay outside the relation window. Keeping all such coordinates and using exact rational elimination changes the gap for $\mathbb Z/2\times\mathbb Z$ at input radius one and relation radius three from zero to five.
+- **Scope.** Local closure cancels the local projection. Lifting that cancellation to whole relations leaves split terms. The counterexample concerns relations at a fixed centre. The local theorem (L) is unaffected.
+
+~~~sh
+.venv/bin/python -B roadmap/w3_obstruction.py
+.venv/bin/python -B roadmap/w3torus.py split 2,0 1 3
+~~~
+
+**The unrestricted split reduction (S) is proved over any field** (26 December 2026). It covers [Campaign 23's quadratic family](campaign22/PLAN.md#23--derive-a-formal-split-fibre-rule), including repeated fibres. See the [proof and expansion](roadmap/SPLIT.md).
+
+Choose one point of each of the zero, pole and one fibres of a split quadratic $f$. They are distinct, even if a fibre is double. Take the coordinate $x$ sending them to $0,\infty,1$, respectively. Then
+$$
+f=\frac{ex(1-d+dx)}{1+(e-1)x},
+\qquad de\ne0,\qquad 1+e(d-1)\ne0.
+$$
+The final inequality excludes cancellation of a common factor. For KRS (41) with parameters $(x,d,e)$ the three auxiliary expressions are $1+(e-1)x$, $1-d+dx$ and $1+e(d-1)$. The only quadratic term is $-[1/f]$. Every other argument has degree at most one. Even inversion replaces $[1/f]$ by $[f]$. Apply the identity to each split quadratic, then use the [degree-one calculation](campaign22/PLAN.md#a-solved-base-case-and-a-canonical-target-for-split-maps) on the closed remainder.
+
+~~~sh
+.venv/bin/python -B roadmap/w3_split.py
+~~~
+
+This proves (S) with unrestricted KRS relations. Conjecture W3₂ restricts the 22-term instances to translates of $E$. That stronger generation claim remains open.
+
+**Other finite evidence.** Over $\mathbb F_3$, the test at t-degree 3 closes within degree 3 when only primes of degree ≤ 2 occur. With irreducible cubics, the run allowing degree-4 relations gives a modular gap of zero ([W3.md §6](roadmap/W3.md#6-first-tests-of-the-split-part-and-of-t-degree-3)). For full complexes with $JS=0$, a modular gap of zero proves rational closure. A difference of modular ranks after introducing auxiliary coordinates needs a separate exact check.
 
 ### 25.5 What remains
 
 For the weight-two target, OB-9 is (G3) in all degrees. The [plan's ladder](roadmap/PLAN.md#5-the-ladder) still requires work on these problems.
 
 - **Local groups.** Extend (L) to $\mathbb Z/2\times\mathbb Z^r$ for $r\ge2$ and account for other torsion in the groups arising at local centres.
-- **Split part.** Prove (S$_T$) for the chosen centres in [W3.md §6.1](roadmap/W3.md#61-the-torus-model-with-the-whole-of-j). Local reduction leaves split terms whose degree must still be lowered.
+- **Split cubics.** Test the next step of [Campaign 23](campaign22/PLAN.md#23--derive-a-formal-split-fibre-rule). Seek a rule lowering the degree, including simple and repeated fibres.
 - **Higher t-degree.** Test reduction from 3 to 2, then prove Gen₂ for arbitrary representatives with the specified residue support. Treat all prime degrees for (G3).
 - **Track C.** Determine the contribution of the non-product piece.
 
-Beyond weight two, [VANISHING.md](roadmap/VANISHING.md) lays out the reduction of negative degrees to degree zero at higher weights. Those higher-weight cases remain open.
+Beyond weight two, [VANISHING.md](roadmap/VANISHING.md) lays out the reduction of negative degrees to degree zero at higher weights. The proposed translation identity on higher Chow cycles and those higher-weight cases remain open.

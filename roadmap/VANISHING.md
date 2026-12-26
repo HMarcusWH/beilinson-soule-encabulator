@@ -2,9 +2,9 @@
 
 26 December 2026 · [Target](../target.md) · [Weight-two plan](PLAN.md) · [Local proof](L-Z-C2.md) · [Handover](../HANDOVER.md)
 
-**Open.** The target is $H^i_M(F,\mathbb Q(q))=0$ for every field $F$, every $q>0$ and every $i\le0$. The new theorem resolves one local step for one group. There is still no proof even of the general weight-two, degree-zero case.
+**Open.** The target is $H^i_M(F,\mathbb Q(q))=0$ for every field $F$, every $q>0$ and every $i\le0$. The new results settle one local group and all split quadratics in the formal weight-three calculation. There is still no proof even of the general weight-two, degree-zero case.
 
-**Decision.** Run two efforts in parallel. Use the local theorem to attack the split and higher-rank problems in the formal trilogarithm calculation. At the same time, test an identity on higher Chow cycles that makes sense in every weight. The mathematical connection is the residue exact sequence below. A proof in the cycle complex can bypass the entire formal route.
+**Decision.** Run two efforts in parallel. Use the local and split theorems to attack higher ranks and higher degrees in the formal trilogarithm calculation. At the same time, test an identity on higher Chow cycles that makes sense in every weight. The mathematical connection is the residue exact sequence below. A proof in the cycle complex can bypass the entire formal route.
 
 ## 1. One sufficient identity in each weight
 
@@ -56,34 +56,26 @@ For the initial formal calculation take $R=\mathbb Q(x_1,\ldots,x_d)$. [KRS, Cor
 
 Apply the [Campaign 22 reduction](../campaign22/PLAN.md#3-a-proposed-exact-matrix-test) with its stated comparisons. A sufficient condition is (G3) in every $t$-degree. For an alternative test, seek a formal relation witness for $(\tau-1)^N z$ **on closed representatives** $z$. If testing $Jz=0$ instead of full closedness, follow the constant and mixed tensor corrections in Campaign 22. In particular, a base remainder suffices for (T) after one more difference. Keep the constants of [KRS Definition 7.20, p. 80](https://arxiv.org/pdf/2606.23863#page=80) during full reconstruction.
 
-### 2.1 The next split experiment has at most three free directions
+### 2.1 Assemble the degree-two proof
 
-The [local theorem](L-Z-C2.md) cancels the $P$-local projection of a closed input on $\mathbb Z\times C_2$. Lift its output to **whole** 22-term instances with [`w3torus.py`](w3torus.py). Record the resulting split terms. Throwing those terms away loses the remaining problem.
+The [single-centre assertion](SPLIT-OBSTRUCTION.md) is false. The revised plan uses two different substitutions into the same 22-term relation. The unrestricted [split quadratic step](SPLIT.md) is proved over every field. This removes a whole search from the earlier plan.
 
-There is a useful size reduction for the single-triangle statement (S$_T$) in [W3 §6.1](W3.md#61-the-torus-model-with-the-whole-of-j). Work modulo degree-one symbols. Translation of every label by $g$ takes $L_c$ to $L_{c+2g}$, preserves the local and split terms of each instance, and preserves validity. In this quotient the degree-one terms have already been projected away. Their actual full lifts must be recomputed at the end. Translating one entry of the first pair to zero gives the normal form
+1. Apply [Step A](W3.md#3-reduction-to-a-local-problem-at-each-irreducible-quadratic) to a closed combination of degree at most two. Eliminate triangles with more than one irreducible vertex using the three-term relation.
+2. At every remaining irreducible quadratic $P$, recover its finite edge cycle. Use [the rank-one theorem](L-Z-C2.md) when its labels lie in $\mathbb Z\times C_2$. Lift the output to **whole** 22-term instances with [the torus model](w3torus.py), including their degree-one terms and any constants in the field presentation. They introduce no other irreducible vertex. Repeat with the needed extensions of (L) in §2.2. The number of centres decreases.
+3. For each remaining split quadratic choose a Möbius coordinate $x$ taking a zero, pole and one-point to $0,\infty,1$. Write $f=ex(1-d+dx)/(1+(e-1)x)$. The [explicit substitution](w3_split.py) into $R_3(x,d,e)$ produces $-[1/f]$ plus terms of degree at most one. Apply inversion. The number of quadratics decreases.
+4. Apply the [degree-one lemma](../campaign22/PLAN.md#a-solved-base-case-and-a-canonical-target-for-split-maps) to the closed remainder. Recompute the signed column sum and $J$ from the original field symbols, keeping all exterior coordinates through the final cancellation. The square $9/t^2$ at $P=t^2-2$ is a negative control for the restricted method and a positive control for step 3.
 
-$$
-\{0,c\},\qquad \{a,c-a\},\qquad \{b,c-b\}.
-$$
-
-These labels and the distinguished involution generate a subgroup with free rank at most three. A witness in that subgroup maps into the ambient group. There is no analogous bound here for a sum of arbitrarily many local edges. For the split problem this reduces the search to ranks at most three, including repeated labels within a point. It gives no bound on the integer coordinates.
-
-**Proposed finite branching procedure.**
-
-1. Fix the three bits and the order of the three points in the symbol. In the free part start with $c,a,b$ equal to the three basis vectors of $\mathbb Z^3$. Seek one rational identity modulo degree one using three-term columns and actual instances. Keep every exterior row. A useful way to generate candidate relations among split terms is to take the kernel of the local projection on a chosen set of full instances.
-2. A specialization sends the free vectors by an integer linear map and keeps the bits. The generic identity descends whenever all its instances stay valid. A collapsed triangle is zero and a three-term column then collapses with it. For each possible failure of validity in a used instance, branch on the corresponding equality of group labels. Opposite bits cannot coincide. With equal bits, this imposes a nonzero integer linear relation on the remaining free variables.
-3. Divide the relation by the gcd of its coefficients, since the free target has no torsion. Use an integral basis change to quotient by that primitive vector. Repeat the generic search in one lower rank. Discard a branch if the target triangle collapses. At rank zero $C_2$ has no line with three distinct pair points.
-4. **Exit.** Supply the actual identity at every nontrivial node, its validity list and the basis changes. The rank decreases on each exceptional branch. The unsolved part is finding those identities, even at rank one. The argument bounds recursion depth only. If identities need additional free directions, record the required extension and prove it is available in every intended ambient group before changing the target.
+**Current scope.** This finishes the formal degree-two argument when every local input is covered by the existing local theorems. Its generalization now needs uniform local closure. The stronger conjecture requiring only the family $E$ in place of arbitrary 22-term relations is unnecessary for (G3).
 
 ### 2.2 Local groups and the choice of centre
 
 - **Higher rank.** Start with $C_2\times\mathbb Z^2$. Filter by first-coordinate span. Derive the analogues of the two boundary equations retaining the entire second coordinate, and search for differences generating the kernel at each leading type. Test whether a secondary width decreases when a move preserves the first. Projecting a finite support injectively to $\mathbb Z$ can introduce new linear coincidences in a witness. Every such coincidence must lift. An alternative is [Conjecture 7.4](W3.md#74-what-remains-for-l) followed by a reduction of its generators to valid instances. The structure conjecture on its own does not provide that reduction.
-- **Prescribed primes.** The chosen split centre and an input quadratic have different quantifiers. On rational bases over $\mathbb Q$, also treat the two exceptional constant extensions in [W3 §6.1](W3.md#61-the-torus-model-with-the-whole-of-j). Test groups with $C_4$ and $C_6$ torsion and allow the full torsion subgroup in the witness. The failures of single-centre split reduction for finite cyclic groups are negative controls. A different approach is to extend the constants, check the change in the comparison hypotheses, and descend the **motivic** result by transfer. Do not assume a transfer on the formal symbols.
+- **Prescribed primes.** The split proof needs no chosen centre. For (L) the prime is prescribed. On rational bases over $\mathbb Q$, also treat the two exceptional constant extensions in [W3 §6.1](W3.md#61-the-torus-model-with-the-whole-of-j). Test groups with $C_4$ and $C_6$ torsion and allow the full torsion subgroup in the witness. The failures of single-centre split reduction for finite cyclic groups are negative controls. A different approach is to extend the constants, check the change in the comparison hypotheses, and descend the **motivic** result by transfer. Do not assume a transfer on the formal symbols.
 - **Exit.** Give a reduction for every required rank and torsion group, or a proved way to move around a missing case. Then combine Step A, the local lifts and the split witnesses. A closed remainder in degree one is handled by the [degree-one calculation](../campaign22/PLAN.md#a-solved-base-case-and-a-canonical-target-for-split-maps). This finishes the degree-two range under its field hypotheses.
 
 ### 2.3 The first arithmetic step
 
-Use [W3 §§5–6](W3.md#5-what-this-says-about-the-conjecture). Separate the maximum degree of the rational functions from the maximum degree of irreducibles in their divisors. Also separate both from the support of the **motivic residues**. The first experiment is degree three with only linear and quadratic factors, on $x^2-y$ and $x^2-(y^3+17)$ over $\mathbb Q(y)$. Keep the additive field data. Repeat with cubics allowed and with the finite-field control where degree-four auxiliaries are needed.
+Use [W3 §§5–6](W3.md#5-what-this-says-about-the-conjecture). Separate the maximum degree of the rational functions from the maximum degree of irreducibles in their divisors. Also separate both from the support of the **motivic residues**. The first experiment is degree three with only linear and quadratic factors, on $x^2-y$ and $x^2-(y^3+17)$ over $\mathbb Q(y)$. Keep the additive field data. Repeat with cubics allowed and with the finite-field control where degree-four auxiliaries gave a modular gap of zero.
 
 For a proposed descent, use the filtration by maximum function degree. Let $Z_D$ be the closed combinations supported in degree at most $D$. Seek, for $D\ge3$,
 
@@ -140,7 +132,7 @@ Allow a finite sum of smaller terms and handle constants at the bottom. Translat
 
 | Priority | Deliverable | How to decide whether to continue |
 |---|---|---|
-| First | Lift the [rank-one witnesses](L-Z-C2.md) to full $E$ columns. Run the normalized split search of §2.1, starting with the smallest mixed and square cases. | Recompute $J$, confirm all local coefficients cancel and retain the actual degree-one output. A nonzero residual directs the next instance search. |
+| First | Lift the [rank-one witnesses](L-Z-C2.md) to full $E$ columns. Compose with the proved split identity in §2.1 on concrete field inputs, including mixed and square cases. | Recompute $J$, confirm all local coefficients cancel and retain the actual degree-one output. A nonzero residual here calls for an audit of the implementation. |
 | In parallel | Compute the first-coordinate conditions at free rank two and audit the $C_4,C_6$ cases. | A lift must preserve equalities, validity and descent. Reject a lossy one-dimensional encoding. |
 | In parallel | Implement (2) first at $m=3$ and then at $m=4$, including the negative control. | Require a nonzero test kernel, exact face replay and detection of each planted error before scaling up. |
 | After the degree-two witnesses | Compare actual descent and translation differences at degree three on matched genus-zero and genus-one primes. | If one works where the other stalls, extract a parameter family and enumerate exceptional specializations. |

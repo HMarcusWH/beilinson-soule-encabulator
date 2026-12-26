@@ -8,8 +8,8 @@
 - **Done so far:**
   - one side result, KRS Remark 10.10 in residue characteristic 0;
   - a formal proof of weight 2 at t-degree ≤ 2;
-  - a reduction of weight 3 at t-degree ≤ 2 to two statements about abelian groups, (L) and (S$_T$), under the field hypotheses in [W3.md §6.1](roadmap/W3.md#61-the-torus-model-with-the-whole-of-j).
-- **Where it stands.** (L) is proved for $\mathbb Z$ and now for [$\mathbb Z\times\mathbb Z/2$](roadmap/L-Z-C2.md). Higher free rank, other torsion in local groups and the split statement (S$_T$) remain open.
+  - a reduction of weight 3 at t-degree ≤ 2 to the local problem (L) and the split problem (S) over the field.
+- **Where it stands.** (L) is proved for $\mathbb Z$ and [$\mathbb Z\times\mathbb Z/2$](roadmap/L-Z-C2.md). The [split reduction (S)](roadmap/SPLIT.md) is proved over every field using unrestricted 22-term relations. The [single-centre proposal (S$_T$)](roadmap/SPLIT-OBSTRUCTION.md) is proved false. Higher free rank and other local torsion are the next obstacles at t-degree two. Conjecture W3₂ with only translates of $E$ remains open.
 - **Full conjecture.** [VANISHING.md](roadmap/VANISHING.md) puts this work in the wider plan, including how negative degrees lead to degree zero in higher weights.
 - **Not refereed.** None of these results has been refereed. All rest on [KRS](https://arxiv.org/abs/2606.23863), an unrefereed preprint.
 
@@ -17,7 +17,7 @@
 
 1. [README.md](README.md): the question, local verification and the proof status table.
 2. [roadmap/PLAN.md](roadmap/PLAN.md): the plan. Read the progress note, the table "Where the plan's work is", §3 (the three routes) and §5 (the ladder).
-3. [roadmap/W3.md](roadmap/W3.md) gives the reduction (§3), the torus model (§6.1) and the edge model (§7). Follow it with the [induction on edge span for $\mathbb Z\times\mathbb Z/2$](roadmap/L-Z-C2.md).
+3. [roadmap/W3.md](roadmap/W3.md) gives the reduction (§3), the torus model (§6.1) and the edge model (§7). Follow it with the [induction on edge span for $\mathbb Z\times\mathbb Z/2$](roadmap/L-Z-C2.md), the [split reduction](roadmap/SPLIT.md) and the [single-centre counterexample](roadmap/SPLIT-OBSTRUCTION.md).
 4. [roadmap/W2.md](roadmap/W2.md#degree-two-a-proof-by-five-term-relations): the weight-2 proof. It is the template for the weight-3 method.
 5. [final-report.md §25](final-report.md#25-the-december-2026-plan-tracks-s-c-and-rungs-w2-and-w3): the same results in the main research document. Earlier sections hold the history (Campaigns 1–22).
 6. [research-log.md](research-log.md): a dated log. Read it when you need to know why something was done.
@@ -33,17 +33,18 @@
 | Track C: a nonzero class in $K_4^{(2)}(k(E))_{\mathbb Q}$ has rank ≥ 3 over $k[E\setminus O]$ | Deduction checked. Lemmas 1–2 are sketches. Rank alone does not force vanishing, as $K_2$ shows | [trackC.md](roadmap/trackC.md) | none (pure mathematics) |
 | Weight 3 at t-degree ≤ 2 over $\mathbb F_3$, $\mathbb F_5$ | Exhaustive, with certificates. One family $E(a,u,w)$ of 22-term relations suffices | [W3.md §1–2](roadmap/W3.md#1-finite-fields-exhaustive-closure) | registry `w3-deg2-F3`, `w3-deg2-F5` |
 | Step A: triangles with two irreducible vertices vanish in any kernel element | Proved, any field | [W3.md §3](roadmap/W3.md#3-reduction-to-a-local-problem-at-each-irreducible-quadratic) | `w3deg2.py stepA` |
-| Reduction of weight 3 at t-degree ≤ 2 to (L) and (S$_T$) under the hypotheses of §6.1 | Proved (an argument in the write-up) | [W3.md §6.1](roadmap/W3.md#61-the-torus-model-with-the-whole-of-j) | — |
+| Reduction of weight 3 at t-degree ≤ 2 to (L) and the field-level split problem (S) | Proved | [W3.md §3](roadmap/W3.md#3-reduction-to-a-local-problem-at-each-irreducible-quadratic) | — |
 | (L) for $A=\mathbb Z$ | **Proved** (Theorem 7.3) | [W3.md §7.3](roadmap/W3.md#73-theorem-l-holds-for-amathbb-z) | `w3z.py check 60`, `w3z.py window 11` |
 | (L) for $A=\mathbb Z\times\mathbb Z/2$ | **Proved** by a terminating reduction on finite rational edge cycles | [L-Z-C2.md](roadmap/L-Z-C2.md) | [w3_z_c2.py](roadmap/w3_z_c2.py) with the commands in §5 below |
 | Edge model and invariant form of the local kernel $K(A)$ | Proved (Lemma 7.1, Prop. 7.2). The models are checked to agree on 11 finite groups | [W3.md §7.1–7.2](roadmap/W3.md#71-the-edge-model) | `w3ring.py` |
 | (L) on finite groups and on windows of $\mathbb Z^2$ | Evidence. Fails for $\mathbb Z/3$, which lacks the required involution | [W3.md §4](roadmap/W3.md#4-the-local-obstruction-vanishes-on-every-group-tested), [§7.4](roadmap/W3.md#74-what-remains-for-l) | `w3tables.py`, `w3ring.py` |
-| (S$_T$) on windows of $\mathbb Z$ and $\mathbb Z/2\times\mathbb Z$ | Evidence. **Fails on $\mathbb Z/4$, $\mathbb Z/6$, $\mathbb Z/8$** | [W3.md §6.2](roadmap/W3.md#62-evidence-for-s_t) | `w3torus.py split` |
-| t-degree 3 over $\mathbb F_3$ | Evidence. Closes, but needs relations of t-degree 4 when irreducible cubics occur | [W3.md §6.3](roadmap/W3.md#63-t-degree-3-over-mathbb-f_3) | registry `w3-deg3-F3-level2` |
+| Field-level split reduction (S) at t-degree ≤ 2 | **Proved** over every field with unrestricted KRS relation (41) and even inversion | [SPLIT.md](roadmap/SPLIT.md) | [w3_split.py](roadmap/w3_split.py), command in §5 |
+| Single-centre (S$_T$) for $\mathbb Z$ and $\mathbb Z^r\times\mathbb Z/2$, $r\ge1$ | **Proved false** by an integer functional on $\mathbb Z/4$ | [SPLIT-OBSTRUCTION.md](roadmap/SPLIT-OBSTRUCTION.md) | [w3_obstruction.py](roadmap/w3_obstruction.py), command in §5 |
+| t-degree 3 over $\mathbb F_3$ | Evidence. The modular test reaches gap zero with t-degree 4 relations when irreducible cubics occur | [W3.md §6.3](roadmap/W3.md#63-t-degree-3-over-mathbb-f_3) | registry `w3-deg3-F3-level2` |
 
 ## 3. Open work, in order
 
-The rank-two and split tests can run in parallel with the [translation test in the full plan](roadmap/VANISHING.md).
+The rank-two and t-degree-three tests can run in parallel with the [translation test in the full plan](roadmap/VANISHING.md).
 
 ### 3.1 (L) in higher free rank
 
@@ -56,21 +57,16 @@ The rank-two and split tests can run in parallel with the [translation test in t
 ### 3.2 Which local groups are needed
 
 - **Local centres.** (L) must handle each irreducible quadratic $P$ that occurs. In $A_P=k_P^\times/k^\times$, even a subgroup containing the distinguished involution can have more torsion than $\mathbb Z/2$. For example, the class of $1+i$ in $\mathbb Q(i)^\times/\mathbb Q^\times$ has order four.
-- **Split centres.** For (S$_T$) one may choose the centre on the line. The hypotheses for this choice are in [W3.md §6.1](roadmap/W3.md#61-the-torus-model-with-the-whole-of-j).
+- **Split centres.** [W3.md §6.1](roadmap/W3.md#61-the-torus-model-with-the-whole-of-j) discusses when a centre can be chosen on a split line. The [unrestricted proof of (S)](roadmap/SPLIT.md) needs no such choice.
 - **Next step.** For purely transcendental bases over $\mathbb Q$, start with the two exceptional constant extensions from [W3.md §6.1](roadmap/W3.md#61-the-torus-model-with-the-whole-of-j). Test (L) for $\mathbb Z\times\mathbb Z/4$ and $\mathbb Z\times\mathbb Z/6$, then seek a proof for arbitrary free rank.
 
-### 3.3 (S$_T$), the split part
+### 3.3 From split quadratics to split cubics
 
-- **Statement.** In the torus model of $\mathbb Z/2\times\mathbb Z^r$, every split triangle is congruent to symbols of t-degree 1, modulo three-term relations and instances of $E$ centred at $P$ ([W3.md §6.1](roadmap/W3.md#61-the-torus-model-with-the-whole-of-j)).
-- **Known.**
-  - The [window tests](roadmap/W3.md#62-evidence-for-s_t) give gap zero for $\mathbb Z\times\mathbb Z/2$ and for $\mathbb Z$ with a sufficiently wide relation window.
-  - It fails on $\mathbb Z/4$, $\mathbb Z/6$ and $\mathbb Z/8$, so a proof must use the free part of the group.
-  - Small relation windows leave a remainder on the line $L_e$, which large enough windows remove.
-- **Method.**
-  - Start from [`roadmap/w3torus.py`](roadmap/w3torus.py), which keeps the whole of $J$ and the degree-1 line $L_\infty$.
-  - Track the split and degree-one terms left by the [local reduction](roadmap/L-Z-C2.md). Cancelling the local edges alone does not control these terms.
-  - Normalize one label to zero and test the three free directions and the specialization branches in [the full plan](roadmap/VANISHING.md).
-- **First milestone.** A checked reduction for $\mathbb Z/2\times\mathbb Z$. The general statement requires all relevant ranks.
+- **Starting point.** The [quadratic identity](roadmap/SPLIT.md) answers the quadratic part of [Campaign 23](campaign22/PLAN.md#23--derive-a-formal-split-fibre-rule). After normalizing one point in each of the zero, pole and one fibres, $R_3(x,d,e)$ has exactly one quadratic argument. The remaining arguments have degree at most one.
+- **Next test.** Look for a reduction of a split cubic to t-degree at most two. Check both simple and repeated fibres. Record any new irreducible factors in the other arguments and show how to remove them before repeating the rule.
+- **Separate question.** Conjecture W3₂ restricts the 22-term relations to translates of $E$. The unrestricted quadratic identity settles (S) for the full presentation. It leaves this restriction open.
+- **Ruled out.** The [single-centre counterexample](roadmap/SPLIT-OBSTRUCTION.md) rules out (S$_T$) even with no window bound. The functional vanishes on expansions of all quadruples in $\mathbb Z/4$, including images of valid quadruples that become invalid under projection.
+- **Correction.** The earlier split test dropped non-degree-one terms when their line sums lay outside the relation window. For $\mathbb Z\times\mathbb Z/2$ with input radius one and relation radius three, the corrected exact gap is five. The commands in §5 reproduce the [corrected calculation](roadmap/W3.md#62-evidence-for-s_t).
 
 ### 3.4 After t-degree 2
 
@@ -81,7 +77,6 @@ The rank-two and split tests can run in parallel with the [translation test in t
 - **Track C, rank 3.**
   - Decide whether the two non-product pieces of Wendt's $\mathrm{GL}_3$ spectral sequence have weight-2 image ([trackC.md](roadmap/trackC.md)).
   - Calibrate on $K_2$ first.
-- **The Campaign 23 identity**, sought as an identity centred at one irreducible point ([W3.md §8](roadmap/W3.md#8-next-steps), item 2).
 
 ### 3.5 Housekeeping left from Phase 0 of the plan
 
@@ -149,7 +144,13 @@ Run the local reduction checks from the repository root. The first compares the 
 .venv/bin/python -B roadmap/w3_z_c2.py window 10 --repo .
 ~~~
 
-See [L-Z-C2.md](roadmap/L-Z-C2.md) for the optional Encabulator certificate check.
+See [L-Z-C2.md](roadmap/L-Z-C2.md) for the optional Encabulator certificate check. To check the split identity, the obstruction to (S$_T$) and the corrected window calculation, run
+
+~~~sh
+.venv/bin/python -B roadmap/w3_split.py
+.venv/bin/python -B roadmap/w3_obstruction.py
+.venv/bin/python -B roadmap/w3torus.py split 2,0 1 3
+~~~
 
 Longer checks that are not in CI:
 - `.venv/bin/python -B roadmap/w3tables.py` recomputes every W3 table (about 90 minutes).
@@ -176,9 +177,9 @@ Longer checks that are not in CI:
 ## 7. Lessons that cost time
 
 - **Normalize square points.** A square point $\{a,a\}$ has $1_X=2e_a$. When you turn a function on $A^3$ back into edges, divide each coefficient by $\mathrm{mult}(X)\cdot\mathrm{mult}(Y)$. Missing this made $\tilde\Delta$ look outside the span of the relations ([`w3z.py`](roadmap/w3z.py) `fn_to_edges`).
-- **Windows create false gaps.** A kernel element on a window may need relations whose points leave the window. Take relations from a wider window than the kernel, or test membership without restricting configurations to the window.
-- **A modular rank can only overstate a gap.** A modular gap of 0 is exact once $JS=0$ has been checked exactly. A nonzero modular gap needs an exact recheck.
-- **Check the centre.** (L) fails for $\mathbb Z/3$, which cannot contain the distinguished involution. (S$_T$) fails for $\mathbb Z/4$, $\mathbb Z/6$, $\mathbb Z/8$. The ability to choose a centre for the split step does not extend to an arbitrary local step.
+- **Retain exterior terms.** Restricting available relations can leave a false gap. Dropping nonzero coordinates of a relation can hide a genuine obstruction. Keep every exterior term until it cancels, including terms on lines outside the input window.
+- **Distinguish gap formulas.** For a full complex with $N$ symbols and $JS=0$ checked exactly, $N-\operatorname{rank}J-\operatorname{rank}S$ over a prime field bounds the rational gap from above. This argument does not apply to a difference of two modular ranks. Verify relative membership with exact witnesses or exact rational elimination.
+- **Check the centre.** (L) fails for $\mathbb Z/3$, which cannot contain the distinguished involution. (S$_T$) fails even for $\mathbb Z\times\mathbb Z/2$. The unrestricted proof of (S) uses a different specialization of (41).
 - **Separate proof from search.** Prove that the boundary restricts the leading coefficients and that the proposed families span every allowed combination. A single leading edge is sufficient only in some cases. See the [induction on edge span](roadmap/L-Z-C2.md) and [PLAN.md §4](roadmap/PLAN.md#4-what-encabulator-2-can-and-cannot-do-here).
 - **Pin exact library versions.** python-flint 0.9.0 is required. The system Python may lack it, so run scripts with `.venv/bin/python`.
 
