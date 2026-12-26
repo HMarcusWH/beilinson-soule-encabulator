@@ -192,6 +192,12 @@ def test_higher_degree_and_weight():
     assert "OK: polynomial identities" in script("horner.py")
 
 
+def test_rank_six():
+    report = script("rank_six.py").splitlines()
+    assert len(report) == 4
+    assert report[-1] == "n=6 chambers=720 panels=1800 minimum=719 corruptions=3"
+
+
 def test_orbit_cuts():
     rows = script("orbit_cuts.py").splitlines()
     assert len(rows) == 3

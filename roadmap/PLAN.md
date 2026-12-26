@@ -12,6 +12,8 @@
 
 **Progress, 26 December 2026.** [Unrestricted (G3) through degree two](DEGREE-TWO.md) now has a written proof over every field. [Local closure](LOCAL.md) extends to all abelian groups except $C_3$. [Split cubics](CUBIC.md) and [selected mixed cubics](MIXED.md) descend. [Two-pair removal](TWO-PAIRS.md) leaves a [one-pair problem](ONE-PAIR.md) at prime level two. The [reflection law](TRANSLATION.md) closes the purely inseparable one-pair case. The [full target](VANISHING.md) has a second equivalent formulation via an [alternating dimension bound](HORNER.md). The bound is open.
 
+**Rank-six update, 26 December 2026.** The [slope bound](HN.md) and [support reduction](SPLIT-LOCUS.md) reduce the size estimate to simple chambers. [Arithmetic bounds](FILLINGS.md) and the [product example](SQUARE.md) show why the sign and primitive hypothesis matter. The [frame complex](FRAMES.md) gives a second test on a [symplectic transgression](SYMPLECTIC.md). The uniform estimate for the target classes is open.
+
 **Quadratic update, 26 December 2026.** [The fixed formula](CUBE.md) corrects individual faces up to their specified moment and [matched quartics](EXTENDED.md) reduce to cubics. The [source](CIRCLE.md) and [inverse transfer](TRANSGRESSION.md) still need the vanishing and generation arguments. The [elliptic calculation](ORBIT.md) narrows the possible first rank to five. [Independent copies](SWAP.md) reduce all fields to one quadratic extension in each characteristic, leaving all weights to be proved. The new arguments are for review.
 
 **Further progress, 26 December 2026.** [Six terms](SIX.md) and [exact correction](CORRECTION.md) connect the one-pair step to configuration homology. It closes over all finite fields. The [relative comparison](RELATIVE.md) and [support argument](PURITY3.md) confine possible residues in characteristic zero through degree three, with a specific [cyclic cubic qualification](CUBICPRIME.md).
@@ -245,6 +247,8 @@ Use $E:x^2=y^3+17$ (rank 2) as the test bed, and add a rank-0 curve and a CM cur
 1. Audit the diagram and filtration, especially the maps on faces and the products lifting the $(3,1)$ term. The [cut check](orbit_cuts.py) tests the two incidence matrices with finite determinant groups.
 2. Prove equality of the two rank-five orbit images in [equation (3)](ORBIT.md#5-the-precise-rank-for-the-elliptic-case). The anti-invariant part suffices for the displayed elliptic test.
 3. Equivalently, for each stabilized weight-two orbit cycle prove a [bound on filling support](FINITE-ORBIT.md) on infinitely many reductions. A bound for the particular input suffices. Existence of separate fillings at all good places is already accounted for.
+4. **Quantitative test.** By [the new bounds](FILLINGS.md) it suffices to use $o(\log\log p)$ [simple chambers](SPLIT-LOCUS.md) along a sequence. The current upper estimate is polynomial in the residue field size. The [apartment test](rank_six.py) checks a constructed family.
+5. **Independent obstruction.** Use [the odd part of the symplectic transgression](SYMPLECTIC.md#7-a-split-quotient-and-the-sign-that-matters). The [Pontryagin square](SQUARE.md) rules out unrestricted vanishing and the stronger claim of degree-three acyclicity at matrix size eight.
 
 *Exit.* Vanishing of the specified stable primitive image. No statement about all top cycles of the rank-five orbit space is required.
 

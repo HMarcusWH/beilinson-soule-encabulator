@@ -695,6 +695,12 @@ The full elliptic run checks 28 known boundaries over $\mathbb Q(y,\sqrt{y^3+17}
 
 **Full field reduction.** By [independent copies](roadmap/SWAP.md) one separable quadratic extension per characteristic suffices in every weight. The joint zero and surjectivity test at $t^2+1$ over $\mathbb R$ would suffice for weight two in degree zero over all characteristic-zero fields. Neither test is proved here.
 
+**Rank-six filling sizes, 26 December 2026.** The [slope argument](roadmap/HN.md) bounds all Harder–Narasimhan slopes in any finite filling of a fixed cycle. [Propagation through panels](roadmap/SPLIT-LOCUS.md) bounds the remaining support in terms of just the simple flagged chambers. On the finite residue field of size $q$ we get [an upper bound](roadmap/FILLINGS.md) of $O_z(q^{14})$. If the cycle does not bound in characteristic zero then its minimal filling sizes over the algebraic closures grow at least as $\log\log p$, where $p$ is the residue characteristic. A stronger estimate holds outside a sparse set of primes. The [Encabulator certificate](roadmap/evidence/rank-six/gap.json) checks the relative apartment matrix in an example with minimum 719. The proof of the minimum also uses flag retraction.
+
+    .venv/bin/python -B roadmap/rank_six.py --engine
+
+**The distinction between products and primitives matters.** A [nonzero period](roadmap/SQUARE.md) detects an unramified $K_2$ symbol on the example curve over algebraic constants. Its Pontryagin square gives a stabilized orbit cycle whose minimal filling sizes tend to infinity. This class has zero primitive projection. The [frame calculation](roadmap/FRAMES.md) and [symplectic argument](roadmap/SYMPLECTIC.md) reduce the remaining elliptic question over $\overline{\mathbb Q}$ to the map from the odd part of the image of $\tau_8$. The square lies in an even split summand. All these arguments require review.
+
 ### 25.5 What remains
 
 For the weight-two target, OB-9 is (G3) in all degrees. The [plan's ladder](roadmap/PLAN.md#5-the-ladder) still requires work on these problems.
@@ -702,7 +708,7 @@ For the weight-two target, OB-9 is (G3) in all degrees. The [plan's ladder](road
 - **Review.** Check the finite group argument, the induction in arbitrary rank, the exceptional slice lift and the passage from (L) to field relations.
 - **Degree descent.** Treat the remaining nonsplit cubics. For general split quartics the [partial move](roadmap/CUBIC.md#6-a-quartic-relation-and-its-remaining-terms) can leave two further quartics and one new irreducible quadratic factor.
 - **Higher t-degree.** Test reduction from 3 to 2, then prove Gen₂ for arbitrary representatives with the specified residue support. Treat all prime degrees for (G3).
-- **Track C.** Audit the rank exclusion and prove the rank-six filling bound for the specified cycles.
+- **Track C.** Audit the rank exclusion and prove the simple-chamber estimate for the specified primitive cycles or kill the odd transgression after weight-two projection.
 
 Beyond weight two, [VANISHING.md](roadmap/VANISHING.md) lays out the reduction of negative degrees to degree zero at higher weights. The proposed translation identity on higher Chow cycles and those higher-weight cases remain open.
 

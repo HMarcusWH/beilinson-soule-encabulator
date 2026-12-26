@@ -195,3 +195,14 @@ Reproduce from the repository root with the engine installed.
     .venv/bin/python -B roadmap/w3_extended.py
     .venv/bin/python -B roadmap/w3_elliptic.py --full
     .venv/bin/python -B roadmap/orbit_cuts.py --engine
+
+### 26 December 2026 · Rank-six support and an obstruction from products
+
+- Proved a [uniform slope bound](roadmap/HN.md) in the draft and reduced the support problem to [simple chambers](roadmap/SPLIT-LOCUS.md). The remaining count is unbounded on unrestricted inputs.
+- Gave [arithmetic size estimates](roadmap/FILLINGS.md) and added the rank-six apartment matrix, parity column and [new certificate](roadmap/evidence/rank-six/gap.json). Replaying regenerates both inputs. No earlier evidence changed. The 1,800 by 720 matrix has rank 719. The constructed boundary has minimum 719 and all three tested single-panel errors are detected.
+- The [explicit square](roadmap/SQUARE.md) shows that the primitive hypothesis cannot be dropped. The [frame calculation](roadmap/FRAMES.md) gives acyclicity through degree two at size eight. The stronger degree-three statement would fail by the [symplectic calculation](roadmap/SYMPLECTIC.md). The image of the odd transgression in primitive weight two remains open, as do the requested uniform bound and the conjecture.
+
+Reproduce the finite result and independently replay its certificate.
+
+    .venv/bin/python -B roadmap/rank_six.py --engine
+    python3 -IB ../Riemann-Encabulator-2/verification/check_linear.py roadmap/evidence/rank-six/{gap,J,S}.json
