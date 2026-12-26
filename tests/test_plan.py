@@ -248,6 +248,20 @@ def test_w3_exterior_terms():
     assert actual["not_reached"] == rank(cols + [{k: 1} for k in inner]) - rank(cols) > 0
 
 
+def test_elliptic_sums():
+    lines = script("elliptic_sums.py").splitlines()
+    assert lines == [
+        "graph: 32 separating labels",
+        "C6 rows=20 columns=9 rank_J=3 rank_S=6 gap=0",
+        "C7 rows=35 columns=21 rank_J=7 rank_S=14 gap=0",
+        "C8 rows=56 columns=60 rank_J=18 rank_S=40 gap=2",
+        "C9 rows=84 columns=108 rank_J=29 rank_S=72 gap=7",
+        "Z7 rows=165 columns=138 rank_J=46 rank_S=92 gap=0",
+        "Z9 rows=165 columns=144 rank_J=47 rank_S=96 gap=1",
+        "Z9-odd rows=165 columns=87 rank_J=28 rank_S=58 gap=1",
+    ], lines
+
+
 def test_w3_tables_quick_rows():
     out = script("w3tables.py", "--check")
     assert out.strip().endswith("w3 tables ok"), out

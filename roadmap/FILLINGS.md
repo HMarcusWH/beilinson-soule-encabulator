@@ -101,3 +101,5 @@ The adjacent-exchange graph is connected and bipartite by parity. Hence the join
 | 6 | 1,800 | 720 | 719 | 0 | 719 |
 
 The input is a constructed boundary. No argument places every primitive orbit cycle in this family.
+
+**Alternate model, 26 December 2026.** The [rank-two approach](TREES.md) gives [a different counting bound](TREE-BOUNDS.md) and [explicit fillings for a subclass](SUMS.md). For a primitive weight-two input covered by that vanishing result, [ORBIT §5](ORBIT.md#5-the-precise-rank-for-the-elliptic-case) gives a characteristic-zero rank-six filling, hence bounded size outside finitely many places by [specialization](FINITE-ORBIT.md). The comparison gives no numerical bound for its size.

@@ -165,3 +165,5 @@ $$
  K_4^{(2)}(k(E))_{\mathbb Q}.}
 $$
 Vanishing of this map would suffice. Proving its domain zero is a stronger sufficient test. There is no proof of either assertion here.
+
+**Further reduction, 26 December 2026.** The [join argument](JOINS.md) and [period calculation](PERIODS.md) give graph generators of the ambient coinvariants. The [interpolation argument](PARITY.md) isolates the sign on each level separately and exhibits part of the kernel on the example. The boxed map is still open.

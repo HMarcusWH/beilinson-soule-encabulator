@@ -701,6 +701,14 @@ The full elliptic run checks 28 known boundaries over $\mathbb Q(y,\sqrt{y^3+17}
 
 **The distinction between products and primitives matters.** A [nonzero period](roadmap/SQUARE.md) detects an unramified $K_2$ symbol on the example curve over algebraic constants. Its Pontryagin square gives a stabilized orbit cycle whose minimal filling sizes tend to infinity. This class has zero primitive projection. The [frame calculation](roadmap/FRAMES.md) and [symplectic argument](roadmap/SYMPLECTIC.md) reduce the remaining elliptic question over $\overline{\mathbb Q}$ to the map from the odd part of the image of $\tau_8$. The square lies in an even split summand. All these arguments require review.
 
+**Elliptic input classes, 26 December 2026.** Using the KRS rank-two comparison, the [tree calculation](roadmap/TREES.md) identifies the target over a curve over algebraic numbers with fourth homology of a relative cubical complex on simple flagged rank-two bundles. This kills rank-two classes supported on at most three punctures. On an elliptic curve one stable bundle suffices. Over finite residue fields the [fixed-mark argument](roadmap/TREE-BOUNDS.md) gives $O_z(q_v^4)$ simple five-cubes for a fixed input. This is a separate size estimate from the rank-six one above.
+
+For inputs of [defect at most two](roadmap/DEFECT.md) the [eight-sum theorem](roadmap/SUMS.md) supplies a terminating filling whenever the sums have pairwise nontorsion differences and there are at most eight. Nine integer sums give a relation outside the span of these fillings. The odd test on integer labels $[-5,5]$ has 87 columns, boundary rank 28 and filling rank 58. The [one remaining direction](roadmap/evidence/odd-sums/gap.json) may still admit a different filling.
+
+    .venv/bin/python -B roadmap/elliptic_sums.py --engine
+
+**Symplectic periods.** The [join construction](roadmap/JOINS.md) kills unipotent periods. The remaining [graph calculation](roadmap/PERIODS.md) can be carried out at levels invariant under elliptic inversion. On the example curve [two faithful characters](roadmap/PARITY.md) suffice, and the graph source and the kernel of its period map are both infinite dimensional at the indicated levels. The map from the transgression image to primitive weight two remains open. These arguments require review.
+
 ### 25.5 What remains
 
 For the weight-two target, OB-9 is (G3) in all degrees. The [plan's ladder](roadmap/PLAN.md#5-the-ladder) still requires work on these problems.

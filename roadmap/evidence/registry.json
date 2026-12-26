@@ -1166,6 +1166,36 @@
    "expect": {
     "gap": 0
    }
+  },
+  {
+   "id": "odd-sums",
+   "statement": "Integer labels -5 through 5, sums -4 through 4, odd part. The 87 columns after the first reflection equations give rank 28 under the triple boundary. The two fixed-sum differences per block give rank 58 and leave gap one.",
+   "scope": "Defect-two normal forms modulo the displayed fixed-sum fillings in SUMS.md. No claim of survival modulo arbitrary five-cubes.",
+   "source": "roadmap/elliptic_sums.py",
+   "command": ".venv/bin/python -B roadmap/elliptic_sums.py --generate \"$(mktemp -d)/odd-sums\"",
+   "certificate": {
+    "file": "odd-sums/gap.json",
+    "sha256": "8e1a928adaab2b6fe9539d07e1fc2a618daab848d23ad23809022618cb706348",
+    "kind": "gap",
+    "sha256_of_certificate_json": "0e49700426a5e0c1a1949546dfce93036c9b3c1f525a721dcb92c0c9a2bb1b08"
+   },
+   "inputs": [
+    {
+     "file": "odd-sums/J.json",
+     "sha256": "1cffa41bc360bb4923f16cd85c5a0b858bb1c660861c32f9edccc8037ddc818a",
+     "rows": 165,
+     "columns": 87
+    },
+    {
+     "file": "odd-sums/S.json",
+     "sha256": "b5fa00d9cb794bdd1b815328737bd13c7cebb69433eaa8b407e8adfba5ee597a",
+     "rows": 87,
+     "columns": 58
+    }
+   ],
+   "expect": {
+    "gap": 1
+   }
   }
  ]
 }

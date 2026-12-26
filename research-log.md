@@ -206,3 +206,12 @@ Reproduce the finite result and independently replay its certificate.
 
     .venv/bin/python -B roadmap/rank_six.py --engine
     python3 -IB ../Riemann-Encabulator-2/verification/check_linear.py roadmap/evidence/rank-six/{gap,J,S}.json
+
+### 26 December 2026 · Odd periods and explicit elliptic fillings
+
+- Reduced the frame coinvariants to [graph loops](roadmap/PERIODS.md) and constructed [independent loops of zero period](roadmap/PARITY.md) after the faithful order-six projection. The odd primitive map is open.
+- Derived a [rank-two cubical presentation](roadmap/TREES.md) and a [fixed-mark filling bound](roadmap/TREE-BOUNDS.md). The bound depends on the residue field size.
+- Found [explicit five-cube fillings](roadmap/DEFECT.md) and a [separation argument](roadmap/SUMS.md) up to eight sums with pairwise nontorsion differences, for inputs of defect at most two. The tested odd nine-sum window has gap one modulo the specified fillings. Added the odd-sums matrices and certificate and left earlier evidence untouched. The elliptic case and full conjecture are open.
+
+    .venv/bin/python -B roadmap/elliptic_sums.py --engine
+    python3 -IB ../Riemann-Encabulator-2/verification/check_linear.py roadmap/evidence/odd-sums/{gap,J,S}.json
