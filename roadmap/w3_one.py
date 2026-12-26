@@ -11,6 +11,10 @@ The exact rational rank follows from a zero composite and matching lower bounds.
 import argparse
 from collections import Counter
 from itertools import combinations, combinations_with_replacement
+
+if not __debug__:
+    raise RuntimeError("Assertions must be enabled. Remove -O/-OO and unset PYTHONOPTIMIZE.")
+
 from flint import fmpz_mat
 
 
@@ -129,8 +133,9 @@ def experiment(p):
             W = tuple(sorted((*Y, sub(add(*X), t))))
             assert z not in P+W
             col = output(*pair(P, W), z)
-            assert outputs.setdefault(i, col) == col
-            assert extra_zeros.setdefault(i, z) == z
+            previous_col = outputs.setdefault(i, col)
+            previous_zero = extra_zeros.setdefault(i, z)
+            assert previous_col == col and previous_zero == z
             for s in A:
                 rel = Counter({i: sign})
                 for a, b in ((X, Y), (Y, Z), (Z, X)):

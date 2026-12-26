@@ -12,6 +12,9 @@ import pathlib
 import subprocess
 import sys
 
+if not __debug__:
+    raise RuntimeError("Assertions must be enabled. Remove -O/-OO and unset PYTHONOPTIMIZE.")
+
 from flint import fmpz_mat
 from itertools import product
 
@@ -260,6 +263,108 @@ def test_elliptic_sums():
         "Z9 rows=165 columns=144 rank_J=47 rank_S=96 gap=1",
         "Z9-odd rows=165 columns=87 rank_J=28 rank_S=58 gap=1",
     ], lines
+
+
+def test_optimized_replays_fail_before_work():
+    import os
+    from tempfile import TemporaryDirectory
+
+    with TemporaryDirectory() as tmp:
+        target = pathlib.Path(tmp) / "odd"
+        def rejected(*args, optimize=""):
+            result = subprocess.run([sys.executable, "-B", *args], cwd=ROOT, capture_output=True,
+                                    text=True, env=dict(os.environ, PYTHONOPTIMIZE=optimize))
+            assert result.returncode and "Assertions must be enabled" in result.stderr, result
+            assert not result.stdout and not target.exists()
+
+        generate = ("roadmap/elliptic_sums.py", "--generate", target)
+        rejected("-O", *generate)
+        rejected("-OO", *generate)
+        rejected(*generate, optimize="1")
+        for path in ("roadmap/w3_one.py", "roadmap/rank_six.py"):
+            rejected("-O", path)
+        # Never recursively invoke the suite, even if its guard regresses.
+        rejected("-O", "-c", "import runpy; runpy.run_path('tests/test_plan.py')")
+
+
+def test_elliptic_generation():
+    """CI has the RE2 checkers only. Substitute the native command, keeping real file I/O."""
+    import contextlib
+    import io
+    from tempfile import TemporaryDirectory
+    from unittest.mock import patch
+    import elliptic_sums as sums
+
+    stored = ROOT / "roadmap/evidence/odd-sums"
+    expected = {name: (stored/name).read_bytes() for name in ("J.json", "S.json", "gap.json")}
+    def command(action, *args):
+        if action == "gap":
+            j, s, flag, gap = args
+            assert flag == "--out"
+            assert j.read_bytes() == expected["J.json"] and s.read_bytes() == expected["S.json"]
+            if fault != "missing":
+                gap.write_bytes(expected["gap.json"])
+            return dict(checked=True, rank_J=28, rank_S=58, gap=1)
+        assert action == "check"
+        gap, j, s = args
+        assert [p.read_bytes() for p in (j, s, gap)] == list(expected.values())
+        return dict(checked=True, kind="gap", replay={"gap": 0 if fault == "wrong gap" else 1})
+
+    with TemporaryDirectory() as tmp, patch.object(sums.encabulator, "run", command):
+        target = pathlib.Path(tmp) / "new"
+        with contextlib.redirect_stdout(io.StringIO()) as output:
+            for fault, message in (("missing", "Missing or empty"), ("wrong gap", "failed replay")):
+                try:
+                    sums.main(["--generate", target.as_posix()])
+                except ValueError as exc:
+                    assert message in str(exc), exc
+                else:
+                    raise AssertionError(f"accepted {fault} certificate")
+                assert not target.exists()
+            fault = None
+            sums.main(["--generate", target.as_posix()])
+            assert output.getvalue().count("Z9-odd") == 1
+            try:
+                sums.main(["--generate", target.as_posix()])
+            except FileExistsError:
+                pass
+            else:
+                raise AssertionError("accepted an existing replay directory")
+        assert {p.name: p.read_bytes() for p in target.iterdir()} == expected
+
+
+def test_elliptic_witness():
+    """Verify the block factorization, deletions and the full signed cycle in SUMS §5."""
+    import elliptic_sums as sums
+    points, centres = range(-5, 6), range(-4, 5)
+    for odd, minimum in ((False, 35), (True, 20)):
+        J, S = sums.matrices(points, centres, int, odd)
+        W = [row[::3] for row in J]
+        B = fmpz_mat([[int(i == j//3) for j in range(len(S))] for i in range(len(W[0]))])
+        assert fmpz_mat(W)*B == fmpz_mat(J)
+        assert (B*fmpz_mat(S)).is_zero() and B.rank()+fmpz_mat(S).rank() == len(S)
+        assert fmpz_mat(W).rank() == B.nrows()-1
+        vector = sums.nine_sum_vector(odd)
+        v = fmpz_mat([[x] for x in vector])
+        assert (fmpz_mat(J)*v).is_zero()
+        assert sum(bool(x) for x in B*v) == sum(map(bool, vector)) == minimum
+        if not odd:
+            labels = [s for s, _ in sums.templates(points, centres, int)]
+            for omitted in centres:
+                reduced = [[x for s, x in zip(labels, row, strict=True) if s != omitted] for row in W]
+                assert fmpz_mat(reduced).rank() == len(reduced[0]), omitted
+        else:
+            path = ROOT / "roadmap/evidence/odd-sums/gap.json"
+            total = json.loads(path.read_text())["certificate"]["total"]
+            rep, = total["representatives"]
+            functional, = total["functionals"]
+            assert {i: x for i, x in enumerate(vector) if x} == {i: 3*Fraction(x) for i, x in rep}
+            assert sum(vector[i]*Fraction(x) for i, x in functional) == 3
+
+    c, correction = sums.nine_sum_cycle()
+    top, low = sums.boundary(c, int)
+    assert (len(c), len(top), len(low), len(correction)) == (140, 0, 280, 184)
+    assert sums.f_boundary(correction) == {k: -x for k, x in low.items()}
 
 
 def test_w3_tables_quick_rows():

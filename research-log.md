@@ -215,3 +215,13 @@ Reproduce the finite result and independently replay its certificate.
 
     .venv/bin/python -B roadmap/elliptic_sums.py --engine
     python3 -IB ../Riemann-Encabulator-2/verification/check_linear.py roadmap/evidence/odd-sums/{gap,J,S}.json
+
+### 26 December 2026 · Odd replay correction and the full field plan
+
+- Reproduced the [PR #9](https://github.com/HMarcusWH/beilinson-soule-encabulator/pull/9) bug with Python optimization. The command returned success without running the odd calculation or generating files. The graph and algebra checks were disabled too. The one-pair calculation lost its dictionary updates, the rank-six script skipped corrupted panels and the test runner could skip subprocesses. Discard reports from these optimized paths.
+- Required assertions on these paths, separated execution from assertions and checked fresh odd output with a second replay. [Tests](tests/test_plan.py) cover optimization, incomplete output, disagreeing replay and reuse of an existing destination. The [native replay](roadmap/SUMS.md#5-from-the-certificate-to-the-full-cycle) matched all three archived files byte for byte. No evidence changed.
+- Verified the slot minima and the full signed cycle, including the cone correction. The [plan](roadmap/CLOSURE.md) gives a draft reduction of the defect-three search and a disjoint-translate criterion for all weights. The geometric filling, the universal rank upper bound and the conjecture remain open.
+
+    .venv/bin/python -B tests/test_plan.py
+    .venv/bin/python -B roadmap/elliptic_sums.py --engine --generate "$(mktemp -d)/odd-sums"
+    python3 -IB ../Riemann-Encabulator-2/verification/check_linear.py roadmap/evidence/odd-sums/{gap,J,S}.json

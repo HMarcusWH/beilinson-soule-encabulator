@@ -707,9 +707,15 @@ For inputs of [defect at most two](roadmap/DEFECT.md) the [eight-sum theorem](ro
 
     .venv/bin/python -B roadmap/elliptic_sums.py --engine
 
+**Replay correction, 26 December 2026.** Python optimization skipped the odd run in PR #9. The [repaired checker](roadmap/elliptic_sums.py) requires assertions and replays the generated certificate. All three archived files reproduce unchanged. The [exact slot counts](roadmap/SUMS.md#5-from-the-certificate-to-the-full-cycle) are 20 odd and 35 full for the minimum nonzero class support in the stated bases. The leading 140-term expansion has 280 lower faces left. An explicit 184-term correction closes this chain. Finding its five-chain filling remains open.
+
+    .venv/bin/python -B tests/test_plan.py
+
 **Symplectic periods.** The [join construction](roadmap/JOINS.md) kills unipotent periods. The remaining [graph calculation](roadmap/PERIODS.md) can be carried out at levels invariant under elliptic inversion. On the example curve [two faithful characters](roadmap/PARITY.md) suffice, and the graph source and the kernel of its period map are both infinite dimensional at the indicated levels. The map from the transgression image to primitive weight two remains open. These arguments require review.
 
 ### 25.5 What remains
+
+The [revised proof plan](roadmap/CLOSURE.md) reduces the relative defect-three search to evaluation lists and two fibre shapes. Independently, disjoint translates of genuine motivic classes give a rank test over every prime field. The plan proves the lower bound on rank growth modulo base classes. Constructing the upper bound needed for vanishing remains open.
 
 For the weight-two target, OB-9 is (G3) in all degrees. The [plan's ladder](roadmap/PLAN.md#5-the-ladder) still requires work on these problems.
 

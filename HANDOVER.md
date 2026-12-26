@@ -47,6 +47,8 @@
 | Fixed correction and source | Research proof. A fixed formula on each face, matched quartic descent and a moment presentation. The elliptic check starts from known boundaries. | [Correction](roadmap/CUBE.md) · [Moments](roadmap/CIRCLE.md) · [Quartics](roadmap/EXTENDED.md) | [Certificate](roadmap/evidence/w3-cube/solve.json) · [Elliptic](roadmap/w3_elliptic.py) · [Quartic](roadmap/w3_extended.py) |
 | Rank-two trees | Research proof using the rank-two KRS comparison. Simple cubical presentation over a curve. Rank-two classes with at most three punctures give zero. In genus one the finite-field estimate is $O_z(q_v^4)$ five-cubes. | [Trees](roadmap/TREES.md) · [Pairs](roadmap/PAIRS.md) · [Fixed marks](roadmap/TREE-BOUNDS.md) | Argument for review |
 | Defect-two fillings | Proved in the draft for at most eight sums with pairwise nontorsion differences. The integer nine-sum check has gap one modulo these fillings. | [Defect](roadmap/DEFECT.md) · [Sums](roadmap/SUMS.md) | [Script](roadmap/elliptic_sums.py) · [Certificate](roadmap/evidence/odd-sums/gap.json) |
+| Nine-sum replay | Verified. The corrected cycle has 140 leading terms and 184 correction terms. The 20 odd slots count coordinates only. | [Full cycle](roadmap/SUMS.md#5-from-the-certificate-to-the-full-cycle) | [Tests](tests/test_plan.py) |
+| All-weight rank test | Draft reduction. Disjoint translates multiply the dimension modulo base by the number of copies. The required upper bound is open. | [Proof plan](roadmap/CLOSURE.md#3-a-rank-test-that-reaches-every-weight) | Argument for review |
 | Odd periods | Research proof. All unipotent periods vanish. Infinite-dimensional kernel even on the faithful part for the specified levels on the test curve. | [Joins](roadmap/JOINS.md) · [Graph](roadmap/PERIODS.md) · [Parity](roadmap/PARITY.md) | Matrix check in the same script |
 | Rank-six support | Draft proofs. All fillings have bounded slopes. It suffices to bound the number of simple chambers. The arithmetic bound depends on the field. | [Slopes](roadmap/HN.md) · [Reduction](roadmap/SPLIT-LOCUS.md) · [Bounds](roadmap/FILLINGS.md) | [Local checker](roadmap/rank_six.py) · [Certificate](roadmap/evidence/rank-six/gap.json) |
 | Product obstruction | A stabilized square on the example curve over algebraic constants has unbounded filling size. Its transgression is even. The odd primitive problem remains open. | [Square](roadmap/SQUARE.md) · [Frames](roadmap/FRAMES.md) · [Transgression](roadmap/SYMPLECTIC.md) | Research proofs for review |
@@ -57,6 +59,8 @@
 | t-degree 3 over $\mathbb F_3$ | Evidence. The modular test reaches gap zero with t-degree 4 relations when irreducible cubics occur | [W3.md §6.3](roadmap/W3.md#63-t-degree-3-over-mathbb-f_3) | registry `w3-deg3-F3-level2` |
 
 ## 3. Open work, in order
+
+**First actions after the PR #9 audit.** Use [the revised plan](roadmap/CLOSURE.md). Discard optimized replay reports. Rebuild with assertions enabled and check the three files as in [SUMS §5](roadmap/SUMS.md#5-from-the-certificate-to-the-full-cycle). The archive was verified unchanged. For the elliptic search use both chains returned by `nine_sum_cycle()`. Test the [relative five-cubes](roadmap/CLOSURE.md#1-fill-the-corrected-elliptic-cycle) before broadening the search.
 
 ### 3.1 Review the local proof and its field consequence
 
@@ -81,6 +85,7 @@ For a closed input of degree at most three whose fibre factors all have degree a
 
 ### 3.3 Full conjecture in parallel
 
+- **Disjoint translates.** Build the [rank test](roadmap/CLOSURE.md#3-a-rank-test-that-reaches-every-weight) in weights three and four with the wrong-degree control. The universal step needs a verified relation for every closed input across all weights and prime fields.
 - **Alternating classes.** [HORNER.md](roadmap/HORNER.md) §8 asks for an upper bound of one over $\mathbb Q$ for even $q$ and zero otherwise. Seek an argument on the smooth open independent of vanishing on the original hypersurface. Deletion alone retains its full contribution.
 - **Translation.** The cycle homotopy in [VANISHING.md](roadmap/VANISHING.md) remains another route.
 

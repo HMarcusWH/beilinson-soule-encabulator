@@ -12,6 +12,8 @@
 
 **Progress, 26 December 2026.** [Unrestricted (G3) through degree two](DEGREE-TWO.md) now has a written proof over every field. [Local closure](LOCAL.md) extends to all abelian groups except $C_3$. [Split cubics](CUBIC.md) and [selected mixed cubics](MIXED.md) descend. [Two-pair removal](TWO-PAIRS.md) leaves a [one-pair problem](ONE-PAIR.md) at prime level two. The [reflection law](TRANSLATION.md) closes the purely inseparable one-pair case. The [full target](VANISHING.md) has a second equivalent formulation via an [alternating dimension bound](HORNER.md). The bound is open.
 
+**Replay and proof plan, 26 December 2026.** [The corrected replay](SUMS.md#5-from-the-certificate-to-the-full-cycle) checks the full odd cycle and preserves the certified gap. The [new plan](CLOSURE.md) separates the elliptic calculation from a rank inequality on disjoint translates for all weights.
+
 **Elliptic update, 26 December 2026.** The [rank-two tree presentation](TREES.md) reduces the question to simple four-cycles. The [defect calculation](DEFECT.md) and [eight-sum theorem](SUMS.md) supply explicit fillings for a restricted family. The [odd symplectic calculation](PARITY.md) identifies an infinite-dimensional kernel. Both universal tests remain open.
 
 **Rank-six update, 26 December 2026.** The [slope bound](HN.md) and [support reduction](SPLIT-LOCUS.md) reduce the size estimate to simple chambers. [Arithmetic bounds](FILLINGS.md) and the [product example](SQUARE.md) show why the sign and primitive hypothesis matter. The [frame complex](FRAMES.md) gives a second test on a [symplectic transgression](SYMPLECTIC.md). The uniform estimate for the target classes is open.
@@ -256,7 +258,11 @@ Use $E:x^2=y^3+17$ (rank 2) as the test bed, and add a rank-0 curve and a CM cur
 
 **Phase 5 additions, 26 December 2026.** Work in the [simple cubical complex](TREES.md) or on [graph periods](PERIODS.md). In the former, test the [odd nine-sum relation](SUMS.md) against more five-cubes and handle higher defects. The current [upper estimate](TREE-BOUNDS.md) is polynomial in the residue field size. In the latter, use the [faithful order-six projection](PARITY.md#6-the-order-six-symmetry-on-the-example) on the example and determine the image of its remaining periods. Neither test assumes the quadratic correction map is onto.
 
+**Phase 5 replay, 26 December 2026.** The odd calculation now rejects optimized execution and verifies generated output. Solve for the [corrected chain](SUMS.md#5-from-the-certificate-to-the-full-cycle), including its lower terms. Compute the connecting map with the [reduced list of defect-three shapes](CLOSURE.md#which-defect-three-columns-to-try). The geometric filling is open.
+
 ### Phase 6 · Assemble and audit (Campaign 26)
+
+**Scope, 26 December 2026.** For the full field target, the [disjoint-translate test](CLOSURE.md#3-a-rank-test-that-reaches-every-weight) needs an upper bound covering all closed inputs, prime fields and weights. Neither a fixed-window solve nor the weight-two route provides it.
 
 As in the [plan, Campaign 26](../campaign22/PLAN.md#26--close-the-implication-and-audit-the-result).
 

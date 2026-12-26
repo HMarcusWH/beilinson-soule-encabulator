@@ -4,6 +4,8 @@
 
 **Open.** The target is $H^i_M(F,\mathbb Q(q))=0$ for every field $F$, every $q>0$ and every $i\le0$. The [formal degree-two theorem](DEGREE-TWO.md) covers every field. The [split cubic theorem](CUBIC.md) and [mixed cases](MIXED.md) raise the degree for certain inputs. There is still no proof even of the general weight-two, degree-zero case.
 
+**Current execution plan.** [CLOSURE §3](CLOSURE.md#3-a-rank-test-that-reaches-every-weight) uses shifts by powers of a fresh variable. A single nontrivial dependence modulo the base suffices for one closed input. The open task is to produce such dependences in general.
+
 **One quadratic per characteristic.** [Independent copies](SWAP.md) give a third equivalent test. In characteristic zero take the minus part over $\mathbb C/\mathbb R$. In positive characteristic exchange the two factors of a tensor product and pass to fractions. This works for genuine rational motivic groups. Only the degree-zero weight-two case in characteristic zero has the specified cubic endomorphism comparison here.
 
 **Two approaches.** The translation problem below and the [alternating higher Chow bound](HORNER.md#8-a-bound-of-at-most-one-by-alternating-the-coordinates) are each equivalent to the full target. The latter asks for a dimension of at most one over $\mathbb Q$ in even weight $q$, zero in the other cases. The weighted residue group of the last intersection measures the entire excess. An argument that assumes its vanishing is circular.
