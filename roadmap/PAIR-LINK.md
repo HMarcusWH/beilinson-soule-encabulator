@@ -113,6 +113,8 @@ If $\rho h=0$, the preceding sections give a finite sum $w$ of link cubes with $
 
 Thus a solution at one distinguished pair can avoid a prescribed finite set of other pair classes when its input does. A correction at that pair can introduce terms at other pairs, including new ones. The moving argument supplies no decreasing order for these corrections. It also does not establish that every $b$ in [SWITCHES (5)](SWITCHES.md#4-the-remaining-group) admits a lift with $\rho h=0$.
 
+**Update, 26 December 2026.** [Fixed-lift gluing can fail](PAIR-COMPLEX.md#5-a-nonzero-obstruction-for-a-fixed-choice-of-switch-lift) even with zero output. The obstruction exhibited there is removed by a change of lift. [Six prescribed directions](FRESH-LABELS.md) and [the height argument](BALANCED.md) control the other terms in a class of simultaneous reductions.
+
 ## 7. Eliminating a finite list of pair classes
 
 **Moving lemma for the whole sum.** Let $h$ be a finite signed switch sum with $\rho h=0$ in §6. Given a finite list of translation classes of pairs, one can add quartic lifts to $h$ until no pair from the list occurs. The new sum is still killed by $\rho$. This includes inputs with repeated occurrences of one translation class.

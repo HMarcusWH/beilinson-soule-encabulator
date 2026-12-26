@@ -1322,6 +1322,36 @@
     "file": "quartic-four/lifts.json",
     "sha256": "28a2fa8439c4e993c153a50e20d4d476a141edcc87434675cd876c9af1cd1489"
    }
+  },
+  {
+   "id": "marked-pairs",
+   "statement": "On the formal odd three-fibre orbit the switch incidence has rank 39. The selected 501 one-row triangles span its kernel in 540 coordinates.",
+   "scope": "MARKED-PAIRS.md §3. The ranks concern changes of lift, without the requirement that a given marked-pair error can be removed.",
+   "source": "roadmap/elliptic_marked.py",
+   "command": ".venv/bin/python -B roadmap/elliptic_marked.py --generate \"$(mktemp -d)/marked-pairs\"",
+   "certificate": {
+    "file": "marked-pairs/gap.json",
+    "sha256": "d61b7c60f1659984555486b04093e6aaeee66f0295e7adfb118319c69d7b0542",
+    "kind": "gap",
+    "sha256_of_certificate_json": "adb075573a95551735400685a5603941635522b7fc7dec7fe144332e7bec1940"
+   },
+   "inputs": [
+    {
+     "file": "marked-pairs/J.json",
+     "sha256": "1c35fbbcfbe07f82cbbba09e88684a691461e42b4e016d08a9d2b452773c9c26",
+     "rows": 40,
+     "columns": 540
+    },
+    {
+     "file": "marked-pairs/S.json",
+     "sha256": "2a3bd4ac879cb886222d99c97445fb03e9383c826ad8ff4492ab9de035f86e41",
+     "rows": 540,
+     "columns": 501
+    }
+   ],
+   "expect": {
+    "gap": 0
+   }
   }
  ]
 }

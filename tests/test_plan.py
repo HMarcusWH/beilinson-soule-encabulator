@@ -284,7 +284,8 @@ def test_optimized_replays_fail_before_work():
         for path in ("roadmap/w3_one.py", "roadmap/rank_six.py",
                      "roadmap/elliptic_fill.py", "roadmap/replay_pencils.py",
                      "roadmap/elliptic_switch.py", "roadmap/elliptic_three.py",
-                     "roadmap/elliptic_moments.py",
+                     "roadmap/elliptic_moments.py", "roadmap/elliptic_marked.py",
+                     "roadmap/elliptic_balance.py",
                      "roadmap/elliptic_quartic.py"):
             rejected("-O", path)
         # Never recursively invoke the suite, even if its guard regresses.
@@ -440,6 +441,23 @@ def test_pencil_switch():
 def test_marking_moments():
     import elliptic_moments
     assert elliptic_moments.run() == (39, 15, 24, 220, 400, 496)
+
+
+def test_auxiliary_markings():
+    import elliptic_marked
+    import elliptic_balance
+
+    assert elliptic_marked.run() == (39, 501, 0)
+    assert elliptic_balance.run() == (15, 105, 0)
+    J, S = elliptic_balance.mixed_block()
+    i = next(i for i in range(S.nrows()) if S[i, 0])
+    S[i, 0] = 0
+    try:
+        elliptic_balance.check_block(J, S)
+    except AssertionError as error:
+        assert str(error) == "uncancelled active deletion"
+    else:
+        raise AssertionError("an incomplete active triangle passed")
 
 
 def test_quartic_four():

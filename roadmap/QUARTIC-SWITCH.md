@@ -193,6 +193,8 @@ This is independent of the order of $j,k$. The term from $H_i$ omitting $k$ befo
 
 **Further results.** [Marked lists with the total retained](QUINTIC.md) give an exact compatibility criterion. Under the vanishing of (7), the [link argument](PAIR-LINK.md) fills at a chosen pair and permits moving away from a finite list. [Three- and four-torsion](QUARTIC-FOUR.md) admit direct quartic generation, with auxiliary fibres and full cancellation of the outside entries.
 
+The [companion presentation](MARKED-PAIRS.md) computes all changes to (7). The [simplicial obstruction](PAIR-COMPLEX.md) describes the second test after (7) vanishes. The [height proof](BALANCED.md) gives simultaneous cancellation for regular terms at maximum height.
+
 ## 7. Why uniform markings cannot work
 
 **Result.** In the odd translation quotient a switch lift with uniform two-row marginals at **each triple separately** has $\delta h=0$. Thus this method of forcing the pair cancellation in §6 cannot represent any nonzero input. There are [actual nonzero inputs](QUARTIC-FOUR.md#5-ranks-and-short-lifts) admitting nonuniform lifts. Here uniform means equal weight on the nine slot choices for each two rows, counting repeated slots. We give an exact reconstruction from the deviations.
