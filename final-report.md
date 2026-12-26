@@ -715,6 +715,14 @@ For inputs of [defect at most two](roadmap/DEFECT.md) the [eight-sum theorem](ro
     python3 -IB roadmap/replay_pencils.py
     .venv/bin/python -B roadmap/elliptic_triangle.py
 
+**Descent on complete triples, 26 December 2026.** The [new proof](roadmap/FIBRE-ENERGY.md) reduces a finite input in the intersection of the two kernels directly modulo quartics. In one integral grading the remaining energy is below $2\cdot10^{11}$. The 594 boxes in the arithmetic proof describe unbounded sets of grades. All 586 nonempty regular graphs have spanning trees. The extreme-pair step uses 240 switches of rank 39, a finite incidence identity and cones that cancel both new ends. The [residual prescription](roadmap/RESIDUAL-GRADES.md) includes noncyclic pencils with triple fibres. Every torsion input still meets the terminal bound.
+
+For [closed lifts](roadmap/LOW-SWITCHES.md) a separate finite reduction moves every term to rank three over any prescribed finite span. It introduces new labels. [Degree-two interpolation](roadmap/FINITE-COMPANIONS.md) describes the finite first test and exhibits a nonzero rectangle tensor. The [cap triangles](roadmap/CAP-RELATIONS.md) leave at most seven local generators. Neither elliptic generation nor the [all-weight test](roadmap/CLOSURE.md) follows.
+
+    .venv/bin/python -B roadmap/elliptic_energy.py --engine
+    .venv/bin/python -B roadmap/elliptic_rank.py
+    python3 -IB roadmap/elliptic_caps.py
+
 **Companions and high switches, 26 December 2026.** The [moving theorem](roadmap/COMPANIONS.md) solves the marked errors on any finite list, protecting previously cleared classes. Its iteration gives all quartic coefficients with finite contributions at each pair class. A finite total sum is still required. For finite closed lifts [all sufficiently high exceptions](roadmap/HIGH-SWITCHES.md) reduce by whole quartics and changes of lift, using [large-axis fillings](roadmap/PRISM-DESCENT.md), [simultaneous grade choices](roadmap/SPLIT-GRADES.md) and [four directions](roadmap/FOUR-DIRECTIONS.md). The [solve](roadmap/evidence/peak-switch/solve.json) prescribes a single leading switch with 134 coefficients, with ranks 496 and 511 before and after the 15 leading rows. The low part can still have infinitely many geometric labels available. Beyond quartics the [defect-four presentation](roadmap/EXTRA-BOUNDARIES.md) leaves at most three cap differences per four-cell orbit. Both vanishing questions remain open.
 
     .venv/bin/python -B roadmap/elliptic_peak.py
