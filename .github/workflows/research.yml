@@ -51,3 +51,4 @@ jobs:
           python -IB roadmap/stable_flags.py --engine engine
           python -IB roadmap/panel_orbits.py --engine engine
           python -IB roadmap/two_punctures.py --engine engine
+          python -IB roadmap/double_boundaries.py --engine engine
