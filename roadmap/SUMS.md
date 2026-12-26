@@ -4,7 +4,7 @@
 
 Use the [normal form and signs](DEFECT.md#3-quadruple-normal-form) on an elliptic curve over $\overline{\mathbb Q}$. The restriction to defect at most two is on the **input**. The output may have defect three.
 
-**Theorem.** A rational four-cycle of defect at most two bounds if the sums $s=x+y$ occurring in its quadruple normal form $C(a,b;x,y)$ take at most eight values with pairwise nontorsion differences. The proof gives a terminating construction. In a cyclic subgroup of infinite order the first relation missed by these fixed-sum fillings has nine sums, and it can be chosen odd for elliptic inversion. This is a limitation of the specified fillings. The nine-sum relation could still bound by other five-cubes.
+**Theorem.** A rational four-cycle of defect at most two bounds if the sums $s=x+y$ occurring in its quadruple normal form $C(a,b;x,y)$ take at most eight values with pairwise nontorsion differences. The proof gives a terminating construction. In a cyclic subgroup of infinite order the first relation missed by these fixed-sum fillings has nine sums, and it can be chosen odd for elliptic inversion. This is a limitation of the specified fillings. The [pencil construction](PENCILS.md) now fills this relation explicitly.
 
 ## 1. The remaining linear map
 
@@ -105,4 +105,4 @@ python3 -IB ../Riemann-Encabulator-2/verification/check_linear.py "$dest"/gap.js
 $$
  z=c+hR(c),\qquad d(hR(c))=-R(c),\qquad dz=0.
 $$
-This choice commutes with inversion and adds 184 terms. The function `nine_sum_cycle()` in [the checker](elliptic_sums.py) returns both parts in sorted coordinates and checks oddness and cancellation. This verifies the cycle within the stated chain model. Finding $Y$ with $dY=z$ is [the next problem](CLOSURE.md#1-fill-the-corrected-elliptic-cycle).
+This choice commutes with inversion and adds 184 terms. The function `nine_sum_cycle()` in [the checker](elliptic_sums.py) returns both parts in sorted coordinates and checks oddness and cancellation. This verifies the cycle within the stated chain model. The [full solve](PENCILS.md#3-two-exact-solves-and-a-lift) exhibits $Y$ with $dY=z$ and checks every coefficient. The gap in §4 concerns the smaller library alone.

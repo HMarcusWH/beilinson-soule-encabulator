@@ -281,7 +281,8 @@ def test_optimized_replays_fail_before_work():
         rejected("-O", *generate)
         rejected("-OO", *generate)
         rejected(*generate, optimize="1")
-        for path in ("roadmap/w3_one.py", "roadmap/rank_six.py"):
+        for path in ("roadmap/w3_one.py", "roadmap/rank_six.py",
+                     "roadmap/elliptic_fill.py", "roadmap/replay_pencils.py"):
             rejected("-O", path)
         # Never recursively invoke the suite, even if its guard regresses.
         rejected("-O", "-c", "import runpy; runpy.run_path('tests/test_plan.py')")
@@ -365,6 +366,62 @@ def test_elliptic_witness():
     top, low = sums.boundary(c, int)
     assert (len(c), len(top), len(low), len(correction)) == (140, 0, 280, 184)
     assert sums.f_boundary(correction) == {k: -x for k, x in low.items()}
+
+
+def test_pencil_filling():
+    """Check all four-face coefficients and reject altered or incomplete witnesses."""
+    from collections import Counter
+    from unittest.mock import patch
+    import elliptic_fill as fill
+    import replay_pencils as independent
+
+    chain = fill.fill()
+    assert Counter(k for k, _, _ in chain) == dict(F=220, T=162, Q=115, R=15, P=45)
+    z = fill.target()
+    assert len(z) == 324 and fill.differential(chain) == z
+    assert all(len(list(fill.faces(key))) == 10 for key in chain)
+    rows = {r for key in chain for r in fill.differential({key: 1})}
+    assert Counter(k for k, _, _ in rows) == dict(P=90, J=80, R=60, T=804, F=762)
+    assert fill.window(5) == (50, 47, 38, 21, 24)
+    folder = fill.STORED/"full"
+    independent.verify(folder)
+    assert independent.reference() == z
+    archived = json.loads((folder/"chain.json").read_bytes())
+
+    def reject(data):
+        try:
+            independent.replay(data)
+        except AssertionError:
+            return
+        raise AssertionError("accepted a corrupted filling")
+
+    for kind in "FTQRP":
+        entry = next(row for row in archived if row[0] == kind)
+        value = entry[-1]
+        entry[-1] = str(-Fraction(value))
+        reject(archived)
+        entry[-1] = value
+    original = independent.column
+
+    def missing_face(*args):
+        col = original(*args)
+        if args == min(chain):
+            del col[next(iter(col))]
+        return col
+
+    with patch.object(independent, "column", missing_face):
+        reject(archived)
+    try:
+        fill.generate_to(fill.STORED)
+    except FileExistsError:
+        pass
+    else:
+        raise AssertionError("accepted overwrite")
+
+
+def test_pencil_triangle():
+    import elliptic_triangle
+    elliptic_triangle.check()
 
 
 def test_w3_tables_quick_rows():

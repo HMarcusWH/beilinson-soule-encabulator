@@ -2,15 +2,13 @@
 
 26 December 2026 · [Target](../target.md) · [Elliptic calculation](SUMS.md#5-from-the-certificate-to-the-full-cycle) · [All-weight localization](VANISHING.md#1-one-sufficient-identity-in-each-weight)
 
-**Open.** We seek $H^i_M(F,\mathbb Q(q))=0$ for every field $F$, $q>0$ and $i\le0$. Work on two problems in parallel. The elliptic calculation supplies a concrete test for a new family of boundaries. The disjoint translates in §3 give a sufficient rank inequality in arbitrary weight. Neither problem has a general solution here. The arguments below are research drafts for review.
+**Open.** We seek $H^i_M(F,\mathbb Q(q))=0$ for every field $F$, $q>0$ and $i\le0$. Work on two problems in parallel. The [corrected elliptic cycle now bounds](PENCILS.md). In §2 the open elliptic problem is cancellation across pencils, subject to comparisons. In §3 the missing rank upper bound concerns all weights. These are research drafts for review.
 
 ## 1. Fill the corrected elliptic cycle
 
 Use the [signed complex](TREES.md#1-the-chains-and-signs) for $E/\overline{\mathbb Q}$ and its [defect filtration](DEFECT.md#1-defect-and-a-distinguished-orientation). This route relies on the rank-two comparison in [KRS, Proposition 10.5(v), p. 102](https://arxiv.org/pdf/2606.23863#page=102) and the additional arguments in [TREES](TREES.md). Audit the passage to the simple relative complex, the signs of changes of corner and the treatment of stabilizers before using it as a statement about $K$-theory.
 
-1. **Fix the input.** Use $z=c+hR(c)$ from [SUMS §5](SUMS.md#5-from-the-certificate-to-the-full-cycle). The raw first-slot expansion has nonzero boundary. Take the integer labels to multiples of a nontorsion point. Check $dz=0$ and oddness after every change of presentation.
-2. **Generate columns.** Start with the two explicit differences in [DEFECT §5](DEFECT.md#5-fixed-sum-cycles-bound-in-defect-three). Generate new columns by the reduction below. For every five-cube retain all ten signed faces, recording why a face vanishes or why two faces agree. Keep all auxiliary marks and $F$ rows.
-3. **Solve and replay.** Compute the exact kernel of the defect-three face matrix. Apply the remaining faces to this kernel. Normalize the resulting cycles by [DEFECT §3](DEFECT.md#3-quadruple-normal-form), saving the five-chains for the normalization. In the archived window a new boundary in $\ker J$ detected by the stored functional spans the missing direction modulo $S$. When there are extra rows, embed the old target by zero extension and solve on the union of rows. A nonzero pairing after dropping extra rows has no such implication. Lift the solve all the way back to $dY=z$ and check each original coefficient. Require rejection after changing a sign or omitting a nonzero face.
+**Completed, 26 December 2026.** The [signed lift](PENCILS.md#3-two-exact-solves-and-a-lift) uses five $2+2+1$ pencils with evaluation and lower corrections. The 557 terms give exactly $z=c+h_0R(c)$ of [SUMS §5](SUMS.md#5-from-the-certificate-to-the-full-cycle). [Reproduction](PENCILS.md#5-reproduction) includes all auxiliary rows and a second implementation. The old gap is relative to the original columns.
 
 ### Which defect-three columns to try
 
@@ -33,18 +31,26 @@ Consequently a four-mark list in four different fibres has defect three and a un
 
 Filter these ordinary simplex chains by the number of occupied fibres, grading by **number of marks**. In the quotient at $r$ fibres, group terms by the particular $r$ fibres. Ordering those fibres identifies each summand with the tensor product of their nonempty simplex complexes, with deletion of a last point in a fibre set to zero. Each factor has homology only in mark degree one by coning. Over $\mathbb Q$ the tensor product has homology only in degree $r$. For $r\le3$ there is no degree-four homology. Descending in $r$ thus gives $b=\partial a'$ with $a'$ using at most three fibres per list. All of these operations use finite chains. The ordinary cycle $a-a'$ is removed by a six-mark cone at a fresh point, hence by a relative boundary. The only other shape is $3+2$. Coning it at a point in a third fibre replaces it by the two shapes listed above. This proves the reduction.
 
-**Next calculation.** At a four-mark collision enumerate every second minimizing line and its reversal sign. Assemble the identifications before taking the kernel. Include ramified fibres and coincidences of different presentations. Test the six-mark replacements by computing their complete boundaries twice. The reduction limits shapes. It leaves infinitely many pencils and gives no surjectivity of $\delta$.
+The [explicit columns](PENCILS.md#2-a-column-with-no-remaining-defect-three-faces) now give some of this connecting image. Surjectivity of the entire connecting map with a bound of three on filling defect is a stronger question than vanishing in the full group.
 
 ## 2. What would close the elliptic case
 
-| Scope | Required proof | Inadequate test |
+| Scope | Current result | What to verify |
 |---|---|---|
-| One relation | Exhibit the signed five-chain of §1 or prove vanishing independently. | A separator against the two known columns tests that library alone. |
-| Infinite cyclic support | Fill $D$ times every alternating seed in [SUMS §3](SUMS.md#3-complete-description-on-an-infinite-cyclic-subgroup), with the cone correction. Include specializations where points coincide. | Translating one determinant does not cover arbitrary orbit triples. |
-| All inputs of defect at most two | Kill the full kernel in [SUMS (1)](SUMS.md#1-the-remaining-linear-map) for every finite support in $E(\overline{\mathbb Q})$, including free rank above one and torsion. Allow fillings of higher defect. | The eight-sum argument requires pairwise nontorsion differences. |
-| All four-cycles | Reduce a general odd cycle of defects four and three to defect at most two by actual boundaries. Alternatively kill its image directly. Permit five-cubes up to defect five. | Surjectivity of $\delta$ alone leaves cycles born at higher defect. |
+| One relation | [Exact chain](evidence/pencil-solve/full/chain.json) and two solves. | Replay the raw faces including all 184 lower terms. |
+| Finite intervals | [All sums](PENCILS.md#4-all-sums-on-finite-intervals) through radius eight on a progression of infinite order. | Exact ranks on the full and outside rows. |
+| Infinite cyclic support | [Triangle proof](CYCLIC.md) conditional on the comparison. | Check the translation action and the transform after signed alternation. |
+| All inputs of defect at most two | [Variation argument](VARIATION.md) including arbitrary finite support and torsion. | Audit the local-ring comparison, stabilization, specialization and moment argument. |
+| Defect four | [One five-cube per affected cell](DESCENT.md#1-every-four-cycle-reduces-to-defect-at-most-three) reduces to defect three. | Retain lower terms throughout. |
+| Defect three | Evaluation cells and two pairs reduce. [A common reflection](SINGLETON.md) kills lifts of sums of $3+1$ cells under the stated comparisons. | Resolve cancellation of three-faces across pencils. |
 
-For a sufficient descent, at $r=4$ and then $3$ kill the leading class in $H_4(\mathcal C^{\le r}/\mathcal C^{\le r-1})$ for each actual cycle of defect at most $r$. Subtract the lifted boundary and retain the lower terms. If a leading class survives, allow combinations of higher-defect five-cubes whose extra faces cancel, as in §1. The input bound of four follows from [DEFECT §1](DEFECT.md#1-defect-and-a-distinguished-orientation). The [odd projection](TREES.md) suffices over algebraic constants. Finite transfer and continuity give descent to number fields for the curves treated.
+**Precise remaining test.** Put $D_r=\mathcal C^{\le r}$. In $H_4(\mathcal C,D_2)$ let $U$ be the span of the $3+1$ classes. Subject to the two hypotheses of [SINGLETON](SINGLETON.md), it suffices to show
+$$
+ \operatorname{im}\big(H_4(D_3)\to H_4(\mathcal C,D_2)\big)\subseteq U .
+$$
+Indeed [descent](DESCENT.md) makes the left side the relative image of the whole group. Only combinations lifting to actual cycles need be tested. The [odd projection](TREES.md#5-a-single-bundle-in-genus-one) suffices over algebraic constants. Finite transfer and continuity then give descent to number fields.
+
+For a concrete approach keep the chosen pencil attached to each three-face with three distinct fibre values. Compute the kernel of forgetting this extra choice, with signs for every change of minimizing line. Retain the relations that actually occur as boundaries of four-chains with lower corrections. Show that these discrepancies can be removed by changing presentations and adding five-boundaries with all higher faces cancelled. The [fixed-pencil reduction](DESCENT.md#2-a-restricted-descent-in-defect-three) would then apply. Treating the three-face labels as unique would assume the needed step.
 
 **Alternative exits for the same target.** Prove $o(\log\log p)$ support along a sequence for each fixed primitive input in the [rank-six simple-chamber test](SPLIT-LOCUS.md#4-in-fact-only-simple-chambers-need-to-be-counted), or kill the [odd transgression image after primitive projection](SYMPLECTIC.md#7-a-split-quotient-and-the-sign-that-matters). The [graph kernel](PARITY.md#8-an-infinite-dimensional-kernel-on-the-faithful-part) leaves its quotient undetermined. Keep the [product example](SQUARE.md) as a negative control. Count slots, rank-two five-cubes and rank-six chambers separately.
 
@@ -101,7 +107,7 @@ This gives every negative degree. See [VANISHING §1](VANISHING.md#1-one-suffici
 
 | Order | Deliverable | Acceptance test |
 |---|---|---|
-| 1 | Verify the new elliptic columns in §1 and build a separate chain encoder for §3. | Replay every signed boundary from the defining data. Check admissibility at all faces, multiplicities and $d^2=0$. Reject a deliberately dropped row. |
+| 1 | Resolve the cross-pencil step in §2 and build a separate chain encoder for §3. | Replay every signed boundary from the defining data. Check admissibility at all faces, multiplicities and $d^2=0$. Reject a deliberately dropped row. |
 | 2 | For $m=3$ then $4$, use $n=2$ on constants and closed boundaries whose fillings are withheld. Include single-prime transfer inputs from [VANISHING §3.1](VANISHING.md#31-supply-inputs-with-known-geometry). | Produce a nonzero translate dependence. Report which inputs were constructed from known boundaries. Do not feed an unknown residue filling into the search. |
 | 3 | Test a wrong-degree control, the Milnor symbol $\{t,x_1\}\in H^2_2(R(t))$ for $d\ge1$. Include characteristics two and three. | Each prime $t+u^j$ detects just one copy with nonzero residue $\pm[x_1]$. Any reported $r_n<n$ here invalidates the encoder. |
 | 4 | Seek a parameterized relation for a single arbitrary closed chain. Allow a finite sum of simpler closed chains on the right, and additional independent variables. | Prove a well-founded decrease for every remainder, simultaneously over all rational base dimensions. Keep the distinguished variable $t$ out of every enlarged base. By induction the simpler chains are base classes. Then (1) applies. Explicitly record vertical faces and failures of proper intersection in the [prism attempt](VANISHING.md#33-where-a-proof-could-enter). |

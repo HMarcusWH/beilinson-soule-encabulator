@@ -120,3 +120,5 @@ Subtract (8) for $t'$ from (8) for $t$. On the cyclically ordered representative
 **Remaining limitation.** Equations (6) preserve $s$. Equation (7) allows cancellations between different values of $s$. The argument in this section neither separates these cancellations nor treats all higher-defect inputs.
 
 **Further reduction.** The [eight-sum theorem](SUMS.md) separates certain mixed sums and computes the precise quotient left by these fillings.
+
+The [pencil calculation](PENCILS.md) gives explicit mixed-sum fillings, including the first odd nine-sum cycle. See [cyclic support](CYCLIC.md) and [variation](VARIATION.md) for arguments using the comparison with $K$-theory, and [descent](DESCENT.md) for higher-defect inputs.

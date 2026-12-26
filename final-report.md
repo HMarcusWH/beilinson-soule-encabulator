@@ -703,11 +703,19 @@ The full elliptic run checks 28 known boundaries over $\mathbb Q(y,\sqrt{y^3+17}
 
 **Elliptic input classes, 26 December 2026.** Using the KRS rank-two comparison, the [tree calculation](roadmap/TREES.md) identifies the target over a curve over algebraic numbers with fourth homology of a relative cubical complex on simple flagged rank-two bundles. This kills rank-two classes supported on at most three punctures. On an elliptic curve one stable bundle suffices. Over finite residue fields the [fixed-mark argument](roadmap/TREE-BOUNDS.md) gives $O_z(q_v^4)$ simple five-cubes for a fixed input. This is a separate size estimate from the rank-six one above.
 
-For inputs of [defect at most two](roadmap/DEFECT.md) the [eight-sum theorem](roadmap/SUMS.md) supplies a terminating filling whenever the sums have pairwise nontorsion differences and there are at most eight. Nine integer sums give a relation outside the span of these fillings. The odd test on integer labels $[-5,5]$ has 87 columns, boundary rank 28 and filling rank 58. The [one remaining direction](roadmap/evidence/odd-sums/gap.json) may still admit a different filling.
+For inputs of [defect at most two](roadmap/DEFECT.md) the [eight-sum theorem](roadmap/SUMS.md) supplies a terminating filling whenever the sums have pairwise nontorsion differences and there are at most eight. Nine integer sums give a relation outside the span of these fillings. The odd test on integer labels $[-5,5]$ has 87 columns, boundary rank 28 and filling rank 58. The [one remaining direction](roadmap/evidence/odd-sums/gap.json) has a pencil filling below.
 
     .venv/bin/python -B roadmap/elliptic_sums.py --engine
 
-**Replay correction, 26 December 2026.** Python optimization skipped the odd run in PR #9. The [repaired checker](roadmap/elliptic_sums.py) requires assertions and replays the generated certificate. All three archived files reproduce unchanged. The [exact slot counts](roadmap/SUMS.md#5-from-the-certificate-to-the-full-cycle) are 20 odd and 35 full for the minimum nonzero class support in the stated bases. The leading 140-term expansion has 280 lower faces left. An explicit 184-term correction closes this chain. Finding its five-chain filling remains open.
+**Replay correction, 26 December 2026.** Python optimization skipped the odd run in PR #9. The [repaired checker](roadmap/elliptic_sums.py) requires assertions and replays the generated certificate. All three archived files reproduce unchanged. The [exact slot counts](roadmap/SUMS.md#5-from-the-certificate-to-the-full-cycle) are 20 odd and 35 full for the minimum nonzero class support in the stated bases. The leading 140-term expansion has 280 lower faces left. An explicit 184-term correction closes this chain. The following construction fills the corrected chain.
+
+**Pencil fillings, 26 December 2026.** Five of 38 degree-three pencils and explicit corrections give [557 five-cube terms](roadmap/evidence/pencil-solve/full/chain.json). The [second solve](roadmap/PENCILS.md#3-two-exact-solves-and-a-lift) and independent signed replay verify all 1,796 rows with exactly 324 nonzero target coefficients. On integer labels $[-8,8]$ all 120 independent exterior relations with unrestricted sums lie in the image. This is a finite constructive result for defect-at-most-two inputs in the cubical model.
+
+    .venv/bin/python -B roadmap/elliptic_fill.py --windows
+    python3 -IB roadmap/replay_pencils.py
+    .venv/bin/python -B roadmap/elliptic_triangle.py
+
+**Beyond these solves.** The [triangle argument](roadmap/CYCLIC.md) treats arbitrary infinite cyclic support via translations. The [variation argument](roadmap/VARIATION.md) treats all defect-at-most-two inputs, including torsion, by specialization, alternating multilinearity and an augmentation-ideal calculation. These are draft arguments subject to the geometric comparisons. [Descent](roadmap/DESCENT.md) removes defect four one term at a time. A [common reflection](roadmap/SINGLETON.md) treats lifts of three-plus-one sums under the stated hypotheses. General defect-three cycles and the [all-weight bound](roadmap/CLOSURE.md#3-a-rank-test-that-reaches-every-weight) remain open.
 
     .venv/bin/python -B tests/test_plan.py
 

@@ -97,7 +97,8 @@ def test_evidence_registry_digests():
     folder = ROOT / "roadmap/evidence"
     registry = json.loads((folder / "registry.json").read_text())
     for entry in registry["entries"]:
-        for item in [entry["certificate"], *entry["inputs"], entry.get("old_columns"), entry.get("factorizations")]:
+        for item in [entry["certificate"], *entry["inputs"], entry.get("old_columns"),
+                     entry.get("factorizations"), entry.get("labels")]:
             if item:
                 assert hashlib.sha256((folder / item["file"]).read_bytes()).hexdigest() == item["sha256"], item
         J = json.loads((folder / entry["inputs"][0]["file"]).read_text())
