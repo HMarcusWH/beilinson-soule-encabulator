@@ -662,6 +662,13 @@ def test_active_cubes():
     assert active_cubes.check() == ((84, 12), 636, (120, 240, 240))
 
 
+def test_matrix_loops():
+    import matrix_loops
+    assert matrix_loops.check() == (
+        (126, 9), (54, 36, 21, 17),
+        (((12, 4, 4, 4), 5, 3, 4), ((54, 36, 36, 28), 131, 17, 28)))
+
+
 def test_four_marks():
     import four_marks
     four_marks.check()

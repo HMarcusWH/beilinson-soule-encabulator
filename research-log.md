@@ -361,6 +361,10 @@ Reproduce the projective-line calculation with the exact engine. The four signed
 
 ## 26 December 2026 · Exterior maps, bounded width and opposite panels
 
+**Matrix loops, 26 December 2026.** For curve fields over $\overline{\mathbb Q}$ the weight-two obstruction in degree zero has an [edge presentation](roadmap/MATRIX-LOOPS.md) using noncommuting pairs modulo diagonal classes. [One elliptic family](roadmap/MATRIX-BOX.md) admits a terminating square reduction on its entire fixed set. Generation by such families remains open.
+
+The first local model used only the first edge at each zero. The next lattice still has a second invariant line. We replaced that model by the full length-two paths before using any rank claims. Allowing all translation subgroups removes the initial parameter exclusions. The [replay](roadmap/matrix_loops.py) checks five patterns in two directions and 131 in three, and verifies the actual signed rows by jets in a worked example. It uses Encabulator B4, B9 and B10 with missing-basis and wrong-sign controls. No archived evidence changed.
+
 **Additive flags, 26 December 2026.** The [universal test](roadmap/ADDITIVE-FLAGS.md) needs only indecomposable chamber columns and two sets of rows in consecutive ranks. On the elliptic input [graph cycles](roadmap/ACTIVE-CUBES.md) give an additive rank-six bound of $O_z(q_v^4)$ for a fixed representative. The ordinary rank-six cost and the [required upper estimates](roadmap/EXECUTION.md) remain open.
 
 The two block sizes have disjoint ordinary type sets. We therefore checked the generic primitive comparison again after imposing direct sums. The [replay](roadmap/active_cubes.py) checks the retraction, cyclic step rule, B9 relative image and B10 joint cancellation with failure controls. No archived evidence changed.
