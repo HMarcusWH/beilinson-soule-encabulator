@@ -637,6 +637,11 @@ def test_stable_flags():
     assert panel_orbits.check() == (1320, {5: 240, 6: 960})
 
 
+def test_two_punctures():
+    import two_punctures
+    assert two_punctures.check() == (981, 47, 26)
+
+
 def test_four_marks():
     import four_marks
     four_marks.check()

@@ -50,6 +50,7 @@
 | Nine-sum replay | Verified. The corrected cycle has 140 leading terms and 184 correction terms. The 20 odd slots count coordinates only. | [Full cycle](roadmap/SUMS.md#5-from-the-certificate-to-the-full-cycle) | [Tests](tests/test_plan.py) |
 | Elliptic pencils | Research proof. Remove all cyclic terms conditional on comparisons. Remove repeated entries for the first marked test. | [Transfer](roadmap/CYCLIC-EXTENSION.md) | [Derivative](roadmap/DERIVATIVE-LIFTS.md) |
 | Exterior powers | Research proof. All group cycles tested via geometric projectors. Bounded-width replacement in every dimension. | [Weights](roadmap/EXTERIOR-MAPS.md) · [Lattices](roadmap/LATTICE-INTERVALS.md) | [Replay](roadmap/exterior_maps.py) |
+| Two punctures | Research proof. The elliptic test uses one equation on products of triangles. The all-weight test uses both partial boundaries. | [Proof](roadmap/TWO-PUNCTURES.md) | [Replay](roadmap/two_punctures.py) |
 | Moving the stabilizing line | Research proof. Every flag through the stable source vertex moves at once. The general lift leaves five simple panels per flag in size six. | [Proof](roadmap/GENERIC-LINE.md) | [Replay](roadmap/panel_orbits.py) |
 | Elliptic panels | Research proof. One omitted type and a minimum local lift at the stable centre. | [Proof](roadmap/OPPOSITE-PANELS.md) | [Replay](roadmap/stable_flags.py) |
 | Restricting fillings | Research proof. At most two marks in any prescribed finite set per cube gives the same fourth homology. | [Proof](roadmap/FOUR-MARKS.md) | [Replay](roadmap/four_marks.py) |
@@ -112,6 +113,7 @@ For a closed input of degree at most three whose fibre factors all have degree a
 
 ### 3.3 Full conjecture in parallel
 
+- **Two punctures.** In [the elliptic equation](roadmap/TWO-PUNCTURES.md#4-one-equation-for-the-elliptic-case) take full triangle cycles in the quotient by each tetrahedron stabilizer. Preserve the side equations in [the general test](roadmap/TWO-PUNCTURES.md#5-all-weights-and-all-fields). A comparison is available at a first failure. Its middle component still needs to bound.
 - **Exterior powers.** Use [the same group input](roadmap/EXTERIOR-MAPS.md) for all representations. The [cofinal bound](roadmap/LATTICE-INTERVALS.md#4-cofinal-estimates-in-arbitrary-stable-size) still needs an independent upper estimate.
 - **Disjoint translates.** Build the [rank test](roadmap/CLOSURE.md#3-a-rank-test-that-reaches-every-weight) in weights three and four with the wrong-degree control. The universal step needs a verified relation for every closed input across all weights and prime fields.
 - **Alternating classes.** [HORNER.md](roadmap/HORNER.md) §8 asks for an upper bound of one over $\mathbb Q$ for even $q$ and zero otherwise. Seek an argument on the smooth open independent of vanishing on the original hypersurface. Deletion alone retains its full contribution.
