@@ -177,6 +177,8 @@ For any $b\in K$, take a switch lift $h$ using [the projection formula](QUARTIC-
 
 These finite choices terminate, for example by enumerating algebraic points until all listed inequalities hold. This bounds only the conversion to stars. Individual stars are not declared zero. One must still show that the particular sums arriving from $\rho h$ admit the required decomposition or find a genuine obstruction.
 
+**Further reduction.** [Companions](COMPANIONS.md) removes errors on any finite list of pair classes and supplies solutions with locally finite sums. The [reflection argument](COMPANIONS.md#6-a-second-finite-reduction-by-reflection) restricts the surviving star labels. A global finite solution is still needed.
+
 ## 7. Reproduction
 
 The default run checks the integer products, independence modulo the stated prime and the rank of the incidence map. The optional engine checks both rational ranks and the gap. To generate and replay a certificate in a fresh directory, run from the root with [Encabulator 2](../ENCABULATOR.md) installed alongside the checkout.

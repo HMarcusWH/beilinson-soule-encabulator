@@ -89,6 +89,8 @@ This splits the proof obligation into two tests.
 
 The second test is unchanged if one replaces the lift by any other one passing the first test. The distinction between $H$ and $H/a(N)$ matters even though their representatives use the same simplices. No vanishing of either end of (3) is assumed.
 
+**Update.** There are [locally finite solutions](COMPANIONS.md#4-all-equations-with-locally-finite-sums) of both tests. For finite lifts passing the first test, [the height argument](HIGH-SWITCHES.md) reduces the second to bounded grades, allowing changes in $N$. The finite sequence (3) still requires finite preimages.
+
 ## 5. A nonzero obstruction for a fixed choice of switch lift
 
 **The distinction in (3) is necessary.** Write $V=E(\overline{\mathbb Q})\otimes_{\mathbb Z}\mathbb Q$. In the odd translation quotient there is a surjection

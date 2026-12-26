@@ -288,3 +288,17 @@ The attempt to force marked-pair cancellation by choosing uniform pair weights i
     python3 -IB ../Riemann-Encabulator-2/verification/check_linear.py "$dest"/{gap,J,S}.json
     .venv/bin/python -B roadmap/elliptic_balance.py --engine
     .venv/bin/python -B tests/test_plan.py
+
+## 26 December 2026 · Companion moves and exceptional switches
+
+- **Finite lists.** [The companion construction](roadmap/COMPANIONS.md) removes $\rho h$ on every prescribed finite list of pair classes while preserving previously cleared classes. Iterating gives locally finite quartic coefficients. The exact quotient at infinity records the missing finite-support step. A separate reflection argument reduces stars to labels minimal in both frames. A single star need not vanish.
+- **Large height.** [Commuting the short steps](roadmap/PRISM-DESCENT.md) handles two high patterns. The [other two](roadmap/HIGH-SWITCHES.md) use the [four-direction lemma](roadmap/FOUR-DIRECTIONS.md), [prescribed entries](roadmap/SPLIT-GRADES.md) and a 134-term zero-output correction. Checking both ends of all formal switches raised the provisional coefficient bound from nine to ten. The new certificate records all 1,095 equations. The routines reject dropped terms and a wrong leading vector.
+- **Scope.** The finite reduction assumes a finite closed lift. Its bounded remainder includes torsion. [Three cap differences](roadmap/EXTRA-BOUNDARIES.md) per four-cell orbit cover the extra defect-four possibilities. Neither the elliptic case nor the all-weight bound is settled.
+
+    dest=$(mktemp -d)/peak-switch
+    .venv/bin/python -B roadmap/elliptic_peak.py --generate "$dest"
+    diff -r roadmap/evidence/peak-switch "$dest"
+    python3 -IB ../Riemann-Encabulator-2/verification/check_linear.py "$dest"/{solve,matrix,target}.json
+    .venv/bin/python -B roadmap/elliptic_cones.py
+    .venv/bin/python -B roadmap/elliptic_prism.py
+    .venv/bin/python -B tests/test_plan.py

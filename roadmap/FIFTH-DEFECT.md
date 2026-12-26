@@ -111,4 +111,6 @@ There is no relative differential out of degree five since every four-cell is al
 
 For a spanning list modulo $R_{\le4}$ it therefore suffices to take one $b_Q$ per surviving component. For an exact presentation of the **source** of (3), impose also the signed boundaries of all remaining six-cells on these components. By the defect bound one need only consider defect five and six there. The target of (3) may have further identifications.
 
+The [cap presentation](EXTRA-BOUNDARIES.md) further reduces the contribution through defect four to quartics and at most three differences per orbit of four-cells of defect four.
+
 In particular, to prove generation by all higher boundaries it suffices to span $K$ by $R_{\le4}$ and those component representatives. The replacement lemma gives neither a decreasing order on the components nor a proof that their classes span the needed quotient. It does not show that the five-term quartics already suffice.

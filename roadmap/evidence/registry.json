@@ -1352,6 +1352,35 @@
    "expect": {
     "gap": 0
    }
+  },
+  {
+   "id": "peak-switch",
+   "statement": "On the formal odd switch orbit a rational vector with all two-slot marginals zero can prescribe the starting switch with the other 14 maximal coordinates zero.",
+   "scope": "HIGH-SWITCHES.md §2. This checks one leading pattern, with the geometric reductions and estimates separate.",
+   "source": "roadmap/elliptic_peak.py",
+   "command": ".venv/bin/python -B roadmap/elliptic_peak.py --generate \"$(mktemp -d)/peak-switch\"",
+   "certificate": {
+    "file": "peak-switch/solve.json",
+    "sha256": "d810a2e7c2857efb8b68c3029ff11d6f652174052213b0ad5109dcdcb68c4898",
+    "kind": "solve",
+    "sha256_of_certificate_json": "ca728351a72e2c54189c506e69ea482166e144d219360384a8e430d39936fd95"
+   },
+   "inputs": [
+    {
+     "file": "peak-switch/matrix.json",
+     "sha256": "1779fd0e8c81aab75958a2470a97622cae29d79fbfe0e7d247dccb77ed6f680b",
+     "rows": 1095,
+     "columns": 540
+    },
+    {
+     "file": "peak-switch/target.json",
+     "sha256": "4172c0e344e8665218ac293777a6a4141328f9df8bbb7dfe871cb9dac093a6d7",
+     "length": 1095
+    }
+   ],
+   "expect": {
+    "verdict": "solution"
+   }
   }
  ]
 }

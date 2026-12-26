@@ -147,6 +147,8 @@ One may continue through **all** heights even if a level survives. At a lower le
 
 This is a reduction of the **second test** in [PAIR-COMPLEX](PAIR-COMPLEX.md#4-the-quotient-relevant-to-generation). The surviving inputs must still be handled modulo changes of lift in $\ker\delta\cap\ker\rho$. The two bounds do not bound the third independent variable or the geometric supports. No vanishing conclusion follows from bounded grades alone.
 
+**Further reduction.** [High switches](HIGH-SWITCHES.md) treats all four alternatives in (7) at sufficiently large maximum height. It uses both quartics and changes of lift.
+
 ## 7. Replay
 
     .venv/bin/python -B roadmap/elliptic_balance.py
