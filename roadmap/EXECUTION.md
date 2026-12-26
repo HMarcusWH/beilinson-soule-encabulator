@@ -24,6 +24,14 @@ For a putative failure fix the characteristic, least failing weight, a failing $
 4. **Prove termination.** Seek a rule replacing each unsolved horizontal boundary by whole columns with strictly decreasing total complexity. Include the terms on other faces before measuring. Alternatively bound the number of columns in the resulting expression on infinitely many reductions by the target order in §1. A fixed bound on loop length alone leaves the number of loops uncontrolled.
 5. **Lift.** Apply [the two-row small-solution estimate](ACTIVE-CUBES.md#4-counting-only-the-two-sets-of-rows) to the same $b$ and same cost. A rational solution in characteristic zero eliminates the elliptic primitive. Recheck the inversion projection and the comparison to [the one-point obstruction](FIRST-ORBIT.md#5-what-the-elliptic-prisms-must-carry). Do not infer a quantitative bound on ordinary rank-six fillings from this test.
 
+### Direct alternative to the bound
+
+[Matrix loops](MATRIX-LOOPS.md) turn the characteristic-zero problem for the chosen curve over $\overline{\mathbb Q}$ into the edge equation (8). This route can bypass the finite-field cost comparison. The following steps use the entire edge cycle.
+
+1. Choose graph paths closed by matrices. Lift horizontal boundary cancellations to products of noncommuting pairs. Keep the induced edge cycle, dropping directions excluded by [the commutator trace](MATRIX-LOOPS.md#7-a-restriction-on-the-pairs-that-can-matter).
+2. Group by global pair and compute the full fixed subtrees. Test the map to single labels including centralizer translations and inversions. [The elliptic calculation](MATRIX-BOX.md) solves mixed families with two and three active directions, including shared rows.
+3. For different fixed sets seek square fillings satisfying the single-label equations simultaneously. In the [integral presentation](MATRIX-LOOPS.md#6-a-presentation-using-only-integral-tuples-up-to-simultaneous-conjugation) this requires common admissibility of the matched entries. It suffices to do this after subtracting the specified diagonal images. **Open** for general cycles.
+
 ## 3. Cover all fields independently
 
 For each universal input the free-module matrix retains only indecomposable chambers. A sufficient construction would group columns into relative cycles on the indecomposable rank-$(n+2)$ panels and express the target as a sum of their rank-$(n+1)$ outputs. Keep the lower affine modules even when the input is free. Either construct this sum directly or use [the cofinal sequence](COFINAL-FILLINGS.md#5-selecting-a-single-sequence-without-exceptional-primes) with the two-row cost. For the latter, first fix a spread of the boundary, then select specializations escaping all the small-solution exceptional polynomials. Prove an upper bound $o(\log M)$ on those same specializations, where $M$ is the complexity parameter there.
