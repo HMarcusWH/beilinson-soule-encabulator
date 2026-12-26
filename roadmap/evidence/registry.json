@@ -1288,6 +1288,40 @@
    "expect": {
     "gap": 0
    }
+  },
+  {
+   "id": "quartic-four",
+   "statement": "The odd deletion and switch tests on the three exceptional E[4] models have combined rank 162 in 166 coordinates. Four lifts by quartic relations span the kernel.",
+   "scope": "QUARTIC-FOUR.md. Entire triples in translates of E[4] over the algebraic numbers. The geometric replay also checks the outside coefficients.",
+   "source": "roadmap/elliptic_quartic.py",
+   "command": ".venv/bin/python -B roadmap/elliptic_quartic.py --generate \"$(mktemp -d)/quartic-four\"",
+   "certificate": {
+    "file": "quartic-four/gap.json",
+    "sha256": "3fedba4c21ee43eccb1363233e37f543d05366b538adac0e8d8ea4ca0a88ac68",
+    "kind": "gap",
+    "sha256_of_certificate_json": "868d90c5e0f7e615948f3934866cd3b73d17458aad188d4bd13f14bcde882f28"
+   },
+   "inputs": [
+    {
+     "file": "quartic-four/J.json",
+     "sha256": "fdc8a05819d1219342be30f4d515416ebe8c5507baa62050f732f245659134c8",
+     "rows": 579,
+     "columns": 166
+    },
+    {
+     "file": "quartic-four/S.json",
+     "sha256": "24217211f3c06f9b5c060c35a3f8622aa4f9b940cccf292a791c8df394ab6ad4",
+     "rows": 166,
+     "columns": 4
+    }
+   ],
+   "expect": {
+    "gap": 0
+   },
+   "labels": {
+    "file": "quartic-four/lifts.json",
+    "sha256": "28a2fa8439c4e993c153a50e20d4d476a141edcc87434675cd876c9af1cd1489"
+   }
   }
  ]
 }

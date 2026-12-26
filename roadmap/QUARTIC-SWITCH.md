@@ -190,3 +190,5 @@ $$
              s(Y)+s(Z)-m_i=M-p_j-p_k .
 $$
 This is independent of the order of $j,k$. The term from $H_i$ omitting $k$ before $j$ has the opposite sign, so these cancel in $C$ itself. This proves $\rho h=0$ for the indicated lift. Linearity gives the assertion for the entire span. Neither a nonzero example of (7) nor sufficiency of this test for generation is asserted.
+
+**Further results.** [Marked lists with the total retained](QUINTIC.md) give an exact compatibility criterion. Under the vanishing of (7), the [link argument](PAIR-LINK.md) fills at a chosen pair and permits moving away from a finite list. [Three- and four-torsion](QUARTIC-FOUR.md) admit direct quartic generation, with auxiliary fibres and full cancellation of the outside entries.
