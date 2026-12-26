@@ -14,6 +14,8 @@ Here $\tau\in k-\{0,2,-2\}$, $c,d\in k$ with $c\ne d$, and $y\in k[C-O]$ has two
 
 **Result.** Every cycle in $\mathcal K_1$ supported on this family bounds in $\mathcal K_2$, using only pairs from the family. Thus any input admitting [MATRIX-LOOPS (7)](MATRIX-LOOPS.md#5-the-edge-equation) of this form has zero primitive image. We do not know that every input can be put in this form.
 
+For [arbitrarily many directions](TRANSLATED-BOXES.md) the corresponding calculation works under a further condition on the translates. The unrestricted finite test fails for an abstract subgroup in four directions.
+
 ## 1. Common fixed cells
 
 Group first by the line $k y$ and the constant $\tau$ up to sign. Fix representatives and a root $\lambda$ of $\lambda+\lambda^{-1}=\tau$. Use

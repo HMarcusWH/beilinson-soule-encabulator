@@ -669,6 +669,13 @@ def test_matrix_loops():
         (((12, 4, 4, 4), 5, 3, 4), ((54, 36, 36, 28), 131, 17, 28)))
 
 
+def test_translated_boxes():
+    import translated_boxes
+    rows, defects = translated_boxes.check()
+    assert rows[2] == (3, (16, 14, 0, 2, 0), 97, 95, (24, 26))
+    assert defects == (0, 0, 0, 2, 14, 64, 244)
+
+
 def test_four_marks():
     import four_marks
     four_marks.check()

@@ -56,3 +56,4 @@ jobs:
           python -IB roadmap/puncture_transfer.py --engine engine
           python -IB roadmap/active_cubes.py --engine engine
           python -IB roadmap/matrix_loops.py --engine engine
+          python -IB roadmap/translated_boxes.py --engine engine
