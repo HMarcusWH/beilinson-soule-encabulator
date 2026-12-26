@@ -361,6 +361,10 @@ Reproduce the projective-line calculation with the exact engine. The four signed
 
 ## 26 December 2026 · Exterior maps, bounded width and opposite panels
 
+**Puncture transfer, 26 December 2026.** A [bounded chain map](roadmap/PUNCTURE-TRANSFER.md) takes a product of buildings to one building. For each projected elliptic input a finite comparison fixes $m$ punctures. Its stabilized orbit in rank $4m+1$ bounds over geometric reductions at cost $O_z(q_v^4)$. This uses [absolute tree cycles](roadmap/PUNCTURE-TRANSFER.md#4-an-absolute-bound-on-the-trees) and the rank-two comparison. The bound is still polynomial. A uniform bound, or $o(\log\log p)$ along a subsequence, remains open.
+
+The [subdivision replay](roadmap/puncture_transfer.py) checks every face on four shapes, the local shear identities, missing-column and wrong-sign controls. The new estimate uses a larger fixed rank. No quantitative return to rank six is assumed. The CI job replays the finite checks. No archived evidence changed.
+
 **Two fixed types, 26 December 2026.** The [rank-48 test](roadmap/ANCHOR-PAIRS.md) needs just 100 pairs of type patterns. Two separate primitives match seven of the sixteen face positions. After further repetition the remaining equation uses only rectangles and is independent of those choices. The [simulation](roadmap/anchor_pairs.py) checks simultaneous orbits in a finite model. The geometric rectangle equation is open.
 
 The diagonal involution in the finite example keeps two different joint completions for each pair of single labels. The gap insertion test covers every allowed triangle type. No stored evidence changed.

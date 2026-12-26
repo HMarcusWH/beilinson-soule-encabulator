@@ -18,6 +18,8 @@ These are different scales. There is no uniform constant here. The [product exam
 
 For the requested **primitive weight-two** inputs, a uniform bound along infinitely many primes would follow already from $o(\log\log p)$ chambers along a sequence. It suffices to attain this estimate for the number of [simple chambers](SPLIT-LOCUS.md#4-in-fact-only-simple-chambers-need-to-be-counted), meaning those with flagged endomorphism algebra equal to the ground field. Neither estimate for those inputs is proved here.
 
+**Larger size.** In an input-dependent fixed rank [puncture transfer](PUNCTURE-TRANSFER.md) gives $O_z(q_v^4)$ for the projected elliptic inputs after a fixed extension of the field of definition. The rank-six estimate here is unchanged.
+
 ## 1. Fill over the original finite residue field
 
 We first show that the finite-field orbit space itself has $H_4=0$. This avoids an unknown degree of extension in the upper bound. Enlarge the number field of definition once so that the panels, identifications making $z$ closed and the specified trivializations are defined over it. Alternatively, over any given field of definition take all these data there from the start. In the bound above $q$ refers to this field. Work with $R=\mathbb F_q[E-O]$ and $G_n=\mathrm{GL}_n(R)$.
