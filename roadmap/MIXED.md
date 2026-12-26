@@ -88,7 +88,7 @@ namely $T_k-T_j$. Thus the three orientation columns have just one dependence, t
 
 Perform this for the finitely many triples present. None of the auxiliary symbols introduces another triple. Retain all smaller terms of the relations, so the result remains closed. This proves the proposition. ∎
 
-**Scope.** The positive sign on $[d]$ gives equality of the orientation classes when changing parameters. A sequence of these changes does not change sign. The calculation does not remove all cubics with only one or two nonsplit fibres.
+**Scope.** The positive sign on $[d]$ gives equality of the orientation classes when changing parameters. A sequence of these changes does not change sign. Continue with [two nonsplit pairs](TWO-PAIRS.md) and the [one-pair problem](ONE-PAIR.md).
 
 ## 4. Replay
 

@@ -183,6 +183,8 @@ def test_higher_degree_and_weight():
     out = script("w3_cubic.py")
     assert "nonsplit one-pair 7" in out and "OK: split cubic move" in out
     assert "OK: quartic relation" in script("w3_quartic.py")
+    assert "OK: two-pair relations" in script("w3_pairs.py")
+    assert "p 7 symbols 328 relations 6588 odd rank 3 gap 0" in script("w3_one.py")
     assert "OK: polynomial identities" in script("horner.py")
 
 

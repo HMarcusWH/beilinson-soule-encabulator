@@ -168,3 +168,9 @@
 - **Degree two.** [Unrestricted (G3) through degree two](roadmap/DEGREE-TWO.md) follows for every field. Added three [registry](roadmap/evidence/registry.json) entries, local-c4, local-c6 and w3-deg2-F2. The last covers the exceptional field by an independent complete rank calculation. No existing certificate changed.
 - **Higher degrees.** The [cubic triangle](roadmap/CUBIC.md) lowers split cubics in every characteristic. See also [the mixed calculations](roadmap/MIXED.md). The [quartic table](roadmap/CUBIC.md#6-a-quartic-relation-and-its-remaining-terms) retains all three possible quartic terms.
 - **All weights.** [The higher Chow argument](roadmap/HORNER.md) isolates the unknown group on the sign component of a smooth open. The dimension bound and [translation problem](roadmap/VANISHING.md) remain open. No general vanishing is claimed.
+
+### 26 December 2026 · A reduction for mixed cubic fibres
+
+- **Sign check.** The second distinguished term of [the mixed identity](roadmap/MIXED.md#31-move-the-rational-one-point-arbitrarily) has coefficient $+1$. An attempted sign-reversing loop failed. The correct equality identifies orientation classes, and closedness removes three-pair terms. [The encoder check](roadmap/w3_quartic.py) includes the sign.
+- **Two pairs.** The [symmetric cocycle](roadmap/TWO-PAIRS.md) and a finite comparison of merge orders remove two-pair cubics in closed inputs at prime level two. The [finite test](roadmap/w3_pairs.py) checks the relations against the boundary.
+- **One pair.** The [remaining triangle problem](roadmap/ONE-PAIR.md) uses the torus group and the geometry of the pencil. The [finite tests](roadmap/w3_one.py) have zero gap for the five stated fields. The universal implication remains open. [Translation and reflection](roadmap/TRANSLATION.md) give individual descent when the pair is purely inseparable.

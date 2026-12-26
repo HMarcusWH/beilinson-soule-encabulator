@@ -43,6 +43,7 @@
 | Field-level split reduction (S) at t-degree ≤ 2 | **Proved** over every field with unrestricted KRS relation (41) and even inversion | [SPLIT.md](roadmap/SPLIT.md) | [w3_split.py](roadmap/w3_split.py), command in §5 |
 | Single-centre (S$_T$) for $\mathbb Z$ and $\mathbb Z^r\times\mathbb Z/2$, $r\ge1$ | **Proved false** by an integer functional on $\mathbb Z/4$ | [SPLIT-OBSTRUCTION.md](roadmap/SPLIT-OBSTRUCTION.md) | [w3_obstruction.py](roadmap/w3_obstruction.py), command in §5 |
 | Split cubics over any field | Research proof by at most three unrestricted 22-term relations and even inversion, followed by (S) | [CUBIC.md](roadmap/CUBIC.md) | [w3_cubic.py](roadmap/w3_cubic.py) |
+| Mixed cubics with only linear and quadratic factors | Research proof of reduction to at most one pair per cubic for closed inputs. The general last step is open. | [Two pairs](roadmap/TWO-PAIRS.md) · [One pair](roadmap/ONE-PAIR.md) | [Cocycle](roadmap/w3_pairs.py) · [Odd moments](roadmap/w3_one.py) |
 | All weights and all fields | Research proof of equivalence to a dimension bound. The bound is open. | [HORNER.md](roadmap/HORNER.md) | [horner.py](roadmap/horner.py) checks substitutions and arithmetic only |
 | t-degree 3 over $\mathbb F_3$ | Evidence. The modular test reaches gap zero with t-degree 4 relations when irreducible cubics occur | [W3.md §6.3](roadmap/W3.md#63-t-degree-3-over-mathbb-f_3) | registry `w3-deg3-F3-level2` |
 
@@ -57,6 +58,8 @@
 - **Field lift.** Check [Step A](roadmap/W3.md#3-reduction-to-a-local-problem-at-each-irreducible-quadratic), lift the local witnesses to whole instances of $E$, and keep all split and lower-degree terms. Apply the [quadratic identity](roadmap/SPLIT.md) and [degree-one lemma](campaign22/PLAN.md#a-solved-base-case-and-a-canonical-target-for-split-maps) to the closed remainder. The input bound is on the degree of each rational map.
 
 ### 3.2 Extend degree descent
+
+For a closed input of degree at most three whose fibre factors all have degree at most two, the [three-pair](roadmap/MIXED.md) and [two-pair](roadmap/TWO-PAIRS.md) reductions leave at most one irreducible pair per cubic. The remaining [one-pair problem](roadmap/ONE-PAIR.md) has finite checks over five prime fields. Use [reflection](roadmap/TRANSLATION.md) when the quadratic is purely inseparable. General one-pair descent and irreducible cubic fibres remain open.
 
 - **Cubics.** [Campaign 23](campaign22/PLAN.md#23--derive-a-formal-split-fibre-rule) now has a [split cubic rule](roadmap/CUBIC.md) including repeated fibres. Seek a reduction when the three fibres do not all split. Distinguish maps with a cubic prime in a fibre from those involving only linear and quadratic factors.
 - **Quartics.** The cubic note treats split compositions with a quadratic outer map. The general split quartic move can leave two other quartics and one new irreducible quadratic factor. Remove these before claiming descent.

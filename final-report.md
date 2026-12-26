@@ -663,6 +663,14 @@ This proves (S) with unrestricted KRS relations. Conjecture W3₂ in characteris
 .venv/bin/python -B roadmap/w3_cubic.py
 ~~~
 
+**Mixed cubics** (26 December 2026). For a closed input of degree at most three whose fibre factors all have degree at most two, the [three-pair](roadmap/MIXED.md) and [two-pair](roadmap/TWO-PAIRS.md) reductions leave at most one irreducible pair per cubic. The remaining [one-pair problem](roadmap/ONE-PAIR.md) has finite checks over five prime fields. General one-pair descent and irreducible cubic fibres remain open.
+
+A choice of rational one-point identifies the orientation classes for a fixed triple of quadratic factors. The sign of the second distinguished argument in the free-parameter substitution is positive. The tensor with three distinct quadratic coordinates removes the triple on closed inputs. For two pairs, the residual identity gives a symmetric two-cocycle. Its contributions cancel by comparing finite merge trees. For the last pair, an odd function of differences of torus labels gives a necessary test. [Translation and reflection](roadmap/TRANSLATION.md) prove individual descent for a purely inseparable quadratic pair. The tested presentation has zero gap in each row of the [one-pair table](roadmap/ONE-PAIR.md).
+
+    .venv/bin/python -B roadmap/w3_quartic.py
+    .venv/bin/python -B roadmap/w3_pairs.py
+    .venv/bin/python -B roadmap/w3_one.py --full
+
 **Other finite evidence.** Over $\mathbb F_3$, the test at t-degree 3 closes within degree 3 when only primes of degree ≤ 2 occur. With irreducible cubics, the run allowing degree-4 relations gives a modular gap of zero ([W3.md §6](roadmap/W3.md#6-first-tests-of-the-split-part-and-of-t-degree-3)). For full complexes with $JS=0$, a modular gap of zero proves rational closure. A difference of modular ranks after introducing auxiliary coordinates needs a separate exact check.
 
 ### 25.5 What remains
@@ -670,7 +678,7 @@ This proves (S) with unrestricted KRS relations. Conjecture W3₂ in characteris
 For the weight-two target, OB-9 is (G3) in all degrees. The [plan's ladder](roadmap/PLAN.md#5-the-ladder) still requires work on these problems.
 
 - **Review.** Check the finite group argument, the induction in arbitrary rank, the exceptional slice lift and the passage from (L) to field relations.
-- **Degree descent.** Treat nonsplit cubics. For general split quartics the [partial move](roadmap/CUBIC.md#6-a-quartic-relation-and-its-remaining-terms) can leave two further quartics and one new irreducible quadratic factor.
+- **Degree descent.** Treat the remaining nonsplit cubics. For general split quartics the [partial move](roadmap/CUBIC.md#6-a-quartic-relation-and-its-remaining-terms) can leave two further quartics and one new irreducible quadratic factor.
 - **Higher t-degree.** Test reduction from 3 to 2, then prove Gen₂ for arbitrary representatives with the specified residue support. Treat all prime degrees for (G3).
 - **Track C.** Determine the contribution of the non-product piece.
 

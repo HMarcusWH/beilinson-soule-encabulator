@@ -73,7 +73,7 @@ The prime $P$ sets the torus. By the [classification](DEGREE-TWO.md#1-complete-l
 
 ### 2.3 The first arithmetic step
 
-Use [W3 §§5–6](W3.md#5-what-this-says-about-the-conjecture). Separate the maximum degree of the rational functions from the maximum degree of irreducibles in their divisors. Also separate both from the support of the **motivic residues**. Use [the split cubic reduction](CUBIC.md) and [the mixed calculations](MIXED.md) first. The next experiment is degree three with only linear and quadratic factors, on $x^2-y$ and $x^2-(y^3+17)$ over $\mathbb Q(y)$. Keep the additive field data. Repeat with cubics allowed and with the finite-field control where degree-four auxiliaries gave a modular gap of zero.
+Use [W3 §§5–6](W3.md#5-what-this-says-about-the-conjecture). Separate the maximum degree of the rational functions from the maximum degree of irreducibles in their divisors. Also separate both from the support of the **motivic residues**. Use [the split cubic reduction](CUBIC.md), [three pairs](MIXED.md) and [two pairs](TWO-PAIRS.md) first. The remaining [one-pair test](ONE-PAIR.md) uses the positions on the pencil as well as the group law. The next experiment is degree three with only linear and quadratic factors, on $x^2-y$ and $x^2-(y^3+17)$ over $\mathbb Q(y)$. Keep the additive field data. Repeat with cubics allowed and with the finite-field control where degree-four auxiliaries gave a modular gap of zero.
 
 For a proposed descent, use the filtration by maximum function degree. Let $Z_D$ be the closed combinations supported in degree at most $D$. Seek, for $D\ge3$,
 

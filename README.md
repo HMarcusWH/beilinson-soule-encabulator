@@ -26,6 +26,8 @@ The [full Beilinson–Soulé conjecture](target.md) covers more degrees, weights
 
 The [split cubic proof](roadmap/CUBIC.md) uses at most three unrestricted 22-term relations and even inversion to reach split symbols of degree at most two and constants. It includes repeated fibres and all characteristics.
 
+For a closed input of degree at most three whose fibre factors all have degree at most two, the [three-pair](roadmap/MIXED.md) and [two-pair](roadmap/TWO-PAIRS.md) reductions leave at most one irreducible pair per cubic. The remaining [one-pair problem](roadmap/ONE-PAIR.md) has finite checks over five prime fields. A [reflection identity](roadmap/TRANSLATION.md) settles purely inseparable quadratic pairs. General one-pair descent and irreducible cubic fibres remain open.
+
 The [single-centre proposal (S$_T$)](roadmap/SPLIT-OBSTRUCTION.md) is **false** on $\mathbb Z$ and $\mathbb Z^r\times\mathbb Z/2$ for every $r\ge1$. It restricts the allowed relations to three-term relations and the family $E$ at one centre. Whether the translates of $E$ in Conjecture W3₂ suffice remains open. The local proof above is unaffected.
 
 ## Consequences and limits
@@ -104,5 +106,5 @@ This checks the archived manifests, rebuilds both critical matrices, verifies th
 The next proof targets are in the [plan's ladder](roadmap/PLAN.md#5-the-ladder) and [W3.md §8](roadmap/W3.md#8-next-steps).
 
 - **Review.** Check [local closure](roadmap/LOCAL.md) in arbitrary rank and the [lift from local edges to full field relations](roadmap/DEGREE-TWO.md).
-- **Degree reduction.** Treat nonsplit cubics and the [remaining quartic terms](roadmap/CUBIC.md), then seek a reduction for arbitrary representatives.
+- **Degree reduction.** Treat the remaining nonsplit cubics and the [remaining quartic terms](roadmap/CUBIC.md), then seek a reduction for arbitrary representatives.
 - **Full conjecture.** Prove the [alternating dimension bound](roadmap/HORNER.md) or construct the translation homotopy in the [full plan](roadmap/VANISHING.md).

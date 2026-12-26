@@ -1,0 +1,95 @@
+# Translation and reflection of one-pair cubics
+
+Use the notation of [the one-pair reduction](ONE-PAIR.md#1-two-triples-of-equal-sum). Thus $B$ is a fixed irreducible quadratic, $A=K^\times/k^\times$ is written additively, and $F(P,O)$ is the cubic class for two split triples of equal sum in $A$. All equations hold modulo unrestricted relations and symbols of degree at most two, over any field $k$. A map on labels acts entrywise on multisets.
+
+**Proposition.** For every $a\in A$ and all such triples,
+$$
+ F(P+a,O+a)=F(P,O),\qquad F(a-P,a-O)=-F(P,O).
+$$
+In particular, if $K/k$ is purely inseparable quadratic then every one-pair cubic reduces to degree at most two.
+
+## 1. Reflection about a pair sum
+
+Write $s_c(v)=c-v$. For any two occurrences forming a subpair $Y$ of $O$, we first prove
+$$
+ F(s_{\Sigma Y}P,s_{\Sigma Y}O)=-F(P,O). \tag{1}
+$$
+This is automatic if the triples share a label. Otherwise write
+$$
+ P=X\cup\{p\},\qquad O=Y\cup\{u\},\qquad X=\{v,w\},\qquad
+ t=\Sigma Y-p=\Sigma X-u.
+$$
+Write $z$ for the extra zero of the cubic outside $B$. By [the triangle identity](ONE-PAIR.md#2-a-triangle-on-a-line-of-split-pairs), $Z=\{t,z\}$ is on the pencil of $X,Y$, and one may use either of its roots to obtain the value. In particular
+$$
+ F(P,O)=F(X\cup\{\Sigma Y-z\},Y\cup\{\Sigma X-z\}). \tag{2}
+$$
+
+Now use [the move across a conjugate zero pair](MIXED.md#2-a-move-across-a-conjugate-zero-pair) with the chosen pole $p$ exchanged with $z$. In the notation of [the cubic table](CUBIC.md#1-one-move), take $x$ sending $z,v,u$ to $0,\infty,1$. Use $U_0=1+(e-1)x$ with root $w$ and $M$ with root $p$, writing
+$$
+ f=\frac{exB_0}{U_0M},\quad
+ N=\frac{B_0-M}{x-1},\quad
+ C=(1-e)M+eN,\quad H=N-M,\quad L=M+exN .
+$$
+Here $B_0$ represents $B$ in this coordinate and $L$ has root pair $Y$. The move gives $[f]=-[g]$ in the quotient, where
+$$
+ g=\frac{B_0M}{CxN},\qquad 1-g=\frac{HL}{CxN}.
+$$
+The forms $N,C,H$ are nonzero of homogeneous degree one. Indeed $N$ has affine degree one and cannot be proportional to $M$ by irreducibility of $B_0$. Write $n,c,h$ for their roots in the original group of labels. Homogenize the following identities to degree two and evaluate at $B$:
+$$
+ B_0=M+(x-1)N=xN-H,\qquad U_0N-C=(e-1)B_0.
+$$
+This gives
+$$
+ v+p=u+n,\qquad v+h=z+n,\qquad w+n=v+c.
+$$
+Thus the poles of $g$ are $X+(p-u)$ together with $z$, and its ones are $Y$ together with $z+p-u$. These are exactly the two triples on the right of (2) reflected by $s_{\Sigma Y}$. Indeed $s_{\Sigma Y}X=X+(p-u)$ as an unordered pair, and $s_{\Sigma Y}Y=Y$. The triples are disjoint since (2) uses the other root of the same disjoint pair $Z$. This computation includes constant affine linear factors, repeated roots, and inseparable $B$.
+
+To conclude (1), the operation $s_{\Sigma Y}$ on labels preserves collinearity of binary quadratics. In fact for any $a\in A$, both translation by $a$ and $s_a$ are induced by invertible linear maps on the space of linear forms. Under the identification of this space with $K$ by evaluation, multiply by a representative of $a$ and, for $s_a$, first apply $b\mapsto\operatorname{Tr}_{K/k}(b)-b$. The latter map is linear and represents inversion on $K^\times/k^\times$ by the norm identity. It is the identity in the purely inseparable case. The symmetric square preserves the plane's lines and fixes the point $B$, since the induced evaluation on quadratics is rescaled by a nonzero factor and possibly conjugated. Therefore (2) also holds for the reflected triples, with the two roots of $Z$ reflected. In detail the new parameter is
+$$
+ \Sigma(s_{\Sigma Y}Y)-s_{\Sigma Y}(p)=s_{\Sigma Y}(t).
+$$
+So $[g]=F(s_{\Sigma Y}P,s_{\Sigma Y}O)$, proving (1).
+
+## 2. From differences of labels to every translation
+
+Via the same linear substitution, translation by $a$ induces an automorphism $T_a$ of the quotient symbol space. Indeed a Möbius substitution preserves the relations and degrees, and the preceding evaluation argument fixes $B$ projectively. Thus
+$$
+ T_a F(P,O)=F(P+a,O+a).
+$$
+The operators satisfy $T_aT_b=T_{a+b}$. By skew symmetry, (1) holds also at the sum of any subpair of $P$. Composing two such reflections gives
+$$
+ T_{b-c} F(P,O)=F(P,O) \tag{3}
+$$
+for any two labels $b,c$ in $P\cup O$. To see this, the possible reflection parameters are exactly $\Sigma P-d$ with $d$ running through $P\cup O$, since $\Sigma P=\Sigma O$. If two original parameters are $i,j$, after applying $s_i$ the second is $2i-j$, and $s_{2i-j}s_i$ is translation by $i-j$.
+
+Fix split pairs $X,Y$. For all $r,s\in A$ we claim
+$$
+ (T_{r-s}-1)(B_r(X,Y)-B_s(X,Y))=0. \tag{4}
+$$
+Shared labels or equal pair sums make this automatic. Otherwise take $Z$ to be the member of their pencil vanishing at $-s$. Such a member exists uniquely and splits because it has a rational root. If $Z$ differs from $X,Y$, [the triangle identity](ONE-PAIR.md#2-a-triangle-on-a-line-of-split-pairs) gives
+$$
+ B_s(X,Y)-B_r(X,Y)=B_r(Y,Z)+B_r(Z,X).
+$$
+For each term on the right the group generated by pairwise differences of the two triples contains $r-s$. For instance in $B_r(Y,Z)$, writing $Y=\{a,b\}$, one has
+$$
+ r-s=((r+\Sigma Y)-a)+((-s)-b).
+$$
+Both differences are between labels of its triples. The same holds for $B_r(Z,X)$ using $X$ instead. Thus (3) proves (4). If $Z$ equals $X$ or $Y$, then $B_s(X,Y)=0$ and the same difference argument applies to $B_r(X,Y)$ itself, using that $-s$ is one of its labels.
+
+Let $D_a=T_a-1$. Fix $Y=\{c,d\}$ and set
+$$
+ f(g)=B_{g-d}(X,Y)=F(X\cup\{c+g\},Y\cup\{g-d+\Sigma X\}).
+$$
+Equation (3) gives $T_g f(g)=f(g)$. Consequently (4) reads
+$$
+ D_{-h} f(g)=D_g f(h).
+$$
+Applying $T_h$ gives $-D_h f(g)=D_g f(h)$, since $T_h f(h)=f(h)$ and translations commute.
+
+Finally keep $c,d,v$ fixed and consider
+$$
+ W(h,p,q)=D_h F(\{c+p,c+q,v\},\{c,d,c+p+q+v-d\}).
+$$
+The identity just proved, taking $X=\{c+q,v\}$, gives skew symmetry in $h,p$. Taking $X=\{c+p,v\}$ gives skew symmetry in $h,q$. The two transpositions imply skew symmetry in $p,q$, whereas the displayed formula is symmetric in $p,q$. Hence $W=0$ over the rational coefficients. Every pair of equal-sum triples can be written this way. This proves full translation invariance. Composing with (1) proves the stated reflection law. ∎
+
+If $K/k$ is purely inseparable quadratic, every element of $A$ equals its negative. Using $a=0$ in the reflection law gives $2F(P,O)=0$. This proves the final assertion. More generally the same conclusion holds whenever $A$ has exponent two. This does not yet prove the [odd-function criterion](ONE-PAIR.md#3-a-sufficient-condition-for-closedness-to-eliminate-these-triangles) for general $A$.
