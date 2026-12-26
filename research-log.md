@@ -361,6 +361,10 @@ Reproduce the projective-line calculation with the exact engine. The four signed
 
 ## 26 December 2026 · Exterior maps, bounded width and opposite panels
 
+**Two fixed types, 26 December 2026.** The [rank-48 test](roadmap/ANCHOR-PAIRS.md) needs just 100 pairs of type patterns. Two separate primitives match seven of the sixteen face positions. After further repetition the remaining equation uses only rectangles and is independent of those choices. The [simulation](roadmap/anchor_pairs.py) checks simultaneous orbits in a finite model. The geometric rectangle equation is open.
+
+The diagonal involution in the finite example keeps two different joint completions for each pair of single labels. The gap insertion test covers every allowed triangle type. No stored evidence changed.
+
 **Double boundaries, 26 December 2026.** [Forgetting flags](roadmap/DOUBLE-BOUNDARIES.md) preserves the required second homology after eightfold repetition. The elliptic test becomes membership in a matrix of at most sixteen terms per column in rank 48. In higher degrees one can restrict both filling indices to at least three. The [finite replay](roadmap/double_boundaries.py) checks the chains. Membership for general geometric inputs remains open.
 
 The new check distinguishes total fillings from double boundaries when column homology varies. In the formal example the extra relation removes one of the two missing directions. It retains a nonboundary. No stored evidence changed.

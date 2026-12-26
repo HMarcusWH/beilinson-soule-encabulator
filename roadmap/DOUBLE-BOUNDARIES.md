@@ -10,7 +10,7 @@ Let $T$ repeat every lattice **eight times by direct sum**, simultaneously at bo
 $$
              \boxed{\quad T c=d_1d_2 L,\qquad L\in C_{3,3}(48).\quad}       \tag{1}
 $$
-There is **no further equation on $L$**. Every pair of tetrahedra in the simultaneous quotient supplies a column with at most sixteen terms. The target uses exactly the same repetition on all its terms. The result is a reduction. We do not know that the required combinations exist on arbitrary projected inputs.
+There is **no further equation on $L$**. Every pair of tetrahedra in the simultaneous quotient supplies a column with at most sixteen terms. The target uses exactly the same repetition on all its terms. The result is a reduction. [Fixing two types](ANCHOR-PAIRS.md) reduces this to 100 pairs of type patterns and matches seven face positions. We do not know that the required combinations exist on arbitrary projected inputs.
 
 The argument uses the constancy of second homology in a diagram of stabilizers after the rank increase. This is extra geometric information beyond the [formal example](TWO-PUNCTURES.md#6-why-separate-exactness-and-the-sign-do-not-suffice). The proof below also gives a two-place criterion in all weights.
 
