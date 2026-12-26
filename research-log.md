@@ -302,3 +302,15 @@ The attempt to force marked-pair cancellation by choosing uniform pair weights i
     .venv/bin/python -B roadmap/elliptic_cones.py
     .venv/bin/python -B roadmap/elliptic_prism.py
     .venv/bin/python -B tests/test_plan.py
+
+## 26 December 2026 · Direct descent on complete triples
+
+- **Finite proof.** [Energy of nine entries](roadmap/FIBRE-ENERGY.md) replaces the marked-lift hypothesis with the two original kernel equations. The 594 boxes cover all integral grades. Eight have no regular vertices. Each other box has a tree of strict reductions. [Residual grades](roadmap/RESIDUAL-GRADES.md) account for repeated characters and cyclic compatibility.
+- **Correction during the derivation.** Cancelling auxiliary replacements at the two old pencils alone leaves their opposite ends. The 240 extreme-preserving columns have rank 39. At fixed extremes the four-point identity makes the remaining incidences a sum of triangles, after which the slot cones cancel both ends. The bound $2\cdot10^{11}$ allows for all auxiliary labels in this step.
+- **Independent reductions.** [Rank three](roadmap/LOW-SWITCHES.md) can be forced over any finite span for closed lifts. [The finite companion test](roadmap/FINITE-COMPANIONS.md) has a mixed tensor modulo symmetric rectangles. A rectangle loop has nonzero raw tensor. [Cap triangles](roadmap/CAP-RELATIONS.md) have rank 17 on 24 edge symbols.
+- **Scope.** The bounded scalar energy includes all torsion. The moving argument introduces new labels. No simultaneous termination, general elliptic generation or all-weight upper bound is claimed. No evidence files or registered claims changed.
+
+    .venv/bin/python -B roadmap/elliptic_energy.py --engine
+    .venv/bin/python -B roadmap/elliptic_rank.py
+    python3 -IB roadmap/elliptic_caps.py
+    .venv/bin/python -B tests/test_plan.py

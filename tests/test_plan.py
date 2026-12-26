@@ -287,7 +287,8 @@ def test_optimized_replays_fail_before_work():
                      "roadmap/elliptic_moments.py", "roadmap/elliptic_marked.py",
                      "roadmap/elliptic_peak.py", "roadmap/elliptic_prism.py",
                      "roadmap/elliptic_balance.py", "roadmap/elliptic_cones.py",
-                     "roadmap/elliptic_quartic.py"):
+                     "roadmap/elliptic_caps.py", "roadmap/elliptic_energy.py",
+                     "roadmap/elliptic_rank.py", "roadmap/elliptic_quartic.py"):
             rejected("-O", path)
         # Never recursively invoke the suite, even if its guard regresses.
         rejected("-O", "-c", "import runpy; runpy.run_path('tests/test_plan.py')")
@@ -577,6 +578,24 @@ def test_odd_lower_lift():
         w = fmpz_mat([orbit(x, True) for x in triples])
         assert w*d == fmpz_mat(len(triples), len(pairs))
         assert a.rank() == (a*d).rank()+w.rank()
+
+
+def test_fibre_energy():
+    import elliptic_caps as caps
+    import elliptic_energy as energy
+    import elliptic_rank as rank
+    counts = energy.independence()
+    assert sum(counts.values()) == 594 and counts[0] == 8
+    energy.anchors()
+    assert energy.examples() == 729
+    try:
+        energy.connected([0, 1], [], (0,)*6)
+    except AssertionError as exc:
+        assert "disconnected" in str(exc)
+    else:
+        raise AssertionError("accepted a disconnected regular graph")
+    rank.check()
+    caps.run()
 
 
 def test_pencil_triangle():
