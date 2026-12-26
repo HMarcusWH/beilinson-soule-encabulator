@@ -155,6 +155,14 @@ The following source comparisons use the four requested Zeta revisions. They con
 
 **Two applications.** The [single-prime rank test](TRANSLATE-BOUND.md) gives a different equivalent family of witnesses. It suffices to find one dependence on jointly generic evaluations for each square-zero additive law. The product bound is unconditional but does not bound linear rank. The [tensor calculation](TRANSLATE-BOUND.md#7-a-tensor-bound-with-identical-witnesses-on-both-sides) tests $n^2$ instances of one generic filling. Its rank is measured modulo closed chains and a single ordered cut. In the [geometric calculation](TRANSLATE-CHAINS.md#6-geometric-replay-in-weights-three-and-four) the same two translates are used throughout. The rank increase is zero on the implemented families, including inseparable cases. The wrong-degree control has rank two. The [factor reduction](TRANSLATE-CHAINS.md#7-allowing-arbitrary-interleavings) explains why retaining only products would miss a first failure.
 
+### Changing representatives while keeping the target fixed
+
+**Fixed boundaries.** The [projective-line relation](FOUR-MARKS.md) removes both the four-mark and three-mark obstructions. For each fixed finite set $T$, restricting every cube to at most two marks in $T$ induces an isomorphism on fourth homology. The proof transports one torus relation and varies a single parameter to recover the constant units. The [four-column replay](four_marks.py) checks the finite example. There is no assertion of vanishing of the restricted homology.
+
+[Uniform moving](MOVE-MARKS.md#6-moving-all-marks-at-once-through-the-jacobian) uses one generic bar identity. It provides arbitrarily many representatives with pairwise disjoint sets of marks and bounded comparisons to the original. Summing the comparisons still leaves the sum of those representatives. To prove vanishing one needs a dependence among their homology classes with nonzero sum of coefficients. In the symplectic approach, test the [odd part of the realized graph cycles](DISCRIMINANT.md), keeping distinct parallel edges.
+
+The [generation theorem](GENERATION.md) expresses all weight-two classes in nonpositive degree as sums of transfers, with only curves and simply connected varieties needed as sources. For higher weights see the lifting hypothesis there.
+
 ### A common specialization for every filling pattern
 
 [Derived base change](FIRST-ORBIT.md) now gives an equivalent all-weight test in ordinary building homology without a conjectural comparison of chain models. For a single stabilized primitive, [one sequence of parameter values](COFINAL-FILLINGS.md#5-selecting-a-single-sequence-without-exceptional-primes) avoids every obstruction polynomial below the threshold simultaneously. Nonvanishing gives an eventual lower bound $c\log M$. A subsequence with $o(\log M)$ would suffice. Existence of finite fillings alone gives no such estimate.

@@ -623,6 +623,11 @@ def test_pencil_triangle():
     elliptic_triangle.check()
 
 
+def test_four_marks():
+    import four_marks
+    four_marks.check()
+
+
 def test_w3_tables_quick_rows():
     out = script("w3tables.py", "--check")
     assert out.strip().endswith("w3 tables ok"), out
