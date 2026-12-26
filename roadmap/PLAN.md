@@ -12,6 +12,8 @@
 
 **Progress, 26 December 2026.** [Unrestricted (G3) through degree two](DEGREE-TWO.md) now has a written proof over every field. [Local closure](LOCAL.md) extends to all abelian groups except $C_3$. [Split cubics](CUBIC.md) and [selected mixed cubics](MIXED.md) descend. [Two-pair removal](TWO-PAIRS.md) leaves a [one-pair problem](ONE-PAIR.md) at prime level two. The [reflection law](TRANSLATION.md) closes the purely inseparable one-pair case. The [full target](VANISHING.md) has a second equivalent formulation via an [alternating dimension bound](HORNER.md). The bound is open.
 
+**Quadratic update, 26 December 2026.** [The fixed formula](CUBE.md) corrects individual faces up to their specified moment and [matched quartics](EXTENDED.md) reduce to cubics. The [source](CIRCLE.md) and [inverse transfer](TRANSGRESSION.md) still need the vanishing and generation arguments. The [elliptic calculation](ORBIT.md) narrows the possible first rank to five. [Independent copies](SWAP.md) reduce all fields to one quadratic extension in each characteristic, leaving all weights to be proved. The new arguments are for review.
+
 **Further progress, 26 December 2026.** [Six terms](SIX.md) and [exact correction](CORRECTION.md) connect the one-pair step to configuration homology. It closes over all finite fields. The [relative comparison](RELATIVE.md) and [support argument](PURITY3.md) confine possible residues in characteristic zero through degree three, with a specific [cyclic cubic qualification](CUBICPRIME.md).
 
 **Progress, 25 December 2026.** Rung S (KRS Remark 10.10) is proved for residue characteristic 0, computer-aided, with 98 Encabulator certificates: [specialization/README.md](specialization/README.md). Rung W2: the weight-2 encoder closes every list with gap 0, degree by degree. **At t-degree ≤ 2, (G2) now has a proof by four parametric families of five-term relations, over any field of characteristic ≠ 2, so gate G-W2 passes.** The proof is not refereed. It is checked exactly in characteristic 0 and exhaustively over F₃, F₅ and F₇: [W2.md](W2.md#degree-two-a-proof-by-five-term-relations). The Track C deduction is checked and holds. The same argument also applies to $K_2$, where rank-3 classes exist, so rank alone does not force vanishing. Two lemmas reduce the rank-3 case to an explicit non-product piece of Wendt's $\mathrm{GL}_3$ spectral sequence: [trackC.md](trackC.md). **Weight 3 at t-degree ≤ 2** ([W3.md](W3.md)):
@@ -209,6 +211,7 @@ It is checked exactly in characteristic 0 and exhaustively over F₃, F₅ and F
 
 - **Local theorem.** First use [free-rank induction](LOCAL.md) with trivial torsion. Then use [finite Fourier analysis](FINITE.md), the five-column identity for a $C_3$ slice, and induction again. The only group exception is $C_3$ itself. The formal field problem over $\mathbb F_2$ closes directly.
 - **Corrections.** [Conjecture 7.4](W3.md#74-what-remains-for-l) fails in free rank two. The [fixed-centre split method](SPLIT-OBSTRUCTION.md) also fails. The valid proofs avoid both assumptions.
+- **Bounded correction.** Use the [cube identity](CUBE.md) in place of enumeration. For [moment cycles](CIRCLE.md) try the additional [quartic identities](EXTENDED.md). These give relations under a matching hypothesis only.
 - **Arithmetic test.** Under the cited comparisons, [quadratic support](PURITY3.md) settles the sole nonsplit prime $t^2-y$ over $\mathbb Q(y)$ for degree at most three. For $t^2-(y^3+17)$ compute the [endomorphism](CORRECTION.md#5-the-endomorphism-at-a-quadratic-point). Separate vanishing on the cubic image from generation of the full residue group. For [cyclic cubics](CUBICPRIME.md) the ambiguity outside the input remains.
 - **Cubic tests over F₃.** At level two the kernel closes within degree three. With irreducible cubics the auxiliary degree-four test gives a modular gap of zero, pending exact verification.
 
@@ -225,6 +228,8 @@ It is checked exactly in characteristic 0 and exhaustively over F₃, F₅ and F
 
 ### Phase 4 · Track A, rung W3-g1: one genus-one prime (XL)
 
+**26 December 2026.** The [exact elliptic test](CUBE.md#3-exact-elliptic-exercise) exercises known boundaries. The [transfer calculation](TRANSGRESSION.md) gives a lift with unrestricted symbol degrees. Prove a one-pair cubic expansion for these lifts and a reduction for every moment-zero combination. Neither requirement follows from the test.
+
 Use $E:x^2=y^3+17$ (rank 2) as the test bed, and add a rank-0 curve and a CM curve as held-out cases.
 
 - Apply the Phase 3 rule.
@@ -235,20 +240,13 @@ Use $E:x^2=y^3+17$ (rank 2) as the test bed, and add a rank-0 curve and a CM cur
 
 ### Phase 5 · Track C: rank analysis over $k[E\setminus O]$ (L–XL, starts in parallel at low intensity)
 
-1. **Check the deduction in §3.** *Done 25 December 2026* ([trackC.md](trackC.md)). The deduction holds, and the stability bound is $N\le10$; the exact constant is to be read off van der Kallen's paper. The check added the $K_2$ calibration and two lemmas (sketches, to be refereed):
-   - Lemma 1: cell stabilizers contribute nothing to $K_{2i}$, for every rank.
-   - Lemma 2: central products vanish in $K_4$.
-2. **Rank 3.** Use Wendt's $\mathrm{GL}_3(k[C])$ spectral sequence over a number field. By Lemmas 1 and 2 of [trackC.md](trackC.md), the stabilizer classes and the central products drop out. The original plan was to kill unipotent radicals with central torus elements; that fails for some stabilizers, and Lemma 1 avoids it.
+**26 December 2026.** The [earlier stabilizer and product arguments](trackC.md) give the calibration. The [new draft](ORBIT.md) treats the entire filtration below orbit degree four. It uses homotopy $K$-theory of the cellular diagram, a cut calculation and a product argument. Schlichting's special linear stability and the determinant extension give rank five as an upper bound.
 
-   What remains:
-   - (a) the degree-3 loop classes of the Hecke graph of groups;
-   - (b) the Steinberg classes $q$ with $\partial q\ne0$ but $H_2(Z)\cdot\partial q=0$.
+1. Audit the diagram and filtration, especially the maps on faces and the products lifting the $(3,1)$ term. The [cut check](orbit_cuts.py) tests the two incidence matrices with finite determinant groups.
+2. Prove equality of the two rank-five orbit images in [equation (3)](ORBIT.md#5-the-precise-rank-for-the-elliptic-case). The anti-invariant part suffices for the displayed elliptic test.
+3. Equivalently, for each stabilized weight-two orbit cycle prove a [bound on filling support](FINITE-ORBIT.md) on infinitely many reductions. A bound for the particular input suffices. Existence of separate fillings at all good places is already accounted for.
 
-   Decide whether these have weight-2 image in $K_4(A)_{\mathbb Q}$. Calibrate on degree 2 first, where the same pieces must produce the rank-3 classes of $K_2(A)$.
-3. **Ranks 4 and above, to the stability bound.** Do this only if rank 3 closes.
-4. **Engine.** `lattice_homology` and `domain_call` homology on truncated pieces of the equivariant spectral sequence; [`curves.py`](curves.py) for $E(k)$ and the cusp data.
-
-*Exit.* A proof that ranks 3 and above contribute nothing to $K_4^{(2)}(A)_{\mathbb Q}$, which is OB-1 for $E$, or the first rank and the first stabilizer type where the computation needs unknown homology of $\mathrm{GL}_m$ over a number field. Name that homology precisely.
+*Exit.* Vanishing of the specified stable primitive image. No statement about all top cycles of the rank-five orbit space is required.
 
 ### Phase 6 · Assemble and audit (Campaign 26)
 
@@ -278,6 +276,8 @@ These extend [issue 48](https://github.com/HMarcusWH/Riemann-Encabulator-2/issue
 - **Corrections to the record** in step 0.3, which change a novelty claim in the report.
 
 ## 9. Beyond weight two, degree zero
+
+The [quadratic reduction](SWAP.md) is another equivalent target for the full conjecture. One minus eigenspace per characteristic in every positive weight suffices. Its vanishing is open.
 
 The [all-weight plan](VANISHING.md) uses actual motivic $H^1$ over rational bases. A uniform translation identity would force vanishing in degree zero by localization. Repeated residues then recover all negative degrees. This route does not require an unproved higher polylogarithmic comparison. The translation identity itself remains open.
 

@@ -183,10 +183,20 @@ def test_higher_degree_and_weight():
     out = script("w3_cubic.py")
     assert "nonsplit one-pair 7" in out and "OK: split cubic move" in out
     assert "OK: quartic relation" in script("w3_quartic.py")
+    assert "OK: matched quartic table and rational example" in script("w3_extended.py")
     assert "OK: two-pair relations" in script("w3_pairs.py")
     assert "p 7 symbols 328 relations 6588 odd rank 3 gap 0" in script("w3_one.py")
     assert "OK: six-term exchange and odd moment" in script("w3_six.py")
+    assert "OK: 64 tensor rows, 24 columns, 12-term correction" in script("w3_cube.py")
+    assert "OK: elliptic boundary [6, 899, 2001] detected omissions 6" in script("w3_elliptic.py")
     assert "OK: polynomial identities" in script("horner.py")
+
+
+def test_orbit_cuts():
+    rows = script("orbit_cuts.py").splitlines()
+    assert len(rows) == 3
+    for n, line in enumerate(rows, start=4):
+        assert line.startswith(f"n={n} m=3 ") and " gap=0 " in line, line
 
 
 def test_w3_edge_and_invariant_models():

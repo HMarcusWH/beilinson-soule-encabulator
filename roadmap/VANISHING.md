@@ -4,6 +4,8 @@
 
 **Open.** The target is $H^i_M(F,\mathbb Q(q))=0$ for every field $F$, every $q>0$ and every $i\le0$. The [formal degree-two theorem](DEGREE-TWO.md) covers every field. The [split cubic theorem](CUBIC.md) and [mixed cases](MIXED.md) raise the degree for certain inputs. There is still no proof even of the general weight-two, degree-zero case.
 
+**One quadratic per characteristic.** [Independent copies](SWAP.md) give a third equivalent test. In characteristic zero take the minus part over $\mathbb C/\mathbb R$. In positive characteristic exchange the two factors of a tensor product and pass to fractions. This works for genuine rational motivic groups. Only the degree-zero weight-two case in characteristic zero has the specified cubic endomorphism comparison here.
+
 **Two approaches.** The translation problem below and the [alternating higher Chow bound](HORNER.md#8-a-bound-of-at-most-one-by-alternating-the-coordinates) are each equivalent to the full target. The latter asks for a dimension of at most one over $\mathbb Q$ in even weight $q$, zero in the other cases. The weighted residue group of the last intersection measures the entire excess. An argument that assumes its vanishing is circular.
 
 ## 1. One sufficient identity in each weight
@@ -75,7 +77,7 @@ The prime $P$ sets the torus. By the [classification](DEGREE-TWO.md#1-complete-l
 
 Use [W3 §§5–6](W3.md#5-what-this-says-about-the-conjecture). Separate the maximum degree of the rational functions from the maximum degree of irreducibles in their divisors. Also separate both from the support of the **motivic residues**. Use [the split cubic reduction](CUBIC.md), [three pairs](MIXED.md) and [two pairs](TWO-PAIRS.md) first. The remaining [one-pair test](ONE-PAIR.md) uses the positions on the pencil as well as the group law. The [six-term cocycle](SIX.md) and [exact correction](CORRECTION.md) now isolate the map to test.
 
-**Status, 26 December 2026.** For this degree-three range in characteristic zero, [the relative comparison](RELATIVE.md) and [support theorem](PURITY3.md) settle the control with sole nonsplit prime $x^2-y$ over $\mathbb Q(y)$. For $x^2-(y^3+17)$ the possible residue lies in the elliptic function field. Determine whether the [resulting endomorphism](CORRECTION.md#5-the-endomorphism-at-a-quadratic-point) is zero and whether it is onto. A proof of both would kill that relative residue group. Neither is known here. [Non-Galois cubic points](CUBICPRIME.md) preserve support if no cyclic cubic occurs. A bound on the remaining cyclic ambiguity is weaker than purity.
+**Status, 26 December 2026.** For this degree-three range in characteristic zero, [the relative comparison](RELATIVE.md) and [support theorem](PURITY3.md) settle the control with sole nonsplit prime $x^2-y$ over $\mathbb Q(y)$. For $x^2-(y^3+17)$ the possible residue lies in the elliptic function field. Determine whether the [resulting endomorphism](CORRECTION.md#5-the-endomorphism-at-a-quadratic-point) is zero and whether it is onto. A proof of both would kill that relative residue group. Neither is known here. See the [source](CIRCLE.md), [transfer](TRANSGRESSION.md), [rank-five reduction](ORBIT.md) and [bounded filling test](FINITE-ORBIT.md). [Non-Galois cubic points](CUBICPRIME.md) preserve support if no cyclic cubic occurs. A bound on the remaining cyclic ambiguity is weaker than purity.
 
 For a proposed descent, use the filtration by maximum function degree. Let $Z_D$ be the closed combinations supported in degree at most $D$. Seek, for $D\ge3$,
 

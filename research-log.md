@@ -180,3 +180,18 @@
 - **Configurations.** The [six-term computation](roadmap/SIX.md) gives an alternating cocycle and explicit finite-field primitives. Normalizing a cocycle to vanish on four concyclic points alone imposes no restriction on the minus dual. The [correction proof](roadmap/CORRECTION.md) identifies its exact image using the annihilator of the lower-degree tensors. Run `python3 -IB roadmap/w3_six.py` for the exchange and moment signs.
 - **Comparison.** [Relative formal cycles](roadmap/RELATIVE.md) use weight-two specialization and transfer even when the weight-two differential has a kernel. At a bad evaluation point discard the nonunit symbols in the base correction.
 - **Support.** In characteristic zero and degree at most three, [torus orbits](roadmap/PURITY3.md) and [involutions](roadmap/CUBICPRIME.md) bound possible residues, conditional on the cited comparisons. The sole nonsplit primes $t^2-y$ and $t^3-y$ over $\mathbb Q(y)$ each give zero in that range. The elliptic example, full generation, general purity and the [all-weight bound](roadmap/HORNER.md) remain open.
+
+### 26 December 2026 · Quadratic maps and the elliptic obstruction
+
+- Added the [twelve-column identity](roadmap/CUBE.md) and registered the [new solve](roadmap/evidence/w3-cube/solve.json). The registry now also replays the target vector. No earlier certificate was replaced. The fixed correction uses at most 216 quadratic occurrences per oriented cubic.
+- Verified 28 elliptic boundaries and detected 156 omissions of nonzero-moment faces. The [quartic calculation](roadmap/EXTENDED.md) handles a matched family, including a rational example. These tests do not establish that arbitrary cycles bound.
+- Wrote the [presentation modulo concyclic tuples](roadmap/CIRCLE.md) and the [inverse by transfer](roadmap/TRANSGRESSION.md). The proposed chain model requires review of edge identifications and scale. The full transfer image has no proved one-pair cubic bound.
+- The [orbit argument](roadmap/ORBIT.md) and Schlichting's stability range isolate rank five on the punctured elliptic curve. The [finite-characteristic fillings](roadmap/FINITE-ORBIT.md) still need a uniform support bound. The cut test only checks the incidence calculation.
+- Corrected [the scope of quadratic tests](roadmap/CORRECTION.md#5-the-endomorphism-at-a-quadratic-point). The [independent copies argument](roadmap/SWAP.md) reduces all fields to one quadratic test per characteristic in each weight. The tests, the elliptic case and the full conjecture remain open.
+
+Reproduce from the repository root with the engine installed.
+
+    .venv/bin/python -B roadmap/w3_cube.py
+    .venv/bin/python -B roadmap/w3_extended.py
+    .venv/bin/python -B roadmap/w3_elliptic.py --full
+    .venv/bin/python -B roadmap/orbit_cuts.py --engine

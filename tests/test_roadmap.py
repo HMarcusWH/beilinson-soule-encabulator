@@ -101,7 +101,13 @@ def test_evidence_registry_digests():
             if item:
                 assert hashlib.sha256((folder / item["file"]).read_bytes()).hexdigest() == item["sha256"], item
         J = json.loads((folder / entry["inputs"][0]["file"]).read_text())
-        assert J["format"] == "encabulator/sparse-matrix-v1" and J["columns"] == entry["inputs"][1]["rows"]
+        assert J["format"] == "encabulator/sparse-matrix-v1"
+        if entry["certificate"]["kind"] == "solve":
+            rhs = json.loads((folder / entry["inputs"][1]["file"]).read_text())
+            assert rhs["format"] == "encabulator/sparse-vector-v1"
+            assert J["rows"] == rhs["length"] == entry["inputs"][1]["length"]
+        else:
+            assert J["columns"] == entry["inputs"][1]["rows"]
 
 
 if __name__ == "__main__":

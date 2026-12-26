@@ -681,6 +681,20 @@ A choice of rational one-point identifies the orientation classes for a fixed tr
 
 In characteristic zero the [translation argument](roadmap/PURITY3.md) confines the relative residue of the corrected one-pair class to $B$. For degree at most three and no cubic prime, the resulting [endomorphisms](roadmap/CORRECTION.md#5-the-endomorphism-at-a-quadratic-point) vanish exactly when all such closed inputs reduce. Their surjectivity onto the full residue groups is also open. [Descent over fixed fields of involutions](roadmap/CUBICPRIME.md) proves support in the input fibres for any number of non-Galois cubic points when no cyclic cubic occurs. In the general cubic case any residue outside the fibres comes from the intersection with the compositum of the cyclic cubic residue fields. This is a support bound conditional on the cited comparisons. General purity and moving remain open.
 
+**Quadratic residue maps, 26 December 2026.** The [Encabulator certificate](roadmap/CUBE.md) expresses an additive defect on eight labels by twelve quadratic columns. It gives a bound of 216 quadratic occurrences per oriented cubic followed by linear corrections. The [source presentation](roadmap/CIRCLE.md) replaces literal closure by zero odd moment after quotienting out degenerate tuples. The [matched quartic rule](roadmap/EXTENDED.md) leaves no quartic terms under its matching hypothesis. The [inverse transfer](roadmap/TRANSGRESSION.md) reaches all prescribed minus residues, with a proposed matrix procedure for unrestricted representatives. The bounded cubic expansion needed for surjectivity remains open.
+
+    .venv/bin/python -B roadmap/w3_cube.py
+    .venv/bin/python -B roadmap/w3_extended.py
+    .venv/bin/python -B roadmap/w3_elliptic.py --full
+
+The full elliptic run checks 28 known boundaries over $\mathbb Q(y,\sqrt{y^3+17})$ and detects 156 omissions of a face with nonzero moment. This checks the formula on these inputs only.
+
+**Arithmetic argument for review.** [Orbit homology](roadmap/ORBIT.md) together with stability forces any nonzero degree-zero weight-two class over an elliptic function field over a number field to enter in rank five on the punctured curve. It would yield a rank-six orbit cycle whose [minimal filling size](roadmap/FINITE-ORBIT.md) goes to infinity under good reduction. The [finite determinant calculation](roadmap/orbit_cuts.py) checks one combinatorial step only.
+
+    .venv/bin/python -B roadmap/orbit_cuts.py --engine
+
+**Full field reduction.** By [independent copies](roadmap/SWAP.md) one separable quadratic extension per characteristic suffices in every weight. The joint zero and surjectivity test at $t^2+1$ over $\mathbb R$ would suffice for weight two in degree zero over all characteristic-zero fields. Neither test is proved here.
+
 ### 25.5 What remains
 
 For the weight-two target, OB-9 is (G3) in all degrees. The [plan's ladder](roadmap/PLAN.md#5-the-ladder) still requires work on these problems.
@@ -688,7 +702,7 @@ For the weight-two target, OB-9 is (G3) in all degrees. The [plan's ladder](road
 - **Review.** Check the finite group argument, the induction in arbitrary rank, the exceptional slice lift and the passage from (L) to field relations.
 - **Degree descent.** Treat the remaining nonsplit cubics. For general split quartics the [partial move](roadmap/CUBIC.md#6-a-quartic-relation-and-its-remaining-terms) can leave two further quartics and one new irreducible quadratic factor.
 - **Higher t-degree.** Test reduction from 3 to 2, then prove Gen₂ for arbitrary representatives with the specified residue support. Treat all prime degrees for (G3).
-- **Track C.** Determine the contribution of the non-product piece.
+- **Track C.** Audit the rank exclusion and prove the rank-six filling bound for the specified cycles.
 
 Beyond weight two, [VANISHING.md](roadmap/VANISHING.md) lays out the reduction of negative degrees to degree zero at higher weights. The proposed translation identity on higher Chow cycles and those higher-weight cases remain open.
 

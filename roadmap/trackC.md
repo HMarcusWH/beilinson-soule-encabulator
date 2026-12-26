@@ -2,6 +2,8 @@
 
 25 December 2026 · [Plan, §3 Track C](PLAN.md#3-three-routes-and-why-each-one-needs-a-new-idea) and Phase 5
 
+**Update, 26 December 2026.** The [orbit argument](ORBIT.md) supersedes the rank-three work plan below. In this draft ranks through four give zero in weight two and Schlichting's stability bound gives rank five as an upper bound. The remaining question is equality of the two orbit images in (3), equivalently the [bounded filling criterion](FINITE-ORBIT.md) for the corresponding stabilized cycles. The original analysis below records the $K_2$ calibration and the older approach.
+
 **Sources read in full:**
 - Knudson, [*On the K-theory of elliptic curves*](https://arxiv.org/abs/math/9809173) (1999).
 - Wendt, [*Homology of GL₃ of function rings of elliptic curves*](https://arxiv.org/abs/1501.02613) (2015). This is a 7-page note that calls itself "a snapshot of work in progress".
@@ -42,7 +44,7 @@ What does sharpen Track C is Wendt's description of $\mathrm{GL}_3$. Together wi
    One step of Knudson's proof is left implicit: an element of $H_n(\mathrm{GL}(k))$ whose image in $H_n(\mathrm{GL}(F))$ is primitive must itself be primitive. This holds for two reasons.
    - $K_*(k)_{\mathbb Q}\to K_*(F)_{\mathbb Q}$ is injective. The transfer along $k(x)\subset F$ splits it, and $K_*(k)\to K_*(k(x))$ is injective.
    - So $H_*(\mathrm{GL}(k),\mathbb Q)\to H_*(\mathrm{GL}(F),\mathbb Q)$ is an injective map of Hopf algebras.
-4. **Stability.** A Dedekind domain has stable rank at most 2, so van der Kallen's homology stability (slope 1/2) applies. Secondary sources quote the range for surjectivity on $H_i$ as roughly $n\ge 2i+\operatorname{sdim}+1$, with $\operatorname{sdim}(A)\le1$. That gives $r_NK_4(A)_{\mathbb Q}=K_4(A)_{\mathbb Q}$ with $N\le 10$. The exact constant must still be read off the 1980 paper. **Verified up to the constant.**
+4. **Stability.** The earlier estimate $N\le10$ used a secondary account of van der Kallen's range. The [special linear stability argument](ORBIT.md#5-the-precise-rank-for-the-elliptic-case) now gives $N\le5$ directly.
 
 **Correction to the plan.** The plan contrasted "rank 2 over $F$" (the KRS column) with "rank at least 3 over $A$". These are not in tension, so the contrast gives no leverage. A class can need $\mathrm{GL}_3$ over $A$ and only $\mathrm{GL}_2$ over $F$.
 
