@@ -361,6 +361,10 @@ Reproduce the projective-line calculation with the exact engine. The four signed
 
 ## 26 December 2026 · Exterior maps, bounded width and opposite panels
 
+**Translated boxes, 26 December 2026.** The [unipotent reduction](roadmap/TRANSLATED-BOXES.md) now allows arbitrarily many directions under a condition on box intersections. It covers generic elliptic data in that family. An abstract four-direction pattern misses two dimensions. Its translation subgroup is excluded for elliptic data with simple branch zeros. General vanishing remains open.
+
+The first attempt to extend the finite coverage check in [MATRIX-BOX](roadmap/MATRIX-BOX.md) failed on translations congruent modulo three. The [replay](roadmap/translated_boxes.py) retains the failure, computes both missing directions and checks [the partition formula](roadmap/TRANSLATED-BOXES.md#4-why-the-unrestricted-finite-argument-stops-at-three). The sufficient result uses the nerve of translates and specialization at a split fibre. The elliptic exclusion of the failed subgroup uses an eigenvalue ratio and the four resulting three-torsion points. No stored evidence changed.
+
 **Matrix loops, 26 December 2026.** For curve fields over $\overline{\mathbb Q}$ the weight-two obstruction in degree zero has an [edge presentation](roadmap/MATRIX-LOOPS.md) using noncommuting pairs modulo diagonal classes. [One elliptic family](roadmap/MATRIX-BOX.md) admits a terminating square reduction on its entire fixed set. Generation by such families remains open.
 
 The first local model used only the first edge at each zero. The next lattice still has a second invariant line. We replaced that model by the full length-two paths before using any rank claims. Allowing all translation subgroups removes the initial parameter exclusions. The [replay](roadmap/matrix_loops.py) checks five patterns in two directions and 131 in three, and verifies the actual signed rows by jets in a worked example. It uses Encabulator B4, B9 and B10 with missing-basis and wrong-sign controls. No archived evidence changed.

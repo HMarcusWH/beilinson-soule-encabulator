@@ -30,7 +30,8 @@ For a putative failure fix the characteristic, least failing weight, a failing $
 
 1. Choose graph paths closed by matrices. Lift horizontal boundary cancellations to products of noncommuting pairs. Keep the induced edge cycle, dropping directions excluded by [the commutator trace](MATRIX-LOOPS.md#7-a-restriction-on-the-pairs-that-can-matter).
 2. Group by global pair and compute the full fixed subtrees. Test the map to single labels including centralizer translations and inversions. [The elliptic calculation](MATRIX-BOX.md) solves mixed families with two and three active directions, including shared rows.
-3. For different fixed sets seek square fillings satisfying the single-label equations simultaneously. In the [integral presentation](MATRIX-LOOPS.md#6-a-presentation-using-only-integral-tuples-up-to-simultaneous-conjugation) this requires common admissibility of the matched entries. It suffices to do this after subtracting the specified diagonal images. **Open** for general cycles.
+3. For larger sets [the nerve of the translates](TRANSLATED-BOXES.md) reduces the square equations to an inversion eigenspace. Generic elliptic data in the same family now work for arbitrarily many simple zeros. The [four-direction defect](TRANSLATED-BOXES.md#5-excluding-the-failed-pattern-on-smooth-elliptic-data) at modulus three is excluded on elliptic data with simple branch zeros. Classify other translation subgroups and handle multiple branch zeros.
+4. For different fixed sets seek square fillings satisfying the single-label equations simultaneously. In the [integral presentation](MATRIX-LOOPS.md#6-a-presentation-using-only-integral-tuples-up-to-simultaneous-conjugation) this requires common admissibility of the matched entries. It suffices to do this after subtracting the specified diagonal images. **Open** for general cycles.
 
 ## 3. Cover all fields independently
 
