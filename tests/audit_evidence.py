@@ -73,6 +73,8 @@ def audit(folder, engine, require_recheck, use_native=True):
         ids.add(eid)
         cited = [entry["certificate"], *entry["inputs"]] + ([entry["old_columns"]] if entry.get("old_columns") else [])
         cited += [entry["factorizations"]] if entry.get("factorizations") else []
+        if entry.get("labels"):
+            cited.append(entry["labels"])
         for item in cited:
             path = folder / item["file"]
             if not path.is_file():

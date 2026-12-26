@@ -801,6 +801,210 @@
    "expect": {
     "gap": 0
    }
+  },
+  {
+   "id": "local-z-c2-w2",
+   "statement": "Local (L) for Z x C2 on [0,2]. The 11 individual E columns used by the reducer span the 9-dimensional kernel of the boundary on 30 edges.",
+   "scope": "All line sums, both bits and all endpoints in this integer interval. This certificate checks one finite case.",
+   "source": "roadmap/w3_z_c2.py",
+   "command": ".venv/bin/python -B roadmap/w3_z_c2.py window 2 --repo . --engine ../Riemann-Encabulator-2 --save roadmap/evidence/local-z-c2-w2",
+   "certificate": {
+    "file": "local-z-c2-w2/gap.json",
+    "sha256": "d22e83c5fd4480273ac28435fc285b3e16cdba1715a3c21d43e21e57c5641ef0",
+    "kind": "gap",
+    "sha256_of_certificate_json": "e6d29931431de91805c303ba1620c97ffff4f59c20f49bf921ff958acce9e192"
+   },
+   "inputs": [
+    {
+     "file": "local-z-c2-w2/J.json",
+     "sha256": "a5ae33761f60c4803d48615e93d069ef29ec30f8e4858e8580fd9ea9c9b4ca2d",
+     "rows": 36,
+     "columns": 30
+    },
+    {
+     "file": "local-z-c2-w2/S.json",
+     "sha256": "9ce9e3d45c7357d3ee909e37839be81876113492a70844bb52a62af5f1fa5a67",
+     "rows": 30,
+     "columns": 11
+    }
+   ],
+   "labels": {
+    "file": "local-z-c2-w2/labels.json",
+    "sha256": "2a4571c0cb6a9f667e652a354736a40776815c1277b38879d99077f85022c203"
+   },
+   "expect": {
+    "gap": 0
+   }
+  },
+  {
+   "id": "local-z-c2-w3",
+   "statement": "Local (L) for Z x C2 on [0,3]. The 33 individual E columns used by the reducer span the 29-dimensional kernel of the boundary on 72 edges.",
+   "scope": "All line sums, both bits and all endpoints in this integer interval. This certificate checks one finite case.",
+   "source": "roadmap/w3_z_c2.py",
+   "command": ".venv/bin/python -B roadmap/w3_z_c2.py window 3 --repo . --engine ../Riemann-Encabulator-2 --save roadmap/evidence/local-z-c2-w3",
+   "certificate": {
+    "file": "local-z-c2-w3/gap.json",
+    "sha256": "990b8862655e07fb4dc9b040440813a8db035b254e079a28dd4942bcb0f15f47",
+    "kind": "gap",
+    "sha256_of_certificate_json": "f4a5dc3bd6a7ccb56b1c9f161923b078cd005a6a102773d1a67f7dc2bf76fac2"
+   },
+   "inputs": [
+    {
+     "file": "local-z-c2-w3/J.json",
+     "sha256": "a558f88930dbf9dbbd1c90eda28c9202c21353d8909127508d9c4add47e93967",
+     "rows": 64,
+     "columns": 72
+    },
+    {
+     "file": "local-z-c2-w3/S.json",
+     "sha256": "9264fbb2b19d9da7bd4c45943c5d9ea6dceeceaf6b3da915af843db996cee5de",
+     "rows": 72,
+     "columns": 33
+    }
+   ],
+   "labels": {
+    "file": "local-z-c2-w3/labels.json",
+    "sha256": "483713e6217c0b749e049102e0c1be3ae8809c37b4110e4690d9ace80b5c7b41"
+   },
+   "expect": {
+    "gap": 0
+   }
+  },
+  {
+   "id": "local-z-c2-w4",
+   "statement": "Local (L) for Z x C2 on [0,4]. The 79 individual E columns used by the reducer span the 73-dimensional kernel of the boundary on 146 edges.",
+   "scope": "All line sums, both bits and all endpoints in this integer interval. This certificate checks one finite case.",
+   "source": "roadmap/w3_z_c2.py",
+   "command": ".venv/bin/python -B roadmap/w3_z_c2.py window 4 --repo . --engine ../Riemann-Encabulator-2 --save roadmap/evidence/local-z-c2-w4",
+   "certificate": {
+    "file": "local-z-c2-w4/gap.json",
+    "sha256": "9f0fc1ee3dec636d66ae9565b860e249c367dfea03e0cefa0cc714f67ba01470",
+    "kind": "gap",
+    "sha256_of_certificate_json": "3ba3d7a2027b461441cdd946bf0d2eb7a5f33213bdc83c5e0de5f355d6abdeeb"
+   },
+   "inputs": [
+    {
+     "file": "local-z-c2-w4/J.json",
+     "sha256": "835779ef1ffe1bfd9e60eeab3d652563b067ceb51cd2c74614570183340072d3",
+     "rows": 100,
+     "columns": 146
+    },
+    {
+     "file": "local-z-c2-w4/S.json",
+     "sha256": "1c2d82a0ac95e44425d7e49e22361b12e24375936f2427a0ca391b0cf9d2627a",
+     "rows": 146,
+     "columns": 79
+    }
+   ],
+   "labels": {
+    "file": "local-z-c2-w4/labels.json",
+    "sha256": "875ff4d086a9e982d09d75109955697b24a29038579721e4a7b665b2f2f5fd98"
+   },
+   "expect": {
+    "gap": 0
+   }
+  },
+  {
+   "id": "local-z-c2-w6",
+   "statement": "Local (L) for Z x C2 on [0,6]. The 267 individual E columns used by the reducer span the 257-dimensional kernel of the boundary on 414 edges.",
+   "scope": "All line sums, both bits and all endpoints in this integer interval. This certificate checks one finite case.",
+   "source": "roadmap/w3_z_c2.py",
+   "command": ".venv/bin/python -B roadmap/w3_z_c2.py window 6 --repo . --engine ../Riemann-Encabulator-2 --save roadmap/evidence/local-z-c2-w6",
+   "certificate": {
+    "file": "local-z-c2-w6/gap.json",
+    "sha256": "a891466600a0411874d1b318af3f5f8f956619fc688f6db16e660c3b01b71602",
+    "kind": "gap",
+    "sha256_of_certificate_json": "0d7b0ae3b6d5710ad07b257184e84a7fd3e3f9d666024bffafd0e2533af67186"
+   },
+   "inputs": [
+    {
+     "file": "local-z-c2-w6/J.json",
+     "sha256": "a5c1b728ba7afaa0921c7166809aee264b7c85a13c1a1f2281b8b2bef1964bf8",
+     "rows": 196,
+     "columns": 414
+    },
+    {
+     "file": "local-z-c2-w6/S.json",
+     "sha256": "02388e91693b7a1393978f81efeea85110cd5b94476614e4b6cd156cf89d2ec8",
+     "rows": 414,
+     "columns": 267
+    }
+   ],
+   "labels": {
+    "file": "local-z-c2-w6/labels.json",
+    "sha256": "4e4d330797c0a13451fe94ba3803bc8e16c9e0ed44fbed6380562ea698bf9daa"
+   },
+   "expect": {
+    "gap": 0
+   }
+  },
+  {
+   "id": "local-z-c2-w8",
+   "statement": "Local (L) for Z x C2 on [0,8]. The 639 individual E columns used by the reducer span the 625-dimensional kernel of the boundary on 898 edges.",
+   "scope": "All line sums, both bits and all endpoints in this integer interval. This certificate checks one finite case.",
+   "source": "roadmap/w3_z_c2.py",
+   "command": ".venv/bin/python -B roadmap/w3_z_c2.py window 8 --repo . --engine ../Riemann-Encabulator-2 --save roadmap/evidence/local-z-c2-w8",
+   "certificate": {
+    "file": "local-z-c2-w8/gap.json",
+    "sha256": "f0fad4e5e9ae38b80890c3fdebd280d8159b50f2ce7613384d896521fb8d3291",
+    "kind": "gap",
+    "sha256_of_certificate_json": "15efa30dd510b4c73c4bc00aab91f9cc4c1f63b16beba33bd76a334173c8d040"
+   },
+   "inputs": [
+    {
+     "file": "local-z-c2-w8/J.json",
+     "sha256": "c3a82da431484bcda75d5f0ea5bc9907f41729fc332712c5a7d118e7eee793f2",
+     "rows": 324,
+     "columns": 898
+    },
+    {
+     "file": "local-z-c2-w8/S.json",
+     "sha256": "424e89e94d500b6b30c2d1441c9cfc2ff63cb09334cb4a7d0124a90b7984836c",
+     "rows": 898,
+     "columns": 639
+    }
+   ],
+   "labels": {
+    "file": "local-z-c2-w8/labels.json",
+    "sha256": "038bd2a3c478caacead186da36816ce94208cc607f11466e352d0ef8ede29e94"
+   },
+   "expect": {
+    "gap": 0
+   }
+  },
+  {
+   "id": "local-z-c2-w10",
+   "statement": "Local (L) for Z x C2 on [0,10]. The 1259 individual E columns used by the reducer span the 1241-dimensional kernel of the boundary on 1662 edges.",
+   "scope": "All line sums, both bits and all endpoints in this integer interval. This certificate checks one finite case.",
+   "source": "roadmap/w3_z_c2.py",
+   "command": ".venv/bin/python -B roadmap/w3_z_c2.py window 10 --repo . --engine ../Riemann-Encabulator-2 --save roadmap/evidence/local-z-c2-w10",
+   "certificate": {
+    "file": "local-z-c2-w10/gap.json",
+    "sha256": "9eb85942aa5c3a499549f945382a55a1342a60967ffd848269c8d2889ff1c6a4",
+    "kind": "gap",
+    "sha256_of_certificate_json": "9f9bfc078715a4506038def3b915dc1c74d150d1b87e8b25d4b6203a39ee7466"
+   },
+   "inputs": [
+    {
+     "file": "local-z-c2-w10/J.json",
+     "sha256": "eca481c7f9dab70403d1d19d1a9d11c2ab15336492adcbed8d8088cdcb31e3eb",
+     "rows": 484,
+     "columns": 1662
+    },
+    {
+     "file": "local-z-c2-w10/S.json",
+     "sha256": "4b4096a875c599a826459cd4d9dd1557e8d3a26b92e85b2495b9f93553cf68d9",
+     "rows": 1662,
+     "columns": 1259
+    }
+   ],
+   "labels": {
+    "file": "local-z-c2-w10/labels.json",
+    "sha256": "469edc6b3c5cfe073bd9eed8d9084369baa830b322a2c1f455201ed525ba3449"
+   },
+   "expect": {
+    "gap": 0
+   }
   }
  ]
 }

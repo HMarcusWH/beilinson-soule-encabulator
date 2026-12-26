@@ -4,11 +4,13 @@
 
 **To pick up the work,** read [the handover](../HANDOVER.md) first.
 
+**Full target.** The [vanishing plan](VANISHING.md) covers every weight and characteristic. The [two-colour theorem](L-Z-C2.md) closes (L) for $\mathbb Z\times C_2$ only.
+
 **Next:** [the plan to prove weight two](PLAN.md) (25 December 2026) orders the work from here, with Encabulator roles and decision gates. Its results so far:
 - [Track S](specialization/README.md): KRS Remark 10.10 proved for residue characteristic 0, computer-aided.
 - [Rung W2](W2.md#degree-two-a-proof-by-five-term-relations): formal weight-2 homotopy invariance proved at t-degree ≤ 2; gate G-W2 passed.
 - [Track C](trackC.md): the rank deduction checked, with a caveat from $K_2$.
-- [Rung W3](W3.md): weight 3 at t-degree ≤ 2 closed over F₃ and F₅ by one family of 22-term relations. Over Hilbertian fields it reduces to two statements about a torus model, which hold in every case tested. First data at t-degree 3.
+- [Rung W3](W3.md): weight 3 at t-degree ≤ 2 closed over F₃ and F₅ by one family of 22-term relations. See §6.1 for the hypotheses on the chosen centre and §7.4 for open cases and negative controls. First data at t-degree 3.
 - [Where the plan's work is](PLAN.md): a table of write-ups, scripts, evidence and checks, below the plan's progress note.
 
 21 December 2026 · [Research baseline 488efb0](https://github.com/HMarcusWH/beilinson-soule-encabulator/tree/488efb0462aadce75ea2630cf14946a4929adb47) · [Encabulator 2 at 1c4ec7b](https://github.com/HMarcusWH/Riemann-Encabulator-2/tree/1c4ec7b720e4936a06e8395b42f477731c5dedce) (MCP 0.4.0, full install) · [Current plan](../campaign22/PLAN.md)
@@ -123,6 +125,8 @@ Phases run in order, but Phase 1 can run alongside Phase 2. Each phase lists the
 *Exit:* every imported statement is quoted with a page number, two encoders agree, and the Lean files cover Steps 2–3 with only Mathlib axioms.
 
 ### Phase 1 · Split calibration and a library of moves (Campaign 23, re-scoped)
+
+**Update, 26 December 2026.** The [quadratic step](SPLIT.md) is proved by a single unrestricted relation. The [single-centre shortcut](SPLIT-OBSTRUCTION.md) fails. Continue with split cubics. The original search plan follows.
 
 The quadratic family $f=(1-a)(1-b)t/((t-a)(t-b))$ is expected to be decomposable. The goal is the **derivation**, because its moves are what Phase 2 reuses. Proceed as in the [plan](../campaign22/PLAN.md#23--derive-a-formal-split-fibre-rule). Compute $N_P(f)$, search backwards and solve $B_SHv=b$. Then make it symbolic over $\mathbb Q(a,b)$ and list the exceptional strata.
 

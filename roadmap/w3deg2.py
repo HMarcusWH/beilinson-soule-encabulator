@@ -22,7 +22,8 @@ symbols, and the gap is measured on the degree-<=2 kernel: dim ker J|_S - dim(sp
 --maxdeg 3 does the same for t-degree <= 3, and --level 2 keeps only the symbols whose f and 1 - f have
 no prime of degree above 2.
 Ranks are modular (prime ELL); since every column is checked to satisfy J = 0 exactly over Z,
-a modular gap of 0 is a proof that the rational gap is 0.
+a modular gap of 0 is a proof for the full complex. With exterior symbols the span
+uses a rank difference, so a zero auxiliary gap alone is only evidence.
 """
 import argparse
 from collections import Counter, defaultdict
