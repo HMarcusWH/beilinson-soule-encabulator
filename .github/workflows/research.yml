@@ -46,7 +46,8 @@ jobs:
         run: |
           python -IB tests/audit_evidence.py --engine engine --python-only --require-recheck
           python -IB tests/test_evidence.py engine
-      - name: Check flag coverage and joint cancellation
+      - name: Check flag coverage, joint cancellation and two-puncture chains
         run: |
           python -IB roadmap/stable_flags.py --engine engine
           python -IB roadmap/panel_orbits.py --engine engine
+          python -IB roadmap/two_punctures.py --engine engine

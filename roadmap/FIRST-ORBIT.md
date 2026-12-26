@@ -87,7 +87,7 @@ $$
 
 Full vanishing implies (L) and $P=0$, hence (T). Conversely, suppose vanishing fails. Take the least failing weight in the characteristic in question, then a failing degree $n\ge2q$, then least transcendence degree of a failure for that pair. By continuity we can work over a finitely generated field. Weight one and transcendence degree zero are excluded by [the field calculations](TRANSLATE-BOUND.md#2-local-and-curve-facts). Pass to $F=k(C)$ as there by extending the first variables of a transcendence basis to their algebraic closure, leaving one variable. Restriction is injective. The constants now have zero weight-$q$ group in degree $n$ by minimality, and (L) holds by choice of weight. Thus §3 gives a violation of (T). This proves the equivalence.
 
-The [cofinal support test](COFINAL-FILLINGS.md) quantifies the size of this violation after specialization. Neither the dimension bound nor the injection proves (T).
+The [cofinal support test](COFINAL-FILLINGS.md) quantifies the size of this violation after specialization. The [two-puncture calculation](TWO-PUNCTURES.md#5-all-weights-and-all-fields) gives an equivalent test with both partial degrees at least two. Neither the dimension bound nor the injection proves (T).
 
 ## 5. What the elliptic prisms must carry
 

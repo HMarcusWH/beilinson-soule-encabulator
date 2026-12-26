@@ -715,6 +715,8 @@ For inputs of [defect at most two](roadmap/DEFECT.md) the [eight-sum theorem](ro
     python3 -IB roadmap/replay_pencils.py
     .venv/bin/python -B roadmap/elliptic_triangle.py
 
+**Two punctures, 26 December 2026.** The [product calculation](roadmap/TWO-PUNCTURES.md) puts the elliptic test on triangle pairs. One equation uses tetrahedra times triangle cycles. In every weight the middle component of a comparison gives an equivalent filling test with both degrees at least two. The [finite example](roadmap/two_punctures.py) shows why the two separate boundary identities alone do not supply a filling. The geometric equations remain open.
+
 **Moving the line, 26 December 2026.** A [single twist](roadmap/GENERIC-LINE.md) removes every stabilized flag through the stable elliptic source vertex. In rank six a general suspension leaves exactly five distinct simple panels per flag in the bundle quotient. Varying the general insertion direction alone cannot eliminate them. The [replay](roadmap/panel_orbits.py) tests two apartments with split bottom bundles. Filling the residual cycle remains open.
 
 **Exterior powers, 26 December 2026.** The [projectors](roadmap/EXTERIOR-MAPS.md) test every group cycle without a primitive witness. The [lattice intervals](roadmap/LATTICE-INTERVALS.md) give explicit chain maps and bounded-width replacement below top dimension. On a pointed double cover over $\overline{\mathbb Q}$ ramified at the puncture, the degree-four test uses just the two signs. In the elliptic case [one stable vertex](roadmap/OPPOSITE-PANELS.md) cancels the prescribed part of the stabilized chain at sharp local cost. The other panels remain.

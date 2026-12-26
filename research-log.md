@@ -361,6 +361,10 @@ Reproduce the projective-line calculation with the exact engine. The four signed
 
 ## 26 December 2026 · Exterior maps, bounded width and opposite panels
 
+**Two punctures, 26 December 2026.** The [product calculation](roadmap/TWO-PUNCTURES.md) puts the elliptic test on triangle pairs. One equation uses tetrahedra times triangle cycles. In every weight the middle component of a comparison gives an equivalent filling test with both degrees at least two. The [finite example](roadmap/two_punctures.py) shows why the two separate boundary identities alone do not supply a filling. The geometric equations remain open.
+
+In the finite direct sum B9 reports gap one and B10 checks the interior cancellations. Dropping the triangle cycle condition gives a false gap zero. The example is an abstract double complex. No stored evidence changed.
+
 **Moving the line, 26 December 2026.** A [single twist](roadmap/GENERIC-LINE.md) removes every stabilized flag through the stable elliptic source vertex. In rank six a general suspension leaves exactly five distinct simple panels per flag in the bundle quotient. Varying the general insertion direction alone cannot eliminate them. The [replay](roadmap/panel_orbits.py) tests two apartments with split bottom bundles. Filling the residual cycle remains open.
 
 The new check works after bundle identifications. It uses the actual evaluation flags for seven sections in characteristic 101. B9 and B10 reject a deleted exterior panel. No stored evidence changed.
