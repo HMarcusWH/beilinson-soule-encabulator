@@ -1,6 +1,7 @@
 """Mutation tests for tests/audit_evidence.py. Run: python3 -I tests/test_evidence.py [ENGINE_CHECKOUT]
 
-Each test copies roadmap/evidence, changes one thing and expects the audit to fail for the right reason.
+CI separately runs audit_evidence.py on the full registry. Here the positive control and each
+mutation use the same two fixtures, so we never repeat the full audit just to test the harness.
 The audit runs with the standard-library checkers of the Riemann-Encabulator-2 checkout (default
 ../Riemann-Encabulator-2), so no executable is needed. Without the default checkout the tests are skipped;
 a checkout named on the command line must exist.
@@ -13,10 +14,14 @@ import subprocess
 import sys
 import tempfile
 
+if not __debug__:
+    raise RuntimeError("Assertions must be enabled. Remove -O/-OO and unset PYTHONOPTIMIZE.")
+
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / "roadmap/evidence"
 ENGINE = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else ROOT.parent / "Riemann-Encabulator-2"
 CASE = "pilot-wide4"                      # gap 1: the certificate carries a functional
+OLD_CASE = "elliptic-d5"                  # the split certificate uses old columns
 
 
 def audit(folder):
@@ -30,8 +35,14 @@ class Copy:
     def __enter__(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.folder = Path(self.tmp.name) / "evidence"
-        shutil.copytree(EVIDENCE, self.folder)
-        self.registry = json.loads((self.folder / "registry.json").read_text())
+        self.registry = json.loads((EVIDENCE / "registry.json").read_text())
+        fixtures = (CASE, OLD_CASE)
+        entries = [e for e in self.registry["entries"] if e["id"] in fixtures]
+        assert sorted(e["id"] for e in entries) == sorted(fixtures)
+        self.registry["entries"] = entries
+        for case in fixtures:
+            shutil.copytree(EVIDENCE / case, self.folder / case)
+        self.save()
         return self
 
     def __exit__(self, *exc):
@@ -70,7 +81,14 @@ def bump(value):
 def test_unchanged_evidence_passes():
     with Copy() as c:
         code, text = audit(c.folder)
-        assert code == 0 and text.startswith("evidence ok:"), text
+        assert code == 0 and text.startswith("evidence ok: 2 entries, 4 certificates rechecked"), text
+
+
+def test_unknown_registry_is_rejected():
+    with Copy() as c:
+        c.registry["format"] = "unknown"
+        c.save()
+        expect_failure(c.folder, "unknown registry format")
 
 
 def test_changed_certificate_fails_on_its_digest():
@@ -126,7 +144,7 @@ def test_changed_factorization_is_rejected():
 
 
 def test_changed_old_columns_are_rejected():
-    case = "elliptic-d5"
+    case = OLD_CASE
     with Copy() as c:
         path = c.folder / case / "old.json"
         columns = json.loads(path.read_text())

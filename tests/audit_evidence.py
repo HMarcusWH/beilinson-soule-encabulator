@@ -59,7 +59,8 @@ def run(command):
 
 def audit(folder, engine, require_recheck, use_native=True):
     registry = json.loads((folder / "registry.json").read_text())
-    assert registry["format"] == "beilinson-soule/evidence-v1", "unknown registry format"
+    if registry.get("format") != "beilinson-soule/evidence-v1":
+        fail("unknown registry format")
     native, python_linear, python_poly = checkers(engine)
     if not use_native:
         native = None
@@ -120,7 +121,7 @@ def audit(folder, engine, require_recheck, use_native=True):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    parser = argparse.ArgumentParser(description=(__doc__ or "").split("\n")[0])
     parser.add_argument("--engine", type=Path, default=ROOT.parent / "Riemann-Encabulator-2")
     parser.add_argument("--evidence", type=Path, default=ROOT / "roadmap/evidence")
     parser.add_argument("--require-recheck", action="store_true")

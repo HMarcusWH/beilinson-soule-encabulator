@@ -221,7 +221,10 @@ Reproduce the finite result and independently replay its certificate.
 - Reproduced the [PR #9](https://github.com/HMarcusWH/beilinson-soule-encabulator/pull/9) bug with Python optimization. The command returned success without running the odd calculation or generating files. The graph and algebra checks were disabled too. The one-pair calculation lost its dictionary updates, the rank-six script skipped corrupted panels and the test runner could skip subprocesses. Discard reports from these optimized paths.
 - Required assertions on these paths, separated execution from assertions and checked fresh odd output with a second replay. [Tests](tests/test_plan.py) cover optimization, incomplete output, disagreeing replay and reuse of an existing destination. The [native replay](roadmap/SUMS.md#5-from-the-certificate-to-the-full-cycle) matched all three archived files byte for byte. No evidence changed.
 - Verified the slot minima and the full signed cycle, including the cone correction. The [plan](roadmap/CLOSURE.md) gives a draft reduction of the defect-three search and a disjoint-translate criterion for all weights. The geometric filling, the universal rank upper bound and the conjecture remain open.
+- [The first CI run](https://github.com/HMarcusWH/beilinson-soule-encabulator/actions/runs/51889825219) completed the full registry audit and timed out during the mutation suite. Keep the full audit in CI. Use identical copies of just the two affected fixtures for the mutation suite's positive and negative controls. Check the registry format explicitly even under optimization.
 
     .venv/bin/python -B tests/test_plan.py
     .venv/bin/python -B roadmap/elliptic_sums.py --engine --generate "$(mktemp -d)/odd-sums"
+    python3 -IB tests/audit_evidence.py --engine ../Riemann-Encabulator-2 --python-only --require-recheck
+    python3 -IB tests/test_evidence.py ../Riemann-Encabulator-2
     python3 -IB ../Riemann-Encabulator-2/verification/check_linear.py roadmap/evidence/odd-sums/{gap,J,S}.json
