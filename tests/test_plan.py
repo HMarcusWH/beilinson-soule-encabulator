@@ -185,6 +185,7 @@ def test_higher_degree_and_weight():
     assert "OK: quartic relation" in script("w3_quartic.py")
     assert "OK: two-pair relations" in script("w3_pairs.py")
     assert "p 7 symbols 328 relations 6588 odd rank 3 gap 0" in script("w3_one.py")
+    assert "OK: six-term exchange and odd moment" in script("w3_six.py")
     assert "OK: polynomial identities" in script("horner.py")
 
 

@@ -115,7 +115,7 @@ On $ZB/P$ the first coordinates are the finite coefficients of $[z]-[p]-[q]-[r]$
 
 Applying (3) to the closed sum therefore gives zero for the sum of all the indicated cubic classes in $U$. Do this for each ordered pair. This proves the proposition. ∎
 
-The following appendix gives a finite procedure for this step. The one-pair case remains open. Use the [symbolic verification](w3_quartic.py) and [finite cocycle checks](w3_pairs.py) from the repository root.
+The following appendix gives a finite procedure for this step. The [one-pair case](SIX.md) closes for finite fields and remains open in general. Use the [symbolic verification](w3_quartic.py) and [finite cocycle checks](w3_pairs.py) from the repository root.
 
     .venv/bin/python -B roadmap/w3_quartic.py
     .venv/bin/python -B roadmap/w3_pairs.py

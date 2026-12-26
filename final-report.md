@@ -663,7 +663,7 @@ This proves (S) with unrestricted KRS relations. Conjecture W3₂ in characteris
 .venv/bin/python -B roadmap/w3_cubic.py
 ~~~
 
-**Mixed cubics** (26 December 2026). For a closed input of degree at most three whose fibre factors all have degree at most two, the [three-pair](roadmap/MIXED.md) and [two-pair](roadmap/TWO-PAIRS.md) reductions leave at most one irreducible pair per cubic. The remaining [one-pair problem](roadmap/ONE-PAIR.md) has finite checks over five prime fields. General one-pair descent and irreducible cubic fibres remain open.
+**Mixed cubics** (26 December 2026). For a closed input of degree at most three whose fibre factors all have degree at most two, the [three-pair](roadmap/MIXED.md) and [two-pair](roadmap/TWO-PAIRS.md) reductions leave at most one irreducible pair per cubic. The [six-term identity](roadmap/SIX.md) solves the [one-pair problem](roadmap/ONE-PAIR.md) over all finite fields and number fields. The [correction theorem](roadmap/CORRECTION.md) identifies exactly which classes the construction reaches. General one-pair descent and irreducible cubic fibres remain open.
 
 A choice of rational one-point identifies the orientation classes for a fixed triple of quadratic factors. The sign of the second distinguished argument in the free-parameter substitution is positive. The tensor with three distinct quadratic coordinates removes the triple on closed inputs. For two pairs, the residual identity gives a symmetric two-cocycle. Its contributions cancel by comparing finite merge trees. For the last pair, an odd function of differences of torus labels gives a necessary test. [Translation and reflection](roadmap/TRANSLATION.md) prove individual descent for a purely inseparable quadratic pair. The tested presentation has zero gap in each row of the [one-pair table](roadmap/ONE-PAIR.md).
 
@@ -672,6 +672,14 @@ A choice of rational one-point identifies the orientation classes for a fixed tr
     .venv/bin/python -B roadmap/w3_one.py --full
 
 **Other finite evidence.** Over $\mathbb F_3$, the test at t-degree 3 closes within degree 3 when only primes of degree ≤ 2 occur. With irreducible cubics, the run allowing degree-4 relations gives a modular gap of zero ([W3.md §6](roadmap/W3.md#6-first-tests-of-the-split-part-and-of-t-degree-3)). For full complexes with $JS=0$, a modular gap of zero proves rational closure. A difference of modular ranks after introducing auxiliary coordinates needs a separate exact check.
+
+**From configurations to closed cubic classes, 26 December 2026.** A [six-term identity](roadmap/SIX.md) gives a map $D(k_B)^-\to U$ at a separable quadratic point $B$, for $U$ the symbol space modulo relations and degree at most two. The [annihilator computation](roadmap/CORRECTION.md) proves that a sum of oriented cubics at $B$ admits lower terms making it closed exactly when all its odd moments vanish. It gives a terminating search on positive inputs. The map has image precisely the resulting closed classes. Averaging supplies explicit primitives over finite fields.
+
+    python3 -IB roadmap/w3_six.py
+
+**Support in degree three, 26 December 2026.** The [relative calculation](roadmap/RELATIVE.md) identifies the formal quotient with $A(k(t))/A(k)$ using weight-two specialization and transfer. It does not need injectivity of $d_2$. With KRS, this gives unrestricted (G3) in every degree over the bases listed in §4 of that note. These consequences have no bound on auxiliary degrees.
+
+In characteristic zero the [translation argument](roadmap/PURITY3.md) confines the relative residue of the corrected one-pair class to $B$. For degree at most three and no cubic prime, the resulting [endomorphisms](roadmap/CORRECTION.md#5-the-endomorphism-at-a-quadratic-point) vanish exactly when all such closed inputs reduce. Their surjectivity onto the full residue groups is also open. [Descent over fixed fields of involutions](roadmap/CUBICPRIME.md) proves support in the input fibres for any number of non-Galois cubic points when no cyclic cubic occurs. In the general cubic case any residue outside the fibres comes from the intersection with the compositum of the cyclic cubic residue fields. This is a support bound conditional on the cited comparisons. General purity and moving remain open.
 
 ### 25.5 What remains
 

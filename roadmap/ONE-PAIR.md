@@ -98,6 +98,8 @@ and its value is (3), with multiplicities and infinity included. For a quadratic
 
 After the [two-pair step](TWO-PAIRS.md), any remaining degree-two terms with at least two irreducible quadratics disappear by [Step A](W3.md#3-reduction-to-a-local-problem-at-each-irreducible-quadratic), whose coordinates all require two such primes and hence receive no contribution from the remaining cubics. Apply even inversion to put the single nonsplit zero or pole into the zero fibre. Thus (2) would imply that in a closed input the sum of the cubic classes in $U$ is zero, by applying the displayed functional separately for each $B$.
 
+**Update, 26 December 2026.** The [six-term identity](SIX.md) proves (2) when the induced map from the minus part of configuration homology vanishes. This includes every finite field. The [correction theorem](CORRECTION.md) identifies its exact image. The general vanishing question remains open.
+
 **Open step.** The [translation and reflection theorem](TRANSLATION.md) proves individual descent for a purely inseparable pair and explains why odd functions are natural. Formula (1) alone gives a common edge function on each pencil. Obtaining the special form (2) simultaneously on all pencils, or proving a different sufficient statement for closure, remains open here.
 
 ## 4. A finite test for the sufficient condition
@@ -122,4 +124,4 @@ Run the first three rows or the full table from the repository root.
     .venv/bin/python -B roadmap/w3_one.py
     .venv/bin/python -B roadmap/w3_one.py --full
 
-In each of these fields every irreducible quadratic can be carried to the chosen one by an affine change of variable. Complete the square and scale by a square root of the ratio of the two nonsquares. This gives the same one-pair calculation for any centre. With [the two-pair step](TWO-PAIRS.md) and [the degree-two theorem](DEGREE-TWO.md), this proves unrestricted (G3) for inputs of degree at most three whose fibre factors have degree at most two over these five fields. The argument still needs a uniform replacement for the finite rank step. It also leaves irreducible cubic fibres outside the calculation.
+In each of these fields every irreducible quadratic can be carried to the chosen one by an affine change of variable. Complete the square and scale by a square root of the ratio of the two nonsquares. This gives the same one-pair calculation for any centre. With [the two-pair step](TWO-PAIRS.md) and [the degree-two theorem](DEGREE-TWO.md), this proves unrestricted (G3) for inputs of degree at most three whose fibre factors have degree at most two over these five fields. The [averaging proof](SIX.md#6-consequences-and-limits) now replaces the finite rank step uniformly over finite fields. Both one-pair arguments leave irreducible cubic fibres outside the calculation.

@@ -26,13 +26,14 @@ The [full Beilinson–Soulé conjecture](target.md) covers more degrees, weights
 
 The [split cubic proof](roadmap/CUBIC.md) uses at most three unrestricted 22-term relations and even inversion to reach split symbols of degree at most two and constants. It includes repeated fibres and all characteristics.
 
-For a closed input of degree at most three whose fibre factors all have degree at most two, the [three-pair](roadmap/MIXED.md) and [two-pair](roadmap/TWO-PAIRS.md) reductions leave at most one irreducible pair per cubic. The remaining [one-pair problem](roadmap/ONE-PAIR.md) has finite checks over five prime fields. A [reflection identity](roadmap/TRANSLATION.md) settles purely inseparable quadratic pairs. General one-pair descent and irreducible cubic fibres remain open.
+For a closed input of degree at most three whose fibre factors all have degree at most two, the [three-pair](roadmap/MIXED.md) and [two-pair](roadmap/TWO-PAIRS.md) reductions leave at most one irreducible pair per cubic. The [six-term identity](roadmap/SIX.md) solves the [one-pair problem](roadmap/ONE-PAIR.md) over all finite fields and number fields. The [correction theorem](roadmap/CORRECTION.md) identifies exactly which classes the construction reaches. A [reflection identity](roadmap/TRANSLATION.md) settles purely inseparable quadratic pairs. General one-pair descent and irreducible cubic fibres remain open.
 
 The [single-centre proposal (S$_T$)](roadmap/SPLIT-OBSTRUCTION.md) is **false** on $\mathbb Z$ and $\mathbb Z^r\times\mathbb Z/2$ for every $r\ge1$. It restricts the allowed relations to three-term relations and the family $E$ at one centre. Whether the translates of $E$ in Conjecture W3₂ suffice remains open. The local proof above is unaffected.
 
 ## Consequences and limits
 
 - **Weight three.** The [degree-two proof](roadmap/DEGREE-TWO.md) gives unrestricted (G3) over **every field** $k$ for inputs whose **individual maps** in $k(t)$ have degree at most two. All intermediate arguments stay within that bound. The proof uses [Step A](roadmap/W3.md#3-reduction-to-a-local-problem-at-each-irreducible-quadratic), local closure and (S), with a [direct check over $\mathbb F_2$](roadmap/evidence/w3-deg2-F2/gap.json). It remains open how to obtain such representatives from a bound on residue support.
+- **From symbols to residues.** The [relative comparison](roadmap/RELATIVE.md) removes the injectivity assumption on the weight-two differential. In characteristic zero, for maps of degree at most three with no cyclic cubic prime, [residues](roadmap/PURITY3.md) are confined to the input fibres, including [non-Galois cubics](roadmap/CUBICPRIME.md). This uses the cited comparisons. Vanishing at the remaining primes is open.
 - **All weights.** The [higher Chow criterion](roadmap/HORNER.md) reduces rational Beilinson–Soulé over all fields to a dimension bound on alternating classes of smooth affine opens over the prime fields. The bound is open.
 
 These are unrefereed research proofs. See [the report, §25](final-report.md#25-the-december-2026-plan-tracks-s-c-and-rungs-w2-and-w3) for the hypotheses and remaining steps.
