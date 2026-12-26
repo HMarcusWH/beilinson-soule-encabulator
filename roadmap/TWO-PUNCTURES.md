@@ -9,7 +9,7 @@ $$
           \boxed{\quad c=(1-\tau)d_1 A,\qquad d_2 A=0,\qquad
                               A\in C_{3,2}.\quad}                       \tag{1}
 $$
-Thus the unknown uses tetrahedra at $O$ and triangles at $P$ only. The equation applies to a specified family of inputs, with an unconditional construction of their comparison chains. A separate two-place test in §5 covers all weights, fields and nonpositive degrees. Neither equation is solved in general.
+Thus the unknown uses tetrahedra at $O$ and triangles at $P$ only. The equation applies to a specified family of inputs, with an unconditional construction of their comparison chains. A separate two-place test in §5 covers all weights, fields and nonpositive degrees. [Eightfold repetition](DOUBLE-BOUNDARIES.md) converts (1) into a double-boundary equation in size 48 and restricts filling support in higher degrees. Neither equation is solved in general.
 
 ## 1. Chains and the stabilizer of one simplex
 

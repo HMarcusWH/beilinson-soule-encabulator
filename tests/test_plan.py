@@ -642,6 +642,11 @@ def test_two_punctures():
     assert two_punctures.check() == (981, 47, 26)
 
 
+def test_double_boundaries():
+    import double_boundaries
+    assert double_boundaries.check() == (102, 25, 16)
+
+
 def test_four_marks():
     import four_marks
     four_marks.check()
