@@ -8,6 +8,8 @@ $$
 $$
 simple five-cubes, using only marks in the reduction of $S$. Here $q_v$ is the size of the residue field in that fixed number field. This counts **rank-two cubes**. A comparison on homology gives no bound of this size on rank-six chains.
 
+**New comparison.** [Puncture transfer](PUNCTURE-TRANSFER.md) proves the same polynomial order for a one-place filling of the projected elliptic orbit at a larger fixed rank. Its chain construction starts from an absolute tree filling and controls nonsimple rows as well.
+
 ## 1. A finite constant field lemma
 
 Let $E/\mathbb F_q$ have a nonempty set $S$ of $m$ distinct rational points. Use $R=\mathcal O(E-S)$, $F=\mathbb F_q(E)$, $\Gamma=\mathrm{SL}_2(R)$ and $X=\prod_{x\in S}\mathcal T_x$ for the product of its $m$ lattice trees of valency $q+1$. The action preserves types and factors. We show

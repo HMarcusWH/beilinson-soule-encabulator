@@ -175,6 +175,8 @@ Take $k=\overline{k_0(c,u_1,u_2,\ldots)}$, $U=\overline{k(t)}$ and a lift $\sigm
 
 ### Exterior powers on the same input
 
+**Puncture transfer, 26 December 2026.** A [bounded chain map](PUNCTURE-TRANSFER.md) takes a product of buildings to one building. For each projected elliptic input a finite comparison fixes $m$ punctures. Its stabilized orbit in rank $4m+1$ bounds over geometric reductions at cost $O_z(q_v^4)$. This uses [absolute tree cycles](PUNCTURE-TRANSFER.md#4-an-absolute-bound-on-the-trees) and the rank-two comparison. The bound is still polynomial. A uniform bound, or $o(\log\log p)$ along a subsequence, remains open.
+
 **Two fixed types, 26 December 2026.** The [rank-48 test](ANCHOR-PAIRS.md) needs just 100 pairs of type patterns. Two separate primitives match seven of the sixteen face positions. After further repetition the remaining equation uses only rectangles and is independent of those choices. The [simulation](anchor_pairs.py) checks simultaneous orbits in a finite model. The geometric rectangle equation is open.
 
 **Double boundaries, 26 December 2026.** [Forgetting flags](DOUBLE-BOUNDARIES.md) preserves the required second homology after eightfold repetition. The elliptic test becomes membership in a matrix of at most sixteen terms per column in rank 48. In higher degrees one can restrict both filling indices to at least three. The [finite replay](double_boundaries.py) checks the chains. Membership for general geometric inputs remains open.
