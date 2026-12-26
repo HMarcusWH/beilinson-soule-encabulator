@@ -633,6 +633,8 @@ def test_exterior_maps():
 def test_stable_flags():
     import stable_flags
     assert stable_flags.check(6) == (120, 600, 1080)
+    import panel_orbits
+    assert panel_orbits.check() == (1320, {5: 240, 6: 960})
 
 
 def test_four_marks():

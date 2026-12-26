@@ -4,7 +4,7 @@
 
 Use the notation of FIRST-ORBIT. Set $s=n+1$, $r=s+1$, $n\ge4$. In the elliptic application $s=5,r=6$. The groups of chains and homology have rational coefficients and finite support.
 
-**Results.** A realized top cycle at size $s$ stabilizing to a primitive of weight $q$ under the lower-weight hypothesis can be tested using only projected spherical apartments at a single type in size $r$. We give the comparison through **equivariant** relative homology. In the elliptic case one can use any group cycle after the two sign projections. At the stable elliptic vertex we remove a specified family of panels by a minimum-size local construction. It leaves other panels. The simultaneous cancellation in the full quotient is open.
+**Results.** A realized top cycle at size $s$ stabilizing to a primitive of weight $q$ under the lower-weight hypothesis can be tested using only projected spherical apartments at a single type in size $r$. We give the comparison through **equivariant** relative homology. In the elliptic case one can use any group cycle after the two sign projections. At the stable elliptic vertex we remove a specified family of panels by a minimum-size local construction. It leaves other panels. [Moving the line](GENERIC-LINE.md) makes the whole stable source contribution accessible and determines the new panel orbits for general insertions. The simultaneous cancellation in the full quotient is open.
 
 ## 1. One missing type
 

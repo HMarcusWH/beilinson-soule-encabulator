@@ -361,6 +361,10 @@ Reproduce the projective-line calculation with the exact engine. The four signed
 
 ## 26 December 2026 · Exterior maps, bounded width and opposite panels
 
+**Moving the line, 26 December 2026.** A [single twist](roadmap/GENERIC-LINE.md) removes every stabilized flag through the stable elliptic source vertex. In rank six a general suspension leaves exactly five distinct simple panels per flag in the bundle quotient. Varying the general insertion direction alone cannot eliminate them. The [replay](roadmap/panel_orbits.py) tests two apartments with split bottom bundles. Filling the residual cycle remains open.
+
+The new check works after bundle identifications. It uses the actual evaluation flags for seven sections in characteristic 101. B9 and B10 reject a deleted exterior panel. No stored evidence changed.
+
 **Exterior powers, 26 December 2026.** The [projectors](roadmap/EXTERIOR-MAPS.md) test every group cycle without a primitive witness. The [lattice intervals](roadmap/LATTICE-INTERVALS.md) give explicit chain maps and bounded-width replacement below top dimension. On a pointed double cover over $\overline{\mathbb Q}$ ramified at the puncture, the degree-four test uses just the two signs. In the elliptic case [one stable vertex](roadmap/OPPOSITE-PANELS.md) cancels the prescribed part of the stabilized chain at sharp local cost. The other panels remain.
 
 The exterior square has multiplier $+3$ on the projected elliptic orbit. A second argument would be needed for $-3$. The [chain replay](roadmap/exterior_maps.py) caught an orientation error in the first test implementation. When homothetic endpoints coincide in the reduced building one must also order the other faces with their induced permutation signs. The corrected test includes that case. No archived evidence changed.
