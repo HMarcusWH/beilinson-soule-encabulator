@@ -2,6 +2,8 @@
 
 Use the notation of [the orbit calculation](ORBIT.md) for a punctured elliptic curve over a number field, after extending constants to $\overline{\mathbb Q}$. Work with rational chains.
 
+**Update, 26 December 2026.** All fillings satisfy [a fixed slope bound](HN.md), and bounding [simple chambers](SPLIT-LOCUS.md) suffices. The resulting [quantitative estimates](FILLINGS.md) still fall short for primitive classes. A [product example](SQUARE.md) rules out bounding all stabilizations, even on the test curve.
+
 **Proposition.** Fix a finite cellular four-cycle $z$ on $Y_6$. Choose a number field of definition of all its cells and a good model outside finitely many places. Over the algebraic closure of each remaining residue field the reduced cycle bounds a finite five-chain. Write $b_v$ for the least number of distinct five-cells in such a filling. Then the following are equivalent.
 
 1. The original cycle bounds.
