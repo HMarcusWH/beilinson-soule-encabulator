@@ -49,6 +49,8 @@
 | Defect-two fillings | Proved in the draft for at most eight sums with pairwise nontorsion differences. The integer nine-sum check has gap one modulo these fillings. | [Defect](roadmap/DEFECT.md) · [Sums](roadmap/SUMS.md) | [Script](roadmap/elliptic_sums.py) · [Certificate](roadmap/evidence/odd-sums/gap.json) |
 | Nine-sum replay | Verified. The corrected cycle has 140 leading terms and 184 correction terms. The 20 odd slots count coordinates only. | [Full cycle](roadmap/SUMS.md#5-from-the-certificate-to-the-full-cycle) | [Tests](tests/test_plan.py) |
 | Elliptic pencils | Research proof. Remove all cyclic terms conditional on comparisons. Remove repeated entries for the first marked test. | [Transfer](roadmap/CYCLIC-EXTENSION.md) | [Derivative](roadmap/DERIVATIVE-LIFTS.md) |
+| Exterior powers | Research proof. All group cycles tested via geometric projectors. Bounded-width replacement in every dimension. | [Weights](roadmap/EXTERIOR-MAPS.md) · [Lattices](roadmap/LATTICE-INTERVALS.md) | [Replay](roadmap/exterior_maps.py) |
+| Elliptic panels | Research proof. One omitted type and a minimum local lift at the stable centre. | [Proof](roadmap/OPPOSITE-PANELS.md) | [Replay](roadmap/stable_flags.py) |
 | Restricting fillings | Research proof. At most two marks in any prescribed finite set per cube gives the same fourth homology. | [Proof](roadmap/FOUR-MARKS.md) | [Replay](roadmap/four_marks.py) |
 | Moving and filling | Research proofs. At most one prescribed mark per cube by a semilocal calculation. Uniform avoidance with rank-two comparison. Forests contribute zero to the odd primitive image. | [Move](roadmap/MOVE-MARKS.md) | [Graph](roadmap/DISCRIMINANT.md) |
 | Generators | Research proof. Weight two by transfers from curves and simply connected varieties. Conditional extension in other weights. | [Generation](roadmap/GENERATION.md) | [Interpolation](roadmap/GENERATION.md#5-the-interpolation-identity-with-the-curve-term-retained) |
@@ -109,6 +111,7 @@ For a closed input of degree at most three whose fibre factors all have degree a
 
 ### 3.3 Full conjecture in parallel
 
+- **Exterior powers.** Use [the same group input](roadmap/EXTERIOR-MAPS.md) for all representations. The [cofinal bound](roadmap/LATTICE-INTERVALS.md#4-cofinal-estimates-in-arbitrary-stable-size) still needs an independent upper estimate.
 - **Disjoint translates.** Build the [rank test](roadmap/CLOSURE.md#3-a-rank-test-that-reaches-every-weight) in weights three and four with the wrong-degree control. The universal step needs a verified relation for every closed input across all weights and prime fields.
 - **Alternating classes.** [HORNER.md](roadmap/HORNER.md) §8 asks for an upper bound of one over $\mathbb Q$ for even $q$ and zero otherwise. Seek an argument on the smooth open independent of vanishing on the original hypersurface. Deletion alone retains its full contribution.
 - **Translation.** The cycle homotopy in [VANISHING.md](roadmap/VANISHING.md) remains another route.
@@ -120,6 +123,7 @@ For a closed input of degree at most three whose fibre factors all have degree a
   - At t-degree 3 the local model is not a functor of the torus. The additive identity in [W3.md §6.3](roadmap/W3.md#63-t-degree-3-over-mathbb-f_3) shows why.
 - **W2 at t-degree 3.** This tests whether the weight-2 template survives a degree step.
 - **Elliptic four-cycles.** Audit the [family comparison](roadmap/VARIATION.md#2-a-comparison-for-families-over-a-local-ring), especially specialization through the rank-two edge. Replay [the switch graph](roadmap/SWITCHES.md#5-reproduction). After [descent](roadmap/DESCENT.md), test the four-fibre kernel against [the quartic relations](roadmap/QUARTIC-SWITCH.md) as in [the plan](roadmap/CLOSURE.md#2-what-would-close-the-elliptic-case). Replay [the four-torsion lifts](roadmap/QUARTIC-FOUR.md#6-reproduction). For general support prove the [marked compatibility](roadmap/QUINTIC.md#5-a-criterion-for-generation-by-the-quartic-boundaries) or construct other boundaries. Keep the centred one- and two-row sums when testing the pair equations. A [local filling](roadmap/PAIR-LINK.md#6-what-remains-to-glue) still needs consistent coefficients across five pairs. Keep all three correction terms. The [fixed-mark bound](roadmap/TREE-BOUNDS.md) counts rank-two cubes only.
+- **Opposite panels.** After [the two sign projections](roadmap/EXTERIOR-MAPS.md#3-elliptic-curves-and-double-covers) use [projected apartments](roadmap/OPPOSITE-PANELS.md). Keep the exterior flags, identify their actual panels and include unstable centres. A positive exterior-square coefficient still needs an independent cancellation.
 - **Fixed boundary.** [At most two prescribed directions](roadmap/FOUR-MARKS.md) now suffice for every filling of a cycle in that subcomplex. Use [the moving theorem](roadmap/MOVE-MARKS.md) to choose representatives away from any finite set. Any proposed filling must account for the new representative. In the [graph](roadmap/DISCRIMINANT.md) retain multiple edges after bridge deletion. For arbitrary fields the [generation identity](roadmap/GENERATION.md) keeps the curve contribution explicitly.
 - **Orbit and support.** In [the elliptic kernel](roadmap/FIRST-ORBIT.md#5-what-the-elliptic-prisms-must-carry) project each point to top homology before solving the simultaneous equation. For all weights prove an upper bound on the [chosen specializations](roadmap/COFINAL-FILLINGS.md#5-selecting-a-single-sequence-without-exceptional-primes) for primitive inputs only. In the geometric route audit the [synchronized fibres](roadmap/DIAGONAL.md#7-synchronizing-the-fibres-in-characteristic-zero) and seek the required Frobenius relation on simply connected models.
 - **Current elliptic tests.** Compute [the odd primitive image](roadmap/ONE-POINT.md#6-scope-and-an-obstruction-to-stronger-claims), or solve [the simple-list test](roadmap/DERIVATIVE-LIFTS.md#5-why-actual-switch-errors-have-zero-period) and simultaneous filling. In the full quotient [transfer](roadmap/CYCLIC-EXTENSION.md) removes cyclic terms under the stated comparisons. The next two items concern the stronger quartic calculation.
@@ -186,11 +190,12 @@ git diff --exit-code
 The evidence audit needs the [Encabulator 2](https://github.com/HMarcusWH/Riemann-Encabulator-2) checkers at the commit pinned in CI:
 
 ```bash
-git clone https://github.com/HMarcusWH/Riemann-Encabulator-2 engine && git -C engine checkout d05262c66bb6525f1c23d316ee22e18258df5a24
+git clone https://github.com/HMarcusWH/Riemann-Encabulator-2 engine && git -C engine checkout 1aa60664a9dd99078fa2f1bb538bee7e8dc2e2ff
 ```
 
 ```bash
 python3 -IB tests/audit_evidence.py --engine engine --python-only --require-recheck && python3 -IB tests/test_evidence.py engine
+python3 -IB roadmap/stable_flags.py --engine engine
 ```
 
 Run the local reduction checks from the repository root. The first compares the formulas with the existing edge model. The second computes a window basis from the boundary and replays every witness.

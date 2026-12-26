@@ -173,6 +173,12 @@ Independently, after the curve case a first failure can be taken on a [simply co
 
 Take $k=\overline{k_0(c,u_1,u_2,\ldots)}$, $U=\overline{k(t)}$ and a lift $\sigma$ of $t\mapsto ct$ fixing $k$. By [the dichotomy](PRIMITIVE-LAWS.md), $\sigma-2$ on $H^0_q(U)$ is injective, and even finite cokernel dimension in each weight would prove the conjecture. The [single-curve values](PRIMITIVE-LAWS.md#5-one-curve-and-one-equation-per-class) suffice as right sides across weights. The missing step is existence of solutions. In characteristic $p$ [products of curves](FROBENIUS-PRODUCTS.md) give vanishing in specific cases. Injection under restriction cannot carry this to arbitrary finite covers.
 
+### Exterior powers on the same input
+
+**Exterior powers, 26 December 2026.** The [projectors](EXTERIOR-MAPS.md) test every group cycle without a primitive witness. The [lattice intervals](LATTICE-INTERVALS.md) give explicit chain maps and bounded-width replacement below top dimension. On a pointed double cover over $\overline{\mathbb Q}$ ramified at the puncture, the degree-four test uses just the two signs. In the elliptic case [one stable vertex](OPPOSITE-PANELS.md) cancels the prescribed part of the stabilized chain at sharp local cost. The other panels remain.
+
+For degree four on the elliptic curve, the exterior square gives $+3$ times the ordinary inclusion after projection. The proposed opposite sign would give vanishing. Treat it as open. For other weights one may count simplices on [the projected chain](EXTERIOR-MAPS.md#2-a-test-on-all-inputs) itself at its larger rank. Do not compare minima for different ranks without a proved transport.
+
 ## 4. Work order and rejection tests
 
 | Order | Deliverable | Acceptance test |

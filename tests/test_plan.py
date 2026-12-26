@@ -623,6 +623,18 @@ def test_pencil_triangle():
     elliptic_triangle.check()
 
 
+def test_exterior_maps():
+    import exterior_maps
+    for degree in range(4, 13):
+        exterior_maps.projectors(degree)
+    assert exterior_maps.check() == [1, 11, 8, 6]
+
+
+def test_stable_flags():
+    import stable_flags
+    assert stable_flags.check(6) == (120, 600, 1080)
+
+
 def test_four_marks():
     import four_marks
     four_marks.check()
