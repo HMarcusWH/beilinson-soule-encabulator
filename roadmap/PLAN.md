@@ -12,6 +12,8 @@
 
 **Progress, 26 December 2026.** [Unrestricted (G3) through degree two](DEGREE-TWO.md) now has a written proof over every field. [Local closure](LOCAL.md) extends to all abelian groups except $C_3$. [Split cubics](CUBIC.md) and [selected mixed cubics](MIXED.md) descend. [Two-pair removal](TWO-PAIRS.md) leaves a [one-pair problem](ONE-PAIR.md) at prime level two. The [reflection law](TRANSLATION.md) closes the purely inseparable one-pair case. The [full target](VANISHING.md) has a second equivalent formulation via an [alternating dimension bound](HORNER.md). The bound is open.
 
+**Elliptic update, 26 December 2026.** The [rank-two tree presentation](TREES.md) reduces the question to simple four-cycles. The [defect calculation](DEFECT.md) and [eight-sum theorem](SUMS.md) supply explicit fillings for a restricted family. The [odd symplectic calculation](PARITY.md) identifies an infinite-dimensional kernel. Both universal tests remain open.
+
 **Rank-six update, 26 December 2026.** The [slope bound](HN.md) and [support reduction](SPLIT-LOCUS.md) reduce the size estimate to simple chambers. [Arithmetic bounds](FILLINGS.md) and the [product example](SQUARE.md) show why the sign and primitive hypothesis matter. The [frame complex](FRAMES.md) gives a second test on a [symplectic transgression](SYMPLECTIC.md). The uniform estimate for the target classes is open.
 
 **Quadratic update, 26 December 2026.** [The fixed formula](CUBE.md) corrects individual faces up to their specified moment and [matched quartics](EXTENDED.md) reduce to cubics. The [source](CIRCLE.md) and [inverse transfer](TRANSGRESSION.md) still need the vanishing and generation arguments. The [elliptic calculation](ORBIT.md) narrows the possible first rank to five. [Independent copies](SWAP.md) reduce all fields to one quadratic extension in each characteristic, leaving all weights to be proved. The new arguments are for review.
@@ -251,6 +253,8 @@ Use $E:x^2=y^3+17$ (rank 2) as the test bed, and add a rank-0 curve and a CM cur
 5. **Independent obstruction.** Use [the odd part of the symplectic transgression](SYMPLECTIC.md#7-a-split-quotient-and-the-sign-that-matters). The [Pontryagin square](SQUARE.md) rules out unrestricted vanishing and the stronger claim of degree-three acyclicity at matrix size eight.
 
 *Exit.* Vanishing of the specified stable primitive image. No statement about all top cycles of the rank-five orbit space is required.
+
+**Phase 5 additions, 26 December 2026.** Work in the [simple cubical complex](TREES.md) or on [graph periods](PERIODS.md). In the former, test the [odd nine-sum relation](SUMS.md) against more five-cubes and handle higher defects. The current [upper estimate](TREE-BOUNDS.md) is polynomial in the residue field size. In the latter, use the [faithful order-six projection](PARITY.md#6-the-order-six-symmetry-on-the-example) on the example and determine the image of its remaining periods. Neither test assumes the quadratic correction map is onto.
 
 ### Phase 6 · Assemble and audit (Campaign 26)
 
