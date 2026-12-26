@@ -4,7 +4,7 @@
 
 Work over $k=\overline{\mathbb Q}$ with $T=E(k)$, using rational coefficients. All chains in this note are **finite**. Use translation coinvariants followed by odd inversion, denoted together by $F$. We describe the first test by a complex of points with scalar labels. It incorporates the cancellation on each individual marked fibre of each pencil.
 
-The new differential is alternating deletion. The conditions on its degree-five generators are explicit interpolation conditions by degree-two rational functions. In §4 we compute what happens if one admits arbitrary labels in every degree. That larger complex detects a mixed term $(T\otimes\mathbb Q)\otimes_{\mathbb Q}(k^\times\otimes\mathbb Q)$. We do not know that this term gives a nonzero obstruction to actual lifts, nor that arbitrary fillings can be replaced by the required ones.
+The new differential is alternating deletion. The conditions on its degree-five generators are explicit interpolation conditions by degree-two rational functions. In §4 we compute what happens if one admits arbitrary labels in every degree. That larger complex detects a mixed term $(T\otimes\mathbb Q)\otimes_{\mathbb Q}(k^\times\otimes\mathbb Q)$. The [full tensor calculation](FINITE-LIFT.md) now kills this term modulo rectangles. Replacing unrestricted fillings by the required ones remains open.
 
 ## 1. Labelled lists
 
@@ -148,7 +148,7 @@ $$
  \longrightarrow 0 .
 $$
 
-This follows by subtracting an element of $H_0$ when the tensor lies in $\Phi(H_0)$. Thus one needs to account for the mixed tensor modulo symmetric rectangles, then for the interpolation constraint on a finite unrestricted filling, again allowing rectangles. Neither the existence of pairwise companion transfers nor the calculation in (2) settles those two requirements. The second test of [PAIR-COMPLEX](PAIR-COMPLEX.md#4-the-quotient-relevant-to-generation) is separate.
+This follows by subtracting an element of $H_0$ when the tensor lies in $\Phi(H_0)$. The [comparison loop with arbitrary evaluation points](FINITE-LIFT.md#2-prescribing-a-scalar) proves the right quotient is zero. What remains here is the interpolation constraint on a finite unrestricted filling, again allowing rectangles. The second test of [PAIR-COMPLEX](PAIR-COMPLEX.md#4-the-quotient-relevant-to-generation) is separate.
 
 ## 7. A nonzero rectangle tensor
 
@@ -228,4 +228,4 @@ $$
  \right).
 $$
 
-The ratio is elliptic in $t$ by the sigma transformation law since the shifts have equal sums. It has a pole at $t=b-u$ for the generic choices above. Choose a nontorsion algebraic $t$ sufficiently close to that pole, avoiding the finite exclusions. Such points are dense by translating the dense torsion subgroup by one [nontorsion algebraic point](PAIR-COMPLEX.md#5-a-nonzero-obstruction-for-a-fixed-choice-of-switch-lift). The real coefficient is nonzero and so is the tensor. This proves $\Phi(H_0)\ne0$ without deciding whether $\Phi(H')=\Phi(H_0)$.
+The ratio is elliptic in $t$ by the sigma transformation law since the shifts have equal sums. It has a pole at $t=b-u$ for the generic choices above. Choose a nontorsion algebraic $t$ sufficiently close to that pole, avoiding the finite exclusions. Such points are dense by translating the dense torsion subgroup by one [nontorsion algebraic point](PAIR-COMPLEX.md#5-a-nonzero-obstruction-for-a-fixed-choice-of-switch-lift). The real coefficient is nonzero and so is the tensor. This proves $\Phi(H_0)\ne0$ by a real functional. The [multiplicative refinement](FINITE-LIFT.md) proves $\Phi(H')=\Phi(H_0)$.

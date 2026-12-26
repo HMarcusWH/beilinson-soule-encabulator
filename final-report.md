@@ -715,6 +715,18 @@ For inputs of [defect at most two](roadmap/DEFECT.md) the [eight-sum theorem](ro
     python3 -IB roadmap/replay_pencils.py
     .venv/bin/python -B roadmap/elliptic_triangle.py
 
+**Cyclic cubic pencil, 26 December 2026.** For triples on the orbit pencil of a fixed automorphism of order three, [the Fourier proof](roadmap/HESSIAN.md) gives quartic generation for torsion of every order. A quotient by diagonal translations makes the divisions well-defined. The bound is $\lfloor N^8/24\rfloor$ for $N$ divisible by three and killing every input point. For nontorsion entries an explicit finite difference of the chain bounds by the same matrix identities. Injectivity of that operator on finite chains does not imply cancellation in the quotient.
+
+    .venv/bin/python -B roadmap/elliptic_hessian.py
+
+**Finite lifts and the all-weight bound, 26 December 2026.** [The comparison loop](roadmap/FINITE-LIFT.md) realizes every mixed tensor by symmetric rectangle corrections. Its residual rank is 17 on 18 columns. Varying two evaluation points gives arbitrary algebraic multiplicative classes. The corrected input always bounds with unrestricted labels, and its remaining terms reduce to differences at a double point in a common cubic system. Replacement by degree-two fillings modulo rectangles and the separate closed-lift problem remain. The [five-torsion classification](roadmap/TORSION-REDUCTION.md) gives quartic generation for that support, with 12 independent lifts for the nine-row case.
+
+The [single-prime reduction](roadmap/TRANSLATE-BOUND.md) shows that failure of rational vanishing forces a nonzero additive square-zero law on a simple abelian variety. Each list of $n$ jointly generic inputs then has relative rank $n$. Nilpotence controls products only. [A tensor test](roadmap/TRANSLATE-BOUND.md#7-a-tensor-bound-with-identical-witnesses-on-both-sides) exhibits the difference. Under the product comparison, $n^2$ evaluations of one ambient filling would be independent modulo closed chains and the one-cut subcomplex for a nonzero law. [Alternating cubical chains](roadmap/TRANSLATE-CHAINS.md) reduce a first failure to geometrically unsplit supports under the comparison there. The computed rank increases vanish on the product families in weights three and four. Neither argument establishes the universal upper bound.
+
+    .venv/bin/python -B roadmap/elliptic_lift.py --engine
+    .venv/bin/python -B roadmap/elliptic_torsion.py --classify --engine
+    .venv/bin/python -B roadmap/translate_chains.py --engine
+
 **Descent on complete triples, 26 December 2026.** The [new proof](roadmap/FIBRE-ENERGY.md) reduces a finite input in the intersection of the two kernels directly modulo quartics. In one integral grading the remaining energy is below $2\cdot10^{11}$. The 594 boxes in the arithmetic proof describe unbounded sets of grades. All 586 nonempty regular graphs have spanning trees. The extreme-pair step uses 240 switches of rank 39, a finite incidence identity and cones that cancel both new ends. The [residual prescription](roadmap/RESIDUAL-GRADES.md) includes noncyclic pencils with triple fibres. Every torsion input still meets the terminal bound.
 
 For [closed lifts](roadmap/LOW-SWITCHES.md) a separate finite reduction moves every term to rank three over any prescribed finite span. It introduces new labels. [Degree-two interpolation](roadmap/FINITE-COMPANIONS.md) describes the finite first test and exhibits a nonzero rectangle tensor. The [cap triangles](roadmap/CAP-RELATIONS.md) leave at most seven local generators. Neither elliptic generation nor the [all-weight test](roadmap/CLOSURE.md) follows.

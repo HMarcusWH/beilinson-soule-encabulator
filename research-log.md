@@ -314,3 +314,17 @@ The attempt to force marked-pair cancellation by choosing uniform pair weights i
     .venv/bin/python -B roadmap/elliptic_rank.py
     python3 -IB roadmap/elliptic_caps.py
     .venv/bin/python -B tests/test_plan.py
+
+## 26 December 2026 · Finite lifts, cyclic torsion and the linear rank test
+
+- **Four source checks.** [The comparison table](roadmap/CLOSURE.md#checking-both-bounds-on-the-same-input) records the Zeta revisions and the direction of their implications. The upper and lower bounds must concern the same quotient and witnesses.
+- **Marked case.** [The full multiplicative calculation](roadmap/FINITE-LIFT.md) cancels every mixed tensor using finite symmetric rectangles. Keeping the evaluation points free introduces an extra term which telescopes around the loop. The comparison matrix has ranks 17 and 18 before and after the formal sigma rows. Every four-list interpolates. A five-list can fail at one derivative. The face deleting the duplicate in the six-list identity requires an actual interpolant.
+- **Torsion.** [The five-torsion proof](roadmap/TORSION-REDUCTION.md) classifies 3,022 algebraic parameter cases and supplies 12 independent lifts for the nine-row model. [The cyclic cubic pencil](roadmap/HESSIAN.md) admits a finite Fourier proof at every torsion order. The diagonal quotient handles the ambiguity at three. The same matrices annihilate an explicit family of finite differences for points of infinite order.
+- **All weights.** [One-prime inputs](roadmap/TRANSLATE-BOUND.md) suffice for a linear rank criterion. Nonzero square-zero laws would have tensor rank $n^2$ on the tested square, even though all internal products vanish. [Geometric cuts](roadmap/TRANSLATE-CHAINS.md) reduce a first failure to unsplit supports subject to comparison. The implemented product families have zero relative rank increase in weights three and four in characteristics zero, two and three.
+- **Scope.** The first marked test still needs degree-two replacements, the closed lift needs a simultaneous filling, and the general rank inequality is open. No stored evidence or claim registry entries were changed.
+
+    .venv/bin/python -B roadmap/elliptic_lift.py --engine
+    .venv/bin/python -B roadmap/elliptic_torsion.py --classify --engine
+    .venv/bin/python -B roadmap/translate_chains.py --engine
+    .venv/bin/python -B roadmap/elliptic_hessian.py
+    .venv/bin/python -B tests/test_plan.py
