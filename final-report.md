@@ -601,7 +601,25 @@ using only valid $q$.
 .venv/bin/python -B roadmap/w3_z_c2.py window 10 --repo .
 ~~~
 
-**Scope of (L).** The window results for $\mathbb Z^2$ remain evidence. The unrestricted statement for all abelian groups fails for $\mathbb Z/3$, which has no valid instance.
+**Local closure in arbitrary free rank** (26 December 2026, [research proof for review](roadmap/LOCAL.md)). If (L) holds over a finite abelian group $T$, it holds over $\mathbb Z^r\oplus T$ for each finite $r$. This includes $T=0,C_2,C_4,C_6$ and supersedes the earlier window evidence for $\mathbb Z^2$. The hypothesis on $T$ matters. The unrestricted statement for all abelian groups fails for $\mathbb Z/3$, which has no valid instance.
+
+- **Induction.** Pass from $B$ to $\mathbb Z\oplus B$. [Large-span reduction](roadmap/RANK.md) and [the span-two calculation](roadmap/SKEW.md) leave only individual slices and adjacent intervals.
+- **Adjacent intervals.** After clearing the total displacement, the remaining kernel $C$ on each interval is a finite module over $\mathbb Q[B\oplus B]$ killed by a power of its augmentation ideal $J$. The proof identifies $C/JC$ with $\bigwedge^3(B\otimes\mathbb Q)$. A [finite witness](roadmap/WEDGE.md) isolates one basis wedge on one interval. Translations and shears lift this spanning statement across all intervals by the nilpotence of $J$ on $C$. The individual slices then reduce by induction.
+- **Termination.** Finite rational witnesses imply termination of exact elimination on growing boxes of tuples when all exterior coordinates are retained. The width control of the rank-one algorithm above is stronger.
+
+**The general local theorem, 26 December 2026.** The [finite group proof](roadmap/FINITE.md) and [exceptional slice calculation](roadmap/DEGREE-TWO.md) extend (L) to **every abelian group except $C_3$**.
+
+- **Finite groups.** First use the free-rank argument with trivial torsion. The finite group proof lifts a cycle to a free group and pushes its expression down as a sum of possibly invalid columns. A Fourier argument and exact checks in small orders leave only $C_3$ as an exception. On $C_3$ the kernel is one-dimensional and the rank of the valid columns is zero.
+- **Torsion $C_3$ with positive free rank.** For $\mathbb Z\oplus C_3$, the induction reduces to individual $C_3$ slices. A five-column lift using the free direction accounts for the missing cycle. The usual induction then handles higher ranks.
+- **Arbitrary groups.** A finite input lies in a finitely generated subgroup. If this subgroup has order three, adjoin one element outside it. The resulting subgroup satisfies the finitely generated theorem, and its valid instances remain valid in the original group.
+
+Check the finite cases, [unit identities](roadmap/UNIT.md) and alternating witness with
+
+~~~sh
+.venv/bin/python -B roadmap/w3_finite.py
+.venv/bin/python -B roadmap/w3_unit.py
+.venv/bin/python -B roadmap/w3_wedge.py
+~~~
 
 **Single-centre split reduction (S$_T$) is false** (26 December 2026). This proposal asks to reduce every split triangle to degree one using three-term relations and instances of $E$ at one fixed centre. The [obstruction](roadmap/SPLIT-OBSTRUCTION.md) applies to $\mathbb Z$ and to $\mathbb Z^r\times\mathbb Z/2$ for all $r\ge1$.
 
@@ -628,7 +646,22 @@ The final inequality excludes cancellation of a common factor. For KRS (41) with
 .venv/bin/python -B roadmap/w3_split.py
 ~~~
 
-This proves (S) with unrestricted KRS relations. Conjecture W3₂ restricts the 22-term instances to translates of $E$. That stronger generation claim remains open.
+This proves (S) with unrestricted KRS relations. Conjecture W3₂ in characteristic other than two restricts the 22-term instances to translates of $E$. That stronger generation claim remains open.
+
+**Unrestricted (G3) through t-degree two over every field** (26 December 2026, [research proof for review](roadmap/DEGREE-TWO.md)). Let $k$ be a field. If each rational map in a finite closed input over $k(t)$ has degree at most two, the input reduces to constants with every intermediate argument of degree at most two. A bound on the degrees of the primes in the fibres alone does not give this hypothesis.
+
+- **Local lift.** After [Step A](roadmap/W3.md#3-reduction-to-a-local-problem-at-each-irreducible-quadratic), fix an irreducible quadratic $P$. The group $k_P^\times/k^\times$ is in bijection with $\mathbb P^1(k)$, hence has order three precisely for $k=\mathbb F_2$. In all other cases apply (L) and lift the local expression to whole relations centred at $P$. The other terms split or have lower degree. Repeat at every such $P$, then apply (S) and the degree-one lemma to the closed remainder.
+- **Exceptional field.** Over $\mathbb F_2$ a [direct certificate](roadmap/evidence/w3-deg2-F2/gap.json) gives a kernel of dimension eight on fifteen inversion classes. Nine relation columns span it. Reproduce the calculation without rewriting the certificate with
+
+~~~sh
+.venv/bin/python -B roadmap/w3deg2.py field 2
+~~~
+
+**Split cubics over any field** (26 December 2026, [research proof for review](roadmap/CUBIC.md)). If the zero, pole and one fibres split, at most three unrestricted 22-term relations and even inversion reduce the symbol to constants and split maps of degree at most two. The argument includes repeated points. In the case requiring three moves, the three relations express the pairwise sums of $[f],[g_z],[g_a]$ in lower degrees. Adding the first two equations and subtracting the third gives $2[f]$. The coefficients are rational even in characteristic two. The quadratic step then applies. This also handles split compositions with quadratic outer maps and innermost degree at most three.
+
+~~~sh
+.venv/bin/python -B roadmap/w3_cubic.py
+~~~
 
 **Other finite evidence.** Over $\mathbb F_3$, the test at t-degree 3 closes within degree 3 when only primes of degree ≤ 2 occur. With irreducible cubics, the run allowing degree-4 relations gives a modular gap of zero ([W3.md §6](roadmap/W3.md#6-first-tests-of-the-split-part-and-of-t-degree-3)). For full complexes with $JS=0$, a modular gap of zero proves rational closure. A difference of modular ranks after introducing auxiliary coordinates needs a separate exact check.
 
@@ -636,9 +669,34 @@ This proves (S) with unrestricted KRS relations. Conjecture W3₂ restricts the 
 
 For the weight-two target, OB-9 is (G3) in all degrees. The [plan's ladder](roadmap/PLAN.md#5-the-ladder) still requires work on these problems.
 
-- **Local groups.** Extend (L) to $\mathbb Z/2\times\mathbb Z^r$ for $r\ge2$ and account for other torsion in the groups arising at local centres.
-- **Split cubics.** Test the next step of [Campaign 23](campaign22/PLAN.md#23--derive-a-formal-split-fibre-rule). Seek a rule lowering the degree, including simple and repeated fibres.
+- **Review.** Check the finite group argument, the induction in arbitrary rank, the exceptional slice lift and the passage from (L) to field relations.
+- **Degree descent.** Treat nonsplit cubics. For general split quartics the [partial move](roadmap/CUBIC.md#6-a-quartic-relation-and-its-remaining-terms) can leave two further quartics and one new irreducible quadratic factor.
 - **Higher t-degree.** Test reduction from 3 to 2, then prove Gen₂ for arbitrary representatives with the specified residue support. Treat all prime degrees for (G3).
 - **Track C.** Determine the contribution of the non-product piece.
 
 Beyond weight two, [VANISHING.md](roadmap/VANISHING.md) lays out the reduction of negative degrees to degree zero at higher weights. The proposed translation identity on higher Chow cycles and those higher-weight cases remain open.
+
+### 25.6 A criterion for all weights
+
+The [higher Chow reduction](roadmap/HORNER.md) of 26 December 2026 is a separate research proof subject to review. It gives an equivalent bound for rational Beilinson–Soulé vanishing over all fields. The bound is open.
+
+Let $k=\mathbb Q$ or $\mathbb F_p$ and let $P$ be an irreducible nonunit Laurent polynomial in $d\ge1$ variables. Write $T_j=\mathbb G_m^j$ and $D=V(P)\subset T_d$. Choose $n\ge1$ by the construction in the proof. Then
+$$
+U_n(P)=\{(x,z)\in T_d\times T_n:\ z_1+\cdots+z_n=P(x)\}
+$$
+has a presentation as an affine space with hypersurfaces of degree at most two removed. The number of equations and dimensions are unbounded.
+
+For $q>0$ the alternating part under permutations of the $z_i$ of the ambient torus group injects into the corresponding group on $U_n(P)$. Successive localization boundaries identify its cokernel with $CH^q(D,2q)_{\mathbb Q}$. Thus the remaining assertion is
+$$
+\dim_{\mathbb Q}CH^{q+n}(U_n(P),2q+n)_{\mathbb Q}^{\mathrm{sgn}}
+\ \le\
+\begin{cases}
+1 & k=\mathbb Q\text{ and }q\text{ even},\\
+0 & \text{otherwise}.
+\end{cases}
+$$
+The ambient classes already give the reverse inequality. The challenge is to prove the upper bound independently of vanishing on $D$. The following check verifies the changes of variables and the binomial identity only.
+
+~~~sh
+.venv/bin/python -B roadmap/horner.py
+~~~

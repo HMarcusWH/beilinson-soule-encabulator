@@ -2,7 +2,7 @@
 
 **Open problem** · Rational coefficients · Characteristic zero · Weight two, degree zero
 
-[Local proof](roadmap/L-Z-C2.md) · [Split quadratics](roadmap/SPLIT.md) · [Single-centre obstruction](roadmap/SPLIT-OBSTRUCTION.md) · [Plan for the full conjecture](roadmap/VANISHING.md) · [**Plan to prove weight two**](roadmap/PLAN.md) · [**Handover: status and next steps**](HANDOVER.md) · [Research plan](campaign22/PLAN.md) · [Encabulator runs](ENCABULATOR.md) · [All campaigns](CAMPAIGNS.md) · [**Main research document**](final-report.md) · [Roadmap](roadmap/README.md) · [Status paper](paper/weight-two.pdf)
+[Degree two over all fields](roadmap/DEGREE-TWO.md) · [Local closure](roadmap/LOCAL.md) · [Rank-one algorithm](roadmap/L-Z-C2.md) · [Split quadratics](roadmap/SPLIT.md) · [Split cubics](roadmap/CUBIC.md) · [Single-centre obstruction](roadmap/SPLIT-OBSTRUCTION.md) · [Plan for the full conjecture](roadmap/VANISHING.md) · [**Plan to prove weight two**](roadmap/PLAN.md) · [**Handover: status and next steps**](HANDOVER.md) · [Research plan](campaign22/PLAN.md) · [Encabulator runs](ENCABULATOR.md) · [All campaigns](CAMPAIGNS.md) · [**Main research document**](final-report.md) · [Roadmap](roadmap/README.md) · [Status paper](paper/weight-two.pdf)
 
 Can every closed configuration of points in this problem be filled by finitely many larger configurations over the **same field**?
 
@@ -18,13 +18,22 @@ The [full Beilinson–Soulé conjecture](target.md) covers more degrees, weights
 
 **Proved on 26 December 2026.** In the [local edge model](roadmap/W3.md#71-the-edge-model), every finite rational cycle for $A=\mathbb Z\times\mathbb Z/2$ is a rational linear combination of local parts of valid instances of the 22-term relation $E$. The [proof of (L)](roadmap/L-Z-C2.md) uses the boundary to identify which coefficients can occur at maximum edge span. The [algorithm](roadmap/w3_z_c2.py) removes them in a fixed order and returns a witness that reconstructs the input.
 
-This resolves the local step for this group. Higher free rank and additional local torsion remain open.
+**General case, 26 December 2026.** The new research proof gives (L) for **every abelian group except $C_3$**. It combines [finite groups](roadmap/FINITE.md), [induction on free rank](roadmap/LOCAL.md) and [a separate argument for $C_3$ in an infinite group](roadmap/DEGREE-TWO.md). The rank-one algorithm above also controls the width of the witness.
 
-## Split quadratics over any field
+## Split quadratics and cubics over any field
 
 **Proved on 26 December 2026.** Every quadratic map whose zero, pole and one fibres split over the field reduces to constants and degree-one symbols. This includes repeated points. The [proof of (S)](roadmap/SPLIT.md) uses one unrestricted 22-term relation and even inversion.
 
+The [split cubic proof](roadmap/CUBIC.md) uses at most three unrestricted 22-term relations and even inversion to reach split symbols of degree at most two and constants. It includes repeated fibres and all characteristics.
+
 The [single-centre proposal (S$_T$)](roadmap/SPLIT-OBSTRUCTION.md) is **false** on $\mathbb Z$ and $\mathbb Z^r\times\mathbb Z/2$ for every $r\ge1$. It restricts the allowed relations to three-term relations and the family $E$ at one centre. Whether the translates of $E$ in Conjecture W3₂ suffice remains open. The local proof above is unaffected.
+
+## Consequences and limits
+
+- **Weight three.** The [degree-two proof](roadmap/DEGREE-TWO.md) gives unrestricted (G3) over **every field** $k$ for inputs whose **individual maps** in $k(t)$ have degree at most two. All intermediate arguments stay within that bound. The proof uses [Step A](roadmap/W3.md#3-reduction-to-a-local-problem-at-each-irreducible-quadratic), local closure and (S), with a [direct check over $\mathbb F_2$](roadmap/evidence/w3-deg2-F2/gap.json). It remains open how to obtain such representatives from a bound on residue support.
+- **All weights.** The [higher Chow criterion](roadmap/HORNER.md) reduces rational Beilinson–Soulé over all fields to a dimension bound on alternating classes of smooth affine opens over the prime fields. The bound is open.
+
+These are unrefereed research proofs. See [the report, §25](final-report.md#25-the-december-2026-plan-tracks-s-c-and-rungs-w2-and-w3) for the hypotheses and remaining steps.
 
 ## The Campaign 22 experiment
 
@@ -37,7 +46,7 @@ Start with nine polynomial factors and form a list of rational functions. Their 
 
 [One certificate](campaign22/pilot/README.md) recovers the original 26-symbol target using 34 relations. All 54 added symbol coordinates cancel. A [second search](campaign22/README.md#why-four-is-minimal-for-detection) proves that four columns are necessary and sufficient to detect the missing direction **within this list**.
 
-The example explains why a fixed search can fail even when a finite identity exists. The open question is how to choose extra symbols and prove that the process always terminates.
+The example explains why a fixed search can fail even when a finite identity exists. The open question in arbitrary degree is how to choose extra symbols and prove that the process always terminates.
 
 ## Verify it locally
 
@@ -50,11 +59,16 @@ The local reduction runs with the Python standard library. To compare it with th
 
 The second command independently computes the boundary kernel on $[0,10]\times\mathbb Z/2$ and reduces all 1,241 basis vectors. The [proof](roadmap/L-Z-C2.md) covers arbitrary finite support.
 
-Check the [split identity](roadmap/w3_split.py) and the [single-centre obstruction](roadmap/w3_obstruction.py) separately.
+For the [finite groups](roadmap/FINITE.md), [alternating witness](roadmap/WEDGE.md), split identities, [single-centre obstruction](roadmap/w3_obstruction.py) and exceptional field $\mathbb F_2$, run
 
 ~~~sh
+.venv/bin/python -B roadmap/w3_finite.py
+.venv/bin/python -B roadmap/w3_unit.py
+.venv/bin/python -B roadmap/w3_wedge.py
 .venv/bin/python -B roadmap/w3_split.py
+.venv/bin/python -B roadmap/w3_cubic.py
 .venv/bin/python -B roadmap/w3_obstruction.py
+.venv/bin/python -B roadmap/w3deg2.py field 2
 ~~~
 
 ### Campaign 22 pilot
@@ -77,8 +91,8 @@ This checks the archived manifests, rebuilds both critical matrices, verifies th
 | How far does the direct approach go? | The arguments cover up to five exceptional classes and several cases at six, under stated field inputs. General six-class configurations remain open. | [Reduction](campaign16/Reduction.md) · [Five classes](campaign17/FiveExceptions.md) · [Six classes](campaign21/README.md) |
 | Can we avoid counting classes one at a time? | The new route uses formal trilogarithm identities over rational function fields. The proposed reduction and degree-one argument are ready for review. | [Mathematical plan](campaign22/PLAN.md) · [Next experiments](ENCABULATOR.md#execution-queue) |
 | What has the [December 2026 plan](roadmap/PLAN.md) added? | The plan proves KRS Remark 10.10 in residue characteristic zero and treats formal weight two at t-degree ≤ 2 in characteristic other than two. Track C gives rank ≥ 3 for a nonzero class in $K_4^{(2)}(\mathbb Q(E))_{\mathbb Q}$. Rank alone cannot finish the argument. | [Specialization](roadmap/specialization/README.md) · [W2](roadmap/W2.md#degree-two-a-proof-by-five-term-relations) · [Track C](roadmap/trackC.md) |
-| What is proved at weight 3, t-degree ≤ 2? | One family of 22-term relations suffices over F₃ and F₅. In the torus model, (L) is proved for $\mathbb Z$ and $\mathbb Z\times\mathbb Z/2$. Unrestricted (S) holds over every field. The single-centre statement (S$_T$) fails. These results are unrefereed. | [W3](roadmap/W3.md) · [Local proof](roadmap/L-Z-C2.md) · [Split proof](roadmap/SPLIT.md) · [Obstruction](roadmap/SPLIT-OBSTRUCTION.md) · [Main research document §25](final-report.md#25-the-december-2026-plan-tracks-s-c-and-rungs-w2-and-w3) |
-| What does the linear route still need? | Given KRS, the weight-2 case is equivalent to one generation statement (G3). Step 2 of its reduction is now machine-checked in Lean with Mathlib. At a genus-one prime, the first 22-term relations close every direction tested, but no uniform rule is known. | [Main research document §24](final-report.md#24-roadmap-and-phase-2--the-first-open-prime-branch-claudedetermined-bardeen-nrol2a) · [Roadmap](roadmap/README.md) · [Paper](paper/weight-two.pdf) |
+| What is proved at weight 3, t-degree ≤ 2? | The new research proof gives unrestricted (G3) through this degree over every field. The single family $E$ suffices over F₃ and F₅. Conjecture W3₂ asks for this stronger conclusion in characteristic other than two. It remains open. | [Field proof](roadmap/DEGREE-TWO.md) · [Earlier finite computations](roadmap/W3.md) · [Split proof](roadmap/SPLIT.md) |
+| What does the linear route still need? | Given KRS, the weight-2 case is equivalent to one generation statement (G3). Step 2 of its reduction is now machine-checked in Lean with Mathlib. At a genus-one prime, the local degree-two calculation still leaves the problem of obtaining representatives of that degree. | [Main research document §24](final-report.md#24-roadmap-and-phase-2--the-first-open-prime-branch-claudedetermined-bardeen-nrol2a) · [Roadmap](roadmap/README.md) · [Paper](paper/weight-two.pdf) |
 
 ## For reviewers
 
@@ -89,6 +103,6 @@ This checks the archived manifests, rebuilds both critical matrices, verifies th
 
 The next proof targets are in the [plan's ladder](roadmap/PLAN.md#5-the-ladder) and [W3.md §8](roadmap/W3.md#8-next-steps).
 
-- **Local closure.** Extend (L) to higher free rank and account for additional torsion in the local groups.
-- **Degree reduction.** Test t-degree 3, including the [split cubic problem](campaign22/PLAN.md#23--derive-a-formal-split-fibre-rule), then address higher degrees.
-- **Full conjecture.** Test the translation identity on higher Chow cycles in the [full plan](roadmap/VANISHING.md).
+- **Review.** Check [local closure](roadmap/LOCAL.md) in arbitrary rank and the [lift from local edges to full field relations](roadmap/DEGREE-TWO.md).
+- **Degree reduction.** Treat nonsplit cubics and the [remaining quartic terms](roadmap/CUBIC.md), then seek a reduction for arbitrary representatives.
+- **Full conjecture.** Prove the [alternating dimension bound](roadmap/HORNER.md) or construct the translation homotopy in the [full plan](roadmap/VANISHING.md).

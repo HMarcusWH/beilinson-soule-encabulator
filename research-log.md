@@ -160,3 +160,11 @@
 .venv/bin/python -B roadmap/w3_split.py
 .venv/bin/python -B roadmap/w3torus.py split 2,0 1 3
 ~~~
+
+### 26 December 2026 · Local classification, degree descent and the full target
+
+- **Correction.** [Conjecture 7.4](roadmap/W3.md#74-what-remains-for-l) fails in free rank two. The [fourth moment](roadmap/LOCAL-RANK-TWO.md#6-why-the-product-generators-do-not-suffice) of one valid relation is 48, whereas every proposed generator gives zero. The earlier finite tests stand.
+- **Local proof.** [Span descent](roadmap/RANK.md), [the six-column rectangle](roadmap/SKEW.md), [the alternating witness](roadmap/WEDGE.md) and [the unit argument](roadmap/LOCAL.md) give the free-rank induction. An [independent unit proof](roadmap/UNIT.md) supports the direct reducer. [Fourier analysis](roadmap/FINITE.md) supplies every finite base except $C_3$. A [five-column identity](roadmap/DEGREE-TWO.md#1-complete-local-theorem) handles slices in $\mathbb Z\oplus C_3$. This proves (L) for every abelian group except $C_3$ itself.
+- **Degree two.** [Unrestricted (G3) through degree two](roadmap/DEGREE-TWO.md) follows for every field. Added three [registry](roadmap/evidence/registry.json) entries, local-c4, local-c6 and w3-deg2-F2. The last covers the exceptional field by an independent complete rank calculation. No existing certificate changed.
+- **Higher degrees.** The [cubic triangle](roadmap/CUBIC.md) lowers split cubics in every characteristic. See also [the mixed calculations](roadmap/MIXED.md). The [quartic table](roadmap/CUBIC.md#6-a-quartic-relation-and-its-remaining-terms) retains all three possible quartic terms.
+- **All weights.** [The higher Chow argument](roadmap/HORNER.md) isolates the unknown group on the sign component of a smooth open. The dimension bound and [translation problem](roadmap/VANISHING.md) remain open. No general vanishing is claimed.

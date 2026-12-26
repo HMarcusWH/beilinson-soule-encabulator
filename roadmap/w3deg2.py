@@ -440,7 +440,7 @@ def main():
     ap.add_argument("--level", type=int, help="only symbols whose f and 1 - f have primes of degree <= LEVEL")
     ap.add_argument("--constant", type=int, help="with --family E: only the instances with this constant a")
     args = ap.parse_args()
-    assert args.p % 2 == 1
+    assert args.p % 2 == 1 or (args.p == 2 and args.cmd == "field" and args.family is None)
     if args.cmd == "split":
         print(json.dumps(split_only(args.p)))
         return
