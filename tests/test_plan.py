@@ -288,6 +288,8 @@ def test_optimized_replays_fail_before_work():
                      "roadmap/elliptic_peak.py", "roadmap/elliptic_prism.py",
                      "roadmap/elliptic_balance.py", "roadmap/elliptic_cones.py",
                      "roadmap/elliptic_caps.py", "roadmap/elliptic_energy.py",
+                     "roadmap/elliptic_lift.py", "roadmap/elliptic_torsion.py",
+                     "roadmap/translate_chains.py", "roadmap/elliptic_hessian.py",
                      "roadmap/elliptic_rank.py", "roadmap/elliptic_quartic.py"):
             rejected("-O", path)
         # Never recursively invoke the suite, even if its guard regresses.
@@ -596,6 +598,24 @@ def test_fibre_energy():
         raise AssertionError("accepted a disconnected regular graph")
     rank.check()
     caps.run()
+
+
+def test_finite_lift_and_torsion():
+    import elliptic_hessian as hessian
+    import elliptic_lift as lift
+    import elliptic_torsion as torsion
+    assert hessian.run() == (576, 24)
+    assert lift.run() == (17, 18)
+    assert torsion.quick() == (28, 16, 12, 28)
+
+
+def test_translate_chains():
+    import translate_chains as tr
+    result = tr.run()
+    assert result[0, 3] == result[3, 3] == (18, 8, 26, 24, 24)
+    assert result[0, 4] == result[3, 4] == (60, 41, 95, 123, 123)
+    assert result[2, 3] == (15, 7, 22, 21, 21)
+    assert result[2, 4] == (50, 34, 80, 102, 102)
 
 
 def test_pencil_triangle():
