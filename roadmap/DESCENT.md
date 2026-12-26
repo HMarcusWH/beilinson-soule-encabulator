@@ -28,7 +28,7 @@ For the [pair calculation](PENCILS.md#1-signed-faces) allow the residual points 
 
 Indeed at a fixed pencil let $a$ be the ordinary four-mark chain, $b=\partial a$ for ordinary alternating deletion. The preceding hypothesis says that $b$ is supported on at most two fibres per list. Filter ordinary simplex chains by number of occupied fibres. For a fixed set of $r$ fibres the associated graded complex is the tensor product of their nonempty simplex complexes, graded by mark count. Each factor has homology only in mark degree one by coning, so for $r\le2$ there is no degree-three homology. Descending in $r$ fills $b=\partial a'$ using at most two fibres per list. Cone the ordinary cycle $a-a'$ at a fresh point. Modulo $D_2$ this gives a five-boundary since every modification lowers defect. The only possible four-mark patterns left are $2+2$ and $3+1$. The first was just removed.
 
-**Remaining distinction.** A triple with three distinct fibre values may have several minimizing lines, so cancellation of its actual signed coefficient need not be cancellation at each pencil. The preceding condition is sufficient only.
+**Remaining distinction.** A triple with three distinct fibre values may have several minimizing lines, so cancellation of its actual signed coefficient need not be cancellation at each pencil. The preceding condition is sufficient only. The [switch calculation](SWITCHES.md) removes it in the odd translation quotient whenever the alternating deletion on complete fibres vanishes.
 
 ## 3. Individual symmetry of the remaining 3+1 cells
 

@@ -2,7 +2,7 @@
 
 26 December 2026 · [Target](../target.md) · [Elliptic calculation](SUMS.md#5-from-the-certificate-to-the-full-cycle) · [All-weight localization](VANISHING.md#1-one-sufficient-identity-in-each-weight)
 
-**Open.** We seek $H^i_M(F,\mathbb Q(q))=0$ for every field $F$, $q>0$ and $i\le0$. Work on two problems in parallel. The [corrected elliptic cycle now bounds](PENCILS.md). In §2 the open elliptic problem is cancellation across pencils, subject to comparisons. In §3 the missing rank upper bound concerns all weights. These are research drafts for review.
+**Open.** We seek $H^i_M(F,\mathbb Q(q))=0$ for every field $F$, $q>0$ and $i\le0$. Work on two problems in parallel. The [corrected elliptic cycle now bounds](PENCILS.md). In §2 the open elliptic problem is generation on four distinct fibres, subject to comparisons. In §3 the missing rank upper bound concerns all weights. These are research drafts for review.
 
 ## 1. Fill the corrected elliptic cycle
 
@@ -42,15 +42,25 @@ The [explicit columns](PENCILS.md#2-a-column-with-no-remaining-defect-three-face
 | Infinite cyclic support | [Triangle proof](CYCLIC.md) conditional on the comparison. | Check the translation action and the transform after signed alternation. |
 | All inputs of defect at most two | [Variation argument](VARIATION.md) including arbitrary finite support and torsion. | Audit the local-ring comparison, stabilization, specialization and moment argument. |
 | Defect four | [One five-cube per affected cell](DESCENT.md#1-every-four-cycle-reduces-to-defect-at-most-three) reduces to defect three. | Retain lower terms throughout. |
-| Defect three | Evaluation cells and two pairs reduce. [A common reflection](SINGLETON.md) kills lifts of sums of $3+1$ cells under the stated comparisons. | Resolve cancellation of three-faces across pencils. |
+| Defect three | The [odd switch graph](SWITCHES.md) closes when the deletion on complete fibres vanishes. [All relative classes lift in this quotient](LOWER-LIFT.md). | Determine the image of higher boundaries on the remaining four-fibre inputs. |
+| Translation | [Detection](COINVARIANTS.md) and [volume](VOLUME.md) give the conditional passage to absolute classes. | Audit [affine variation over the tower](FAMILY-QUOTIENT.md), in particular the equivariance of the comparisons and the specialization of the projected class. |
 
-**Precise remaining test.** Put $D_r=\mathcal C^{\le r}$. In $H_4(\mathcal C,D_2)$ let $U$ be the span of the $3+1$ classes. Subject to the two hypotheses of [SINGLETON](SINGLETON.md), it suffices to show
+**Precise remaining test.** Use the [notation of SWITCHES §4](SWITCHES.md#4-the-remaining-group). Work in the odd translation quotient. Let
 $$
- \operatorname{im}\big(H_4(D_3)\to H_4(\mathcal C,D_2)\big)\subseteq U .
+ K=\{b\in A_3:\partial b=0,\quad (\mathcal T^2-9)b=0\}.
 $$
-Indeed [descent](DESCENT.md) makes the left side the relative image of the whole group. Only combinations lifting to actual cycles need be tested. The [odd projection](TREES.md#5-a-single-bundle-in-genus-one) suffices over algebraic constants. Finite transfer and continuity then give descent to number fields.
+Here $\mathcal T$ is the [sum of 27 replacements](QUARTIC-SWITCH.md#5-an-explicit-projection-on-triples), with multiplicities. Equivalently $K$ is the image of $H_4((D_3)_T)^-$ on the complete-fibre triples by [lower lifting](LOWER-LIFT.md).
 
-For a concrete approach keep the chosen pencil attached to each three-face with three distinct fibre values. Compute the kernel of forgetting this extra choice, with signs for every change of minimizing line. Retain the relations that actually occur as boundaries of four-chains with lower corrections. Show that these discrepancies can be removed by changing presentations and adding five-boundaries with all higher faces cancelled. The [fixed-pencil reduction](DESCENT.md#2-a-restricted-descent-in-defect-three) would then apply. Treating the three-face labels as unique would assume the needed step.
+Let $R\subset K$ consist of $b$ obtained from $dY$ for five-chains $Y$ in the full odd translation quotient with $dY$ in defect at most three. Then
+$$
+ K/R\simeq H_4(\mathcal C_T)^- /
+          \operatorname{im}\big(H_4((D_2)_T)^-\big).
+$$
+Indeed [descent](DESCENT.md#1-every-four-cycle-reduces-to-defect-at-most-three) works term by term in this quotient. Two lifts of the same $b$ differ modulo five-boundaries by a cycle in defect at most two, by [SWITCHES (5)](SWITCHES.md#4-the-remaining-group). Conversely equality on the right gives a full boundary after subtracting such a low cycle, which gives exactly $R$ on the left.
+
+Subject to the comparisons, absolute classes inject into this quotient by [VOLUME](VOLUME.md). Only their image has to vanish. Proving $K=R$ would suffice and may be stronger than needed. One explicit subspace of $R$ comes from the [five-term quartic boundaries](QUARTIC-SWITCH.md#3-signs-and-the-projected-boundary). For a proposed relation, decompose it by [the projection formula](QUARTIC-SWITCH.md#5-an-explicit-projection-on-triples) and check [the necessary condition on pairs](QUARTIC-SWITCH.md#6-a-test-retaining-the-two-choices-in-each-fibre-pair). Extending a switch by one mark introduces **three correction terms**. Prove cancellation of those terms with consistent translations or construct further boundaries. Neither the edge certificate nor the extension formula proves generation.
+
+The earlier sufficient test in the absolute complex, that every relative image be a sum of $3+1$ classes, still works by [SINGLETON](SINGLETON.md). Finite transfer and continuity give descent from algebraic constants to number fields if the elliptic result is established.
 
 **Alternative exits for the same target.** Prove $o(\log\log p)$ support along a sequence for each fixed primitive input in the [rank-six simple-chamber test](SPLIT-LOCUS.md#4-in-fact-only-simple-chambers-need-to-be-counted), or kill the [odd transgression image after primitive projection](SYMPLECTIC.md#7-a-split-quotient-and-the-sign-that-matters). The [graph kernel](PARITY.md#8-an-infinite-dimensional-kernel-on-the-faithful-part) leaves its quotient undetermined. Keep the [product example](SQUARE.md) as a negative control. Count slots, rank-two five-cubes and rank-six chambers separately.
 
@@ -107,7 +117,7 @@ This gives every negative degree. See [VANISHING §1](VANISHING.md#1-one-suffici
 
 | Order | Deliverable | Acceptance test |
 |---|---|---|
-| 1 | Resolve the cross-pencil step in §2 and build a separate chain encoder for §3. | Replay every signed boundary from the defining data. Check admissibility at all faces, multiplicities and $d^2=0$. Reject a deliberately dropped row. |
+| 1 | Resolve the four-fibre quotient in §2 and build a separate chain encoder for §3. | Replay every signed boundary from the defining data. Check admissibility at all faces, multiplicities and $d^2=0$. Reject a deliberately dropped row. |
 | 2 | For $m=3$ then $4$, use $n=2$ on constants and closed boundaries whose fillings are withheld. Include single-prime transfer inputs from [VANISHING §3.1](VANISHING.md#31-supply-inputs-with-known-geometry). | Produce a nonzero translate dependence. Report which inputs were constructed from known boundaries. Do not feed an unknown residue filling into the search. |
 | 3 | Test a wrong-degree control, the Milnor symbol $\{t,x_1\}\in H^2_2(R(t))$ for $d\ge1$. Include characteristics two and three. | Each prime $t+u^j$ detects just one copy with nonzero residue $\pm[x_1]$. Any reported $r_n<n$ here invalidates the encoder. |
 | 4 | Seek a parameterized relation for a single arbitrary closed chain. Allow a finite sum of simpler closed chains on the right, and additional independent variables. | Prove a well-founded decrease for every remainder, simultaneously over all rational base dimensions. Keep the distinguished variable $t$ out of every enlarged base. By induction the simpler chains are base classes. Then (1) applies. Explicitly record vertical faces and failures of proper intersection in the [prism attempt](VANISHING.md#33-where-a-proof-could-enter). |

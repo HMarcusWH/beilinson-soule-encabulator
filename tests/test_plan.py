@@ -282,7 +282,8 @@ def test_optimized_replays_fail_before_work():
         rejected("-OO", *generate)
         rejected(*generate, optimize="1")
         for path in ("roadmap/w3_one.py", "roadmap/rank_six.py",
-                     "roadmap/elliptic_fill.py", "roadmap/replay_pencils.py"):
+                     "roadmap/elliptic_fill.py", "roadmap/replay_pencils.py",
+                     "roadmap/elliptic_switch.py"):
             rejected("-O", path)
         # Never recursively invoke the suite, even if its guard regresses.
         rejected("-O", "-c", "import runpy; runpy.run_path('tests/test_plan.py')")
@@ -417,6 +418,78 @@ def test_pencil_filling():
         pass
     else:
         raise AssertionError("accepted overwrite")
+
+
+def test_pencil_switch():
+    import elliptic_switch as switches
+    assert switches.run() == (174, 906)
+
+    # Dropping one corner of a square must fail even before taking ranks.
+    triples, squares = switches.graph()
+    squares[0] = squares[0][1:]
+    try:
+        switches.matrices(triples, squares)
+    except AssertionError:
+        pass
+    else:
+        raise AssertionError("a three-cornered switch passed")
+
+
+def test_elliptic_volume():
+    # Evaluate the signed lower correction on the free basis a, b, x.
+    def volume(*marks):
+        return fmpz_mat([[1, *p] for p in marks]).det()
+
+    def point(*args):
+        return tuple(map(sum, zip(*args, strict=True)))
+
+    x, y = (0, 0, 1), (0, 0, -1)
+    result = 0
+    for i, j in product((-1, 1), repeat=2):
+        a, b = (i, 0, 0), (0, j, 0)
+        v = volume(a, b, x, y)
+        tx, ty = point(a, b, y), point(a, b, x)
+        assert volume(tx, a, b, y) == -v and volume(ty, a, b, x) == v
+        result += i*j*(-2*v + volume(tx, a, b, y) - volume(ty, a, b, x))
+    assert result == 32
+
+
+def test_odd_lower_lift():
+    """Compare centered wedges to the whole odd deletion kernel in small groups."""
+    from itertools import combinations
+    for moduli in ((7,), (9,), (11,), (3, 3)):
+        points = list(product(*(range(n) for n in moduli)))
+        pairs = list(combinations(points, 2))
+        triples = list(combinations(points, 3))
+
+        def place(vector, entries, scale):
+            sign = (-1)**sum(a > b for a, b in combinations(entries, 2))
+            vector[tuple(sorted(entries))] += sign*scale
+
+        def point(x, t, sign):
+            return tuple((a*sign+b) % m for a, b, m in zip(x, t, moduli, strict=True))
+
+        def orbit(xs, centered):
+            # Use orbit sums in the full exterior cube, retaining stabilizers.
+            vector = dict.fromkeys(triples, 0)
+            for t in points:
+                for signs in (product((1, -1), repeat=3) if centered else [(1, 1, 1), (-1, -1, -1)]):
+                    entries = [point(x, t, s) for x, s in zip(xs, signs, strict=True)]
+                    if len(set(entries)) == 3:
+                        place(vector, entries, signs[0]*signs[1]*signs[2])
+            return list(vector.values())
+
+        def boundary(xs):
+            vector = dict.fromkeys(pairs, 0)
+            for i in range(3):
+                place(vector, xs[:i]+xs[i+1:], (-1)**i)
+            return list(vector.values())
+
+        d = fmpz_mat([boundary(x) for x in triples])
+        a = fmpz_mat([orbit(x, False) for x in triples])
+        w = fmpz_mat([orbit(x, True) for x in triples])
+        assert w*d == fmpz_mat(len(triples), len(pairs))
+        assert a.rank() == (a*d).rank()+w.rank()
 
 
 def test_pencil_triangle():

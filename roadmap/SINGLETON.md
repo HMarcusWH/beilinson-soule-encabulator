@@ -7,7 +7,7 @@ Use the signed rational complex $\mathcal C$ of [TREES §1](TREES.md#1-the-chain
 1. Reflections $j_\lambda(x)=\lambda-x$ act by $-1$ on $H_4(\mathcal C)$ by [the rank-two comparison](TREES.md#4-the-split-calculation) and [the transfer argument](CYCLIC.md).
 2. The image of $H_4(D_2)$ in $H_4(\mathcal C)$ vanishes as argued in [VARIATION](VARIATION.md). Thus the map $\iota$ from $H_4(\mathcal C)$ to $H_4(\mathcal C,D_2)$ is injective by the exact sequence.
 
-**Conditional result.** If the relative image of an actual four-cycle is a sum of $3+1$ cells, its class vanishes. The individual cells need not lift. They may involve different pencils and unrelated points. This includes the case of separate cancellation at each pencil in [DESCENT](DESCENT.md). The general cross-pencil step is open.
+**Conditional result.** If the relative image of an actual four-cycle is a sum of $3+1$ cells, its class vanishes. The individual cells need not lift. They may involve different pencils and unrelated points. This includes the case of separate cancellation at each pencil in [DESCENT](DESCENT.md). The [cross-pencil reduction](SWITCHES.md) goes further in the odd translation quotient. The four-fibre step is open.
 
 ## 1. The connecting homomorphism
 

@@ -1258,6 +1258,36 @@
     "file": "pencil-solve/full/chain.json",
     "sha256": "c66c46ee45ac27d44badad45dbe4600fe87f21e460ff22e7fbb50d0dec77c434"
    }
+  },
+  {
+   "id": "pencil-switch",
+   "statement": "On the formal three-fibre graph modulo translation the odd incidence rank is 174, the selected 906 square boundaries have rank 906, and the gap in 1080 coordinates is zero.",
+   "scope": "SWITCHES.md, both vertex conditions. Does not cover a nonzero boundary at the unmarked fibre triples.",
+   "source": "roadmap/elliptic_switch.py",
+   "command": ".venv/bin/python -B roadmap/elliptic_switch.py --generate \"$(mktemp -d)/pencil-switch\"",
+   "certificate": {
+    "file": "pencil-switch/gap.json",
+    "sha256": "1ba01149ef6d1633f190912768dc99f64dedb76b2cf5dc4e75fd409834ce8ffa",
+    "kind": "gap",
+    "sha256_of_certificate_json": "e84c0dbffeb1b92ee8ede091a300d58244b1c9f7e4ea7ea8aeb5794c32a921a6"
+   },
+   "inputs": [
+    {
+     "file": "pencil-switch/J.json",
+     "sha256": "38babda63c72b4cae8227e2ede231c0c321bab1709dcde7c0daee32c97828f64",
+     "rows": 350,
+     "columns": 1080
+    },
+    {
+     "file": "pencil-switch/S.json",
+     "sha256": "543883981ff36142a56d8dd5b2a638a41d761668326f262132bbca6b1e5b10d6",
+     "rows": 1080,
+     "columns": 906
+    }
+   ],
+   "expect": {
+    "gap": 0
+   }
   }
  ]
 }
