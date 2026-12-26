@@ -715,6 +715,10 @@ For inputs of [defect at most two](roadmap/DEFECT.md) the [eight-sum theorem](ro
     python3 -IB roadmap/replay_pencils.py
     .venv/bin/python -B roadmap/elliptic_triangle.py
 
+**Uniform markings, 26 December 2026.** [An integer identity](roadmap/QUARTIC-SWITCH.md#7-why-uniform-markings-cannot-work) reconstructs the $+3$ and $-3$ switch components from centred one- and two-row sums. Imposing uniformity at each triple kills every nonzero input. Require cancellation across triples instead.
+
+    .venv/bin/python -B roadmap/elliptic_moments.py --engine
+
 **Quartic generation, 26 December 2026.** For every elliptic curve over the algebraic numbers the [five-term construction](roadmap/QUARTIC-FOUR.md) suffices when each complete triple is contained in a translate of $E[3]$ or $E[4]$. The three-torsion kernel is zero. On four-torsion only $j=0,237276/625,1728$ have supported quartets. The kernel dimensions are respectively 2, 2 and 0. [Four geometric lifts](roadmap/evidence/quartic-four/lifts.json) cancel every auxiliary row. The [certificate](roadmap/evidence/quartic-four/gap.json) gives combined ranks 162 and 4 in dimension 166.
 
     .venv/bin/python -B roadmap/elliptic_three.py --engine

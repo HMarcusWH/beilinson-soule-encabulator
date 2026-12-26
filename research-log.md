@@ -269,3 +269,9 @@ Reproduce the finite result and independently replay its certificate.
     diff -r roadmap/evidence/quartic-four "$dest"
     python3 -IB ../Riemann-Encabulator-2/verification/check_linear.py "$dest"/{gap,J,S}.json
     .venv/bin/python -B tests/test_plan.py
+
+## 26 December 2026 · Uniform pair weights fail
+
+The attempt to force marked-pair cancellation by choosing uniform pair weights independently at each complete triple leaves only zero switch output in the odd quotient. [The reconstruction formula](roadmap/QUARTIC-SWITCH.md#7-why-uniform-markings-cannot-work) separates the two eigenvalues. On the formal graph the ranks of the two output parts are 15 and 24. The stacked centred sums have rank 496 on 540 oriented switch coordinates with reversal signs. The check uses integer matrix identities and independent rational ranks. It leaves the global lift problem open.
+
+    .venv/bin/python -B roadmap/elliptic_moments.py --engine

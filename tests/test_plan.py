@@ -284,6 +284,7 @@ def test_optimized_replays_fail_before_work():
         for path in ("roadmap/w3_one.py", "roadmap/rank_six.py",
                      "roadmap/elliptic_fill.py", "roadmap/replay_pencils.py",
                      "roadmap/elliptic_switch.py", "roadmap/elliptic_three.py",
+                     "roadmap/elliptic_moments.py",
                      "roadmap/elliptic_quartic.py"):
             rejected("-O", path)
         # Never recursively invoke the suite, even if its guard regresses.
@@ -434,6 +435,11 @@ def test_pencil_switch():
         pass
     else:
         raise AssertionError("a three-cornered switch passed")
+
+
+def test_marking_moments():
+    import elliptic_moments
+    assert elliptic_moments.run() == (39, 15, 24, 220, 400, 496)
 
 
 def test_quartic_four():
