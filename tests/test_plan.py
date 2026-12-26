@@ -285,7 +285,8 @@ def test_optimized_replays_fail_before_work():
                      "roadmap/elliptic_fill.py", "roadmap/replay_pencils.py",
                      "roadmap/elliptic_switch.py", "roadmap/elliptic_three.py",
                      "roadmap/elliptic_moments.py", "roadmap/elliptic_marked.py",
-                     "roadmap/elliptic_balance.py",
+                     "roadmap/elliptic_peak.py", "roadmap/elliptic_prism.py",
+                     "roadmap/elliptic_balance.py", "roadmap/elliptic_cones.py",
                      "roadmap/elliptic_quartic.py"):
             rejected("-O", path)
         # Never recursively invoke the suite, even if its guard regresses.
@@ -458,6 +459,36 @@ def test_auxiliary_markings():
         assert str(error) == "uncancelled active deletion"
     else:
         raise AssertionError("an incomplete active triangle passed")
+
+
+def test_high_switches():
+    import elliptic_cones as cones
+    import elliptic_peak as peak
+    import elliptic_prism as prism
+    assert cones.run() == 18
+    assert prism.run() == 21504
+    assert peak.run() == (496, 511)
+    rows, target = peak.inputs()
+    solution = json.loads((peak.STORED/"solve.json").read_bytes())["certificate"]["solution"]
+    assert peak.substitute(rows, target, solution) == 134
+
+    for dropped, message in ((True, "nonzero two-slot marginal"),
+                             (False, "wrong leading coordinate")):
+        try:
+            if dropped:
+                peak.substitute(rows, target, solution[1:])
+            else:
+                peak.substitute(rows, [0]*len(target), solution)
+        except AssertionError as error:
+            assert str(error) == message
+        else:
+            raise AssertionError("corrupted switch correction passed")
+    try:
+        peak.run(peak.STORED)
+    except FileExistsError:
+        pass
+    else:
+        raise AssertionError("existing evidence directory accepted")
 
 
 def test_quartic_four():
