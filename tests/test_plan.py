@@ -647,6 +647,11 @@ def test_double_boundaries():
     assert double_boundaries.check() == (102, 25, 16)
 
 
+def test_anchor_pairs():
+    import anchor_pairs
+    assert anchor_pairs.check() == (200, 500, 100)
+
+
 def test_four_marks():
     import four_marks
     four_marks.check()

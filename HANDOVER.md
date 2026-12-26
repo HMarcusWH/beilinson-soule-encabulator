@@ -50,6 +50,7 @@
 | Nine-sum replay | Verified. The corrected cycle has 140 leading terms and 184 correction terms. The 20 odd slots count coordinates only. | [Full cycle](roadmap/SUMS.md#5-from-the-certificate-to-the-full-cycle) | [Tests](tests/test_plan.py) |
 | Elliptic pencils | Research proof. Remove all cyclic terms conditional on comparisons. Remove repeated entries for the first marked test. | [Transfer](roadmap/CYCLIC-EXTENSION.md) | [Derivative](roadmap/DERIVATIVE-LIFTS.md) |
 | Exterior powers | Research proof. All group cycles tested via geometric projectors. Bounded-width replacement in every dimension. | [Weights](roadmap/EXTERIOR-MAPS.md) · [Lattices](roadmap/LATTICE-INTERVALS.md) | [Replay](roadmap/exterior_maps.py) |
+| Two fixed types | Research proof. Restrict to 100 pattern pairs. An initial match in size six leaves a rectangle criterion in size 576. | [Proof](roadmap/ANCHOR-PAIRS.md) | [Replay](roadmap/anchor_pairs.py) |
 | Double boundaries | Research proof. After eightfold repetition the elliptic equation uses unrestricted pairs of tetrahedra in rank 48. | [Proof](roadmap/DOUBLE-BOUNDARIES.md) | [Replay](roadmap/double_boundaries.py) |
 | Two punctures | Research proof. The elliptic test uses one equation on products of triangles. The all-weight test uses both partial boundaries. | [Proof](roadmap/TWO-PUNCTURES.md) | [Replay](roadmap/two_punctures.py) |
 | Moving the stabilizing line | Research proof. Every flag through the stable source vertex moves at once. The general lift leaves five simple panels per flag in size six. | [Proof](roadmap/GENERIC-LINE.md) | [Replay](roadmap/panel_orbits.py) |
@@ -114,6 +115,7 @@ For a closed input of degree at most three whose fibre factors all have degree a
 
 ### 3.3 Full conjecture in parallel
 
+- **Two fixed types.** Use [the seven-position match](roadmap/ANCHOR-PAIRS.md#3-matching-seven-face-positions) on the comparison chain. Record both choices over the same base pair when constructing [the remaining rectangles](roadmap/ANCHOR-PAIRS.md#4-rectangles-and-the-last-nine-positions). The geometric generators still need to cover the repeated remainder.
 - **Double boundaries.** At rank 48 build [the sixteen-term columns](roadmap/DOUBLE-BOUNDARIES.md#7-exact-finite-tests-and-limits) with simultaneous orbit labels, retaining exterior terms. The [higher-degree reduction](roadmap/DOUBLE-BOUNDARIES.md#6-higher-degrees) still needs a filling.
 - **Two punctures.** In [the elliptic equation](roadmap/TWO-PUNCTURES.md#4-one-equation-for-the-elliptic-case) take full triangle cycles in the quotient by each tetrahedron stabilizer. Preserve the side equations in [the general test](roadmap/TWO-PUNCTURES.md#5-all-weights-and-all-fields). A comparison is available at a first failure. Its middle component still needs to bound.
 - **Exterior powers.** Use [the same group input](roadmap/EXTERIOR-MAPS.md) for all representations. The [cofinal bound](roadmap/LATTICE-INTERVALS.md#4-cofinal-estimates-in-arbitrary-stable-size) still needs an independent upper estimate.
