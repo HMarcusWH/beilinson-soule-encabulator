@@ -328,3 +328,9 @@ The attempt to force marked-pair cancellation by choosing uniform pair weights i
     .venv/bin/python -B roadmap/translate_chains.py --engine
     .venv/bin/python -B roadmap/elliptic_hessian.py
     .venv/bin/python -B tests/test_plan.py
+
+## 26 December 2026 · Single-point changes, simple lists and dilation
+
+**New reductions, 26 December 2026.** The [one-point calculation](roadmap/ONE-POINT.md) descends the entire Gram matrix and leaves a relation among degree-three classes with two different lattice completions. The primitive image of the associated conjugation prisms is open. In the cubical approach [cyclic pencils](roadmap/CYCLIC-EXTENSION.md) can be removed modulo full boundaries under the comparison assumptions. The [derivative period](roadmap/DERIVATIVE-LIFTS.md) vanishes on actual switch errors, allowing a terminating reduction to lists of distinct points. This leaves generation by the reduced rectangles and simultaneous filling.
+
+In characteristic $p$, [partial Frobenius](roadmap/FROBENIUS-PRODUCTS.md) gives all weights on products of two curves over $\overline{\mathbb F}_p$ and weight two for arbitrarily many factors with Jacobians split into elliptic curves up to isogeny. It does not cover arbitrary finite extensions. In each characteristic the [dilation criterion](roadmap/PRIMITIVE-LAWS.md) gives an injective operator $\sigma-2$ with cokernel of dimension zero or countably infinite. The universal finite dimension bound is unproved.
