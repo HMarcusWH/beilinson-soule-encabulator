@@ -38,7 +38,7 @@ jobs:
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           repository: HMarcusWH/Riemann-Encabulator-2
-          ref: d05262c66bb6525f1c23d316ee22e18258df5a24
+          ref: 1aa60664a9dd99078fa2f1bb538bee7e8dc2e2ff
           path: engine
           sparse-checkout: verification
           persist-credentials: false
@@ -46,3 +46,5 @@ jobs:
         run: |
           python -IB tests/audit_evidence.py --engine engine --python-only --require-recheck
           python -IB tests/test_evidence.py engine
+      - name: Check flag coverage and joint cancellation
+        run: python -IB roadmap/stable_flags.py --engine engine

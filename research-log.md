@@ -358,3 +358,11 @@ The [fixed-boundary calculation](roadmap/MOVE-MARKS.md#7-preserving-a-fixed-boun
 Reproduce the projective-line calculation with the exact engine. The four signed columns have a single relation. Reversing any one coefficient fails the boundary test.
 
     .venv/bin/python -B roadmap/four_marks.py --engine
+
+## 26 December 2026 · Exterior maps, bounded width and opposite panels
+
+**Exterior powers, 26 December 2026.** The [projectors](roadmap/EXTERIOR-MAPS.md) test every group cycle without a primitive witness. The [lattice intervals](roadmap/LATTICE-INTERVALS.md) give explicit chain maps and bounded-width replacement below top dimension. On a pointed double cover over $\overline{\mathbb Q}$ ramified at the puncture, the degree-four test uses just the two signs. In the elliptic case [one stable vertex](roadmap/OPPOSITE-PANELS.md) cancels the prescribed part of the stabilized chain at sharp local cost. The other panels remain.
+
+The exterior square has multiplier $+3$ on the projected elliptic orbit. A second argument would be needed for $-3$. The [chain replay](roadmap/exterior_maps.py) caught an orientation error in the first test implementation. When homothetic endpoints coincide in the reduced building one must also order the other faces with their induced permutation signs. The corrected test includes that case. No archived evidence changed.
+
+Pinned the CI checkers at [1aa6066](https://github.com/HMarcusWH/Riemann-Encabulator-2/tree/1aa60664a9dd99078fa2f1bb538bee7e8dc2e2ff). The [stable flag replay](roadmap/stable_flags.py) uses B9 and B10 to check coverage and joint cancellation on the full formal flags before orbit identifications. It also checks the failure of the inside-only lift in the two-apartment dictionary. The universal filling, its cofinal upper bound and the field conjecture remain open.
