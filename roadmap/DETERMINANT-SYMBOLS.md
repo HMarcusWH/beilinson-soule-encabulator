@@ -123,6 +123,8 @@ Indeed the alternating chains on ordered members of $U_f$ before common multipli
 
 If $k$ is algebraic over a finite field the wedge condition is automatic. In general (3) keeps both equations, including all products of different point coordinates. A cycle after quotienting by evaluations need not be a deletion cycle beforehand.
 
+For [primitive detection in the projective space](TORUS-CYCLES.md), one can drop the wedge requirement by accounting for group classes fixing building vertices. The exact vector-space criterion above is unchanged.
+
 ## 6. Replay and limits
 
 Run
