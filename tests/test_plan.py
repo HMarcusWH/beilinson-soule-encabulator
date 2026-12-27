@@ -684,6 +684,11 @@ def test_four_patterns():
     assert flex_jets.check() == [(2, 20), (5, 21), (4, 14), (3, 14)]
 
 
+def test_column_pool():
+    import column_pool
+    assert column_pool.check() == (105, 99, 6)
+
+
 def test_terminal_differential():
     import terminal_differential
     assert terminal_differential.check() == (600, 210, 55, 53)

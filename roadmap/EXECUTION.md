@@ -46,6 +46,8 @@ The [small pole window](POLE-WINDOW.md) now proves necessity of the small equati
 
 At genus one [compute the outgoing differential](TERMINAL-DIFFERENTIAL.md). Every generally prepared group input passes this test. On one general incoming support its kernel is exactly the incoming line. Try [successive removal on overlapping supports](TERMINAL-DIFFERENTIAL.md#6-exactness-on-every-general-incoming-support), retaining all determinants that receive contributions from several supports. Existence of a suitable cover remains open.
 
+When there are no private terms, [a common pool of columns](COLUMN-POOL.md) can still work. Check that the labels of each repeated term come from simultaneous column representatives, use the outgoing A and B equations, and cone the simplex cycle. A general change between different such presentations is missing.
+
 The [cut of a chamber flag](FLAG-CUT.md) now gives a third way to test each primitive. Here is the direct construction to seek.
 
 1. Choose $P$ and fix the height bound using only the padded cycle. Compute $T_1 X$ in rank $n+3$ by retaining the initial edge in the graph at $P$.
