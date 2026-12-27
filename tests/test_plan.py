@@ -684,6 +684,11 @@ def test_four_patterns():
     assert flex_jets.check() == [(2, 20), (5, 21), (4, 14), (3, 14)]
 
 
+def test_uniform_generation():
+    import uniform_generation
+    assert uniform_generation.check() == ((11, 16, 42), 24, 6, 2)
+
+
 def test_high_traces():
     import high_traces
     assert high_traces.check() == ((2608, 27, 1700), (33, 14, 32))
