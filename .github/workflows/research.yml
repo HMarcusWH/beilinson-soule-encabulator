@@ -61,3 +61,4 @@ jobs:
           python -IB roadmap/flag_cut.py --engine engine
           python -IB roadmap/low_commutators.py --engine engine
           python -IB roadmap/quartic_fibres.py --engine engine
+          python -IB roadmap/short_nerve.py --engine engine

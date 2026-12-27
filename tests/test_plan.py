@@ -684,6 +684,12 @@ def test_four_patterns():
     assert flex_jets.check() == [(2, 20), (5, 21), (4, 14), (3, 14)]
 
 
+def test_short_nerve():
+    import short_nerve
+    assert short_nerve.check() == (
+        (2561, 84, 47, 277, 277), (201, 60, 30, 86, 86), (64, 16, 7, 13, 13))
+
+
 def test_quartic_fibres():
     import quartic_fibres
     assert quartic_fibres.check() == ((946, 14), (24, 28), 16)

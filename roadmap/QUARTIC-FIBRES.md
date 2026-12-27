@@ -99,7 +99,7 @@ A component with no hyperbolic label can instead be removed in $\mathcal K$ by [
 
 ## 5. Scope and reproducibility
 
-At order four, if $u,w$ in the semisimple reduction are both nonconstant, each has pole order two. On the elliptic curve such functions are affine in $x$ by Riemann–Roch. Thus all three original traces are polynomials in $x$ by reversing the words. This resolves the obstruction of §1, even for multiple roots, shared rows and arbitrarily long words. If one diagonal entry is constant, the other can contain $y$. In the unipotent reduction the trace difference has order two but the second trace can contain $y$ as well. The argument does not assume that one can discard these pairs from a mixed cycle.
+At order four, if $u,w$ in the semisimple reduction are both nonconstant, each has pole order two. On the elliptic curve such functions are affine in $x$ by Riemann–Roch. Thus all three original traces are polynomials in $x$ by reversing the words. This resolves the obstruction of §1, even for multiple roots, shared rows and arbitrarily long words. If one diagonal entry is constant, the other can contain $y$. In the unipotent reduction the trace difference has order two but the second trace can contain $y$ as well. The [quartic lattice proof](QUARTIC-LATTICES.md#6-what-this-resolves) treats the remaining semisimple case and shows how to combine the two at order four. The argument does not assume that one can discard arbitrary pairs from a mixed cycle.
 
 Run the exact controls with
 
