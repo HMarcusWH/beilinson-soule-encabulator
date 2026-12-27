@@ -715,6 +715,8 @@ For inputs of [defect at most two](roadmap/DEFECT.md) the [eight-sum theorem](ro
     python3 -IB roadmap/replay_pencils.py
     .venv/bin/python -B roadmap/elliptic_triangle.py
 
+**Comparing pole reductions, 27 December 2026.** [The signed comparison](roadmap/COMPARING-LIFTS.md) removes poles above $(m+1)g$ from fillings of low targets by general balanced moves. In genus one the residual families are degree-$m$ deletions and [order-$m+1$ relations](roadmap/COMPARING-LIFTS.md#4-genus-one-and-the-last-order). Existence of such fillings is open.
+
 **Single-degree targets, 27 December 2026.** [Simultaneous descent](roadmap/SIMULTANEOUS-DESCENT.md) reduces every coloured group target to determinants with exactly $mg$ zeros for positive genus $g$ and rank $m$. In genus one at rank five a [thirty-row family](roadmap/SIMULTANEOUS-DESCENT.md#6-sharp-fillings-one-order-higher) requires and admits pole order six. Filling arbitrary resulting group sums is open.
 
 **Projective determinant descent, 27 December 2026.** [The line comparison](roadmap/PROJECTIVE-SYMBOLS.md) permits independent column scalings in the all-weight test. [A terminating reduction](roadmap/PROJECTIVE-SYMBOLS.md#4-every-deficient-array-is-a-sum-of-evaluations) removes every rank-deficient row. Full-rank arrays in a common pencil also admit descent. The unrestricted full-rank equations remain open.
