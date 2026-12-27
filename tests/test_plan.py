@@ -684,6 +684,11 @@ def test_four_patterns():
     assert flex_jets.check() == [(2, 20), (5, 21), (4, 14), (3, 14)]
 
 
+def test_trace_fibres():
+    import trace_fibres
+    assert trace_fibres.check() == (870, 888, 506, 506, 2)
+
+
 def test_bounded_relations():
     import bounded_relations
     assert bounded_relations.check() == ((11, 16, 42), (13, 19, 50), 8, 192)

@@ -6,6 +6,8 @@ Use the trace family of [MATRIX-BOX](MATRIX-BOX.md) on any pointed curve $C/\ove
 
 **Results.** A condition on the short translations in §2 proves termination for arbitrary $m$. It holds in particular when three coordinates determine all the required intersections. Section 3 gives an infinite geometric family in every $m\ge2$ on elliptic curves. On the other hand, the extension to *every* abstract translation subgroup fails starting at $m=4$. Section 4 computes the exact defect for an infinite family of subgroups. We have no realization of this defect as a nonzero motivic class.
 
+The later [trace-fibre argument](TRACE-FIBRES.md#3-every-triangle-has-a-determining-edge) proves vanishing for the actual companion lattices at every degree. The abstract defect below remains a control for omitting the arithmetic hypotheses.
+
 ## 1. The intersection calculation
 
 The fixed sets and the coefficient separation of [MATRIX-BOX §§1–2](MATRIX-BOX.md#1-common-fixed-cells) used no upper bound on $m$. For a single nonzero parameter $s$ write $\Lambda=\Lambda_s\subset\mathbb Z^m$ for the centralizer translations fixing the standard vertices at the other horizontal points. This subgroup contains $\delta$. Write $Q=[0,2]^m$ with its unit cubical cells. Let $p$ project the oriented cellular chains of $Q$ by identifying translates under $\Lambda$ and imposing the extra minus sign for inversion. In degrees one and two these are precisely the single-label identifications, including the orientation on each cell.
