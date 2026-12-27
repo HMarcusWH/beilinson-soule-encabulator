@@ -684,6 +684,16 @@ def test_four_patterns():
     assert flex_jets.check() == [(2, 20), (5, 21), (4, 14), (3, 14)]
 
 
+def test_paired_stars():
+    import paired_stars
+    assert paired_stars.check() == (((8, 8, 15), 32, 128), 48, (2, 0, 1, 0), (455, 84, 1, 538))
+
+
+def test_odd_star():
+    import odd_star
+    assert odd_star.check() == (9, (2, 13, 50, 261), (0, 4), (1800, 360, 21))
+
+
 def test_star_kernel():
     import star_kernel
     assert star_kernel.check() == ((450, 90, 21, 20, 1), 56, 248, 78, 261,
