@@ -9,7 +9,7 @@ $$
           K_4^{(2)}(F)\simeq
           H_1(\mathcal K)/\operatorname{im}\Theta .                 \tag{1}
 $$
-A coefficient of $\mathcal K$ is a relation among the products of **noncommuting** pairs of projective matrices. Its one-chains live on edges away from $O$. The term $\Theta$ is specified by four diagonal elements. Section 6 replaces the homology in (1) by a test on finite lists of matrices over $A$. Surjectivity of $\Theta$ remains open.
+A coefficient of $\mathcal K$ is a relation among the products of **noncommuting** pairs of projective matrices. Its one-chains live on edges away from $O$. The term $\Theta$ is specified by four diagonal elements. Section 6 replaces the homology in (1) by a test on finite lists of matrices over $A$. Surjectivity of $\Theta$ remains open. The [low commutator theorem](LOW-COMMUTATORS.md) solves (8) directly for arbitrary pairs with pole order at most three in (10).
 
 ## 1. Keeping the vertical loops
 
