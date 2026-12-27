@@ -11,6 +11,8 @@ Use the [all-weight inputs](FIRST-ORBIT.md#4-a-universal-test) over algebraicall
 
 The universal assertion of solvability is still equivalent to rational Beilinson–Soulé vanishing over fields. The original pole bound can be kept for this projected test. The omitted rows have a separate, terminating elimination in the projective presentation. Section 5 gives an additional descent including full-rank rows in one pencil. The remaining full-rank system is **open**.
 
+[Simultaneous descent](SIMULTANEOUS-DESCENT.md) further reduces the targets of positive genus $g$ to degree $mg$ via partial arrays of actual group cycles.
+
 ## 1. Which test is changed
 
 Write $W_s$ for the [original signed arrays](DETERMINANT-SYMBOLS.md#1-rows-and-moves). At a nonconstant determinant $f$ of simple zero set $D_f$, a representative has $|D_f|$ rows of entries and $s$ columns. Every entry is nonzero. Use $\overline W_s$ for the further quotient by scaling each column by a member of $k^\times$. The column ordering and its alternating sign still apply simultaneously at all points. In particular a pair of proportional columns kills an array. A constant determinant contributes zero as before.

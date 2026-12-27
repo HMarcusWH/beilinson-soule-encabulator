@@ -684,6 +684,11 @@ def test_four_patterns():
     assert flex_jets.check() == [(2, 20), (5, 21), (4, 14), (3, 14)]
 
 
+def test_pole_descent():
+    import pole_descent
+    assert pole_descent.check() == (30, 6, 7)
+
+
 def test_projective_symbols():
     import projective_symbols
     assert projective_symbols.check() == ((5, 4), (6, 5))

@@ -175,6 +175,8 @@ Take $k=\overline{k_0(c,u_1,u_2,\ldots)}$, $U=\overline{k(t)}$ and a lift $\sigm
 
 ### Exterior powers on the same input
 
+**Single-degree targets, 27 December 2026.** [Simultaneous descent](SIMULTANEOUS-DESCENT.md) reduces every coloured group target to determinants with exactly $mg$ zeros for positive genus $g$ and rank $m$. In genus one at rank five a [thirty-row family](SIMULTANEOUS-DESCENT.md#6-sharp-fillings-one-order-higher) requires and admits pole order six. Filling arbitrary resulting group sums is open.
+
 **Projective determinant descent, 27 December 2026.** [The line comparison](PROJECTIVE-SYMBOLS.md) permits independent column scalings in the all-weight test. [A terminating reduction](PROJECTIVE-SYMBOLS.md#4-every-deficient-array-is-a-sum-of-evaluations) removes every rank-deficient row. Full-rank arrays in a common pencil also admit descent. The unrestricted full-rank equations remain open.
 
 **Determinant symbols, 27 December 2026.** [Two moves on functions](DETERMINANT-SYMBOLS.md) detect the rank obstruction in every weight. [Bounded equivariant chains](BOUNDED-BAR.md) bound the pole orders of targets and certificates by genus and rank. Deletion reduces to cycles and exterior powers at each determinant. The simultaneous evaluation step remains open.

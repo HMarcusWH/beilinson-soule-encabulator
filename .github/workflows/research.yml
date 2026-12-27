@@ -73,3 +73,4 @@ jobs:
           python -IB roadmap/trace_fibres.py --engine engine
           python -IB roadmap/determinant_symbols.py --engine engine
           python -IB roadmap/projective_symbols.py --engine engine
+          python -IB roadmap/pole_descent.py --engine engine
