@@ -38,7 +38,7 @@ jobs:
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           repository: HMarcusWH/Riemann-Encabulator-2
-          ref: 1aa60664a9dd99078fa2f1bb538bee7e8dc2e2ff
+          ref: 71b0f1bd70a7ddf59f9c5dd745534842e53508bb
           path: engine
           sparse-checkout: verification
           persist-credentials: false
@@ -62,3 +62,4 @@ jobs:
           python -IB roadmap/low_commutators.py --engine engine
           python -IB roadmap/quartic_fibres.py --engine engine
           python -IB roadmap/short_nerve.py --engine engine
+          python -IB roadmap/flag_incidence.py --engine engine

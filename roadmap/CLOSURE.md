@@ -175,6 +175,8 @@ Take $k=\overline{k_0(c,u_1,u_2,\ldots)}$, $U=\overline{k(t)}$ and a lift $\sigm
 
 ### Exterior powers on the same input
 
+**Flag incidences, 27 December 2026.** [Counting the two evaluations](FLAG-INCIDENCE.md) gives exactly $(n+1)(2g-1)$ marked incidences per lower row of the free upper test for $g\ge1$. There is one per step on elliptic curves. At a split elliptic vertex a link construction leaves only type-zero equations. The Encabulator checks the full exterior residual. Cancellation at other vertices remains open.
+
 **Quartic lattices, 27 December 2026.** [The signed nerve calculation](QUARTIC-LATTICES.md) supplies square fillings for the single-parameter quartic case. Together with [two elliptic fibres](QUARTIC-FIBRES.md) this kills the primitive image for mixtures of the two semisimple reductions at commutator pole order exactly four. Arbitrary mixtures with other pairs and the universal filling theorem remain open.
 
 **Two elliptic fibres, 27 December 2026.** The [edge homotopy](QUARTIC-FIBRES.md) handles commutator pole order four when all three traces descend to the elliptic $x$-line, including the case with two nonconstant diagonal entries. It fills the odd part using at most 80 squares per retained edge. Other trace fields and the universal filling problem remain open.
