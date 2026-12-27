@@ -715,6 +715,8 @@ For inputs of [defect at most two](roadmap/DEFECT.md) the [eight-sum theorem](ro
     python3 -IB roadmap/replay_pencils.py
     .venv/bin/python -B roadmap/elliptic_triangle.py
 
+**Elliptic terminal complex, 27 December 2026.** [The outgoing differential](roadmap/TERMINAL-DIFFERENTIAL.md) kills all generally prepared group inputs. [Exactness on one general incoming support](roadmap/TERMINAL-DIFFERENTIAL.md#6-exactness-on-every-general-incoming-support) extends to certain overlapping unions. Two checked rank-five supports give a 55-column test of rank 53. Generation for arbitrary primitive cycles remains open.
+
 **A small pole window, 27 December 2026.** [The group-boundary argument](roadmap/POLE-WINDOW.md) reduces the universal test in positive genus to degree-$mg$ targets and residual moves through $(m+1)g$. Preparatory poles can be larger. At elliptic rank five only five-point deletions and the thirty-row relations are needed in the residual test. Generating every prescribed sum remains open.
 
 **Comparing pole reductions, 27 December 2026.** [The signed comparison](roadmap/COMPARING-LIFTS.md) removes poles above $(m+1)g$ from fillings of low targets by general balanced moves. In genus one the residual families are degree-$m$ deletions and [order-$m+1$ relations](roadmap/COMPARING-LIFTS.md#4-genus-one-and-the-last-order). Existence of such fillings is open.
