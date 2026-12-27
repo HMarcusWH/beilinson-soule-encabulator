@@ -62,6 +62,8 @@ The coefficients $b_T$ now form an ordinary $(m-1)$-cycle in the simplex on $N$ 
 
 The construction also works for a cycle supported on only some of these terms, by extension by zero. It can introduce new middle terms, but their final coefficients vanish. Independent families can be treated separately if their relevant outgoing determinants do not interact. **Open.** We have not shown that arbitrary prepared primitive cycles admit such a presentation. In particular independently rescaling columns at different occurrences need not furnish a single consistent choice over a common $h$.
 
+The [shared-face argument](SHARED-FACES.md) works at several determinants on the collected deletion. [Diagonal actions](TORUS-CYCLES.md) handle the residual deletion cycles without choosing consistent representatives.
+
 ## 4. A fully overlapping example
 
 Run

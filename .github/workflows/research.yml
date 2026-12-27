@@ -78,3 +78,4 @@ jobs:
           python -IB roadmap/pole_window.py --engine engine
           python -IB roadmap/terminal_differential.py --engine engine
           python -IB roadmap/column_pool.py --engine engine
+          python -IB roadmap/shared_faces.py --engine engine
