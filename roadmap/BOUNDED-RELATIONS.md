@@ -97,4 +97,6 @@ python3 -IB roadmap/bounded_relations.py --engine ../Riemann-Encabulator-2
 
 The replay checks the bounds at both parities, the signed comparison with additional cycles, and the horizontal boundary equation on the complete four-cube. It rejects loss of an exterior face. The graph comparison and geometric existence assertions above are separate from this finite calculation.
 
+[Trace-fibre fillings](TRACE-FIBRES.md) solve (1) on the specified one- and two-value supports, including exterior rows. The [passive vertex example](TRACE-FIBRES.md#8-why-the-numerical-pole-bounds-do-not-suffice) satisfies all numerical bounds and requires a pair with multiple hyperbolic entries.
+
 For elliptic curves it now suffices to solve (1) for the stated inputs with the table's pole budgets. The missing assertion is membership in the span, including all the rows of orders 12 through 19 with target zero. The number of points, the functions of bounded degree with variable coefficients and the lengths of linear combinations do not form a finite dictionary.

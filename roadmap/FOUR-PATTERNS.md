@@ -6,6 +6,8 @@ Use the [unipotent family](MATRIX-BOX.md) on an elliptic curve $E/\overline{\mat
 
 **Result.** All inputs in this family with pole order at most four give zero in $K_4^{(2)}(k(E))$. The nine cases left by the nerve calculation are eliminated in §§3–6. This includes the cases where marks are nonzero three-torsion points. This assertion concerns the image in the primitive quotient. At one step it uses elliptic inversion, so it need not give a square filling of an even chain.
 
+The later [displacement proof](TRACE-FIBRES.md) gives square fillings for the same family at every pole order without the elliptic involution.
+
 ## 1. Which translations matter?
 
 For one label consider its translation group $\Lambda$ containing $\delta=(1,1,1,1)$. Write a projected vector as four integers modulo adding a constant to all entries. Define its spread by the maximum minus the minimum, and its cost by

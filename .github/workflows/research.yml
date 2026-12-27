@@ -38,9 +38,11 @@ jobs:
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           repository: HMarcusWH/Riemann-Encabulator-2
-          ref: 71b0f1bd70a7ddf59f9c5dd745534842e53508bb
+          ref: a598844914bbc272e6ca3da66e9015ff86b64d77
           path: engine
-          sparse-checkout: verification
+          sparse-checkout: |
+            verification
+            companions/discovery
           persist-credentials: false
       - name: Replay the evidence registry with standard-library checkers
         run: |
@@ -68,3 +70,4 @@ jobs:
           python -IB roadmap/uniform_generation.py --engine engine
           python -IB roadmap/picard_flags.py --engine engine
           python -IB roadmap/bounded_relations.py --engine engine
+          python -IB roadmap/trace_fibres.py --engine engine
