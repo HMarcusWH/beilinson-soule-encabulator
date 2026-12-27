@@ -143,4 +143,4 @@ $$
 $$
 Degree forces $d=0$ and then $b=c=0$, a contradiction. This proves the exclusion.
 
-The replay also enumerates the four-subsets of the eight nonzero vectors over $\mathbb F_3$ and checks every zero-sum subset is closed under negation. The geometric argument requires the simple branch condition. A multiple branch zero could give another pole of $B$ after normalization.
+The replay also enumerates the four-subsets of the eight nonzero vectors over $\mathbb F_3$ and checks every zero-sum subset is closed under negation. This proof used the simple branch condition to rule out poles of $B$. The later [centralizer argument](FOUR-PATTERNS.md#1-which-translations-matter) gives integrality without this condition, and the [full four-direction calculation](FOUR-PATTERNS.md) treats the other exceptional patterns.

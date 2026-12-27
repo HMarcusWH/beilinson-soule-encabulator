@@ -30,14 +30,17 @@ def canonical(simplex):
     return (f, 1) if f <= g else (g, s)
 
 
-def nerve(steps, engine):
+def nerve_matrices(steps, widths=None):
     zero = (0,)*len(next(iter(steps)))
+    if widths is None:
+        widths = (2,)*len(zero)
+    assert len(widths) == len(zero)
     rays = sorted(v for v in steps if v > zero)
 
     def labels(j):
         for face in combinations(rays, j):
             f = (zero,)+face
-            if any(max(x)-min(x) > 2 for x in zip(*f)):
+            if any(max(x)-min(x) > d for x, d in zip(zip(*f), widths)):
                 continue
             if canonical(f) == (f, 1):
                 yield f
@@ -55,6 +58,11 @@ def nerve(steps, engine):
     d3 = {f: diff(f) for f in labels(3)}
     assert all(set(c) <= edges for c in d2.values())
     assert all(not apply(d2, c) for c in d3.values())
+    return edges, d2, d3
+
+
+def nerve(steps, engine):
+    edges, d2, d3 = nerve_matrices(steps)
     wanted = len(d2)-rank(d2.values())
     got = rank(d3.values())
     if engine and d2 and d3:

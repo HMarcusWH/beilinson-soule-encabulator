@@ -57,3 +57,4 @@ jobs:
           python -IB roadmap/active_cubes.py --engine engine
           python -IB roadmap/matrix_loops.py --engine engine
           python -IB roadmap/translated_boxes.py --engine engine
+          python -IB roadmap/four_patterns.py --full --engine engine
