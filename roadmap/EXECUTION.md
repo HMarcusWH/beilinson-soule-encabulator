@@ -38,7 +38,7 @@ For a putative failure fix the characteristic, least failing weight, a failing $
 
 The [determinant criterion](DETERMINANT-SYMBOLS.md) now gives a bounded problem on functions for the same first-failure inputs. Project a coloured group cycle to determinant zeros and kernel lines. Seek evaluation columns giving zero [deletion and mixed wedge residuals](DETERMINANT-SYMBOLS.md#5-eliminating-the-deletion-columns) at all determinants. The rank comparison and [equivariant slope bound](BOUNDED-BAR.md) work in either characteristic. Existence for all inputs remains open.
 
-Alternatively [pass to lines](PROJECTIVE-SYMBOLS.md). In the projected system retain only full-rank arrays, in every evaluation and deletion as well as the target. [Single-pencil inputs](PROJECTIVE-SYMBOLS.md#5-a-degree-descent-for-one-pencil) can be removed recursively. The remaining full-rank arrays are unrestricted.
+Alternatively [pass to lines](PROJECTIVE-SYMBOLS.md). In the projected system retain only full-rank arrays, in every evaluation and deletion as well as the target. [Single-pencil inputs](PROJECTIVE-SYMBOLS.md#5-a-degree-descent-for-one-pencil) can be removed recursively. For positive genus [the projection and descent argument](SIMULTANEOUS-DESCENT.md) replaces each group target by a sum at degree $mg$. First seek relations among these sums. In genus one [the pole-$m+1$ family](SIMULTANEOUS-DESCENT.md#6-sharp-fillings-one-order-higher) gives exact relations. Any claim of generation must handle the simultaneous coefficients of the entire sum, including all new rows.
 
 The [cut of a chamber flag](FLAG-CUT.md) now gives a third way to test each primitive. Here is the direct construction to seek.
 
