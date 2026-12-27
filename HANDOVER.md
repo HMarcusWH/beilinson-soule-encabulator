@@ -50,6 +50,7 @@
 | Nine-sum replay | Verified. The corrected cycle has 140 leading terms and 184 correction terms. The 20 odd slots count coordinates only. | [Full cycle](roadmap/SUMS.md#5-from-the-certificate-to-the-full-cycle) | [Tests](tests/test_plan.py) |
 | Elliptic pencils | Research proof. Remove all cyclic terms conditional on comparisons. Remove repeated entries for the first marked test. | [Transfer](roadmap/CYCLIC-EXTENSION.md) | [Derivative](roadmap/DERIVATIVE-LIFTS.md) |
 | Exterior powers | Research proof. All group cycles tested via geometric projectors. Bounded-width replacement in every dimension. | [Weights](roadmap/EXTERIOR-MAPS.md) · [Lattices](roadmap/LATTICE-INTERVALS.md) | [Replay](roadmap/exterior_maps.py) |
+| Uniform elliptic generation | Research proof. Every edge homology class admits a representative through order 42. Filling above four is open in general. | [Proof](roadmap/UNIFORM-GENERATION.md) | [Replay](roadmap/uniform_generation.py) |
 | Large single traces | Research proof. Compatible reflections give a filling. The residual uses only lower single trace orders. | [Proof](roadmap/HIGH-TRACES.md) | [Replay](roadmap/high_traces.py) |
 | Mixed quartics | Research proof. All elliptic inputs through commutator pole order four have zero primitive image under the rank-two comparison. | [Proof](roadmap/MIXED-QUARTICS.md) | [Replay](roadmap/mixed_quartics.py) |
 | Flag incidences | Research proof. Exactly five at each elliptic rank-five row. An explicit link suspension forces other vertices. | [Proof](roadmap/FLAG-INCIDENCE.md) | [Replay](roadmap/flag_incidence.py) |
@@ -127,6 +128,7 @@ For a closed input of degree at most three whose fibre factors all have degree a
 
 ### 3.3 Full conjecture in parallel
 
+- **Uniform elliptic generation.** Solve [the bounded target equation](roadmap/UNIFORM-GENERATION.md#6-scope-and-replay) with all exterior rows retained. The bound concerns the input, without a corresponding bound on the solution.
 - **Large single traces.** Compute [the residual](roadmap/HIGH-TRACES.md#3-what-remains-after-the-contraction) on incompatible comparisons. A bound on the single labels alone does not reduce the commutator orders.
 - **Mixed quartics.** Use [the separation estimate](roadmap/MIXED-QUARTICS.md#1-comparing-inverse-conjugators-at-an-edge) at larger orders. The missing step is a reduction of an arbitrary representative modulo diagonal images, or a filling without the bound.
 - **Flag incidences.** Start with [every incident column](roadmap/FLAG-INCIDENCE.md#3-telescoping-and-termination) at each prescribed row. Keep the outside equations. The link example requires other type-zero vertices. Seek a termination argument for this change of vertex.
