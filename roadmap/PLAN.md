@@ -10,6 +10,8 @@
 - each route has an early test on a statement already known to be true, so a route that cannot work is dropped early;
 - the Encabulator certifies every finite claim, and the reasoning that no finite computation replaces is assigned explicitly.
 
+**Low commutators, 27 December 2026.** [The edge equation](LOW-COMMUTATORS.md) holds for arbitrary pairs with commutator pole order at most three on positive-genus curves over $\overline{\mathbb Q}$. The proof permits shared labels and unbounded individual trace poles. A reduction to these pairs is open.
+
 **One flag at two places, 27 December 2026.** The [flag construction](FLAG-CUT.md) gives an equivalent all-weight test with one horizontal type set. Degree four admits a rank-nine triangle target or rank-seven graph cycles in a prescribed range. The existence of simultaneous fillings remains open.
 
 **Four directions, 26 December 2026.** In the [elliptic unipotent family](FOUR-PATTERNS.md) with pole order at most four the primitive image vanishes, including for repeated marks and multiple branch zeros. The proof uses the actual centralizer and elliptic inversion. General pairs and all-weight coverage remain open.
@@ -322,6 +324,8 @@ Use $E:x^2=y^3+17$ (rank 2) as the test bed, and add a rank-0 curve and a CM cur
 **Phase 5 additions, 26 December 2026.** Work in the [simple cubical complex](TREES.md) or on [graph periods](PERIODS.md). In the former, use [the new five-chains](PENCILS.md) and test [the remaining complete-fibre relations](SWITCHES.md#4-the-remaining-group) in defect three. Use [the recovery formula](QUARTIC-SWITCH.md#7-why-uniform-markings-cannot-work) to retain the necessary correlations. Beyond [the support theorem](QUARTIC-FOUR.md), start with [the marked lift](QUINTIC.md#5-a-criterion-for-generation-by-the-quartic-boundaries). Prove simultaneous cancellation or supply other boundaries. [Moving the lift](PAIR-LINK.md#7-eliminating-a-finite-list-of-pair-classes) off any fixed list can introduce new pairs. Retain the full lower correction. The current [upper estimate](TREE-BOUNDS.md) is polynomial in the residue field size. In the latter, use the [faithful order-six projection](PARITY.md#6-the-order-six-symmetry-on-the-example) on the example and determine the image of its remaining periods. Neither test assumes the quadratic correction map is onto.
 
 **Phase 5, simultaneous cancellation, 26 December 2026.** Resolve the [companion differences](MARKED-PAIRS.md#6-the-resulting-test) for actual errors. Then normalize [volume](PAIR-COMPLEX.md#5-a-nonzero-obstruction-for-a-fixed-choice-of-switch-lift) and seek further descent on [the exceptional terms](BALANCED.md#6-the-surviving-cases), allowing more changes of lift. The [six directions](FRESH-LABELS.md) control every other face under the stated separation bound. The [defect-five graph](FIFTH-DEFECT.md) gives another source of relations. These results leave Phase 5 open.
+
+**Phase 5, low commutators, 27 December 2026.** [Cubic descent](LOW-COMMUTATORS.md#2-descent-to-one-cubic-function) handles every retained pair of commutator pole order at most three. The first new case at order four permits two nonconstant diagonal entries. The unrestricted edge equation and Phase 5 remain open.
 
 **Phase 5, one flag at two places, 27 December 2026.** The [single-line test](FLAG-CUT.md#4-a-single-line-and-graph-cycles) allows diamond columns. Seek a finite combination cancelling every other horizontal face. The same test applies to all degrees of a first failure. Phase 5 remains open.
 

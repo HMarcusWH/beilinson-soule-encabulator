@@ -684,6 +684,12 @@ def test_four_patterns():
     assert flex_jets.check() == [(2, 20), (5, 21), (4, 14), (3, 14)]
 
 
+def test_low_commutators():
+    import low_commutators
+    assert low_commutators.check() == (
+        21, 1278, (4, 1, 0), (11, 3, 0), (2, 0, 0), (8, 0, 0))
+
+
 def test_flag_cut():
     import flag_cut
     assert flag_cut.check() == ((128, 128), (64, 128), (128, 256), (512, 1024), (2, 3, 5))

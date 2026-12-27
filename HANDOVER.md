@@ -50,6 +50,7 @@
 | Nine-sum replay | Verified. The corrected cycle has 140 leading terms and 184 correction terms. The 20 odd slots count coordinates only. | [Full cycle](roadmap/SUMS.md#5-from-the-certificate-to-the-full-cycle) | [Tests](tests/test_plan.py) |
 | Elliptic pencils | Research proof. Remove all cyclic terms conditional on comparisons. Remove repeated entries for the first marked test. | [Transfer](roadmap/CYCLIC-EXTENSION.md) | [Derivative](roadmap/DERIVATIVE-LIFTS.md) |
 | Exterior powers | Research proof. All group cycles tested via geometric projectors. Bounded-width replacement in every dimension. | [Weights](roadmap/EXTERIOR-MAPS.md) · [Lattices](roadmap/LATTICE-INTERVALS.md) | [Replay](roadmap/exterior_maps.py) |
+| Low commutators | Research proof. All pairs through commutator pole order three, including shared single labels. | [Proof](roadmap/LOW-COMMUTATORS.md) | [Replay](roadmap/low_commutators.py) |
 | One flag at two places | Research proof. All-weight double-boundary criterion. The graph version needs one auxiliary line. | [Proof](roadmap/FLAG-CUT.md) | [Replay](roadmap/flag_cut.py) |
 | Four directions | Research proof. Vanishing in the primitive quotient for the elliptic unipotent family through pole order four. | [Proof](roadmap/FOUR-PATTERNS.md) | [Nerves](roadmap/four_patterns.py) · [Elimination](roadmap/flex_jets.py) |
 | Translated boxes | Research proof. Generic elliptic data in the unipotent family allow arbitrarily many directions. Unrestricted abstract coverage fails. | [Proof](roadmap/TRANSLATED-BOXES.md) | [Replay](roadmap/translated_boxes.py) |
@@ -121,6 +122,7 @@ For a closed input of degree at most three whose fibre factors all have degree a
 
 ### 3.3 Full conjecture in parallel
 
+- **Low commutators.** Reduce the [square residual](roadmap/LOW-COMMUTATORS.md#1-filling-pairs-and-keeping-the-residual) at higher pole order by lifting entire single-labelled cubes. The first new order is four. Include the cross terms when several pole orders occur.
 - **One flag at two places.** Fix the [graph target](roadmap/FLAG-CUT.md#4-a-single-line-and-graph-cycles) before searching. A circuit at one horizontal flag must be counted at every one of its horizontal faces. Seek a terminating construction for their sum.
 - **Four directions.** Use the [integrality calculation](roadmap/FOUR-PATTERNS.md#1-which-translations-matter) even at multiple branch zeros. Test which exceptional patterns survive with more marks. Seek a reduction from general pairs to these families, retaining all single-label rows.
 - **Translated boxes.** Check the [short translations](roadmap/TRANSLATED-BOXES.md#2-a-sufficient-condition-with-no-bound-on-the-number-of-zeros) of each label separately. The [modulus-three defect](roadmap/TRANSLATED-BOXES.md#4-why-the-unrestricted-finite-argument-stops-at-three) is excluded for four directions on elliptic curves with simple branch zeros. Test other subgroups separately.
