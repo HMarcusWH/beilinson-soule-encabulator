@@ -50,6 +50,7 @@
 | Nine-sum replay | Verified. The corrected cycle has 140 leading terms and 184 correction terms. The 20 odd slots count coordinates only. | [Full cycle](roadmap/SUMS.md#5-from-the-certificate-to-the-full-cycle) | [Tests](tests/test_plan.py) |
 | Elliptic pencils | Research proof. Remove all cyclic terms conditional on comparisons. Remove repeated entries for the first marked test. | [Transfer](roadmap/CYCLIC-EXTENSION.md) | [Derivative](roadmap/DERIVATIVE-LIFTS.md) |
 | Exterior powers | Research proof. All group cycles tested via geometric projectors. Bounded-width replacement in every dimension. | [Weights](roadmap/EXTERIOR-MAPS.md) · [Lattices](roadmap/LATTICE-INTERVALS.md) | [Replay](roadmap/exterior_maps.py) |
+| One flag at two places | Research proof. All-weight double-boundary criterion. The graph version needs one auxiliary line. | [Proof](roadmap/FLAG-CUT.md) | [Replay](roadmap/flag_cut.py) |
 | Four directions | Research proof. Vanishing in the primitive quotient for the elliptic unipotent family through pole order four. | [Proof](roadmap/FOUR-PATTERNS.md) | [Nerves](roadmap/four_patterns.py) · [Elimination](roadmap/flex_jets.py) |
 | Translated boxes | Research proof. Generic elliptic data in the unipotent family allow arbitrarily many directions. Unrestricted abstract coverage fails. | [Proof](roadmap/TRANSLATED-BOXES.md) | [Replay](roadmap/translated_boxes.py) |
 | Matrix loops | Research proofs. The edge equation is exact for curve fields over $\overline{\mathbb Q}$. All cycles on a specified elliptic family bound by squares. | [Criterion](roadmap/MATRIX-LOOPS.md) · [Family](roadmap/MATRIX-BOX.md) | [Replay](roadmap/matrix_loops.py) |
@@ -120,6 +121,7 @@ For a closed input of degree at most three whose fibre factors all have degree a
 
 ### 3.3 Full conjecture in parallel
 
+- **One flag at two places.** Fix the [graph target](roadmap/FLAG-CUT.md#4-a-single-line-and-graph-cycles) before searching. A circuit at one horizontal flag must be counted at every one of its horizontal faces. Seek a terminating construction for their sum.
 - **Four directions.** Use the [integrality calculation](roadmap/FOUR-PATTERNS.md#1-which-translations-matter) even at multiple branch zeros. Test which exceptional patterns survive with more marks. Seek a reduction from general pairs to these families, retaining all single-label rows.
 - **Translated boxes.** Check the [short translations](roadmap/TRANSLATED-BOXES.md#2-a-sufficient-condition-with-no-bound-on-the-number-of-zeros) of each label separately. The [modulus-three defect](roadmap/TRANSLATED-BOXES.md#4-why-the-unrestricted-finite-argument-stops-at-three) is excluded for four directions on elliptic curves with simple branch zeros. Test other subgroups separately.
 - **Matrix loops.** Use the [edge equation](roadmap/MATRIX-LOOPS.md#5-the-edge-equation) with the full single-label row. Identify the fixed subtree for each pair and compare different boxes before imposing any extra relations. The [proved family](roadmap/MATRIX-BOX.md) separates different signed orbit maps by adjoining a pair for each nonzero single label.
