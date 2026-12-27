@@ -175,6 +175,8 @@ Take $k=\overline{k_0(c,u_1,u_2,\ldots)}$, $U=\overline{k(t)}$ and a lift $\sigm
 
 ### Exterior powers on the same input
 
+**Determinant symbols, 27 December 2026.** [Two moves on functions](DETERMINANT-SYMBOLS.md) detect the rank obstruction in every weight. [Bounded equivariant chains](BOUNDED-BAR.md) bound the pole orders of targets and certificates by genus and rank. Deletion reduces to cycles and exterior powers at each determinant. The simultaneous evaluation step remains open.
+
 **Trace-fibre fillings, 27 December 2026.** [The signed box proof](TRACE-FIBRES.md) fills one- and two-value trace boxes at every pole order, including repeated zeros and mixtures under the shared-edge condition. This settles the unipotent family with distinct residual roots. Every exterior row cancels. A bounded example requires multiple hyperbolic labels in one pair. Arbitrary bounded targets and all-weight vanishing remain open.
 
 **Bounded rank-two relations, 27 December 2026.** [The two-sided pole test](BOUNDED-RELATIONS.md) covers every pointed positive-genus curve over $\overline{\mathbb Q}$. Vanishing of a given primitive is equivalent to a certificate with commutator orders at most $32g+18$, including the diagonal allowance. At genus one the cube bound is 50. Existence for all inputs remains open.

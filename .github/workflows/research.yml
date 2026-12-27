@@ -71,3 +71,4 @@ jobs:
           python -IB roadmap/picard_flags.py --engine engine
           python -IB roadmap/bounded_relations.py --engine engine
           python -IB roadmap/trace_fibres.py --engine engine
+          python -IB roadmap/determinant_symbols.py --engine engine
