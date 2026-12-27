@@ -10,7 +10,7 @@ $$
 $$
 Every step of the lower flag has at least one. On an elliptic curve each step has exactly one. Thus in the elliptic weight-two test a prescribed lower coefficient has only **five** possible signed contributions, with occurrences counted even when columns coincide. The proof gives the entire list by section calculations.
 
-This is a count in the infinite matrix, independent of any proposed dictionary. The same count need not hold on the upper rows. Sections 4–6 give an elliptic case where even the complete list at the prescribed flags forces new columns at other vertices.
+This is a count in the original infinite matrix, independent of any proposed dictionary. In [the twist quotient](PICARD-FLAGS.md#3-what-to-enumerate) the same count applies per auxiliary line modulo the lower stabilizer. The same count need not hold on the upper rows. Sections 4–6 give an elliptic case where even the complete list at the prescribed flags forces new columns at other vertices.
 
 ## 1. Recovering a split panel
 

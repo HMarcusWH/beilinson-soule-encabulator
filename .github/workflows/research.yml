@@ -66,3 +66,5 @@ jobs:
           python -IB roadmap/mixed_quartics.py --engine engine
           python -IB roadmap/high_traces.py --engine engine
           python -IB roadmap/uniform_generation.py --engine engine
+          python -IB roadmap/picard_flags.py --engine engine
+          python -IB roadmap/bounded_relations.py --engine engine

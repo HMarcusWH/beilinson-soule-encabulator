@@ -684,6 +684,16 @@ def test_four_patterns():
     assert flex_jets.check() == [(2, 20), (5, 21), (4, 14), (3, 14)]
 
 
+def test_bounded_relations():
+    import bounded_relations
+    assert bounded_relations.check() == ((11, 16, 42), (13, 19, 50), 8, 192)
+
+
+def test_picard_flags():
+    import picard_flags
+    assert picard_flags.check() == (3000, 11400, 120, 26)
+
+
 def test_uniform_generation():
     import uniform_generation
     assert uniform_generation.check() == ((11, 16, 42), 24, 6, 2)

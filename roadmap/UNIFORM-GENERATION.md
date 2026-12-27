@@ -111,7 +111,7 @@ There is an additional useful restriction. With **this** $p_2$ as the initial sq
 $$
                        \partial Dp_3=\partial b_3 .
 $$
-Indeed subtract $\partial p_3$ from $p_2$ in one direction and use $H_2(\mathcal P)=0$ in the other. The right side already uses orders at most 11. All other rows of a proposed solution still have to vanish. For primitive vanishing one can also use [the diagonal allowance](MATRIX-LOOPS.md#5-the-edge-equation).
+Indeed subtract $\partial p_3$ from $p_2$ in one direction and use $H_2(\mathcal P)=0$ in the other. The right side already uses orders at most 11. All other rows of a proposed solution still have to vanish. For primitive vanishing one can also use [the diagonal allowance](MATRIX-LOOPS.md#5-the-edge-equation). In that test [bounded relations](BOUNDED-RELATIONS.md) suffice, including on curves of higher genus with adjusted bounds.
 
 Run the finite checks from the repository root with
 
