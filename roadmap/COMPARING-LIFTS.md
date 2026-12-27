@@ -14,6 +14,8 @@ Call an evaluation of maximum order $d$ **balanced** if all entries have orders 
 
 These statements are about a class of **relations**. [The projection lemma](SIMULTANEOUS-DESCENT.md#2-forgetting-one-column-of-a-group-simplex) applies to all group **targets**. It does not show that an arbitrary filling has general balanced moves. The existence of a filling for every resulting target remains open.
 
+[The small pole window](POLE-WINDOW.md) treats the application to group inputs by choosing new representatives of genuine stabilized boundaries, with a separate argument for one higher pole. It does not assert a conversion of arbitrary array fillings.
+
 ## 1. A common comparison for two lifts
 
 Write $L_d=L(dO)$. For now take $d\ge a+2$, $e=d-1$. First choose a general $f$ of degree $d$ and two lists $v_i,w_i\in L_e$ for $1\le i\le m$ inducing the **same** projective row at $f$, so $w_i(P)=u(P)v_i(P)$ for $P\in D_f$. Use nonzero values and common scalars $u(P)\ne0$. At a general parent both lists are independent choices in the same vector space of lifts, of dimension $d-a$ by [the annihilator equations](SIMULTANEOUS-DESCENT.md#1-simultaneous-descent-on-an-open-set). This incidence over the full equation-rank locus is irreducible. Indeed after normalizing the first array column the lifts form an open in a vector bundle, and each lift is unique for fixed scaled values since $L_e$ evaluates injectively at $D_f$. One can equivalently start with general $(f,v)$ and vary $w$ in its fibre. A full-rank stack with a torus solution stays full rank on deleting any one point, by solving for that column of the stack.

@@ -75,6 +75,10 @@ def minors(rows, shifts):
     data = [unpack(r) for r in rows]
     for i, c in enumerate(shifts, 2):
         data[i] = tuple(combine(x, y, c) for x, y in zip(data[i], data[1]))
+    return minor_table(data)
+
+
+def minor_table(data):
     idx = range(7)
     t = {(i, j): determinant(data[i], data[j]) for i in idx for j in idx if i != j}
     for i, j in combinations(idx, 2):
@@ -92,19 +96,22 @@ def degree(pair):
 
 
 def replay(shifts, engine):
-    raw = minors(ROWS, shifts)
+    return check_table(minors(ROWS, shifts), engine, 5, 7)
+
+
+def check_table(raw, engine, lo, hi):
     t = {ij: tuple(map(poly, v)) for ij, v in raw.items()}
     idx = range(7)
     seen = (1,)
-    counts = [0, 0, 0]
+    counts = [0]*(hi-lo+1)
     for i, j in combinations(idx, 2):
         s = t[i, j]
         d = degree(s)
         a, b = s
         assert d == degree(raw[i, j])
         f = pd.norm(s)
-        assert 5 <= d <= 7 and len(f) == d+1 and coprime(b, f)
-        counts[d-5] += 1
+        assert lo <= d <= hi and len(f) == d+1 and coprime(b, f)
+        counts[d-lo] += 1
         assert coprime(f, seen) and coprime(f, pd.derivative(f))
         seen = pd.mul(seen, f)
         others = [t[i, k] for k in idx if k not in (i, j)]

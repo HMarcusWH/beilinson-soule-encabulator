@@ -42,6 +42,8 @@ Alternatively [pass to lines](PROJECTIVE-SYMBOLS.md). In the projected system re
 
 For [general balanced fillings](COMPARING-LIFTS.md), use the common comparison to eliminate upper orders. In genus one test the thirty-row relations jointly with five-point deletions at rank five. An arbitrary filling may have exceptional incidences or larger differences of orders. The projection lemma for targets alone does not remove those constraints.
 
+The [small pole window](POLE-WINDOW.md) now proves necessity of the small equation by starting over with a genuine stabilized boundary when the stable class vanishes. It handles the extra large pole from the apex and the partial determinant arrays. For the universal test it is enough to produce the small equation for one valid preparation per input. The open problem is to do so without assuming the boundary.
+
 The [cut of a chamber flag](FLAG-CUT.md) now gives a third way to test each primitive. Here is the direct construction to seek.
 
 1. Choose $P$ and fix the height bound using only the padded cycle. Compute $T_1 X$ in rank $n+3$ by retaining the initial edge in the graph at $P$.

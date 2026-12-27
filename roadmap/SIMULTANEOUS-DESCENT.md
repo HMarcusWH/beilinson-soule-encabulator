@@ -196,4 +196,6 @@ There are thirty degree-five rows, six exterior rows and seven moves. The script
 
 [Comparing lifts](COMPARING-LIFTS.md) gives a consistent reduction of general balanced fillings, including an explicit genus-one description of their residual relations.
 
+[The group-boundary comparison](POLE-WINDOW.md) bounds residual poles through $(m+1)g$ in an equivalent test with large preparatory twists.
+
 **Remaining problem.** For the group sums of §4 find enough relations to cancel all terminal coefficients together. Even in genus one §6 gives relations with many linked outputs and no decreasing measure on the remaining sum. Neither density of each position nor the existence of the sharp fillings proves this spanning assertion.
