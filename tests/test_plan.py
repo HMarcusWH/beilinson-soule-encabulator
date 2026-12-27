@@ -684,6 +684,11 @@ def test_four_patterns():
     assert flex_jets.check() == [(2, 20), (5, 21), (4, 14), (3, 14)]
 
 
+def test_high_traces():
+    import high_traces
+    assert high_traces.check() == ((2608, 27, 1700), (33, 14, 32))
+
+
 def test_mixed_quartics():
     import mixed_quartics
     assert mixed_quartics.check() == ((126, 162), (8520, 774), 16, (8, 24))

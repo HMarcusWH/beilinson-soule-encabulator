@@ -64,3 +64,4 @@ jobs:
           python -IB roadmap/short_nerve.py --engine engine
           python -IB roadmap/flag_incidence.py --engine engine
           python -IB roadmap/mixed_quartics.py --engine engine
+          python -IB roadmap/high_traces.py --engine engine

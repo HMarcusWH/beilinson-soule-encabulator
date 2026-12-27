@@ -32,7 +32,7 @@ $$
 $$
 Multiplying by that power preserves every finite-place entry bound above, since $S$ is integral invertible in all the indicated lattices. It also leaves the action on the fixed product of $S$ unchanged.
 
-**Separation estimate.** Suppose two pairs have orders $d_1,d_2$ and share an edge. Take $M=J_1J_2$ and $d=d_1+d_2$. By (2) its normalized coefficient $b$ is regular away from $O$ and vanishes at the moving place. Indeed the product has entry valuation at least $2h_S$ and at least one there by strict triangularity. If $N\ge d_1+d_2-1$, (3) forces $b=0$. Hence $f_1 f_2$ is a square in $F$ and $J_1J_2$ fixes the product for $S$. This estimate used no quartic hypothesis.
+**Separation estimate.** Suppose two pairs have orders $d_1,d_2$ and share an edge. Take $M=J_1J_2$ and $d=d_1+d_2$. By (2) its normalized coefficient $b$ is regular away from $O$ and vanishes at the moving place. Indeed the product has entry valuation at least $2h_S$ and at least one there by strict triangularity. If $N\ge d_1+d_2-1$, (3) forces $b=0$. Hence $f_1 f_2$ is a square in $F$ and $J_1J_2$ fixes the product for $S$. This estimate used no quartic hypothesis. The [pair reflection formula](HIGH-TRACES.md) improves the threshold by two and removes these comparisons from the residual.
 
 ## 2. Sorting the input without assuming separation
 
