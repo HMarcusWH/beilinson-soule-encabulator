@@ -10,6 +10,10 @@
 - each route has an early test on a statement already known to be true, so a route that cannot work is dropped early;
 - the Encabulator certifies every finite claim, and the reasoning that no finite computation replaces is assigned explicitly.
 
+**Bounded rank-two relations, 27 December 2026.** [The two-sided pole test](BOUNDED-RELATIONS.md) covers every pointed positive-genus curve over $\overline{\mathbb Q}$. Vanishing of a given primitive is equivalent to a certificate with commutator orders at most $32g+18$, including the diagonal allowance. At genus one the cube bound is 50. Existence for all inputs remains open.
+
+**Independent line twists, 27 December 2026.** [The universal two-row test](PICARD-FLAGS.md) remains equivalent after identifying lower flags up to degree-zero twists, chosen separately at each match. Upper rows can also be identified. This allows arbitrary auxiliary lines. A five-centre calculation still leaves exterior equations. Universal solvability is open.
+
 **Uniform elliptic generation, 27 December 2026.** [The short frame construction](UNIFORM-GENERATION.md) represents every class of $H_1(\mathcal K)$ using commutator pole orders at most 42. Single trace orders are at most 16 and at most 11 on the collected square target. Filling these representatives above order four remains open.
 
 **Large single traces, 27 December 2026.** [The pair reflection formula](HIGH-TRACES.md) gives square fillings whenever every matched single trace has pole order at least the sum of the two commutator orders minus three. For unrestricted inputs with maximum commutator order $d$, the remaining single labels have order at most $2d-4$. This leaves a cube equation, with no known general solution.
@@ -336,6 +340,10 @@ Use $E:x^2=y^3+17$ (rank 2) as the test bed, and add a rank-0 curve and a CM cur
 **Phase 5 additions, 26 December 2026.** Work in the [simple cubical complex](TREES.md) or on [graph periods](PERIODS.md). In the former, use [the new five-chains](PENCILS.md) and test [the remaining complete-fibre relations](SWITCHES.md#4-the-remaining-group) in defect three. Use [the recovery formula](QUARTIC-SWITCH.md#7-why-uniform-markings-cannot-work) to retain the necessary correlations. Beyond [the support theorem](QUARTIC-FOUR.md), start with [the marked lift](QUINTIC.md#5-a-criterion-for-generation-by-the-quartic-boundaries). Prove simultaneous cancellation or supply other boundaries. [Moving the lift](PAIR-LINK.md#7-eliminating-a-finite-list-of-pair-classes) off any fixed list can introduce new pairs. Retain the full lower correction. The current [upper estimate](TREE-BOUNDS.md) is polynomial in the residue field size. In the latter, use the [faithful order-six projection](PARITY.md#6-the-order-six-symmetry-on-the-example) on the example and determine the image of its remaining periods. Neither test assumes the quadratic correction map is onto.
 
 **Phase 5, simultaneous cancellation, 26 December 2026.** Resolve the [companion differences](MARKED-PAIRS.md#6-the-resulting-test) for actual errors. Then normalize [volume](PAIR-COMPLEX.md#5-a-nonzero-obstruction-for-a-fixed-choice-of-switch-lift) and seek further descent on [the exceptional terms](BALANCED.md#6-the-surviving-cases), allowing more changes of lift. The [six directions](FRESH-LABELS.md) control every other face under the stated separation bound. The [defect-five graph](FIFTH-DEFECT.md) gives another source of relations. These results leave Phase 5 open.
+
+**Phase 5, bounded rank-two relations, 27 December 2026.** [Lift the graph four-chain](BOUNDED-RELATIONS.md#3-both-implications) if a primitive vanishes. It suffices to search at fixed pole orders on both sides. The number of terms is still unbounded.
+
+**Phase 5, independent line twists, 27 December 2026.** [Generic detection survives the twist quotient](PICARD-FLAGS.md#1-why-the-generic-map-still-detects-classes). In every weight try varying the auxiliary line while retaining the other incidences of each upper chamber. The new freedom alone gives no filling bound.
 
 **Phase 5, uniform elliptic generation, 27 December 2026.** [Lift one graph edge at a time](UNIFORM-GENERATION.md#3-lift-edges-before-adding-them). The absolute bound applies before the diagonal quotient. The remaining task is to annihilate these bounded classes in that quotient.
 
