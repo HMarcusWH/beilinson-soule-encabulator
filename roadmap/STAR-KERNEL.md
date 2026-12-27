@@ -10,6 +10,8 @@ $$
 $$
 This uses only quadruples. We prove that $v$ is both a deletion and a projection, and exclude one component of the relative generators from (1). Section 5 solves the equation by finite descent for simultaneous lifts to determinant labels, in every genus and all the degrees of the test. It gives a length bound independent of the functions.
 
+[Stable duality](STAR-DUALITY.md) subsequently removes the separate vector test for first-failure detection, restricts the elliptic equation to one Gale sign and gives a new family with terminating repair.
+
 **Open.** We have no proof that every prescribed $v$ admits such lifts or satisfies (1). The elliptic case and full field vanishing remain open. No stabilized bounding chain is assumed below.
 
 ## 1. Complementary minors and the full kernel

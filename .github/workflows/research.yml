@@ -38,7 +38,7 @@ jobs:
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           repository: HMarcusWH/Riemann-Encabulator-2
-          ref: b4e60896ac063cd25b1fb6cc3028c845956969f4
+          ref: d6bd63f748196c6728807f4a00d954a2ed86b5ff
           path: engine
           sparse-checkout: |
             verification
@@ -81,3 +81,5 @@ jobs:
           python -IB roadmap/shared_faces.py --engine engine
           python -IB roadmap/rank_two.py --engine engine
           python -IB roadmap/star_kernel.py --engine engine
+          python -IB roadmap/odd_star.py --full --engine engine
+          python -IB roadmap/paired_stars.py --engine engine
