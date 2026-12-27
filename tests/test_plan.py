@@ -684,6 +684,12 @@ def test_four_patterns():
     assert flex_jets.check() == [(2, 20), (5, 21), (4, 14), (3, 14)]
 
 
+def test_star_kernel():
+    import star_kernel
+    assert star_kernel.check() == ((450, 90, 21, 20, 1), 56, 248, 78, 261,
+                                   (1, 6, 21, 41, 7), (560, 448, 131, 202, 310))
+
+
 def test_rank_two():
     import rank_two
     assert rank_two.check() == (30, 150, (6, 165, 6, 5, 1, 30), (111, 1740, 111, 110, 1, 30))

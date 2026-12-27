@@ -191,4 +191,6 @@ For odd $m$, the words containing $f_a$ split into $m$ groups of $m-1$ facets ea
 
 For the example of §6 the replay checks the intersections on the normalized functions, the five components of four words at each $f_a$, the impossibility of splitting these into two tens, and the 25 target rows per direct move with the forced exterior support. The minimum is for the specified rank-two equation on the fixed target. The original group class of this example is zero by construction.
 
+[The kernel calculation](STAR-KERNEL.md) identifies the changes modulo rank-three projections, fills odd elliptic vector cycles and gives a terminating algorithm under simultaneous labelling.
+
 **Remaining problem.** For arbitrary two-mark outputs $W$, one must express $\Gamma_m W$ as a boundary of rank-two stars, equivalently change $W$ by a member of $\ker\Gamma_m$ to a vector boundary. The last equivalence follows from (2). A separate filling of the star at each center need not give a single such change.
