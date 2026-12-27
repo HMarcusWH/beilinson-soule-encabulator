@@ -76,6 +76,8 @@ $$
 $$
 This follows by the same slope monotonicity, also after normalizing by a common twist for that vertex. Apply §1, retaining the original simplices wherever all $d_i$ vanish, including all their faces. The compatibility just proved gives a chain map on ordinary orbits. This proves the assertion. In particular a finite filling of a boundary in the fixed subcomplex maps to a filling of that exact boundary.
 
+[Bounded equivariant chains](BOUNDED-BAR.md) extend the cuts to the rows of the stabilizer spectral sequence. This bounds representatives and relative chains in group homology.
+
 ## 4. Cofinal estimates in arbitrary stable size
 
 Fix $n\ge4$, $r\ge n+2$ and a finite $n$-cycle $z$ of $Y_r$. Use precisely the parameters, model and lifts of [COFINAL-FILLINGS §§1 and 5](COFINAL-FILLINGS.md#5-selecting-a-single-sequence-without-exceptional-primes), with $b(s)$ now counting $(n+1)$-simplices in $Y_r$. Every finite specialization has a filling by stability in size $r$ and the finite-constant argument there. If the generic cycle bounds, one filling spreads with bounded support. If it does not, then for every lift of every sufficiently late prescribed specialization

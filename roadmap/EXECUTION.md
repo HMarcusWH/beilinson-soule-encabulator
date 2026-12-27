@@ -36,6 +36,8 @@ For a putative failure fix the characteristic, least failing weight, a failing $
 
 ## 3. Cover all fields independently
 
+The [determinant criterion](DETERMINANT-SYMBOLS.md) now gives a bounded problem on functions for the same first-failure inputs. Project a coloured group cycle to determinant zeros and kernel lines. Seek evaluation columns giving zero [deletion and mixed wedge residuals](DETERMINANT-SYMBOLS.md#5-eliminating-the-deletion-columns) at all determinants. The rank comparison and [equivariant slope bound](BOUNDED-BAR.md) work in either characteristic. Existence for all inputs remains open.
+
 The [cut of a chamber flag](FLAG-CUT.md) now gives a third way to test each primitive. Here is the direct construction to seek.
 
 1. Choose $P$ and fix the height bound using only the padded cycle. Compute $T_1 X$ in rank $n+3$ by retaining the initial edge in the graph at $P$.
