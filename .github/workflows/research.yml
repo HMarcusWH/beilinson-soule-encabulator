@@ -63,3 +63,4 @@ jobs:
           python -IB roadmap/quartic_fibres.py --engine engine
           python -IB roadmap/short_nerve.py --engine engine
           python -IB roadmap/flag_incidence.py --engine engine
+          python -IB roadmap/mixed_quartics.py --engine engine

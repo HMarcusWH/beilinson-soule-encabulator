@@ -50,6 +50,7 @@
 | Nine-sum replay | Verified. The corrected cycle has 140 leading terms and 184 correction terms. The 20 odd slots count coordinates only. | [Full cycle](roadmap/SUMS.md#5-from-the-certificate-to-the-full-cycle) | [Tests](tests/test_plan.py) |
 | Elliptic pencils | Research proof. Remove all cyclic terms conditional on comparisons. Remove repeated entries for the first marked test. | [Transfer](roadmap/CYCLIC-EXTENSION.md) | [Derivative](roadmap/DERIVATIVE-LIFTS.md) |
 | Exterior powers | Research proof. All group cycles tested via geometric projectors. Bounded-width replacement in every dimension. | [Weights](roadmap/EXTERIOR-MAPS.md) · [Lattices](roadmap/LATTICE-INTERVALS.md) | [Replay](roadmap/exterior_maps.py) |
+| Mixed quartics | Research proof. All elliptic inputs through commutator pole order four have zero primitive image under the rank-two comparison. | [Proof](roadmap/MIXED-QUARTICS.md) | [Replay](roadmap/mixed_quartics.py) |
 | Flag incidences | Research proof. Exactly five at each elliptic rank-five row. An explicit link suspension forces other vertices. | [Proof](roadmap/FLAG-INCIDENCE.md) | [Replay](roadmap/flag_incidence.py) |
 | Quartic lattices | Research proof. Signed short-step coverage and simultaneous matrix lifts for the quartic parameter. | [Proof](roadmap/QUARTIC-LATTICES.md) | [Replay](roadmap/short_nerve.py) |
 | Two elliptic fibres | Research proof. The two nonconstant diagonal entries at commutator order four can be treated together. | [Proof](roadmap/QUARTIC-FIBRES.md) | [Replay](roadmap/quartic_fibres.py) |
@@ -125,8 +126,9 @@ For a closed input of degree at most three whose fibre factors all have degree a
 
 ### 3.3 Full conjecture in parallel
 
+- **Mixed quartics.** Use [the separation estimate](roadmap/MIXED-QUARTICS.md#1-comparing-inverse-conjugators-at-an-edge) at larger orders. The missing step is a reduction of an arbitrary representative modulo diagonal images, or a filling without the bound.
 - **Flag incidences.** Start with [every incident column](roadmap/FLAG-INCIDENCE.md#3-telescoping-and-termination) at each prescribed row. Keep the outside equations. The link example requires other type-zero vertices. Seek a termination argument for this change of vertex.
-- **Quartic lattices.** The [separation argument](roadmap/QUARTIC-LATTICES.md#6-what-this-resolves) works between the semisimple cases of order four. Control the shared edge equations with other pole orders and with arbitrary unipotent trace differences.
+- **Quartic lattices.** The [separation argument](roadmap/QUARTIC-LATTICES.md#6-what-this-resolves) works between the semisimple cases of order four. [Mixed quartics](roadmap/MIXED-QUARTICS.md) combines the lower orders and the unipotent reductions through order four.
 - **Two elliptic fibres.** Use the [simultaneous square formula](roadmap/QUARTIC-FIBRES.md#4-a-simultaneous-square-formula) on cycles with all three traces in $k[x]$. For other inputs check the field of each shared symbol before separating pairs.
 - **Low commutators.** Reduce the [square residual](roadmap/LOW-COMMUTATORS.md#1-filling-pairs-and-keeping-the-residual) at higher pole order by lifting entire single-labelled cubes. The first new order is four. Include the cross terms when several pole orders occur.
 - **One flag at two places.** Fix the [graph target](roadmap/FLAG-CUT.md#4-a-single-line-and-graph-cycles) before searching. A circuit at one horizontal flag must be counted at every one of its horizontal faces. Seek a terminating construction for their sum.
