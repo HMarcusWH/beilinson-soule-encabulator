@@ -77,6 +77,8 @@ on the **same** chain $d$ of length-$m$ tuples. Given such a $d$, take $a=-[1]*d
 
 The group-link calculation supplies evaluation expressions for $\delta_m z$ before requiring the second equation. A change of such an expression by an element of $\ker R_{m-1}$ need not obviously make it closed. This is the remaining simultaneous problem. The [shared-face theorem](SHARED-FACES.md) solves a family with genuine interactions between different determinants.
 
+[Two markings](RANK-TWO.md) reduce the remaining primitive test to finding the correction among rank-two relations. Necessity for a stably zero input follows from the same markings on the stabilized cone.
+
 ## 5. A nonzero wedge with incompatible representatives
 
 Run

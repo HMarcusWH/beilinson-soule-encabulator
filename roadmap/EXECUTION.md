@@ -46,6 +46,8 @@ The [small pole window](POLE-WINDOW.md) now proves necessity of the small equati
 
 At genus one [compute the outgoing differential](TERMINAL-DIFFERENTIAL.md). Every generally prepared group input passes this test. On one general incoming support its kernel is exactly the incoming line. Try [successive removal on overlapping supports](TERMINAL-DIFFERENTIAL.md#6-exactness-on-every-general-incoming-support), retaining all determinants that receive contributions from several supports. Existence of a suitable cover remains open.
 
+[Two markings](RANK-TWO.md) give the target as a sum of rank-two stars in every genus. The boundary of an incoming star uses two orders of omission, with the opposite signs in (2) there. Check cancellation on all function lists. For a common family use [pairwise ratio tests](RANK-TWO.md#5-shared-rank-two-configurations-in-any-genus). For general families a joint change by a zero star sum is still missing.
+
 For primitive detection, [remove the wedge condition](TORUS-CYCLES.md) by the comparison to diagonal actions on sums of line bundles. Work with the entire collected deletion before rank projection. [Shared faces at different elliptic determinants](SHARED-FACES.md) admit a single coning construction. For the remaining cases, the evaluation expression from group links needs a correction in the kernel of evaluation making it a function cycle.
 
 When there are no private terms, [a common pool of columns](COLUMN-POOL.md) can still work. Check that the labels of each repeated term come from simultaneous column representatives, use the outgoing A and B equations, and cone the simplex cycle. A general change between different such presentations is missing.
