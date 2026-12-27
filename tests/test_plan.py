@@ -676,6 +676,14 @@ def test_translated_boxes():
     assert defects == (0, 0, 0, 2, 14, 64, 244)
 
 
+def test_four_patterns():
+    import four_patterns
+    import flex_jets
+    assert four_patterns.check() == (0, 7, 2, [412, 414])
+    assert four_patterns.repeated() == 387
+    assert flex_jets.check() == [(2, 20), (5, 21), (4, 14), (3, 14)]
+
+
 def test_four_marks():
     import four_marks
     four_marks.check()
