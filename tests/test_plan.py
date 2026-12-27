@@ -684,6 +684,11 @@ def test_four_patterns():
     assert flex_jets.check() == [(2, 20), (5, 21), (4, 14), (3, 14)]
 
 
+def test_flag_incidence():
+    import flag_incidence
+    assert flag_incidence.check() == ((251, 360), (600, 1560, 720, 120, 6), (1080, 3900, 600))
+
+
 def test_short_nerve():
     import short_nerve
     assert short_nerve.check() == (
