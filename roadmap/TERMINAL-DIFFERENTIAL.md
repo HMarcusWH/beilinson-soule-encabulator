@@ -129,6 +129,8 @@ A projective equality on a dense open would persist under the indicated changes 
 
 **Overlapping supports.** The same proof gives a terminating sufficient test on a finite union of such supports. At any stage select a support with nonempty set $U$ of middle generators belonging only to it among the remaining supports. Retain the A and B edges between members of $U$ for which no generator of the other remaining supports contributes at that determinant. If this graph on $U$ is connected, subtract the common coefficient times the selected incoming vector, in its orientations. This removes $U$ and introduces no generator outside the remaining union. The remainder is still a cycle. If such removals exhaust the union, every cycle represented on it is a boundary. This includes unions with mutually disjoint sets of outgoing determinants. It is open here whether arbitrary prepared primitive cycles admit such a cover or some other expression by incoming vectors.
 
+For [a common pool of columns](COLUMN-POOL.md), the simplex construction also treats overlaps with no private terms.
+
 ## 7. Exact replay on thirty terms
 
 Run

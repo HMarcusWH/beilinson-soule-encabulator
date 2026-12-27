@@ -50,6 +50,7 @@
 | Nine-sum replay | Verified. The corrected cycle has 140 leading terms and 184 correction terms. The 20 odd slots count coordinates only. | [Full cycle](roadmap/SUMS.md#5-from-the-certificate-to-the-full-cycle) | [Tests](tests/test_plan.py) |
 | Elliptic pencils | Research proof. Remove all cyclic terms conditional on comparisons. Remove repeated entries for the first marked test. | [Transfer](roadmap/CYCLIC-EXTENSION.md) | [Derivative](roadmap/DERIVATIVE-LIFTS.md) |
 | Exterior powers | Research proof. All group cycles tested via geometric projectors. Bounded-width replacement in every dimension. | [Weights](roadmap/EXTERIOR-MAPS.md) · [Lattices](roadmap/LATTICE-INTERVALS.md) | [Replay](roadmap/exterior_maps.py) |
+| A common elliptic determinant | Research proof. Arbitrarily many general columns with full overlap. The seven-column kernel has dimension six. | [Proof and replay](roadmap/COLUMN-POOL.md) |
 | Elliptic terminal complex | Research proof. Pair tests force the coefficients on one general support. Two incoming vectors cover a 55-term example. | [Proof and replay](roadmap/TERMINAL-DIFFERENTIAL.md) |
 | A small pole window | Research proof. Degree $mg$ targets with residual pole cap $(m+1)g$. Higher preparatory poles allowed. | [Proof and replay](roadmap/POLE-WINDOW.md) |
 | Comparing pole reductions | Research proof. General balanced fillings of low targets need no larger poles than $(m+1)g$. | [Proof and replay](roadmap/COMPARING-LIFTS.md) |
@@ -137,6 +138,7 @@ For a closed input of degree at most three whose fibre factors all have degree a
 
 ### 3.3 Full conjecture in parallel
 
+- **A common elliptic determinant.** [Apply simplex coning](roadmap/COLUMN-POOL.md) where compatible columns over a single determinant exist. Compare different choices of determinant and row scaling before extending this to general primitive cycles.
 - **Elliptic terminal complex.** [Use the outgoing equations](roadmap/TERMINAL-DIFFERENTIAL.md) to force a common coefficient on private parts of overlapping supports. A general covering or generation theorem for primitive cycles is missing.
 - **A small pole window.** Use [the exact test](roadmap/POLE-WINDOW.md#1-the-test-and-its-quantifiers). At elliptic rank five seek a joint span proof using deletions and the thirty-row family. The construction from a stabilized boundary proves necessity only.
 - **Comparing pole reductions.** [Compare the lifts](roadmap/COMPARING-LIFTS.md) before cancelling terminal coefficients. The theorem covers general balanced evaluations and general deletions. No moving argument for unrestricted relations is known here.

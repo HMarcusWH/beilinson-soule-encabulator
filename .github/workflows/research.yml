@@ -38,7 +38,7 @@ jobs:
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           repository: HMarcusWH/Riemann-Encabulator-2
-          ref: 244dd7671c2c7bc583f351e7bd9464511475f0a6
+          ref: b4e60896ac063cd25b1fb6cc3028c845956969f4
           path: engine
           sparse-checkout: |
             verification
@@ -77,3 +77,4 @@ jobs:
           python -IB roadmap/plucker_reduction.py --engine engine
           python -IB roadmap/pole_window.py --engine engine
           python -IB roadmap/terminal_differential.py --engine engine
+          python -IB roadmap/column_pool.py --engine engine
