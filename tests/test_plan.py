@@ -684,6 +684,11 @@ def test_four_patterns():
     assert flex_jets.check() == [(2, 20), (5, 21), (4, 14), (3, 14)]
 
 
+def test_determinant_links():
+    import determinant_links
+    assert determinant_links.check() == ((-12, -12), (72, 318, 48, 48, 47), 8, 3, None)
+
+
 def test_paired_stars():
     import paired_stars
     assert paired_stars.check() == (((8, 8, 15), 32, 128), 48, (2, 0, 1, 0), (455, 84, 1, 538))
