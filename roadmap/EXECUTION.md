@@ -44,6 +44,8 @@ For [general balanced fillings](COMPARING-LIFTS.md), use the common comparison t
 
 The [small pole window](POLE-WINDOW.md) now proves necessity of the small equation by starting over with a genuine stabilized boundary when the stable class vanishes. It handles the extra large pole from the apex and the partial determinant arrays. For the universal test it is enough to produce the small equation for one valid preparation per input. The open problem is to do so without assuming the boundary.
 
+At genus one [compute the outgoing differential](TERMINAL-DIFFERENTIAL.md). Every generally prepared group input passes this test. On one general incoming support its kernel is exactly the incoming line. Try [successive removal on overlapping supports](TERMINAL-DIFFERENTIAL.md#6-exactness-on-every-general-incoming-support), retaining all determinants that receive contributions from several supports. Existence of a suitable cover remains open.
+
 The [cut of a chamber flag](FLAG-CUT.md) now gives a third way to test each primitive. Here is the direct construction to seek.
 
 1. Choose $P$ and fix the height bound using only the padded cycle. Compute $T_1 X$ in rank $n+3$ by retaining the initial edge in the graph at $P$.

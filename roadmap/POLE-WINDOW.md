@@ -177,6 +177,8 @@ Full rational Beilinson–Soulé vanishing over fields makes every stable primit
 
 Thus the universal **existence** of the small solutions is equivalent to the original conjecture. For the elliptic weight-two, degree-four case over $\overline{\mathbb Q}$ the corresponding equivalence uses the pure primitives for that curve, since lower weights and the constant group in this degree vanish. One must still generate the terminal sums, with their actual rational coefficients, by the indicated relations. A proof that a stable boundary would yield these relations cannot itself be used to assume such a boundary.
 
+For genus one [the terminal complex](TERMINAL-DIFFERENTIAL.md) gives a necessary cycle condition and proves generation on individual general incoming supports and some unions.
+
 ## 7. Exact checks
 
 Run

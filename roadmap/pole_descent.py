@@ -54,7 +54,7 @@ def inverse(matrix):
     return [r[n:] for r in rows]
 
 
-def lifts():
+def lifts(matrix=C):
     # The first five evaluation rows are invertible. On all six the
     # relation has coefficients 1/(2 y h'(x)). Use row j of C^{-1}.
     basis = [(1, x, x*x, y, x*y) for x, y in POINTS]
@@ -62,13 +62,13 @@ def lifts():
     denom = [2*y*value(derivative(H), x) for x, y in POINTS]
     weights = [pow(z, -1, P) for z in denom]
     assert all(not dot(w, weights) for w in zip(*basis))
-    assert all(all(row) for row in C)
+    assert all(all(row) for row in matrix)
     groups = []
-    for j, dual in enumerate(inverse(C)):
+    for j, dual in enumerate(inverse(matrix)):
         u = [x*y % P for x, y in zip(dual, denom)]
         assert all(u)
         group = []
-        for i, v in enumerate(zip(*C)):
+        for i, v in enumerate(zip(*matrix)):
             vals = [x*y % P for x, y in zip(u, v)]
             assert dot(weights, vals) == int(i == j)
             if i == j:
@@ -106,11 +106,11 @@ def check_flags(s, others):
     return pairs
 
 
-def example():
+def example(matrix=C):
     assert all(P % k for k in range(2, 32)) and P == 1021
     assert all(y*y == x**3+17 for x, y in POINTS)
     assert len(set(POINTS)) == 6 and all(not value(H, x) for x, _ in POINTS)
-    groups = lifts()
+    groups = lifts(matrix)
     prev, pairs = H, 0
     for group in groups:
         for i, s in enumerate(group):

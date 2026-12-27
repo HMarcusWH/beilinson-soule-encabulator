@@ -684,6 +684,11 @@ def test_four_patterns():
     assert flex_jets.check() == [(2, 20), (5, 21), (4, 14), (3, 14)]
 
 
+def test_terminal_differential():
+    import terminal_differential
+    assert terminal_differential.check() == (600, 210, 55, 53)
+
+
 def test_pole_window():
     import pole_window
     assert pole_window.check() == ((10, 5, 5, 1), (175, 43), 252)

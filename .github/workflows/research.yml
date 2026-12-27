@@ -76,3 +76,4 @@ jobs:
           python -IB roadmap/pole_descent.py --engine engine
           python -IB roadmap/plucker_reduction.py --engine engine
           python -IB roadmap/pole_window.py --engine engine
+          python -IB roadmap/terminal_differential.py --engine engine
