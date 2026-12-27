@@ -50,6 +50,7 @@
 | Nine-sum replay | Verified. The corrected cycle has 140 leading terms and 184 correction terms. The 20 odd slots count coordinates only. | [Full cycle](roadmap/SUMS.md#5-from-the-certificate-to-the-full-cycle) | [Tests](tests/test_plan.py) |
 | Elliptic pencils | Research proof. Remove all cyclic terms conditional on comparisons. Remove repeated entries for the first marked test. | [Transfer](roadmap/CYCLIC-EXTENSION.md) | [Derivative](roadmap/DERIVATIVE-LIFTS.md) |
 | Exterior powers | Research proof. All group cycles tested via geometric projectors. Bounded-width replacement in every dimension. | [Weights](roadmap/EXTERIOR-MAPS.md) · [Lattices](roadmap/LATTICE-INTERVALS.md) | [Replay](roadmap/exterior_maps.py) |
+| Star kernel | Research proof. Odd elliptic vector cycles fill. Labelled repairs terminate in all degrees. The general quadruple equation is open. | [Proof and replay](roadmap/STAR-KERNEL.md) |
 | Two markings | Research proof. Universal test using two-by-two minors. Sharp six-move minimum on a 150-row elliptic target outside the shared family. | [Proof and replay](roadmap/RANK-TWO.md) |
 | Shared elliptic faces | Research proof. All deletion cycles are harmless for primitive detection under the lower-weight hypothesis. Joint generation on shared faces of a general list. | [Torus comparison](roadmap/TORUS-CYCLES.md) · [Seven determinants](roadmap/SHARED-FACES.md) |
 | A common elliptic determinant | Research proof. Arbitrarily many general columns with full overlap. The seven-column kernel has dimension six. | [Proof and replay](roadmap/COLUMN-POOL.md) |
@@ -140,6 +141,7 @@ For a closed input of degree at most three whose fibre factors all have degree a
 
 ### 3.3 Full conjecture in parallel
 
+- **Star kernel.** For odd elliptic inputs [solve (9)](roadmap/STAR-KERNEL.md#4-which-relative-generators-can-enter-the-repair) on all quadruples, including exterior ones. Try splitting the target into [simultaneously labelled cycles](roadmap/STAR-KERNEL.md#5-a-terminating-descent-with-determinant-labels) plus relative generators. [Check the trace](roadmap/STAR-KERNEL.md#8-overlapping-lists-and-the-obstruction-before-forgetting-labels) before retaining group labels. In other degrees keep the vector homology test too.
 - **Two markings.** [Compute the rank-two targets](roadmap/RANK-TWO.md#2-a-target-computed-from-the-cycle) from actual group cycles. Seek a change in the kernel of the star map turning their configurations into vector boundaries. The shared-list argument leaves arbitrary coincidences open.
 - **Shared elliptic faces.** [Solve both equations on the same chain](roadmap/TORUS-CYCLES.md#4-consequence-for-simultaneous-equations). Look for a reduction of arbitrary collected faces to [the shared family or its flag test](roadmap/SHARED-FACES.md#4-a-finite-extension-test). Incompatible translations alone no longer obstruct primitive detection.
 - **A common elliptic determinant.** [Apply simplex coning](roadmap/COLUMN-POOL.md) where compatible columns over a single determinant exist. Compare different choices of determinant and row scaling before extending this to general primitive cycles.
