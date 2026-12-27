@@ -175,6 +175,8 @@ Take $k=\overline{k_0(c,u_1,u_2,\ldots)}$, $U=\overline{k(t)}$ and a lift $\sigm
 
 ### Exterior powers on the same input
 
+**One flag at two places, 27 December 2026.** The [flag construction](FLAG-CUT.md) gives an equivalent all-weight test with one horizontal type set. Degree four admits a rank-nine triangle target or rank-seven graph cycles in a prescribed range. The existence of simultaneous fillings remains open.
+
 **Four directions, 26 December 2026.** In the [elliptic unipotent family](FOUR-PATTERNS.md) with pole order at most four the primitive image vanishes, including for repeated marks and multiple branch zeros. The proof uses the actual centralizer and elliptic inversion. General pairs and all-weight coverage remain open.
 
 **Translated boxes, 26 December 2026.** The [unipotent reduction](TRANSLATED-BOXES.md) now allows arbitrarily many directions under a condition on box intersections. It covers generic elliptic data in that family. An abstract four-direction pattern misses two dimensions. Its translation subgroup is excluded for elliptic data with simple branch zeros. General vanishing remains open.

@@ -1,6 +1,6 @@
 # Closure plan and current proof obligations
 
-26 December 2026 · [Exact target](../target.md) · [Research log](../research-log.md) · [Source checks](CLOSURE.md#checking-both-bounds-on-the-same-input)
+27 December 2026 · [Exact target](../target.md) · [Research log](../research-log.md) · [Source checks](CLOSURE.md#checking-both-bounds-on-the-same-input)
 
 The target is $K_n^{(q)}(F)_{\mathbb Q}=0$ for every field $F$, positive weight $q$ and $n\ge2q$. A single explicit nonzero class with a proof of nonvanishing would instead refute it. The elliptic test concerns only one family in $(q,n)=(2,4)$.
 
@@ -34,6 +34,12 @@ For a putative failure fix the characteristic, least failing weight, a failing $
 4. For different fixed sets seek square fillings satisfying the single-label equations simultaneously. In the [integral presentation](MATRIX-LOOPS.md#6-a-presentation-using-only-integral-tuples-up-to-simultaneous-conjugation) this requires common admissibility of the matched entries. It suffices to do this after subtracting the specified diagonal images. **Open** for general cycles.
 
 ## 3. Cover all fields independently
+
+The [cut of a chamber flag](FLAG-CUT.md) now gives a third way to test each primitive. Here is the direct construction to seek.
+
+1. Choose $P$ and fix the height bound using only the padded cycle. Compute $T_1 X$ in rank $n+3$ by retaining the initial edge in the graph at $P$.
+2. At each horizontal type set $0,2,\ldots,n+1$ take vertical circuits with actual determinant valuations in the fixed strip. Retain the simultaneous orbit of every face. The alternative columns are differences of two consecutive triangles with a common long edge, without the strip bound.
+3. Match the rows missing type $n+1$ while cancelling **every** other row. A finite solution suffices directly. The formula from a chamber filling proves necessity only. Seeking such solutions for all inputs remains open.
 
 For each universal input the free-module matrix retains only indecomposable chambers. A sufficient construction would group columns into relative cycles on the indecomposable rank-$(n+2)$ panels and express the target as a sum of their rank-$(n+1)$ outputs. Keep the lower affine modules even when the input is free. Either construct this sum directly or use [the cofinal sequence](COFINAL-FILLINGS.md#5-selecting-a-single-sequence-without-exceptional-primes) with the two-row cost. For the latter, first fix a spread of the boundary, then select specializations escaping all the small-solution exceptional polynomials. Prove an upper bound $o(\log M)$ on those same specializations, where $M$ is the complexity parameter there.
 

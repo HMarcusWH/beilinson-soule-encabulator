@@ -684,6 +684,11 @@ def test_four_patterns():
     assert flex_jets.check() == [(2, 20), (5, 21), (4, 14), (3, 14)]
 
 
+def test_flag_cut():
+    import flag_cut
+    assert flag_cut.check() == ((128, 128), (64, 128), (128, 256), (512, 1024), (2, 3, 5))
+
+
 def test_four_marks():
     import four_marks
     four_marks.check()
