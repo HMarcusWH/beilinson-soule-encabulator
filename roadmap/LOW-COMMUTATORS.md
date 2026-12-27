@@ -11,7 +11,7 @@ $$
 $$
 Use determinant-one lifts. Then $e=\partial k_2$ with $k_2\in\mathcal K_2$. There is a terminating search on these promised inputs. No bound on the individual trace poles, no unipotence condition and no restriction on the number of pairs are needed. The correcting pairs need not satisfy (1).
 
-Consequently every class admitting such an edge representative has zero primitive image by [MATRIX-LOOPS (6)–(8)](MATRIX-LOOPS.md#5-the-edge-equation), with the rank-two comparison used there. This includes elliptic curves. Producing such representatives for arbitrary classes remains open. The bound is on the **commutator**, different from a bound on the parameter in [the unipotent calculation](MATRIX-BOX.md#1-common-fixed-cells), where $f$ is a constant times a square.
+Consequently every class admitting such an edge representative has zero primitive image by [MATRIX-LOOPS (6)–(8)](MATRIX-LOOPS.md#5-the-edge-equation), with the rank-two comparison used there. This includes elliptic curves. The [two-fibre proof](QUARTIC-FIBRES.md) covers the order-four obstruction with two nonconstant diagonal entries on elliptic curves. Producing representatives covered by these theorems for arbitrary classes remains open. The bound is on the **commutator**, different from a bound on the parameter in [the unipotent calculation](MATRIX-BOX.md#1-common-fixed-cells), where $f$ is a constant times a square.
 
 ## 1. Filling pairs and keeping the residual
 

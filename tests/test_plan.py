@@ -684,6 +684,11 @@ def test_four_patterns():
     assert flex_jets.check() == [(2, 20), (5, 21), (4, 14), (3, 14)]
 
 
+def test_quartic_fibres():
+    import quartic_fibres
+    assert quartic_fibres.check() == ((946, 14), (24, 28), 16)
+
+
 def test_low_commutators():
     import low_commutators
     assert low_commutators.check() == (
