@@ -684,6 +684,11 @@ def test_four_patterns():
     assert flex_jets.check() == [(2, 20), (5, 21), (4, 14), (3, 14)]
 
 
+def test_rank_two():
+    import rank_two
+    assert rank_two.check() == (30, 150, (6, 165, 6, 5, 1, 30), (111, 1740, 111, 110, 1, 30))
+
+
 def test_shared_faces():
     import shared_faces
     assert shared_faces.check() == (105, 99, 6, 24)
