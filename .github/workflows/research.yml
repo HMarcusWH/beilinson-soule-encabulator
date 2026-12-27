@@ -60,3 +60,4 @@ jobs:
           python -IB roadmap/four_patterns.py --full --engine engine
           python -IB roadmap/flag_cut.py --engine engine
           python -IB roadmap/low_commutators.py --engine engine
+          python -IB roadmap/quartic_fibres.py --engine engine
