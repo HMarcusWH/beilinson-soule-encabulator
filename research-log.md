@@ -361,6 +361,8 @@ Reproduce the projective-line calculation with the exact engine. The four signed
 
 ## 26 December 2026 · Exterior maps, bounded width and opposite panels
 
+**Projective determinant descent, 27 December 2026.** [The line comparison](roadmap/PROJECTIVE-SYMBOLS.md) permits independent column scalings in the all-weight test. [A terminating reduction](roadmap/PROJECTIVE-SYMBOLS.md#4-every-deficient-array-is-a-sum-of-evaluations) removes every rank-deficient row. Full-rank arrays in a common pencil also admit descent. The unrestricted full-rank equations remain open.
+
 **Determinant symbols, 27 December 2026.** [Two moves on functions](roadmap/DETERMINANT-SYMBOLS.md) detect the rank obstruction in every weight. [Bounded equivariant chains](roadmap/BOUNDED-BAR.md) bound the pole orders of targets and certificates by genus and rank. Deletion reduces to cycles and exterior powers at each determinant. The simultaneous evaluation step remains open.
 
 **Trace-fibre fillings, 27 December 2026.** [The signed box proof](roadmap/TRACE-FIBRES.md) fills one- and two-value trace boxes at every pole order, including repeated zeros and mixtures under the shared-edge condition. This settles the unipotent family with distinct residual roots. Every exterior row cancels. A bounded example requires multiple hyperbolic labels in one pair. Arbitrary bounded targets and all-weight vanishing remain open.

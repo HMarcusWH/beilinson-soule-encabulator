@@ -14,6 +14,8 @@ This is equality in the free signed row space of §1, including every row outsid
 
 Quantify over the [first-failure inputs](FIRST-ORBIT.md#4-a-universal-test), where $x$ stabilizes to a pure weight-$q$ primitive. Solvability for all of them is equivalent to rational Beilinson–Soulé vanishing over fields. Indeed full vanishing makes each such stable class zero by [localization](FIRST-ORBIT.md#3-sharp-size-and-stabilization). At a first failure the lower weights vanish and the generic primitive is nonconstant. The rank-$n$ exclusion in that same calculation contradicts the left side of (1). This includes all $n\ge 2q$ in each characteristic, using the weight-one base case there. **Open.** We have no proof of membership for every such input.
 
+[The projective comparison](PROJECTIVE-SYMBOLS.md) permits further column scalings and a full-rank projection for the primitive test. The original vector comparison below keeps all its hypotheses.
+
 ## 1. Rows and moves
 
 For $s\ge3$ use nonzero $f\in A$ with simple affine zeros, taken up to $k^\times$. Allow constants. At every zero $P$ take an ordered row of $s$ nonzero elements of $k$ up to a common scalar **at that point**. Write
