@@ -40,6 +40,8 @@ The [determinant criterion](DETERMINANT-SYMBOLS.md) now gives a bounded problem 
 
 Alternatively [pass to lines](PROJECTIVE-SYMBOLS.md). In the projected system retain only full-rank arrays, in every evaluation and deletion as well as the target. [Single-pencil inputs](PROJECTIVE-SYMBOLS.md#5-a-degree-descent-for-one-pencil) can be removed recursively. For positive genus [the projection and descent argument](SIMULTANEOUS-DESCENT.md) replaces each group target by a sum at degree $mg$. First seek relations among these sums. In genus one [the pole-$m+1$ family](SIMULTANEOUS-DESCENT.md#6-sharp-fillings-one-order-higher) gives exact relations. Any claim of generation must handle the simultaneous coefficients of the entire sum, including all new rows.
 
+For [general balanced fillings](COMPARING-LIFTS.md), use the common comparison to eliminate upper orders. In genus one test the thirty-row relations jointly with five-point deletions at rank five. An arbitrary filling may have exceptional incidences or larger differences of orders. The projection lemma for targets alone does not remove those constraints.
+
 The [cut of a chamber flag](FLAG-CUT.md) now gives a third way to test each primitive. Here is the direct construction to seek.
 
 1. Choose $P$ and fix the height bound using only the padded cycle. Compute $T_1 X$ in rank $n+3$ by retaining the initial edge in the graph at $P$.

@@ -684,6 +684,11 @@ def test_four_patterns():
     assert flex_jets.check() == [(2, 20), (5, 21), (4, 14), (3, 14)]
 
 
+def test_plucker_reduction():
+    import plucker_reduction
+    assert plucker_reduction.check() == ((10, 10, 1), (3, 15, 3))
+
+
 def test_pole_descent():
     import pole_descent
     assert pole_descent.check() == (30, 6, 7)

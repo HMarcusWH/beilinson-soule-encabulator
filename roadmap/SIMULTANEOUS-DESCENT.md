@@ -194,4 +194,6 @@ The script certifies the required nonvanishings modulo 1021, including all denom
 
 There are thirty degree-five rows, six exterior rows and seven moves. The script checks $30\cdot19$ exclusions in (4) and multiplies back over the integers. With the high rows retained, RE2 checks that the rational intersection of the move span with the low support has dimension one. It drops to zero on removing **each** move. Changing one high sign loses the target by exact rank. The removal tests concern this list. The pole-five lower bound uses the flag functional against the entire lower presentation.
 
+[Comparing lifts](COMPARING-LIFTS.md) gives a consistent reduction of general balanced fillings, including an explicit genus-one description of their residual relations.
+
 **Remaining problem.** For the group sums of §4 find enough relations to cancel all terminal coefficients together. Even in genus one §6 gives relations with many linked outputs and no decreasing measure on the remaining sum. Neither density of each position nor the existence of the sharp fillings proves this spanning assertion.
