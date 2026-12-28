@@ -961,6 +961,12 @@ def test_degree_descent():
                      (4,): (1, 0, 0, 1), (2, 1, 1): (64, 240, 176, 3)}
 
 
+def test_cubic_window():
+    import cubic_window
+    assert cubic_window.check() == (5, (4, 5))
+    assert cubic_window.family() == ({0: 1, 2: 13, 3: 16}, 8)
+
+
 def test_support_search():
     import support_search
     stats, costs, patterns = support_search.check()

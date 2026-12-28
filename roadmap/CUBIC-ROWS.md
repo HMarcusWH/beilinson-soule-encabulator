@@ -68,3 +68,52 @@ $$
 It is onto. Start from any absolute cycle, perform degree descent, and project. The lower five-lists have zero value individually by §§2–3. The cubic terms are of the stated form after twisting, and their signed rows cancel. Conversely every element in the displayed image belongs to $M$ by construction.
 
 **Open.** Show this map is zero. A sufficient condition is generation of the projected cycles by six-boundaries and the low lists of §3. Matching just the two-point parts $D_i$ of the fibre divisors does not check $J$. Their third points, the order and all shared rows matter. Neither the finite box ranks nor the small-support bar theorem addresses this unrestricted kernel.
+
+## 5. A rational family and a complete finite calculation
+
+Here is a test of the actual cubic differential. It uses exact functions on the smooth elliptic curve
+$$
+          X:\ y^2=x^3-x+1,\qquad
+          g_{ab}=\frac{(a+b)x+y-1}{ax+b}.
+$$
+Start with $\infty,0,1,x$. Adjoin $g_{ab}$ in lexicographic order for $-n\le a,b\le n$ integral with $b(a+b)\ne0$. The extended pool appends the remaining nonzero pairs in that box. The coordinates generate the whole function field, since $y=g_{0,1}-x+1$. This is a test of projective lists. No assertion about density of a particular bar presentation is needed.
+
+**Space tested.** Use every increasing five-subset of maximum degree exactly three as a separate input coordinate. Delete with sign and retain only degree-three quadruples modulo projectivity with the ordering sign. Call this matrix $W$. Translation and odd projection are applied **after** testing its kernel. Thus we treat literal cancellation of projective cubic rows. This can be a stronger condition on inputs than cancellation in §4.
+
+**Consequence under the comparisons of §1.** Every element of $\ker W$ has zero value after projection for each of the three pools below. In particular any absolute cycle of degree at most three supported in one of these pools has zero $K$-value. The proof uses an extra type of relation beyond six-boundaries.
+
+Run from the root with [RE2](SPLIT-FILLINGS.md#3-exact-exterior-row-test).
+
+~~~sh
+.venv/bin/python -B roadmap/cubic_window.py
+.venv/bin/python -B roadmap/cubic_window.py --full --engine /path/to/RE2
+~~~
+
+| Pool | Input lists | Kernel | Six-list rank | With projectivities | With auxiliary lists | With variation |
+|---|---:|---:|---:|---:|---:|---:|
+| $n=1$ | 19 | 5 | 4 | 5 | 5 | 5 |
+| $n=1$ extended | 149 | 82 | 44 | 82 | 82 | 82 |
+| $n=2$ | 667 | 208 | 135 | 199 | 207 | 208 |
+
+The last two columns simply retain the previous span for the first two pools. For $n=2$ the successive deficits are $73,9,1,0$.
+
+**Computing degrees.** The [script](cubic_window.py) represents a cross-ratio by a pair $u,v$ in $\mathbb Q[x,y]/(y^2-x^3+x-1)$ using determinant products. The degree is the degree in $x$ of the norm of $u-Tv$ after removing its content in $\mathbb Q[x]$, for a transcendental $T$. Indeed the roots on the curve are the fixed base divisor and the generic fibre, which avoids infinity. The norm pushes the affine zero divisor to the $x$-line with multiplicities. At each finite $x$ the generic order is the sum of the fixed minimum orders upstairs. This is just the valuation of the content. The quadratic in $T$ has coefficients spanning the same space as the norms of $u,v,u-v$. Take the maximum degree of the three norms minus their gcd degree. This works over the rational parameter field too.
+
+For equality of ratios rationalize the denominator and use $(A+By)/C$ with polynomial coefficients, no common factor and monic $C$. All 24 orderings are recovered from the six anharmonic transforms by direct comparison on a nonconstant ratio. A five-list is compared by the ordered pair of ratios with its first three entries as frame. The sign of the permutation to a common frame is retained.
+
+**Columns.** First take every six-subset of maximum degree three, dropping its lower five-faces. Then add signed identifications of projectively equivalent five-lists. The 21 further six-lists in the script use the frame $\infty,0,1$ and three explicit functions. They were found by putting two lists with a shared cubic face in the same frame and repeating on the exterior terms. Each witness is given by ordered quadruple indices or polynomial coefficients. The check recomputes all its faces, including those outside the original pool. The lower five-lists have zero value individually by §§2–3. RE2 checks the next differential on every column. On the final 232 columns the full rank is 221 and the rank on the 23 exterior coordinates is 13. The difference is 208. This subtraction requires simultaneous exterior cancellation.
+
+**The last direction.** Number the $n=2$ pool from zero. Keep the order, but let entries $4,5,6$ now be $g_{t,t},g_{t,-1},g_{t,1}$ respectively. Write $[i,j,k,l,m]$ for the five indicated entries. Put
+$$
+\begin{aligned}
+ Z(t)={}&[2,3,5,6,8]-[0,4,6,8,15]-[0,3,4,6,8]\\
+        &+[0,2,6,8,15]-[0,2,3,6,8]+[0,2,3,6,12].
+\end{aligned}
+$$
+At $t=-2$ these are the original entries. At $t=2$ use the other entries of the same pool, sorting with sign. The script confirms that $Z(-2)$ is outside the first 231 columns, while $Z(2)$ is in their span and its exact solution multiplies back. This proves failure of those columns alone.
+
+Over $\mathbb Q(t)$ the 30 deletions consist of one constant, 13 degree-two and 16 degree-three faces. The last 16 cancel in eight signed pairs by polynomial identities. These are symbolic calculations with $t$ indeterminate. In the odd translation quotient every lower face is zero by §2. For the degree-two maps over the parameter field the sum of a fibre is the class of its degree-two line bundle and is rational over that field. The reflection therefore extends over the good local rings as in §2. Projective equalities of cubic faces also extend there by the three-point frame. The constant ratio belongs to the base ring in the relative comparison. Both endpoints have distinct entries in every list, as checked by the grid determinants.
+
+Pull the parameter back along the degree-two map $x:X\to\mathbb P^1$. By §1 the projected value on this parameter curve is affine on the open of distinct entries. It is also unchanged by parameter inversion because $x(-P)=x(P)$. Thus its additive part vanishes, first on the common open and then everywhere by taking differences. The value is constant. In particular the column $Z(-2)-Z(2)$ has zero value. This proves the last rank step and also proves zero value for **every** $Z(t)$ with the indicated entries distinct in each list. The argument for this column uses variation in $K$-theory. It does not construct an explicit six-chain bounding that difference in the translation quotient.
+
+The geometric result here depends on §1. The ranks are finite evidence independent of that comparison. General generation still requires treating arbitrary functions and arbitrary shared cubic rows, including cancellations that use the translation quotient itself.

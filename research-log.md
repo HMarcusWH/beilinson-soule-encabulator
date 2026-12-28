@@ -530,6 +530,12 @@ python3 -IB roadmap/two_fields.py --engine /path/to/RE2
 
 **BS107–111.** The [degree argument](roadmap/DEGREE-DESCENT.md) treats arbitrary dense inputs on passing to the projective simplex. Freezing one contact unit in the first degree-four box left one direction missing. With exchanges the ranks are 215 of 215. A generic extra line in the four-halves case could return another degree-four term. Prescribing one old pair contact breaks that return. The [lower-image proof](roadmap/CUBIC-ROWS.md) uses the target of the family comparison before its extra vertex cofiber.
 
+**Cubic replay.** [The 20-point calculation](roadmap/CUBIC-ROWS.md#5-a-rational-family-and-a-complete-finite-calculation) reaches 207 of 208 required directions using projectivities and six-boundaries. An exploratory sign table initially interchanged the signs of the last two anharmonic transforms. The corrected replay derives permutations on a nonconstant ratio and checks every sign. The last direction passes by varying a six-term cycle over a rational parameter. All 23 exterior coordinates are retained. The generic family test runs in CI.
+
+~~~sh
+.venv/bin/python -B roadmap/cubic_window.py --full --engine /path/to/RE2
+~~~
+
 **BS112–114.** A repeated-vertex-only proof fails on the boundary of five equal infinite-order letters. The [short support search](roadmap/SHORT-SUPPORT.md) works by explicit elimination instead. The full RE2 run checks 56 eliminations at 53,004 retained states. Initial experiments that used only free simplification could revisit unresolved relators. The finite partition closure avoids that recursion.
 
 ~~~sh
