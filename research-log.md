@@ -523,3 +523,5 @@ python3 -IB roadmap/linear_layers.py --full --engine /path/to/RE2
 ~~~sh
 python3 -IB roadmap/two_fields.py --engine /path/to/RE2
 ~~~
+
+**Null lines.** [The relative simplex comparison](roadmap/SPLIT-FILLINGS.md#5-removing-the-null-line-case) reduces triangular transports to the two binary planes even when the orthogonal projection of §1 is unavailable. This leaves dense joint closure for paired lifts over the twisted field. No claim is made for all subgroups after arbitrary extension of the transport matrices.

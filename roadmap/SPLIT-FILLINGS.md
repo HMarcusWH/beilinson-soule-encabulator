@@ -68,3 +68,39 @@ The checker derives all exterior rows and verifies both consecutive maps compose
 ## 4. What is still required
 
 The theorem uses a paired lift. It gives no procedure to force a nondegenerate invariant subspace for arbitrary holonomy. For example the full product of the two projective groups acts irreducibly on the four-space projectively, by the two independent standard factors after lifting to special linear groups. Density in this product precludes the indicated splitting even after finite index, since the product is connected. This is a limitation of the criterion, not a nonzero homology class. For the elliptic case one needs generation of the entire kernel in (1) of [TWISTED-LISTS](TWISTED-LISTS.md), or another proof that all remaining classes vanish.
+
+## 5. Removing the null-line case
+
+There is a second way to reach §2 that does not require the original group to preserve a nondegenerate splitting. This gives a stronger test on the **pairing itself**.
+
+**Theorem.** A paired component in §1 also bounds if its transport group virtually fixes a null line. Consequently, for a paired lift over the twisted field in [TWISTED-LISTS](TWISTED-LISTS.md), it suffices that the orientation-preserving transport group of each component have proper Zariski closure in the product of the two projective groups over $F$. This criterion concerns the actual transports around the closed paths of the pairing. It does not require a lift to the homology of their group.
+
+Work first over $F$ with $X=\mathrm{PGL}_2(F)$ the vertex set. After finite-index transfer and a change of frame, use the larger group
+$$
+ J=(B\times B)\rtimes\langle\tau\rangle
+$$
+where $B$ is upper triangular and $\tau$ is inversion. This is the stabilizer of the null line represented by $e_{12}$, since both its image and its kernel are the first coordinate line. Write $U\subset X$ for the upper triangular vertices, $T$ for diagonal vertices, $W=wT$ for antidiagonal vertices, and $N=(T\times T)\rtimes\langle\tau\rangle$ for the common stabilizer inside $J$ of these last two sets. Here $w$ is the antidiagonal swap. Let $C(S)$ be the alternating simplex on a set $S$, including all mixed lists when $S$ is a union. Write $P_A(S)$ for its ordinary signed coinvariants under $A$.
+
+We show that the inclusion
+$$
+                   P_N(T\cup W)\ \longrightarrow\ P_J(X) \tag{2}
+$$
+induces an isomorphism on homology. The two planes of diagonal and antidiagonal matrices are orthogonal and nondegenerate for the determinant form. The composite of (2) into $P_F$ is therefore zero in degree-four homology by §2.
+
+**The upper triangular part.** The map $P_N(T)\to P_J(U)$ is a homology isomorphism. Here are the details of the split version of the tangent-plane argument. The inclusion of the signed derived coinvariants is a homology isomorphism because the augmented simplices are exact and $N\to J$ induces an isomorphism with sign coefficients. For the latter, scale the two additive radicals simultaneously by 2 using equal diagonals, which commute with the exchange. This kills the positive radical rows. In the vertical calculation, vertex stabilizers have central negative exchange after moving to $I$. Collinear lists of at least two vertices lie in a translate of the diagonal line or of the line of upper unitriangular matrices, by reducing one point to $I$ and using triangular conjugation on the second. In the diagonal case all stabilizers agree with those computed in $N$. In the unitriangular case include the entire line simplex with its stabilizer $((F,+)^2\rtimes F^\times)\rtimes\langle\tau\rangle$ in the source of the comparison. It has zero total signed homology by simultaneous scaling, zero vertex homology by exchange and zero ordinary signed coinvariants by scaling by $-1$ followed by exchange. It accounts for every positive stabilizer row of these lists. Noncollinear lists have finite stabilizers as in [the line calculation](TWISTED-LISTS.md#2-first-keep-every-nonspanning-list). Thus the vertical cone on the enlarged source has only its bottom row, the quotient of $P_J(U)$ by $P_N(T)$. Here the injection on diagonal lists follows from uniqueness of the line for two distinct vertices and vanishing at a vertex. The total cone is acyclic, proving the assertion.
+
+**The relative part.** Compare also
+$$
+ \big(C(T\cup W)/C(T)\big)_{hN,\epsilon}
+          \ \longrightarrow\ \big(C(X)/C(U)\big)_{hJ,\epsilon}.
+$$
+Both totals are acyclic because each relative complex is already exact before derived coinvariants. We check the comparison on positive stabilizer homology and injectivity on ordinary coinvariants.
+
+1. The complement of $U$ is one $J$-orbit through $w$, by triangular row and column elimination. The stabilizer of $w$ in $B\times B$ consists of $(t,wtw^{-1})$ for $t\in T$. Exchange also fixes $w$. Thus the full stabilizer lies in $N$. The group $N$ is transitive on $W$. Every element of $J$ carrying even one point of $W$ into $W$ therefore belongs to $N$. In particular the comparison is injective on the bottom row, including the orientation signs.
+2. Take a list with at least one entry outside $U$ and move that entry to $w$. An infinite stabilizer has an infinite subgroup fixing all entries and lying in the displayed one-dimensional torus, since the list permutations and the exchange are finite. That subgroup is Zariski dense in the torus. The projective invertible matrices fixed by this torus are exactly the antidiagonal ones. In coordinates the action of $t=\operatorname{diag}(a,1)$ on the entries in row order has weights $1,0,0,-1$. The two isolated weight spaces contain only singular matrices. Hence every such list with infinite stabilizer lies in $W$ after the move. Its stabilizer and signs are computed already in $N$. All remaining stabilizers on either side are finite.
+
+Again the vertical cone has only its bottom row, which must be acyclic. Thus the map on ordinary relative coinvariants is a homology isomorphism. At the chain level each relative quotient commutes with ordinary coinvariants because the list basis separates into two invariant sets according to membership in the smaller simplex. The long exact sequences with the upper triangular part prove (2).
+
+**Application to the twist.** Pass to the orientation-preserving subgroup, of index at most two. The transports over $K$ act as $(g,\sigma g)$ by [the twist formula](TWISTED-LISTS.md#1-the-group-behind-the-twist). Their two algebraic projections are therefore either both dense or both proper, since $\sigma$ extends to the algebraic closure. If proper, after finite index each fixes a projective point by triangularization. The pair of points specifies the image and kernel of a null matrix line. Apply (2). If both are dense and the joint closure is proper, the graph argument of [TWISTED-LISTS §6](TWISTED-LISTS.md#6-a-finite-trace-test-for-the-remaining-elliptic-inputs) applies. Every algebraic automorphism of $\mathrm{PGL}_2$ over $F$ is inner. Indeed its differential preserves the Killing form and the nonzero alternating volume given by pairing a bracket with the third argument. Thus the differential lies in the special orthogonal group of the adjoint form, which is the adjoint group itself. The faithful adjoint action then identifies the automorphism with conjugation. A graph of conjugation fixes an invertible projective matrix, so §1 applies.
+
+This eliminates all proper joint closures **for pairings over the twisted field**. It does not cover arbitrary unbalanced subgroups over $F$, and it does not prove that a dense pairing can be replaced by a sum of proper ones. The latter generation question still contains the elliptic obstruction.
