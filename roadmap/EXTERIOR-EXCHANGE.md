@@ -2,7 +2,7 @@
 
 28 December 2026 · Research proofs for review · [Tree replay](exterior_exchange.py) · [Source replay](source_copies.py)
 
-There are two different operations here. **Exterior corrections** are actual pointed chains away from a chosen determinant. The **exterior square** acts on the group that supplies the source. This note gives a test for the first operation and a local construction for the second. Section 6 states the missing comparison.
+There are two different operations here. **Exterior corrections** are actual pointed chains away from a chosen determinant. The **exterior square** acts on the group that supplies the source. This note gives a test for the first operation and a local construction for the second. Section 7 states the missing comparison.
 
 Use $A=k[C-O]$ for a smooth connected projective pointed curve over an algebraically closed field, $m=n+1$, $n\ge 2q\ge4$. Chains are rational. Matrices and their minors live over $A$. Its units are the nonzero constants. Use the [function presentation](SOURCE-FACTORIZATION.md#3-a-function-version-without-a-minor-hypothesis) and the [exterior recovery maps](COMMON-SOURCE.md#3-recovering-the-part-at-the-common-determinant). Keep the [two auxiliary boundaries](SOURCE-FACTORIZATION.md#5-encoding-the-actual-primitive-restriction) in $B$.
 
@@ -157,19 +157,74 @@ For rank five let $S_i\subseteq\{0,\ldots,4\}$ be the available direct positions
 
 Over the $\binom{8}{5}=56$ multisets of five costs from $1,\ldots,4$, the maxima for degrees zero through five are $(1,5,10,10,10,6)$. The function **prefix_bound** in the [same replay](exterior_exchange.py) multiplies the five factors truncated at degree five. If every minimum is zero this gives at most six choices plus five choices using position five. Otherwise there are at most ten plus one using position five. Thus at most **11 of the 126** choices can be direct. This counts prefix tuples before collecting rows. It gives no lower bound on the number of surviving rows after cancellation, and allows comparisons that use projections across different slots.
 
-## 6. The comparison still needed
+## 6. Prescribing one output and keeping every side face
 
-**Open.** For every finite source with the prescribed primitive witnesses, prove $\Pi Y(\ker B)\subseteq\Pi T(\ker E)$. The following is one possible route. The local arguments give no comparison between a full group cycle and the alternating cuts.
+There is a way to prescribe the output of one projection and still account for the whole sum in (2). It works for every $s>m$. Write $a=s-m$, and for an ordered simplex $\sigma$ of $m$ ordinary vertices put $b_s(\sigma)=\rho L_a(\sigma)$ before passage to the quotient. Use a first auxiliary vertex with a flag $U$ of length **exactly** $a$. In a sum denoted by $L_j^{<a}$ the prefix at this vertex has length strictly below $a$. Thus a next column always exists.
 
-1. **Compute the residual with all incidences.** On each rank-five simplex use the exterior-square group action on the vertex labels. Choose admissible flags at each coloured vertex, equivariantly. Enumerate the 126 terms of (2) on every simplex with its coefficient. On a separate copy of a simplex, (4) can be installed as one selected prefix output. Compare the two assignments by prisms through fresh colours. Record every other prefix term and every side face of the prisms. A cut depends on the whole simplex. Even on the same coloured face, its assignments from two adjacent simplices may disagree. Cancelling just the selected outputs would leave the other 125 outputs per choice and the mismatched faces.
-2. **Prove a comparison on chains.** Let $\mathcal A$ be the alternating cut sum of §3 for a fixed choice of marks, extended linearly, so $\mathcal A=0$ in projective rows. Seek an explicit identity on the finite source
+**Short apex identity.** On any finite list of simplices one can prescribe an arbitrary projective row $F_\sigma$ at each occurrence, including the zero row from a unit determinant. The ordinary flags are shared equivariantly. The auxiliary flags may depend on the occurrence. There are actual chains $P_\sigma,V_\sigma$ with
+$$
+ b_s(\sigma)-F_\sigma =
+ \bar R_m P_\sigma-\bar\delta_{m+1} V_\sigma
+         +\sum_{j=0}^{m-1}(-1)^j S(U_\sigma,\sigma-j),                       \tag{5}
+$$
+where $S(U,\tau)=\rho L_a^{<a}(U*\tau)$ for the ordered face $\tau$. The star here denotes adjoining the new first vertex. All signs are in the original slot order. No primitive assumption is needed.
+
+**Choice of columns.** Start by choosing the ordinary first columns equivariantly, so that the $m$ columns $v_j$ on each simplex are independent everywhere. This is possible since $m<s$. They form a free summand with free complement of rank $a$. Choose a basis $w_1,\ldots,w_a$ of that complement. Represent $F_\sigma$ by a determinant $f$ and lift its ordered kernel coordinates to $z_j\in A$ by interpolation. Take
+$$
+             U_\sigma=(w_1,\ldots,w_{a-1},\, f w_a+\sum_j z_j v_j).
+$$
+For the unit determinant use $f=1$, $z_j=0$. The full union has determinant a unit times $f$. A proper subprefix omits the last auxiliary column or some $v_j$. In the second case the nonzero missing coordinate at each zero of $f$ gives independence. Thus we may project out all of $U_\sigma$, leaving the row $F_\sigma$ on the ordinary next columns.
+
+Extend the ordinary flags **after** making these choices. Apply the [prefix incidence argument](STAR-DUALITY.md#1-stable-maps-on-group-cycles) to all the auxiliary cones and the ordinary simplices at once. In particular, when a newly appended column is shared by two incident determinants, removing it from their union leaves an already assigned square prefix union. Outside its finite zero set the two hyperplanes are distinct. At those zeros one avoids both. Every new variable is at a distinct ordinary colour inside each simplex. This also allows finitely many prescribed rows on separate cones over the same simplex. No compatibility of the auxiliary flags on faces has been assumed.
+
+**Calculation.** In $dL_a^{<a}(U_\sigma*\sigma)$ the zero prefixes contribute $L_a(\sigma)$ at the apex and the negative of the signed side sum at ordinary slots. The positive prefixes are the terms of $D_{\rm pr} L_{a-1}(U_\sigma*\sigma)$ except for one. Projecting at the apex with its prefix already of length $a-1$ would require prefix $a$ on the deletion side. That projection gives $F_\sigma$ with a positive sign, so it must be subtracted. Take rows. The deletion boundary is a sum of evaluations by the ordered maximal minors of the $m+1$ remaining columns, giving $P_\sigma$. The full projection sum is deletion of the square rows $V_\sigma=\rho L_{a-1}(U_\sigma*\sigma)$. Rearrangement gives (5) with no scalar.
+
+For $m=5,s=10$ the left boundary calculation has $251$ evaluation lists, each contributing six signed rows. It matches the signed contributions of $126$ square deletion lists with the one missing term removed, $126$ original terms, and $125$ terms for each of the five side faces. The [incidence replay](short_apex.py) checks all $1506$ signs and slot identities before collection. It also checks $(m,s)=(5,6),(6,12),(7,14)$.
+
+~~~sh
+python3 -IB roadmap/short_apex.py
+~~~
+
+**Averaging and gluing.** Take any finite rational mixture of auxiliary choices at each simplex with total coefficient one. To use the alternating cuts, prescribe their marked lists, swapping the first two output positions for each odd source permutation. Give all permutations equal positive weight. The output signs then occur in $F_\sigma$, leaving the coefficient of $b_s(\sigma)$ equal to one. The average of $F_\sigma$ is zero by §3. Choosing a unit determinant gives another way to achieve zero. The choice affects the side terms. These mixtures concern finite chains, so averaging uses rational coefficients in every characteristic.
+
+When $\sum_\sigma c_\sigma\sigma$ is a cycle and the chosen outputs sum to zero, its image under (2) is exactly the class of
+$$
+           \sum_{\sigma,j} c_\sigma(-1)^j S(U_\sigma,\sigma-j),          \tag{6}
+$$
+using weighted $S$ for mixtures. For each oriented face one can subtract the same reference value at every transported incidence, since its total boundary coefficient is zero. Use the transported vertex order and its sign, including when a face occurs more than twice. Only differences of the side sums remain. In particular, agreement after transport in $\mathcal Q_m$ suffices for vanishing. More generally the differences can cancel jointly. Formula (6) does not show that they do. A choice of the ordinary flags alone gives no agreement between the auxiliary flags on adjacent simplices.
+
+### Comparing two choices on a shared face
+
+The calculation also applies when several vertices have flags of length $a$ and every other vertex has at least $a+1$ columns. On $m$ slots let $b^\circ$ denote the row sum with every short prefix strictly below $a$. On $m+1$ slots $\eta$ let $I$ be the short indices, numbered from zero in the full order. Put $F_i(\eta-i)$ equal to the single row obtained by projecting out the entire flag at $i$ and retaining the first columns at all other slots. Then in $\mathcal Q_m$,
+$$
+                   b^\circ(\partial\eta)
+                   =\sum_{i\in I}(-1)^i F_i(\eta-i).
+$$
+Indeed the projection sum at total prefix $a-1$ loses exactly one term for each short slot, with every other prefix zero. The zero-prefix deletions constitute the left side, with the inherited short slots. Before passage to the quotient the same evaluation and deletion terms as in (5) remain, using all the allowed prefixes.
+
+For an ordinary face $\tau$ of length $m-1$, take $\eta=(V,U,\tau)$ with two short slots. It follows that
+$$
+ S(U,\tau)-S(V,\tau)
+    =F_V(U_1,\tau)-F_U(V_1,\tau)
+      -\sum_j(-1)^j b^\circ(V,U,\tau-j)\qquad\text{in }\mathcal Q_m.
+$$
+Here $U_1,V_1$ denote the respective first columns. For example $F_V(U_1,\tau)$ uses all of $V$ and just the first column of $U$. Even if two chosen cones do not meet the tests together, a fresh reference flag $V$ can be assigned at the common face after transport. Extend by the prefix incidence argument on each cone with this extra vertex. The choices have to satisfy only finitely many tests at once. The same procedure allows further fresh flags at smaller faces.
+
+The [replay](short_apex.py) checks every number of short slots from one through six at rank ten. In the two-slot case each of the four smaller faces carries 124 terms. Repeating the identity retains the two explicit rows and introduces further projected rows. Once only short slots remain the associated sums must also be accounted for. There is no automatic contraction.
+
+## 7. The comparison still needed
+
+**Open.** For every finite source with the prescribed primitive witnesses, prove $\Pi Y(\ker B)\subseteq\Pi T(\ker E)$. The following is one possible route. The short apex identity reduces the comparison with the alternating cuts to the signed side differences in (6).
+
+1. **Compute the residual with all incidences.** On the exterior-square image of a rank-five source implement (5). Use separate runs with the unit row and the alternating cuts. Store the transported side terms before collecting. Use the two-flag formula on a common ordered face. Group the two projected rows and the lower faces separately, then repeat at the lower faces. Include every one of the 125 terms per incidence, including terms that coincide after projection. Use the other two group maps in (3) on the same input.
+2. **Prove a comparison on chains.** Let $\mathcal A$ be the alternating cut sum of §3 for a fixed choice of marks, extended linearly, so $\mathcal A=0$ in projective rows. To kill (6), seek an explicit identity on the finite source
 $$
      \rho L_5(Wx)-\mathcal A(x)
              =\bar R_5 U(x,y,z)+Z(x,y,z)+H B(x,y,z),
-                      \qquad \bar\delta_5 Z=0.                          \tag{5}
+                      \qquad \bar\delta_5 Z=0.                          \tag{7}
 $$
    The coefficients must also work on the two auxiliary types of columns. A construction must handle face transports, repeated faces, all lower intersections and all extra function labels. One can try [paired lift changes](FLAG-TRANSFERS.md#3-all-changes-of-representatives) and the [additional local generators](SOURCE-FACTORIZATION.md#2-local-generators-and-an-exterior-quotient), including translated cubes. Passing the permutations within one simplex tests only part of the compatibility. First replay the six-facet boundary. Use the [torus test](SOURCE-FACTORIZATION.md#7-exact-replays) as a control for rejecting a nonprimitive input.
-3. **Demand an independent coefficient.** On $N$, (5) would kill the left side of (3) for $W$ and hence $3\Theta_5(x)$. More generally a recovered combination of $i,D,W$ suffices if its coefficients $a,b,c$ have $a+2b+3c\ne0$. Deriving $W-3i$ again achieves nothing. For repeated lifts the corresponding check is (1).
+3. **Demand an independent coefficient.** On $N$, (7) would kill the left side of (3) for $W$ and hence $3\Theta_5(x)$. More generally a recovered combination of $i,D,W$ suffices if its coefficients $a,b,c$ have $a+2b+3c\ne0$. Deriving $W-3i$ again achieves nothing. For repeated lifts the corresponding check is (1).
 4. **Certify and lift.** For a finite exterior dictionary restrict $E,T$ to its columns. Write $N_0$ for a matrix whose columns form a basis of $\ker B$. Require equality of ranks for the two matrices
 $$
        \begin{pmatrix} E\\ \Pi T\end{pmatrix},
@@ -181,4 +236,4 @@ $$
 $$
           \binom m2-m\,2^{q-1}+3^{q-1}=3^{q-1}-m(m+1)/2\ne0 .
 $$
-   Indeed $m$ is divisible by four. For example $m=16,q=5$ gives $-55$. A candidate local model fixes one vertex $v_0$ and uses $v_0\wedge v_i\wedge v_j$. Their span lies in a copy of the exterior square of the quotient by $v_0$. The two parts there have sizes $2,m-3$, with enough cross edges for $m$ marks. Extending such a model to the actual exterior-cube flag sum is a separate open problem. In either case one needs the analogue of (5) in the required ranks, then the lower-weight and least-transcendence-degree argument. Elliptic vanishing alone would leave these cases open.
+   Indeed $m$ is divisible by four. For example $m=16,q=5$ gives $-55$. A candidate local model fixes one vertex $v_0$ and uses $v_0\wedge v_i\wedge v_j$. Their span lies in a copy of the exterior square of the quotient by $v_0$. The two parts there have sizes $2,m-3$, with enough cross edges for $m$ marks. Extending such a model to the actual exterior-cube flag sum is a separate open problem. In either case one needs the analogue of (7) in the required ranks, then the lower-weight and least-transcendence-degree argument. Elliptic vanishing alone would leave these cases open.

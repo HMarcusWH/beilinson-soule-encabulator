@@ -690,6 +690,17 @@ def test_grid_tangents():
         (20, 5, 75), (20, 1, 110), ((20, 1, 75), (19, 1, 71), (19, 3, 71), (19, 3, 71)))
 
 
+def test_short_apex():
+    import short_apex
+    assert short_apex.check(5, 6) == (5, 1, 5, 4, 30)
+    assert short_apex.check(5, 10) == (251, 126, 126, 125, 1506)
+    assert short_apex.check(5, 10, 2) == (250, 126, 125, 124, 1500)
+    for k in range(3, 7):
+        short_apex.check(5, 10, k)
+    short_apex.check(6, 12)
+    short_apex.check(7, 14)
+
+
 def test_exterior_exchange():
     import exterior_exchange
     import source_copies
