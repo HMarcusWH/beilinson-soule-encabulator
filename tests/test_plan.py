@@ -947,6 +947,11 @@ def test_linear_layers():
     }
 
 
+def test_two_fields():
+    import two_fields
+    assert two_fields.check() == ([(2, 0), (24, 0), (56, 0)], [40, 80, 200])
+
+
 def test_w3_tables_quick_rows():
     out = script("w3tables.py", "--check")
     assert out.strip().endswith("w3 tables ok"), out

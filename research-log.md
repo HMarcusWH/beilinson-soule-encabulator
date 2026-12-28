@@ -517,3 +517,9 @@ python3 -IB roadmap/linear_layers.py --full --engine /path/to/RE2
 **Trace descent.** [The finite word test](roadmap/TWISTED-LISTS.md#6-a-finite-trace-test-for-the-remaining-elliptic-inputs) uses the adjoint algebra and reduces to a possibly different elliptic curve. Generator traces alone miss the difference between the two controls.
 
 **Open.** General generation is missing for the twist and for the unbounded family in the all-weight criterion. The finite computations do not decide those statements. No claim registry or stored evidence was changed.
+
+**Two retained fields.** [The rectangle identity and constant-intersection proof](roadmap/TWO-FIELDS.md) allow the two halves of a cut to use different rational fields. The first hand calculation of the test trace counted one start instead of all $r/5$ indices of the first colour. Sparse multiplication caught the error. The corrected formula and checks through rank 50 are in [the replay](roadmap/TWO-FIELDS.md#5-what-the-finite-checks-do).
+
+~~~sh
+python3 -IB roadmap/two_fields.py --engine /path/to/RE2
+~~~
