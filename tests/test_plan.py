@@ -690,6 +690,16 @@ def test_grid_tangents():
         (20, 5, 75), (20, 1, 110), ((20, 1, 75), (19, 1, 71), (19, 3, 71), (19, 3, 71)))
 
 
+def test_flag_transfers():
+    import flag_transfers
+    assert flag_transfers.check() == (3600, 720, 720, 720, 29, 28, 28)
+
+
+def test_translated_gluing():
+    import translated_gluing
+    assert translated_gluing.check() == ((600, 60, 23, 24), ())
+
+
 def test_terminal_flags():
     import terminal_flags
     assert terminal_flags.check() == (9600, 600, 9000)

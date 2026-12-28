@@ -118,4 +118,6 @@ The [RE2 rank checker](https://github.com/HMarcusWH/Riemann-Encabulator-2/blob/b
 
 The [rank-two test](RANK-TWO.md#5-shared-rank-two-configurations-in-any-genus) has a related shared family in every genus, with whole functions in the rows.
 
+[Translated gluing](TRANSLATED-GLUING.md) extends the construction to repeated central rows given by different lifts. [Representative transfers](FLAG-TRANSFERS.md) treat changes of lifts in the flag equations.
+
 **Open.** For arbitrary inputs, overlaps after evaluation may come from different lifts of a face, with no known representation by this family or its extension test. The general [closed chain condition](TORUS-CYCLES.md#4-consequence-for-simultaneous-equations) remains to be proved for every prescribed primitive, even in genus one.

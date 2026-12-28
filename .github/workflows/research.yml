@@ -88,3 +88,5 @@ jobs:
           python -IB roadmap/grid_blocks.py --engine engine
           python -IB roadmap/terminal_grids.py --engine engine
           python -IB roadmap/terminal_flags.py --engine engine
+          python -IB roadmap/flag_transfers.py --engine engine
+          python -IB roadmap/translated_gluing.py --full --engine engine

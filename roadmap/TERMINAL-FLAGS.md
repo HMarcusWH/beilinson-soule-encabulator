@@ -6,6 +6,8 @@ Use the [five-column quotient](TERMINAL-GRIDS.md) in the signed elliptic test. T
 
 **Result.** Replace every five-column basis by 120 signed flags. Replace every candidate $D_6$ by the signed images of its 720 source flags, each with five insertions. Equality on the resulting ordinary flag coordinates is necessary and sufficient for equality in the quotient on the indicated inputs. This tests any finite candidate family even when different determinants share rows and no compatible column representatives have been chosen. Section 4 checks a filling with three different order-six determinants and 600 shared flag rows.
 
+[Representative transfers](FLAG-TRANSFERS.md) give an alternative test directly on the collected deletion of a stopped group preparation. [Translated gluing](TRANSLATED-GLUING.md) solves a family with incompatible lifts.
+
 **Open.** We have not proved existence of a sufficient finite family of incoming columns for every prescribed target. Exhausting candidate lists gives a positive search. A negative result on one list excludes only that list.
 
 ## 1. When flags detect the entire quotient
