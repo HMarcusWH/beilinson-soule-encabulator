@@ -95,6 +95,8 @@ The earlier sufficient test in the absolute complex, that every relative image b
 
 **Limit of this route.** Even success for all elliptic curves over number fields would leave other fields and higher weights. For the characteristic-zero weight-two route via [independent copies](SWAP.md#4-what-must-be-proved-at-the-chosen-quadratic), show both vanishing of the corrected map and generation of every inverse transfer at $t^2+1$ over $\mathbb R$, with the comparisons audited. A one-pair calculation on the test elliptic curve supplies neither general assertion.
 
+**Source factorization, 28 December 2026.** [The local generator theorem](SOURCE-FACTORIZATION.md#2-local-generators-and-an-exterior-quotient) identifies the quotient by lift changes and augmented-list relations with an exterior power. [Matching cofactor data](SOURCE-FACTORIZATION.md#4-a-source-formula-with-matching-cofactors) give $R=CA+HB$ on the whole indicated source. The [two stable boundary tests](SOURCE-FACTORIZATION.md#5-encoding-the-actual-primitive-restriction) impose the primitive and weight conditions. **Open.** Factorization on arbitrary prescribed inputs, equivalently the [dual inclusion (9)](SOURCE-FACTORIZATION.md#6-which-separating-functionals-can-survive).
+
 ## 3. A rank test that reaches every weight
 
 **Disjoint translates.** Use the actual rational groups $H^i_m(L)=K_{2m-i}^{(m)}(L)_{\mathbb Q}$. Fix $m\ge3$, $R=k_0(x_1,\ldots,x_d)$ with $k_0=\mathbb Q$ or any $\mathbb F_p$, and a finite-dimensional subspace $V\subset H^1_m(R(t))$. Use an independent variable $u$ and $n\ge1$ embeddings
