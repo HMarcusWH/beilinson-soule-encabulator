@@ -90,3 +90,5 @@ jobs:
           python -IB roadmap/terminal_flags.py --engine engine
           python -IB roadmap/flag_transfers.py --engine engine
           python -IB roadmap/translated_gluing.py --full --engine engine
+          python -IB roadmap/source_factorization.py --full --engine engine
+          python -IB roadmap/source_torus.py --engine engine

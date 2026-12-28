@@ -8,6 +8,8 @@ A face of a flag is called a panel. We give an exact transfer calculation for th
 
 **Open.** We do not prove existence of a joint solution on every prescribed primitive. The example in §6 shows why two separate solves on one finite pool do not suffice.
 
+**Further result.** [The local generator theorem](SOURCE-FACTORIZATION.md#2-local-generators-and-an-exterior-quotient) describes the corrections preserving $J$ at a determinant. The [source formula](SOURCE-FACTORIZATION.md#4-a-source-formula-with-matching-cofactors) constructs a joint solution under a face matching hypothesis.
+
 ## 1. The flag lifting equation
 
 Work over an algebraically closed field $k$ with a smooth connected projective pointed curve $(C,O)$ and $A=k[C-O]$. Use rational oriented chains. Put $m=n+1$ for $n\ge 2q\ge4$ and $s=m-1$. Use $L_D=H^0(C,\mathcal O(DO))$ inside $A$. Take an actual projective array sum $b$ with $m$ columns as in [projective symbols](PROJECTIVE-SYMBOLS.md#1-which-test-is-changed). Set $r=\delta_m b$ before dropping any rows. We assume that the following holds for each term of $r$.

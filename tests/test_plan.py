@@ -690,6 +690,24 @@ def test_grid_tangents():
         (20, 5, 75), (20, 1, 110), ((20, 1, 75), (19, 1, 71), (19, 3, 71), (19, 3, 71)))
 
 
+def test_source_factorization():
+    from source_factorization import Basis, apply, factor, protected, check
+    assert check() == (6, 15, 720, 29, 2268)
+    # A shared exterior row can cancel across determinants only after J.
+    left = [{'x': 2, 'outside': 1}, {'outside': 1}]
+    images, lifts = protected(left, [{}, {}], [1, 2], {'x'})
+    assert len(images) == 1 and set(images[0]) == {'x'} and abs(images[0]['x']) == 2
+    assert apply(left, lifts[0]) == images[0]
+    # Rational dependencies, a nonzero auxiliary column, and a dual witness.
+    B = [{0: 2}, {0: 1}, {1: 1}]
+    C = [{2: 3, 5: -2}]
+    R = [{2: 3, 5: -2}, {}, {1: 1}]
+    ok, a, h = factor(B, C, R)
+    assert ok and len(Basis(B).kernel) == 1 and h
+    R[0][5] = 2
+    assert not factor(B, C, R)[0]
+
+
 def test_flag_transfers():
     import flag_transfers
     assert flag_transfers.check() == (3600, 720, 720, 720, 29, 28, 28)
