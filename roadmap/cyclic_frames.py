@@ -227,9 +227,36 @@ def local_tests(frames, transfers):
     return len(cases), checks
 
 
+def noncyclic():
+    """Exact doubling and incidence test of CYCLIC-FRAMES section 7."""
+    from fractions import Fraction as Q
+
+    def line(c):
+        return -12*c**2, -8*c**3, c**4+18*c**2-23
+
+    # After clearing the displayed powers of c by cancellation, the
+    # identities have separate degrees at most six in x and four in c.
+    for c, x in product(range(1, 6), range(7)):
+        a, b, d = line(c)
+        u = Q(3*x*x-1, 2*c)
+        X = u**2-2*x
+        Y = u*(x-X)-c
+        f = x**3-x+1-c*c
+        assert a*X+b*Y+d == 9*f*(3*x**3-3*x-3-c*c)
+        assert 4*c*c*X-(3*x*x+(c*c-9)*x+1) == 9*x*f
+    for c in (1, 2, 3):
+        assert 4-27*(1-c*c)**2 != 0
+        t = Q(c*c-9, 3)
+        assert t**3-t+1-c*c != 0
+    (a, b, c), (d, e, f), (g, h, i) = map(line, (1, 2, 3))
+    det = a*(e*i-f*h) - b*(d*i-f*g) + c*(d*h-e*g)
+    assert det == -41664
+    return det
+
+
 def check(mod=None):
     patterns = list(lift_ranks(mod))
-    return local_tests(*frames_and_transfers(patterns))
+    return local_tests(*frames_and_transfers(patterns)), noncyclic()
 
 
 if __name__ == "__main__":

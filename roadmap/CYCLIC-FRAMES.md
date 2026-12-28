@@ -195,3 +195,32 @@ python3 -IB roadmap/cyclic_frames.py --engine /path/to/RE2
 The [script](cyclic_frames.py) uses the Eisenstein matrix convention of [the torsion replay](elliptic_hessian.py). It rebuilds the two finite groups, the four frames, the action of order 12 on them and the direction multiplicities. In the 24 signed permutation coordinates the homogeneous rank is 20. The coefficient and augmented ranks are both 23 for each omitted direction. The script tests 34 nonexceptional bad-direction sets and 240 required local products. These counts include the nine mixed sets, and distinguish both possible summands when transferring between good frames with two bad directions. The engine checks the ranks. The local implications, support argument, comparison with projective cycles and variation are mathematical arguments for review.
 
 **Boundary of the result.** For a general cubic pencil the three points in a fibre need not be the three phases of one point. Varying their entries by module endomorphisms need not preserve concurrency of the three sections. Nor can one discard a contribution from a neighbouring pencil merely because two fibres agree. In (2) of [the four-face calculation](CUBIC-CIRCUITS.md#4-comparing-the-four-face-lists) the appended fibre still depends on the mark in the omitted row. This is the obstruction to applying the argument to all cubic inputs.
+
+## 7. Multiplication on cyclic and other pencils
+
+**Proposition.** Let $f:X\to\mathbb P^1$ be any noncyclic map of degree three over $k$, and fix an integer $n\ge2$. For **any** degree-three map $g:X\to\mathbb P^1$, at most $2n^2$ unramified fibres of $f$ have all their points sent by $[n]$ to points with a common $g$ value. For a cyclic map there is a $g$ that works on every fibre.
+
+Thus even allowing the output pencil to change, scalar multiplication does not preserve the family needed by the cyclic proof. The estimate applies to a single input pencil, independently of any difficulties in gluing multiple pencils. We make no optimality claim for the numerical bound.
+
+**Proof.** Let $D_f$ be the normalization of the closure of the ordered distinct pairs in one unramified fibre of $f$. Noncyclic degree three has monodromy $S_3$, since a transitive subgroup on three letters is cyclic or $S_3$. Thus $D_f$ is connected, both projections $p_1,p_2$ to $X$ have degree two, and the degree-six cover of the base is the Galois closure. Let $a$ count branch values with a double point and $b$ those with a triple point. By [Riemann–Hurwitz](https://stacks.math.columbia.edu/tag/0C1B), $a+2b=6$. At least one inertia group contains a transposition, since otherwise the sign quotient would be an unramified double cover of the projective line. In the Galois closure the two types contribute three and four to ramification respectively. Hence
+$$
+             2g(D_f)-2=-12+3a+4b=a,\qquad 2\le g(D_f)\le4.
+$$
+
+Suppose $g[n]p_1=g[n]p_2$ identically, writing juxtaposition for composition. The two points after multiplication are generically distinct, since a constant torsion difference would put the pair curve in a translation graph, contradicting its projection degree two. If $g$ is noncyclic we obtain a map $D_f\to D_g$ of degree $n^2$ by comparing first projections. Riemann–Hurwitz gives $3\ge g(D_f)-1\ge n^2(g(D_g)-1)\ge4$, impossible. If $g$ is cyclic the new pairs belong to a deck graph. For a deck automorphism $x\mapsto u(x)+c$ with $u$ fixing the origin, $[n](p_2-u p_1)$ is then constant. This again forces the original pair curve into a graph.
+
+The two maps to the projective line therefore have a proper coincidence divisor. It has degree $12n^2$, since each map has degree $6n^2$ and the diagonal has bidegree $(1,1)$. Each qualifying unramified fibre contributes six distinct points. This proves the bound. Conversely a cyclic pencil has a deck generator $x\mapsto u(x)+c$ with a fixed point by ramification. Multiplication intertwines it with $x\mapsto u(x)+[n]c$, another order-three automorphism with a fixed point. Its quotient is the required pencil.
+
+**Concrete failure already on three fibres.** On $y^2=x^3-x+1$ take $f=y$. For $c=1,2,3$ the three points in $y=c$ are distinct. Their doubles are on the lines
+$$
+                  -12c^2 X-8c^3 Y+(c^4+18c^2-23)=0 .
+$$
+For the doubling formulas $u=(3x^2-1)/(2c)$, $X=u^2-2x$, $Y=u(x-X)-c$, the left side equals
+$$
+                  9(x^3-x+1-c^2)(3x^3-3x-3-c^2).
+$$
+The doubles in each row are distinct. Reduce $X$ modulo $x^3-x+1-c^2$ to
+$$
+                  \frac{3x^2+(c^2-9)x+1}{4c^2}.
+$$
+If two roots have the same $X$, the third is $(c^2-9)/3$, which is not a root for the three chosen $c$. The line matrix has determinant $-41664$. Thus the three completed divisors cannot be fibres of any one pencil. The line bundle would have to be $\mathcal O_X(3[0])$ and the corresponding lines would have to be concurrent. Run either command of §6 for the polynomial identity, root exclusions and determinant. This is a counterexample to the proposed operation on rows, with no implication of a nonzero motivic class.

@@ -959,7 +959,7 @@ def test_cubic_circuits():
 
 def test_cyclic_frames():
     import cyclic_frames
-    assert cyclic_frames.check() == (34, 240)
+    assert cyclic_frames.check() == ((34, 240), -41664)
 
 
 def test_degree_descent():
