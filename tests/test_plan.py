@@ -690,6 +690,26 @@ def test_grid_tangents():
         (20, 5, 75), (20, 1, 110), ((20, 1, 75), (19, 1, 71), (19, 3, 71), (19, 3, 71)))
 
 
+def test_residue_source():
+    import residue_source
+    assert residue_source.check() == ((19, 69, 17, 12, 12, 268), (720, 870))
+
+
+def test_fibre_residues():
+    import fibre_residues
+    assert fibre_residues.check() == (20, 92, 72, 38)
+    assert fibre_residues.lift_controls() == 21
+
+
+def test_residue_returns():
+    import residue_returns
+    assert residue_returns.check() == (56, (11, 10, 6, 5), (11, 10, 6, 4))
+    # A balanced singular loop still fills the requested difference.
+    p = [{1: 1}, {0: 1}]
+    result = list(residue_returns.split_return(p, [{0: 1, 1: -1}, {0: 1}]))
+    assert not result[0][1] and result[1][1]
+
+
 def test_flag_overlaps():
     import flag_overlaps as flags
     assert flags.check() == ((6, 30, 84, 12), (120, 600, 1680, 240))
