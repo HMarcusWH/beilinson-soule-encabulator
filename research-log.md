@@ -361,6 +361,17 @@ Reproduce the projective-line calculation with the exact engine. The four signed
 
 ## 26 December 2026 · Exterior maps, bounded width and opposite panels
 
+**Representative transfers, 28 December 2026.** [The two panel equations](roadmap/FLAG-TRANSFERS.md#4-the-two-equations-and-their-separate-solutions) characterize simultaneous flag lifting after the intermediate deletions have been eliminated. [Translated gluing](roadmap/TRANSLATED-GLUING.md) proves generation for families with private exterior determinants and separated central rows, including loops with incompatible representatives. [RE2](roadmap/TRANSLATED-GLUING.md#5-a-four-cube-with-incompatible-representatives) fills 600 exterior rows and cancels all 60 shared rows. Existence for every prescribed primitive remains open.
+
+**Moving the two residuals.** The [elliptic window argument](roadmap/FLAG-TRANSFERS.md#7-both-partial-solutions-inside-the-elliptic-window) gives separate solutions through order six. Either residual can avoid finitely many specified pencils. With unrestricted poles, [the all-weight version](roadmap/FLAG-TRANSFERS.md#9-arbitrary-curves-and-weights-with-unrestricted-poles) avoids all pencils below any chosen cutoff. Neither quantifier implies a joint solution.
+
+**Failure of separate tests.** [A Plücker completion](roadmap/FLAG-TRANSFERS.md#6-a-finite-failure-of-separate-solves) gives a pool with first and last equations separately soluble and insoluble together. One shared transfer repairs it. [The cube test](roadmap/TRANSLATED-GLUING.md#5-a-four-cube-with-incompatible-representatives) uses rational point ratios, checks the lower labels by good reduction and solves for all coefficient signs. Run both replays from the project root.
+
+~~~sh
+python3 -IB roadmap/flag_transfers.py --engine ../Riemann-Encabulator-2
+python3 -IB roadmap/translated_gluing.py --full --engine ../Riemann-Encabulator-2
+~~~
+
 **Terminal flags, 28 December 2026.** [The flag equations](roadmap/TERMINAL-FLAGS.md) detect the full five-column quotient on general inputs and test any finite candidate family simultaneously. [RE2](roadmap/TERMINAL-FLAGS.md#4-a-filling-across-three-different-determinants) recovers a constructed 9,000-flag filling across three determinants with 600 exterior flags cancelled. **Open.** Existence of a sufficient family for every prescribed sum, elliptic vanishing and the full conjecture.
 
 The chain homotopy uses one equivariant unit line for each proper span in the finite problem. It turns matching flags into a deficient correction without choosing compatible column representatives globally. The replay compares direct child flags and the five insertions on each parent flag. No archived evidence changed.
