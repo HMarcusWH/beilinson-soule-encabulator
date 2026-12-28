@@ -49,18 +49,22 @@ def inverse(a, b):
     return z
 
 
-def data():
+def data(copies=1):
+    """Use one common determinant for one or more distinct families of lifts."""
+    assert copies >= 1
     # f_i is the Vandermonde row at i+2 in the basis 1,x,x^2,x^3,xy,y.
     f = tuple(((1, a, a**2, a**3), (a**5, a**4)) for a in range(2, 8))
     assert all(rt.disjoint(x, y) for x, y in combinations(f, 2))
     t = []
     r, product = (), (1,)
-    for i, g in enumerate(f):
+    for block in range(copies*len(f)):
+        copy, i = divmod(block, len(f))
+        g = f[i]
         for other in skip(f, i):
-            order = 2+len(t)
+            order = 2+len(t) % 30
             v = ((0,)*(order//2)+(1,), ()) if order % 2 == 0 else (
                 (), (0,)*((order-3)//2)+(1,))
-            u = pl.combine(other, pl.times(v, g), 1)
+            u = pl.combine(other, pl.times(v, g), copy+1)
             assert pl.degree(u) == order+6
             assert all(rt.disjoint(u, x) for x in f)
             t.append(u)
@@ -71,13 +75,13 @@ def data():
             e = times(plus(z, times(d, r), -1), inverse(times(d, product), n))
             r = plus(r, times(product, rt.remainder(e, n)))
             product = times(product, n)
-    assert len(r) < len(product) == 676
+    assert len(r) < len(product) == 675*copies+1
     h = r, product
-    assert pl.degree(h) == 1353
+    assert pl.degree(h) == 1350*copies+3
     assert all(rt.disjoint(h, x) for x in f+tuple(t))
     # Verify the full Chinese remainder system after all additions.
     for j, (c, d) in enumerate(t):
-        a, b = f[j//5]
+        a, b = f[(j//5) % len(f)]
         test = plus(times(plus(r, a, -1), d), times(plus(product, b, -1), c), -1)
         assert not rt.remainder(test, reduce_poly(rt.norm((c, d))))
     return f, t, h

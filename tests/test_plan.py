@@ -690,6 +690,40 @@ def test_grid_tangents():
         (20, 5, 75), (20, 1, 110), ((20, 1, 75), (19, 1, 71), (19, 3, 71), (19, 3, 71)))
 
 
+def test_flag_overlaps():
+    import flag_overlaps as flags
+    assert flags.check() == ((6, 30, 84, 12), (120, 600, 1680, 240))
+    assert flags.all_faces(flags.six_facets()) == (
+        (6, 30, 120, 360, 720), 3345, 726, 306006, 155736, 928950, 5466)
+
+
+def test_terminal_colours():
+    import terminal_colours as colours
+    assert colours.check(5, 5) == (205, 200, 5)
+    assert colours.check(5, 10) == (1360, 1150, 210)
+    assert colours.weights(2, 4) == (3, 3)
+    assert colours.weights(5, 15) == (0, -55)
+
+
+def test_short_apex():
+    import short_apex
+    assert short_apex.check(5, 6) == (5, 1, 5, 4, 30)
+    assert short_apex.check(5, 10) == (251, 126, 126, 125, 1506)
+    assert short_apex.check(5, 10, 2) == (250, 126, 125, 124, 1500)
+    for k in range(3, 7):
+        short_apex.check(5, 10, k)
+    short_apex.check(6, 12)
+    short_apex.check(7, 14)
+
+
+def test_exterior_exchange():
+    import exterior_exchange
+    import source_copies
+    assert exterior_exchange.check() == (60, 30, 1440)
+    assert source_copies.experiment(tuple(range(1, 7)), tuple(range(7, 97))) == (
+        (102, 90, 12, 2), (107, 95, 12, 2), (108, 95, 13, 3))
+
+
 def test_common_source():
     import common_source
     assert common_source.check() == (1353, 120, 36, 35, 330)
