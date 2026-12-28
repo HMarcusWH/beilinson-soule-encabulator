@@ -544,3 +544,16 @@ python3 -IB roadmap/support_search.py --full --engine /path/to/RE2
 ~~~
 
 **Open.** Vanishing of the cubic kernel map and a support bound for arbitrary projected cycles. No change to stored evidence or claim registry.
+
+## 28 December 2026 · Cubic circuits and arbitrary cyclic points
+
+In [the projective switch graph](roadmap/CUBIC-CIRCUITS.md), RE2 gives incidence rank 39 on 540 edges and triangle rank 501. The specialization argument uses the entire finite transformation group. The comparison of four-face lists uses an extra cone for zero shifts.
+
+A failed general step was to cone a complete triple at a fresh mark and discard all mixed terms using pair cancellation. In [equation (2)](roadmap/CUBIC-CIRCUITS.md#4-comparing-the-four-face-lists) each mixed term still uses the **omitted** mark to choose its last fibre. A common retained pair does not make these terms equal.
+
+For [the cyclic pencil](roadmap/CYCLIC-FRAMES.md), the first attempt to divide by a common finite difference would need injectivity modulo the relations. Instead localize the individual transfer products. All 240 product tests pass. The surviving Taylor coefficients give a polynomial on changes of the free generators. Variation restricts it to sums of minors, and the slot phases kill its alternating coefficients. This is a research proof for the projected value under the comparison assumptions. The elliptic problem for general pencils and the all-weight support problem remain open.
+
+~~~sh
+python3 -IB roadmap/cubic_circuits.py --engine /path/to/RE2
+python3 -IB roadmap/cyclic_frames.py --engine /path/to/RE2
+~~~
