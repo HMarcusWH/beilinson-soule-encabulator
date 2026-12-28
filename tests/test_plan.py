@@ -690,6 +690,11 @@ def test_grid_tangents():
         (20, 5, 75), (20, 1, 110), ((20, 1, 75), (19, 1, 71), (19, 3, 71), (19, 3, 71)))
 
 
+def test_common_source():
+    import common_source
+    assert common_source.check() == (1353, 120, 36, 35, 330)
+
+
 def test_source_factorization():
     from source_factorization import Basis, apply, factor, protected, check
     assert check() == (6, 15, 720, 29, 2268)

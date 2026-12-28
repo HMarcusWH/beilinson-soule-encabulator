@@ -92,3 +92,4 @@ jobs:
           python -IB roadmap/translated_gluing.py --full --engine engine
           python -IB roadmap/source_factorization.py --full --engine engine
           python -IB roadmap/source_torus.py --engine engine
+          python -IB roadmap/common_source.py --engine engine

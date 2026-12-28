@@ -8,6 +8,8 @@ Use the [first-failure setting](FIRST-ORBIT.md#4-a-universal-test) with $n\ge 2q
 
 **Open.** We have not proved the factorization on the entire indicated source kernel. Section 6 identifies the precise unrestricted dual statement. Neither the elliptic case nor rational Beilinson–Soulé vanishing over fields is claimed.
 
+**Further reduction.** [A single new determinant](COMMON-SOURCE.md) suffices for the source in the function version. Its correction can be recovered from a kernel on the other determinants.
+
 ## 1. The source and the actual rows
 
 A top source simplex $U$ is an ordered list of $m$ coloured vertices, modulo simultaneous change of frame. Use [the free model and vector choices](DETERMINANT-SYMBOLS.md#2-sending-group-cycles-to-rows) on any finite subcomplex. Its determinant row at $f$ has the $m$ kernel coordinates, taken as unit lines on the zero set $Z_f$. Keep every rank. Write $b$ for the sum of these arrays, or a preparation made linearly on the source columns. The input to the lifting equation is the actual deletion $\delta b$.
