@@ -115,6 +115,8 @@ $$
 $$
 In particular there is no such grid at order five. This excludes a straightforward strict descent. It does not exclude equal-order moves, temporarily higher orders, or a sum with all higher terms cancelled.
 
+**One step above this obstruction.** [Strict elliptic descent](STRICT-GRIDS.md) removes one highest order under open conditions starting at six, including ties between distinct determinants.
+
 ## 5. Exact example at the first remaining order
 
 Run

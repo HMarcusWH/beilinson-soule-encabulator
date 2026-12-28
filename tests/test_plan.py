@@ -684,6 +684,20 @@ def test_four_patterns():
     assert flex_jets.check() == [(2, 20), (5, 21), (4, 14), (3, 14)]
 
 
+def test_grid_tangents():
+    import grid_tangents
+    assert grid_tangents.check() == (
+        (20, 5, 75), (20, 1, 110), ((20, 1, 75), (19, 1, 71), (19, 3, 71), (19, 3, 71)))
+
+
+def test_strict_grids():
+    import strict_grids
+    single, tied, relation = strict_grids.check()
+    assert relation == (20, 360, 1680, 19, 20)
+    assert single[1:5] == (96, 24, 4, 3)
+    assert tied[1:5] == (156, 24, 4, 3)
+
+
 def test_determinant_links():
     import determinant_links
     assert determinant_links.check() == ((-12, -12), (72, 318, 48, 48, 47), 8, 3, None)
