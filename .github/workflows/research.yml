@@ -85,3 +85,4 @@ jobs:
           python -IB roadmap/paired_stars.py --engine engine
           python -IB roadmap/determinant_links.py --full --engine engine
           python -IB roadmap/strict_grids.py --engine engine
+          python -IB roadmap/grid_blocks.py --engine engine

@@ -690,6 +690,14 @@ def test_grid_tangents():
         (20, 5, 75), (20, 1, 110), ((20, 1, 75), (19, 1, 71), (19, 3, 71), (19, 3, 71)))
 
 
+def test_grid_blocks():
+    import grid_blocks
+    (tops, before, after), symbols = grid_blocks.check()
+    assert [t for t, _, _ in tops] == [4, 5, 5, 6]
+    assert (before[3], after[3]) == (16, 8)
+    assert symbols == (30, 9, 20)
+
+
 def test_strict_grids():
     import strict_grids
     single, tied, relation = strict_grids.check()
