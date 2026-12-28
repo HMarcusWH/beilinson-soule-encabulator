@@ -13,6 +13,8 @@ $$
 $$
 Here $D_6$ is [the thirty-term differential on arrays](TERMINAL-DIFFERENTIAL.md#1-generators-and-signs), applied to actual generators. For necessity use every sufficiently large twist and every preparation as above. For sufficiency one witness suffices. All the exterior determinants in (1) count. More precisely, for the full order-six kernel on the even part for complementation, the only family needed for its image in $Q$ is the twenty-grid family with that sign. Its image is the negative of $D_6$ with the corresponding dual projection. The odd curve sign can be taken as well.
 
+[The flag equations](TERMINAL-FLAGS.md) give an exact way to check (1) on any finite candidate list of general generators. They require no search for the deficient correction.
+
 The comparison starts from the actual grid target. It does not assume that two terminal representatives chosen by different procedures agree. **Open.** Prove (1) for every prescribed class. The theorem supplies neither a general expression by these generators nor a termination bound for the search.
 
 ## 1. Working in the smaller quotient

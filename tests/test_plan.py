@@ -690,6 +690,11 @@ def test_grid_tangents():
         (20, 5, 75), (20, 1, 110), ((20, 1, 75), (19, 1, 71), (19, 3, 71), (19, 3, 71)))
 
 
+def test_terminal_flags():
+    import terminal_flags
+    assert terminal_flags.check() == (9600, 600, 9000)
+
+
 def test_terminal_grids():
     import terminal_grids
     assert terminal_grids.check() == (900, 30)
