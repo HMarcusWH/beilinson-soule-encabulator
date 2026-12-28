@@ -214,6 +214,8 @@ The [replay](short_apex.py) checks every number of short slots from one through 
 
 ## 7. The comparison still needed
 
+**Update, 28 December 2026.** [The all-face comparison](FLAG-OVERLAPS.md#2-one-choice-on-every-transported-intersection) resolves the mixed incidences using a simultaneous choice after stabilization. Its [remaining endpoint](FLAG-OVERLAPS.md#4-which-terminal-sums-vanish) retains the full class. [The elliptic replay](FLAG-OVERLAPS.md#5-exact-elliptic-filling-and-a-change-of-endpoint) checks the three operations on a boundary. This leaves (7) for arbitrary primitives open.
+
 **Open.** For every finite source with the prescribed primitive witnesses, prove $\Pi Y(\ker B)\subseteq\Pi T(\ker E)$. The following is one possible route. The short apex identity reduces the comparison with the alternating cuts to the signed side differences in (6).
 
 1. **Compute the residual with all incidences.** On the exterior-square image of a rank-five source implement (5). Use separate runs with the unit row and the alternating cuts. Store the transported side terms before collecting. Use the two-flag formula on a common ordered face. Group the two projected rows and the lower faces separately, then repeat at the lower faces. Include every one of the 125 terms per incidence, including terms that coincide after projection. Use the other two group maps in (3) on the same input.

@@ -690,6 +690,21 @@ def test_grid_tangents():
         (20, 5, 75), (20, 1, 110), ((20, 1, 75), (19, 1, 71), (19, 3, 71), (19, 3, 71)))
 
 
+def test_flag_overlaps():
+    import flag_overlaps as flags
+    assert flags.check() == ((6, 30, 84, 12), (120, 600, 1680, 240))
+    assert flags.all_faces(flags.six_facets()) == (
+        (6, 30, 120, 360, 720), 3345, 726, 306006, 155736, 928950, 5466)
+
+
+def test_terminal_colours():
+    import terminal_colours as colours
+    assert colours.check(5, 5) == (205, 200, 5)
+    assert colours.check(5, 10) == (1360, 1150, 210)
+    assert colours.weights(2, 4) == (3, 3)
+    assert colours.weights(5, 15) == (0, -55)
+
+
 def test_short_apex():
     import short_apex
     assert short_apex.check(5, 6) == (5, 1, 5, 4, 30)
