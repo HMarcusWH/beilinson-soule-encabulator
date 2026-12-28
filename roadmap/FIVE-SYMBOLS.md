@@ -83,6 +83,8 @@ For the prescribed class vanishing is equivalent to $\delta T\in\delta\operatorn
 
 In particular if $T$ is a sum of deletions, deficient arrays and actual evaluations, the procedure terminates on the promised input. After the sufficient test, [stable duality](STAR-DUALITY.md#6-the-elliptic-sign-and-a-terminating-partial-filling) guarantees existence of a finite filling of the original odd equation. Exhaustive search over $\overline{\mathbb Q}$ with exact orbit tests then stops. The calculation does not make a single basis equal to its dual. [Dual comparison on cycles](TORUS-CYCLES.md#2-a-comparison-on-unit-lines) needs a deletion cycle, a condition not supplied for a list of the individual bases in (3).
 
+[The terminal comparison](TERMINAL-GRIDS.md) shows that in the quotient by deficient arrays and deletion cycles, only the twenty-grid basis family is needed to test the remaining contribution.
+
 **Remaining question.** Prove the simultaneous membership in (1), or the equivalent obstruction test (3), for every prescribed class. The result isolates the thirty-term contribution and removes any separate lifting obligation for tied order-five rows. It gives no universal bound on the number of generators needed and no general cancellation of the sum in (3). [Higher weights and arbitrary curves](FIRST-ORBIT.md#4-a-universal-test) require additional arguments.
 
 ## 4. Checking the signs
