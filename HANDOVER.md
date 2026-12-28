@@ -131,7 +131,7 @@
 
 ## 3. Open work, in order
 
-**BS99–106.** Test generation after lifting the twisted cycle to the full signed simplex. A pairing with virtually preserved nondegenerate splitting suffices. For arbitrary ranks seek a sequence of [linear changes and rational charts](roadmap/LINEAR-LAYERS.md#2-a-descent-test-with-no-rank-cutoff). The missing [uniform support bound](roadmap/LINEAR-LAYERS.md#5-a-support-bound-equivalent-to-the-full-target) is equivalent to the full conjecture. The elliptic case and the full target are open.
+**BS99–106.** The [adjoint trace test](roadmap/TWISTED-LISTS.md#6-a-finite-trace-test-for-the-remaining-elliptic-inputs) reduces the family of elliptic curves to dense groups with full trace field. Test generation after lifting the twisted cycle to the full signed simplex. A pairing with virtually preserved nondegenerate splitting suffices. For arbitrary ranks seek a sequence of [linear changes and rational charts](roadmap/LINEAR-LAYERS.md#2-a-descent-test-with-no-rank-cutoff). The missing [uniform support bound](roadmap/LINEAR-LAYERS.md#5-a-support-bound-equivalent-to-the-full-target) is equivalent to the full conjecture. The elliptic case and the full target are open.
 
 **First actions after the PR #9 audit.** Use [the revised plan](roadmap/CLOSURE.md). Discard optimized replay reports. Rebuild with assertions enabled and check the three files as in [SUMS §5](roadmap/SUMS.md#5-from-the-certificate-to-the-full-cycle). The archive was verified unchanged. Reproduce [both pencil solves](roadmap/PENCILS.md#5-reproduction) including the lower correction. The old gap is still one for the original columns. The enlarged library fills it.
 

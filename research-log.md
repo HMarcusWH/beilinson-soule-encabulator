@@ -514,4 +514,6 @@ python3 -IB roadmap/split_fillings.py --engine /path/to/RE2 --witness
 python3 -IB roadmap/linear_layers.py --full --engine /path/to/RE2
 ~~~
 
+**Trace descent.** [The finite word test](roadmap/TWISTED-LISTS.md#6-a-finite-trace-test-for-the-remaining-elliptic-inputs) uses the adjoint algebra and reduces to a possibly different elliptic curve. Generator traces alone miss the difference between the two controls.
+
 **Open.** General generation is missing for the twist and for the unbounded family in the all-weight criterion. The finite computations do not decide those statements. No claim registry or stored evidence was changed.
