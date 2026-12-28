@@ -546,6 +546,8 @@ The full command list is in [roadmap §7](roadmap/README.md#7-reproduce).
 
 The [plan](roadmap/PLAN.md) of 25 December 2026 orders the work into a ladder of statements, from known ones to open ones. The [plan for the full conjecture](roadmap/VANISHING.md) explains the role of this ladder beyond weight two. None of the results here is refereed.
 
+**BS99–106, 28 December 2026.** The [quadratic twist](roadmap/TWISTED-LISTS.md) retains the negative eigenspace while allowing arbitrary nonisotropic vertices. The [signed prism and binary computation](roadmap/SPLIT-FILLINGS.md) fill every lifted component whose transports virtually preserve a proper nondegenerate subspace. The exact test [repairs a one-dimensional deficit](roadmap/SPLIT-FILLINGS.md#3-exact-exterior-row-test) including the exterior rows. The [linear replacement theorem](roadmap/LINEAR-LAYERS.md) allows simultaneous changes on arbitrary antichains at all ranks. The [support criterion](roadmap/LINEAR-LAYERS.md#5-a-support-bound-equivalent-to-the-full-target) separates fixed matrix size from unbounded word count. Generation in general, elliptic vanishing and the full conjecture are open.
+
 ### 25.1 Track S: OB-10 in residue characteristic 0
 
 Specialization at a discrete valuation with residue field of characteristic 0 respects KRS relations (39)–(41), so it induces $B_3(K)_{\mathbb Q}\to B_3(F)_{\mathbb Q}$ (Theorem S). The proof reduces the 22-term relation to tropical data on a six-dimensional variety. It then checks every initial degeneration, with 98 Encabulator certificates. See [roadmap/specialization](roadmap/specialization/README.md). KRS say they intend to treat this remark themselves.

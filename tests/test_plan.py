@@ -931,6 +931,22 @@ def test_four_marks():
     four_marks.check()
 
 
+def test_split_fillings():
+    import split_fillings
+    before, after = split_fillings.check()
+    assert (before["wanted"], before["covered"], before["missing"]) == (73, 72, 1)
+    assert (after["outside"], after["rank_A"], after["rank_out"]) == (268, 279, 206)
+    assert (after["wanted"], after["covered"], after["missing"]) == (73, 73, 0)
+
+
+def test_linear_layers():
+    import linear_layers
+    assert linear_layers.check() == {
+        3: ((21, 0), (29, 8), (17, 0)),
+        5: ((45, 0), (53, 8), (41, 0)),
+    }
+
+
 def test_w3_tables_quick_rows():
     out = script("w3tables.py", "--check")
     assert out.strip().endswith("w3 tables ok"), out
