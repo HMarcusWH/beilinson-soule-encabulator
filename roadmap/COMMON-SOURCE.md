@@ -68,6 +68,8 @@ Indeed if a joint correction exists for $Yz$ with $Bz=0$, split it as $X+V$ with
 
 Thus it suffices to search away from $h$. Given any finite exterior dictionary, first compute the kernel of $E$, then compare the projected recovered tails with the prescribed image on $\ker B$. Failure excludes just that dictionary. A proof that the full exterior image always suffices for the prescribed primitives remains missing.
 
+[Repeated lifts](EXTERIOR-EXCHANGE.md#1-what-repeated-lifts-can-recover) at the same $h$ give exact differences in this exterior image. Coverage of the original direction requires a further argument.
+
 ## 4. An elliptic boundary with six original determinants
 
 Run from the root with the [RE2 checker](https://github.com/HMarcusWH/Riemann-Encabulator-2/blob/d8aec001050055fcd77eca3ce668f6d3580a2c91/verification/check_relative_image.py).

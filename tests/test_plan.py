@@ -690,6 +690,14 @@ def test_grid_tangents():
         (20, 5, 75), (20, 1, 110), ((20, 1, 75), (19, 1, 71), (19, 3, 71), (19, 3, 71)))
 
 
+def test_exterior_exchange():
+    import exterior_exchange
+    import source_copies
+    assert exterior_exchange.check() == (60, 30, 1440)
+    assert source_copies.experiment(tuple(range(1, 7)), tuple(range(7, 97))) == (
+        (102, 90, 12, 2), (107, 95, 12, 2), (108, 95, 13, 3))
+
+
 def test_common_source():
     import common_source
     assert common_source.check() == (1353, 120, 36, 35, 330)
