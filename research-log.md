@@ -502,3 +502,26 @@ The new check works after bundle identifications. It uses the actual evaluation 
 The exterior square has multiplier $+3$ on the projected elliptic orbit. A second argument would be needed for $-3$. The [chain replay](roadmap/exterior_maps.py) caught an orientation error in the first test implementation. When homothetic endpoints coincide in the reduced building one must also order the other faces with their induced permutation signs. The corrected test includes that case. No archived evidence changed.
 
 Pinned the CI checkers at [1aa6066](https://github.com/HMarcusWH/Riemann-Encabulator-2/tree/1aa60664a9dd99078fa2f1bb538bee7e8dc2e2ff). The [stable flag replay](roadmap/stable_flags.py) uses B9 and B10 to check coverage and joint cancellation on the full formal flags before orbit identifications. It also checks the failure of the inside-only lift in the two-apartment dictionary. The universal filling, its cofinal upper bound and the field conjecture remain open.
+
+## 28 December 2026 · BS99–106, signed fillings and linear layers
+
+**Context.** This continues the research notes after BS68–75. The proofs used from the intervening work are included where needed. The [twisted list comparison](roadmap/TWISTED-LISTS.md) treats the tangent planes separately. A reflection in the orthogonal complement does not dispose of a degenerate hyperplane.
+
+**Evidence.** [RE2 on the binary tensor complex](roadmap/SPLIT-FILLINGS.md#3-exact-exterior-row-test) finds 72 of 73 required directions with the initial columns and all 73 after adjacent swaps, cancelling 268 exterior rows. [The matrix checks](roadmap/LINEAR-LAYERS.md#4-an-irreducible-family-and-two-failures-of-linear-inference) include a kernel jump and a fully covered space of singular solutions. An initial count of 140 incident squares missed a factor of two. There are 280, from 70 comparable label pairs and four settings of the unused bits. The replay builds each one.
+
+~~~sh
+python3 -IB roadmap/split_fillings.py --engine /path/to/RE2 --witness
+python3 -IB roadmap/linear_layers.py --full --engine /path/to/RE2
+~~~
+
+**Trace descent.** [The finite word test](roadmap/TWISTED-LISTS.md#6-a-finite-trace-test-for-the-remaining-elliptic-inputs) uses the adjoint algebra and reduces to a possibly different elliptic curve. Generator traces alone miss the difference between the two controls.
+
+**Open.** General generation is missing for the twist and for the unbounded family in the all-weight criterion. The finite computations do not decide those statements. No claim registry or stored evidence was changed.
+
+**Two retained fields.** [The rectangle identity and constant-intersection proof](roadmap/TWO-FIELDS.md) allow the two halves of a cut to use different rational fields. The first hand calculation of the test trace counted one start instead of all $r/5$ indices of the first colour. Sparse multiplication caught the error. The corrected formula and checks through rank 50 are in [the replay](roadmap/TWO-FIELDS.md#5-what-the-finite-checks-do).
+
+~~~sh
+python3 -IB roadmap/two_fields.py --engine /path/to/RE2
+~~~
+
+**Null lines.** [The relative simplex comparison](roadmap/SPLIT-FILLINGS.md#5-removing-the-null-line-case) reduces triangular transports to the two binary planes even when the orthogonal projection of §1 is unavailable. This leaves dense joint closure for paired lifts over the twisted field. No claim is made for all subgroups after arbitrary extension of the transport matrices.
