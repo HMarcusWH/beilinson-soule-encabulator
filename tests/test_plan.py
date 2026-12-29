@@ -952,6 +952,29 @@ def test_two_fields():
     assert two_fields.check() == ([(2, 0), (24, 0), (56, 0)], [40, 80, 200])
 
 
+def test_degree_descent():
+    import degree_descent
+    cases, boxes = degree_descent.check()
+    assert cases == {"four zero": 5, "four half": 5, "two largest": 35, "direct": 16,
+                     "impossible degree one": 5, "two zero": 5}
+    assert boxes == {(1, 1, 1, 1): (216, 1296, 1080, 2),
+                     (4,): (1, 0, 0, 1), (2, 1, 1): (64, 240, 176, 3)}
+
+
+def test_cubic_window():
+    import cubic_window
+    assert cubic_window.check() == (5, (4, 5))
+    assert cubic_window.family() == ({0: 1, 2: 13, 3: 16}, 8)
+
+
+def test_support_search():
+    import support_search
+    stats, costs, patterns = support_search.check()
+    assert stats == {"calls": 30813, "matched": 15, "insert": 8, "states": 2343}
+    assert costs == {1: 3, 5: 1, 6: 2, 9: 1, 16: 1}
+    assert patterns == (52, 23)
+
+
 def test_w3_tables_quick_rows():
     out = script("w3tables.py", "--check")
     assert out.strip().endswith("w3 tables ok"), out
