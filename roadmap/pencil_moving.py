@@ -56,7 +56,21 @@ def changes():
                 assert sub(joined[i][r[1]], x[i][r[1]]) == sub(g[i][r[0]], g[i][r[1]])
 
 
+def cost(n):
+    # Count the two moves and the preliminary change to admissible paths.
+    def moving(h):
+        return h + 6*18*h
+
+    first = moving(2*n)
+    path = 2*(n + 20*first)
+    total = first + path + moving((3+6*2)*path)
+    c = 1+6*18
+    assert total == (2*c + 2*(1+15*c)*(1+40*c))*n
+    return total
+
+
 def check():
+    assert cost(0) == 0 and cost(2) == 2*cost(1)
     deletion()
     changes()
 

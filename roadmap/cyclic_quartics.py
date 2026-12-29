@@ -78,6 +78,8 @@ def operators():
     group, _ = CF["three"]()
     reps = {}
     for g, s in group.items():
+        # tau*(a+b*z)/3 = ((a+b)+(2*b-a)*z)/3 gives an integral label.
+        assert all((a+b) % 3 == (2*b-a) % 3 == 0 for row in g for a, b in row)
         key = tuple(sorted(map(CF["form"], CF["columns"](g))))
         reps[key] = (g, s)
     assert len(reps) == 4

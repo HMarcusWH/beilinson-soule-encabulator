@@ -8,7 +8,7 @@ Normalize a pencil by translating its fibre sum to zero. Embed $X$ in $\mathbb P
 
 **Theorem.** Fix any nonempty Zariski open subset of the space of centres. Every class in $K/R_5$ has a representative in $K$ with **all** its normalized centres in that open, including all choices of normalization and inversion.
 
-In particular quartics alone suffice to remove all cyclic terms from mixed inputs. Up to translation the cyclic pencil, if present, is unique by [the deck group argument](CYCLIC-EXTENSION.md#3-reduction-on-triples). The same moving assertion holds for any finite list of proper closed exceptional loci at once. There is no assumption that the summands supported on the exceptional loci separately pass the switch test.
+In particular quartics alone suffice to remove all cyclic terms from mixed inputs. Up to translation the cyclic pencil, if present, is unique by [the deck group argument](CYCLIC-EXTENSION.md#3-reduction-on-triples). The same moving assertion holds for any finite list of proper closed exceptional loci at once, with [linear cost](#4-a-linear-cost-for-moving) in the number of input triples. There is no assumption that the summands supported on the exceptional loci separately pass the switch test.
 
 ## 1. Two residual pairs
 
@@ -70,7 +70,19 @@ At each intermediate vertex cancel the two old ends and join their new ends by c
 
 These replacements are equalities of differences of ends. They give an admissible lift of a representative congruent to $b$ modulo quartics. It is still in $K$ since every quartic belongs to $K$. Apply §2 to finish the proof.
 
-## 4. Checks and limits
+## 4. A linear cost for moving
+
+Suppose $b$ has at most $n$ triples. A bound for the **number of quartics to move it** is
+$$
+     \left(2C+2(1+15C)(1+40C)\right)n,\qquad C=1+6\cdot18.
+$$
+This counts occurrences and is independent of the excluded set. It gives no cost for filling the moved class.
+
+- In the [positive switch quotient](QUARTIC-SWITCH.md#5-an-explicit-projection-on-triples) the support of the projector on each vertex is its entire component. Its formula uses at most two switches. Hence every path needed in §3 can be taken to have length at most two, including a path to the opposite signed representative if a negative loop occurs. In a component with $r$ supported terms use $r-1$ paths to a base term and at most one more for the sign. Thus at most $2n$ switches suffice.
+- For an admissible lift of length $h$, §2 first uses $h$ quartics. At most six old-end terms per switch require a second move. The pencil stabilizer has size at most $2|X[3]|=18$ after normalization. Averaging gives at most $6\cdot18 h$ summands and the common cone costs at most one quartic per summand. Thus the cost is at most $Ch$.
+- The preliminary finite move therefore costs at most $2Cn$. A quartic has at most twenty triple terms from the five alternating deletions. The new input has at most $(1+40C)n$ terms. For each of its at most $2(1+40C)n$ path switches use one quartic in §3. Charge three switches for terms with both auxiliary pairs and at most two per each of the six other terms. At a path endpoint only one mark need change. At an interior vertex the two terms together require at most two changes. This bounds the new admissible lift by fifteen times the path length. Apply the previous bullet once more.
+
+## 5. Checks and limits
 
 Run from the root.
 
@@ -78,6 +90,6 @@ Run from the root.
 python3 -IB roadmap/pencil_moving.py
 ~~~
 
-The [script](pencil_moving.py) checks the deletion signs, the distribution of old and auxiliary pairs, and the change of marks in free additive coordinates. The geometric exclusions and the passage to arbitrary finite paths are arguments for review.
+The [script](pencil_moving.py) checks the deletion signs, the distribution of old and auxiliary pairs, the change of marks in free additive coordinates and the cost arithmetic. The geometric exclusions and the passage to arbitrary finite paths are arguments for review.
 
 The theorem moves the **whole** class at once, including cancellations across different pencils. It does not show that the contribution on one pencil is in $K$ by itself. Taking a succession of smaller opens does not produce a single finite filling. What is still needed for quartic generation is vanishing on some nonempty open for arbitrary mixed cycles supported there.

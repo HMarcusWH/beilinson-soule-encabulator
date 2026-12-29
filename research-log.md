@@ -570,3 +570,5 @@ python3 -IB roadmap/cyclic_quartics.py --full --engine /path/to/RE2
 ~~~
 
 RE2 verifies the transfer systems. The separate modular computation gives rank lower bounds. The geometric, regularity and interpolation arguments require mathematical review.
+
+**29 December 2026 · Uniformity refinement.** [The revised local argument](roadmap/CYCLIC-QUARTICS.md#5-returning-to-finite-chains) matches moments only through degree 19. At each exceptional character all higher homogeneous terms of the remainder belong to the graded transfer module. Krull intersection suffices. This bypasses the unspecified Artin–Rees order in the earlier argument. A [finite list of module presentations](roadmap/CYCLIC-QUARTICS.md#6-a-uniform-bound-by-input-length) now gives a terminating algorithm for a cyclic filling bound in terms of input length alone. No numerical evaluation of that search is claimed. [The general moving cost](roadmap/PENCIL-MOVING.md#4-a-linear-cost-for-moving) is linear in input length. It counts only the quartics used to avoid an exceptional locus. The commands above also check the count arithmetic and integrality of the label matrices.
