@@ -952,6 +952,26 @@ def test_two_fields():
     assert two_fields.check() == ([(2, 0), (24, 0), (56, 0)], [40, 80, 200])
 
 
+def test_cubic_circuits():
+    import cubic_circuits
+    assert cubic_circuits.check() == (40, 540, 1080)
+
+
+def test_pencil_moving():
+    import pencil_moving
+    pencil_moving.check()
+
+
+def test_cyclic_quartics():
+    import cyclic_quartics
+    assert cyclic_quartics.check() == {7: (5, 5, 3, 2), 9: (19, 32, 13, 19)}
+
+
+def test_cyclic_frames():
+    import cyclic_frames
+    assert cyclic_frames.check() == ((34, 240), -41664)
+
+
 def test_degree_descent():
     import degree_descent
     cases, boxes = degree_descent.check()

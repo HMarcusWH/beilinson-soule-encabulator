@@ -182,6 +182,8 @@ The orbit argument of §3 now applies on $\widehat W_3$ with the new test for su
 
 In particular $|W_4|=|H|\cdot |H_0|^3/3=N^8$. Each actual tuple contributes at most one quartic by §2. Tuples needing a quartic have four distinct marks in distinct fibres. Their permutation orbits in $W_4$ have size 24. Indeed a stabilizing permutation would translate the four-element mark set by an element of $D_0$, and a nonzero such translation has all orbits of size three. It must therefore be the zero translation, and the permutation fixes four distinct marks. Up to the permutation sign these quartics have the same projected boundary. Thus at most $\lfloor N^8/24\rfloor$ quartics suffice. One constructive option is to enumerate the admissible representatives and solve the resulting rational linear system on complete triples.
 
+**Subsequent result, 29 December 2026.** [Quartic generation at arbitrary points](CYCLIC-QUARTICS.md) now treats the inputs in $K$ on this pencil, with a computable bound by input length. The finite difference identity below remains useful independently.
+
 ## 7. A finite difference identity for points of infinite order
 
 There is a related statement without any torsion assumption on the points. It gives a finite family of quartic fillings on the cyclic pencil. It does not divide out the finite differences.
