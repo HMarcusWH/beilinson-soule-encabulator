@@ -12,6 +12,8 @@ Use the map $\Phi:K\to M$ of [CUBIC-CIRCUITS §5](CUBIC-CIRCUITS.md#5-the-map-on
 
 The [torsion theorem](HESSIAN.md#6-including-all-three-primary-orders) gives actual quartic generation for torsion. For points of infinite order the old finite-difference multiplier is injective on chains, which does not justify cancelling it modulo relations. We use its individual factors in a different way. We localize the relations, show that only finitely many Taylor coefficients can affect the value, and use variation to eliminate those coefficients. We do not obtain a quartic filling bound.
 
+**Update, 29 December 2026.** [The quartic calculation](CYCLIC-QUARTICS.md) uses §§1–4 here to obtain membership in the quartic image itself. The variation proof below remains a separate argument for the value.
+
 ## 1. Four frames of directions
 
 Put $\mathcal O=\mathbb Z[z]$, $\tau=1-z$, $D_0=\ker\tau\subset X(k)$. Take a finitely generated $\mathcal O$-submodule $H$ of $X(k)$ containing $D_0$. Write

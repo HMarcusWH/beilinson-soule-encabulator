@@ -557,3 +557,16 @@ For [the cyclic pencil](roadmap/CYCLIC-FRAMES.md), the first attempt to divide b
 python3 -IB roadmap/cubic_circuits.py --engine /path/to/RE2
 python3 -IB roadmap/cyclic_frames.py --engine /path/to/RE2
 ~~~
+
+## 29 December 2026 · Quartic generation on cyclic pencils and moving on arbitrary elliptic curves
+
+[The cyclic proof](roadmap/CYCLIC-QUARTICS.md) strengthens the earlier zero-value and finite-difference arguments. It gives finite rational quartic boundaries even for points of infinite order. The [full replay](roadmap/CYCLIC-QUARTICS.md#4-finite-verification) checks 834 nonzero pairs of highest weights through degree 19. The two ranks sum to the dimension separately in every pair. A regularity bound on a larger transfer module and restoration of multiplicities handle degree 21 and above. The calculation does not bound the order of the Taylor coefficients in the group-algebra proof.
+
+[The moving proof](roadmap/PENCIL-MOVING.md) uses a common point along each switch path. Mark changes at internal vertices allow the two retained choices to differ. Two exceptional pairs constrain a family of centres only through a finite set of differences. This avoids every prescribed proper closed locus at once, with a choice depending on the locus. It does not construct one filling by iterating the moves.
+
+~~~sh
+python3 -IB roadmap/pencil_moving.py
+python3 -IB roadmap/cyclic_quartics.py --full --engine /path/to/RE2
+~~~
+
+RE2 verifies the transfer systems. The separate modular computation gives rank lower bounds. The geometric, regularity and interpolation arguments require mathematical review.

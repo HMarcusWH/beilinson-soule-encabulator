@@ -10,6 +10,8 @@ $$
 $$
 In particular **every input in $K$ on the cyclic cubic pencil belongs to $R$**, including inputs with points of infinite order. No bound on orders or on the rank of the support enters. For mixed inputs, one can remove every cyclic-pencil term simultaneously without leaving $K$. The stronger inclusion in $R_5$ for torsion on the cyclic pencil has the [separate proof in HESSIAN](HESSIAN.md#6-including-all-three-primary-orders).
 
+**Update, 29 December 2026.** [Arbitrary cyclic inputs in $K$](CYCLIC-QUARTICS.md) now have a separate quartic proof. [The moving theorem](PENCIL-MOVING.md) also removes cyclic terms from mixed inputs modulo quartics. It leaves the general inclusion (1) with $R_5$ in place of $R$ open.
+
 ## 1. The map needed from absolute classes
 
 Set $F=k(E)$ and $T=E(k)$. Use the following surjection and identification, with the hypotheses of the linked arguments.
